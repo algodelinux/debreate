@@ -1,11 +1,6 @@
 
 -- Known Bugs --
 
-required for release:
-
-priority:
-- files page: elements don't resize when narrowing page
-
 non-priority:
 - file selection via directory tree broken in wx 4.0 & 4.1
 - Detailed progress dialog does not always size correctly on construction
