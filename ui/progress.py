@@ -56,12 +56,20 @@ class ProgressDialog(wx.ProgressDialog):
           #lyt_main.Detach(X)
           break
 
-      if t_index != None:
-        lyt_main.Insert(t_index+1, self.txt_tasks, 0, wx.ALIGN_CENTER|wx.TOP, 5)
+      if lyt_main:
+        if t_index != None:
+          lyt_main.Insert(t_index+1, self.txt_tasks, 0, wx.ALIGN_CENTER|wx.TOP, 5)
+        else:
+          # Fallback: message label not found, add task counter at end
+          lyt_main.Add(self.txt_tasks, 0, wx.ALIGN_CENTER|wx.TOP, 5)
+
         lyt_main.Layout()
 
         dimensions_original = self.GetSize().Get()
 
+        # Clear cached "best" size so that Fit() accounts for the newly
+        # added task label (fixes incorrect sizing on construction)
+        self.InvalidateBestSize()
         self.Fit()
 
         dimensions_new = self.GetSize().Get()
@@ -225,6 +233,16 @@ class ProgressDialog(wx.ProgressDialog):
 
         # Add padding
         target_width += (padding_x * 2)
+
+        # Don't allow the dialog to grow wider than the display work area
+        # (fixes dialog potentially resizing outside of display boundaries)
+        disp_id = wx.Display.GetFromWindow(self)
+        if disp_id != wx.NOT_FOUND:
+          disp_area = wx.Display(disp_id).GetClientArea()
+          if disp_area.width > 0:
+            max_width = disp_area.width - (padding_x * 2)
+            if target_width > max_width:
+              target_width = max_width
 
         if target_width > size[0]:
           self.SetSize((target_width, size[1]))
