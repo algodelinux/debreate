@@ -107,11 +107,21 @@ __defaults_handlers = {
 
 def getConfiguration():
   cfg_user = libdbr.config.get("user")
+
+  ## Reads a comma-separated integer pair, falling back to the default
+  #  value if the stored entry is missing or malformed
+  #  (prevents IndexError on startup with a corrupted config file)
+  def getIntPair(key):
+    values = tuple(cfg_user.getList(key, __defaults[key], sep=",", handler=int))
+    if len(values) < 2:
+      return tuple(int(V) for V in __defaults[key].split(","))
+    return values
+
   return {
     "center": cfg_user.getBool("center", __defaults["center"]),
     "maximize": cfg_user.getBool("maximize", __defaults["maximize"]),
-    "position": tuple(cfg_user.getList("position", __defaults["position"], sep=",", handler=int)),
-    "size": tuple(cfg_user.getList("size", __defaults["size"], sep=",", handler=int)),
+    "position": getIntPair("position"),
+    "size": getIntPair("size"),
     "workingdir": cfg_user.getValue("workingdir", __defaults["workingdir"]),
     "tooltips": cfg_user.getBool("tooltips", __defaults["tooltips"])
   }
