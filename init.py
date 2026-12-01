@@ -183,10 +183,14 @@ def main():
 
   first_run = startup.initConfig()
 
+  conf_values = dbr.config.getConfiguration()
+
+  # Apply UI theme (light/dark/accent) before the main window is created
+  import dbr.theme
+  dbr.theme.applyTheme(conf_values["theme"])
+
   debreate_app.setMainWindow(ui.main.MainWindow())
   Debreate = debreate_app.getMainWindow()
-
-  conf_values = dbr.config.getConfiguration()
 
   working_dir = conf_values["workingdir"]
   Debreate.SetSize(wx.Size(conf_values["size"][0], conf_values["size"][1]))

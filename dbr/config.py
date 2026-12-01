@@ -92,6 +92,7 @@ __defaults = {
   "maximize": "False",
   "position": "0,0",
   "size": "800,640",
+  "theme": "system",
   "workingdir": paths.getUserHome(),
   "tooltips": "True"
 }
@@ -101,6 +102,7 @@ __defaults_handlers = {
   "maximize": bool,
   "position": _IntPair,
   "size": _IntPair,
+  "theme": str,
   "workingdir": str,
   "tooltips": bool
 }
@@ -122,6 +124,7 @@ def getConfiguration():
     "maximize": cfg_user.getBool("maximize", __defaults["maximize"]),
     "position": getIntPair("position"),
     "size": getIntPair("size"),
+    "theme": cfg_user.getValue("theme", __defaults["theme"]),
     "workingdir": cfg_user.getValue("workingdir", __defaults["workingdir"]),
     "tooltips": cfg_user.getBool("tooltips", __defaults["tooltips"])
   }

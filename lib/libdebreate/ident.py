@@ -301,6 +301,9 @@ class MenuId(FieldId):
     self.SAVE = btnid.SAVE
     self.SAVEAS = self.AddStaticId(wx.ID_SAVEAS)
     self.THEME = self.NewId()
+    self.THEME_SYSTEM = self.NewId()
+    self.THEME_LIGHT = self.NewId()
+    self.THEME_DARK = self.NewId()
     self.TOGGLEHIDDEN = self.NewId()
     self.TOOLTIPS = self.NewId()
     self.UPDATE = self.NewId()

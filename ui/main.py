@@ -610,6 +610,23 @@ class MainWindow(wx.Frame):
     cfg_user.setValue("tooltips", enabled)
     cfg_user.save()
 
+  ## Applies the UI theme selected from the 'Options → Theme' menu
+  def OnChangeTheme(self, event=None): #@UnusedVariable
+    import dbr.theme
+
+    if self.theme_system.IsChecked():
+      theme = "system"
+    elif self.theme_light.IsChecked():
+      theme = "light"
+    else:
+      theme = "dark"
+
+    dbr.theme.applyTheme(theme)
+
+    cfg_user = config.get("user")
+    cfg_user.setValue("theme", theme)
+    cfg_user.save()
+
   ## Opens a dialog for creating/updating list of distribution names cache file
   def OnUpdateDistNamesCache(self, event=None): #@UnusedVariable
     DistNamesCacheDialog().ShowModal()

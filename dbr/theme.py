@@ -1,5 +1,5 @@
 # ****************************************************
-# * Copyright © 2023 - Jordan Irwin (AntumDeluge)    *
+# * Copyright © 2023 - Jordan Irwin (AntumDeludge)    *
 # ****************************************************
 # * This software is licensed under the MIT license. *
 # * See: LICENSE.txt for details.                    *
@@ -30,7 +30,7 @@ THEMES = (
 ## Accent color used for selected/default elements (from redesign mockup)
 ACCENT_COLOR = "#4f7cff"
 
-## Background/text pair used for dark mode (from redesign mockup)
+## Background/text pairs used for dark mode (from redesign mockup)
 DARK_BG = "#1a212b"
 DARK_BG_ALT = "#171d26"
 DARK_FG = "#e6ebf5"

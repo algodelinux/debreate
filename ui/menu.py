@@ -11,6 +11,7 @@
 import wx
 
 import dbr.config
+import dbr.theme
 
 from dbr.config        import ConfCode
 from dbr.config        import GetDefaultConfigValue
@@ -149,6 +150,32 @@ def createMenuBar(parent):
 
     else:
       parent.opt_tooltips.Check(GetDefaultConfigValue("tooltips"))
+
+  # *** UI theme (light/dark) *** #
+
+  menu_theme = wx.Menu()
+  current_theme = dbr.theme.getThemeFromConfig()
+
+  parent.theme_system = wx.MenuItem(menu_theme, menuid.THEME_SYSTEM, GT("Follow system"), kind=wx.ITEM_RADIO)
+  parent.theme_light = wx.MenuItem(menu_theme, menuid.THEME_LIGHT, GT("Light"), kind=wx.ITEM_RADIO)
+  parent.theme_dark = wx.MenuItem(menu_theme, menuid.THEME_DARK, GT("Dark"), kind=wx.ITEM_RADIO)
+
+  menu_theme.Append(parent.theme_system)
+  menu_theme.Append(parent.theme_light)
+  menu_theme.Append(parent.theme_dark)
+  parent.menu_opt.AppendSubMenu(menu_theme, GT("Theme"))
+
+  # Reflect current theme in menu
+  for theme_name, menu_item in (
+      ("system", parent.theme_system),
+      ("light", parent.theme_light),
+      ("dark", parent.theme_dark),
+      ):
+    menu_item.Check(theme_name == current_theme)
+
+  parent.Bind(wx.EVT_MENU, parent.OnChangeTheme, id=menuid.THEME_SYSTEM)
+  parent.Bind(wx.EVT_MENU, parent.OnChangeTheme, id=menuid.THEME_LIGHT)
+  parent.Bind(wx.EVT_MENU, parent.OnChangeTheme, id=menuid.THEME_DARK)
 
   # *** Option Menu: open logs directory *** #
 
