@@ -32,6 +32,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- UI theming with light/dark modes and a blue accent color injected via
+  GTK CSS (rounded buttons, accented default buttons and selections,
+  explicit dark and light palettes for text areas, tree, notebook tabs,
+  menus and labels). Selectable at runtime from the new
+  **Options → Theme** menu ("Follow system", "Light", "Dark") and
+  persisted in the user configuration. Applied at startup; runtime
+  changes show a restart notice since GTK 3 cannot fully restyle open
+  windows. (`dbr/theme.py`, `ui/menu.py`, `ui/main.py`, `dbr/config.py`,
+  `init.py`, `lib/libdebreate/ident.py`)
 - Directory tree now highlights executable files (red) and symbolic links
   (link color), based on the executable bit, when tree branches are
   populated. This replaces the obsolete MIME-based classification of the
