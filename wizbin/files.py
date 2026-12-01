@@ -86,6 +86,10 @@ class Page(ui.page.Page):
     tree = DirectoryTree(self.tree_dirs)
     self.tree_dirs.setTree(tree)
 
+    # Allow the directory tree to shrink when the page is narrowed
+    # (the control's default "best" width is too large otherwise)
+    self.tree_dirs.SetMinSize(wx.Size(100, 100))
+
     # ----- Target path
     pnl_target = BorderedPanel(self)
 
@@ -125,6 +129,9 @@ class Page(ui.page.Page):
 
     # Display area for files added to list
     self.lst_files = FileListESS(self, inputid.LIST, name="filelist")
+
+    # Allow the file list to shrink when the page is narrowed
+    self.lst_files.SetMinSize(wx.Size(150, 100))
 
     # *** Event Handling *** #
 
@@ -198,20 +205,15 @@ class Page(ui.page.Page):
     lyt_right.Add(lyt_buttons, 0, wx.EXPAND)
     lyt_right.Add(self.lst_files, 5, wx.EXPAND|wx.TOP, 5)
 
-    PROP_LEFT = 0
-    PROP_RIGHT = 1
-
+    # Make both columns growable so that elements resize (grow & shrink)
+    # proportionally when the page is resized
     lyt_main = wx.FlexGridSizer(1, 2, 0, 0)
     lyt_main.AddGrowableRow(0)
-
-    # Directory tree size issues with wx 2.8
-    if wx.MAJOR_VERSION <= 2:
-      PROP_LEFT = 1
-      lyt_main.AddGrowableCol(0, 1)
-
+    lyt_main.AddGrowableCol(0, 1)
     lyt_main.AddGrowableCol(1, 2)
-    lyt_main.Add(lyt_left, PROP_LEFT, wx.EXPAND|lyt.PAD_LR|wx.BOTTOM, 5)
-    lyt_main.Add(lyt_right, PROP_RIGHT, wx.EXPAND|lyt.PAD_RB, 5)
+
+    lyt_main.Add(lyt_left, 1, wx.EXPAND|lyt.PAD_LR|wx.BOTTOM, 5)
+    lyt_main.Add(lyt_right, 2, wx.EXPAND|lyt.PAD_RB, 5)
 
     self.SetAutoLayout(True)
     self.SetSizer(lyt_main)
