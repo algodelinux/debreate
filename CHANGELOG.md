@@ -26,6 +26,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Values are now validated and fall back to the defaults (`800,640` and
   `0,0`). (`dbr/config.py`)
 
+### Added
+
+- Directory tree now highlights executable files (red) and symbolic links
+  (link color), based on the executable bit, when tree branches are
+  populated. This replaces the obsolete MIME-based classification of the
+  legacy custom tree and resolves the `application/x-sharedlib` reporting
+  issue at its root. (`ui/tree.py`)
+
 ### Changed
 
 - BUGS.txt updated to remove fixed entries.
