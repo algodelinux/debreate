@@ -70,35 +70,59 @@ class Wizard(wx.Panel):
     self.ID_FIRST = None
     self.ID_LAST = None
 
-    if testing:
-      # Help button
-      btn_help = CreateButton(self, btnid.HELP)
-      tooltips.register(btn_help, GT("Page help"))
+    # Wizard title label (kept for API compatibility, not part of the
+    # redesigned layout)
+    self.txt_title = wx.StaticText(self, label=GT("Title"))
+    self.txt_title.Hide()
 
-    # A Header for the wizard
-    pnl_title = wx.Panel(self, style=wx.RAISED_BORDER)
-    pnl_title.SetBackgroundColour((10, 47, 162))
+    # *** Sidebar palette (from the redesign mockup) *** #
 
-    # Text displayed from objects "name" - object.GetName()
-    self.txt_title = wx.StaticText(pnl_title, label=GT("Title"))
-    self.txt_title.SetForegroundColour((255, 255, 255))
+    import dbr.theme
+    dark = dbr.theme.isDarkTheme()
+    self.sidebar_bg = wx.Colour(
+      dbr.theme.SIDEBAR_BG_DARK if dark else dbr.theme.SIDEBAR_BG_LIGHT)
+    self.nav_fg = wx.Colour(
+      dbr.theme.NAV_FG_DARK if dark else dbr.theme.NAV_FG_LIGHT)
+    self.nav_accent = wx.Colour(dbr.theme.ACCENT_COLOR)
+    self.content_bg = wx.Colour(
+      dbr.theme.CONTENT_BG_DARK if dark else dbr.theme.CONTENT_BG_LIGHT)
 
-    # font to use in the header
-    headerfont = wx.Font(18, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
+    # Navigation buttons, keyed by page ID (populated in AddPage)
+    self.nav_buttons = {}
 
-    self.txt_title.SetFont(headerfont)
+    # Left navigation sidebar (fixed width from the mockup)
+    self.sidebar = wx.Panel(self)
+    self.sidebar.SetMinSize(wx.Size(170, -1))
+    self.sidebar.SetBackgroundColour(self.sidebar_bg)
 
-    # Previous and Next buttons
-    self.btn_prev = CreateButton(self, btnid.PREV)
+    lyt_nav = BoxSizer(wx.VERTICAL)
+    self.sidebar.SetSizer(lyt_nav)
+
+    # Redesign: Previous/Next arrows at the top of the sidebar
+    self.btn_prev = CreateButton(self.sidebar, btnid.PREV)
     tooltips.register(self.btn_prev, TT_wiz_prev)
-    self.btn_next = CreateButton(self, btnid.NEXT)
+    self.btn_next = CreateButton(self.sidebar, btnid.NEXT)
     tooltips.register(self.btn_next, TT_wiz_next)
+
+    lyt_arrows = BoxSizer(wx.HORIZONTAL)
+    lyt_arrows.Add(self.btn_prev, 1, wx.EXPAND)
+    lyt_arrows.AddSpacer(4)
+    lyt_arrows.Add(self.btn_next, 1, wx.EXPAND)
+
+    lyt_nav.Add(lyt_arrows, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 6)
+    lyt_nav.AddSpacer(8)
+
+    if testing:
+      # Help button (kept in the sidebar)
+      btn_help = CreateButton(self.sidebar, btnid.HELP)
+      tooltips.register(btn_help, GT("Page help"))
 
     # These widgets are put into a list so that they are not automatically hidden
     self.permanent_children = [
-      pnl_title,
+      self.sidebar,
       self.btn_prev,
       self.btn_next,
+      self.txt_title,
       ]
 
     if testing:
@@ -114,27 +138,13 @@ class Wizard(wx.Panel):
 
     # *** Layout *** #
 
-    # Position the text in the header
-    lyt_title = wx.GridSizer(1, 1, 0, 0)
-    lyt_title.Add(self.txt_title, 0, wx.ALIGN_CENTER|wx.ALIGN_CENTER_VERTICAL)
-
-    pnl_title.SetSizer(lyt_title)
-
-    # Button sizer includes header
-    lyt_buttons = BoxSizer(wx.HORIZONTAL)
-
     if testing:
-      lyt_buttons.Add(btn_help, 0, wx.LEFT, 5)
+      # Help button goes at the bottom of the sidebar
+      lyt_nav.Add(btn_help, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 6)
 
-    lyt_buttons.AddSpacer(5)
-    lyt_buttons.Add(pnl_title, 1, wx.EXPAND|wx.RIGHT, 5)
-    lyt_buttons.Add(self.btn_prev)
-    lyt_buttons.AddSpacer(5)
-    lyt_buttons.Add(self.btn_next)
-    lyt_buttons.AddSpacer(5)
-
-    lyt_main = BoxSizer(wx.VERTICAL)
-    lyt_main.Add(lyt_buttons, 0, wx.EXPAND)
+    # Horizontal layout: sidebar on the left, pages fill the rest
+    lyt_main = BoxSizer(wx.HORIZONTAL)
+    lyt_main.Add(self.sidebar, 0, wx.EXPAND)
 
     self.SetSizer(lyt_main)
     self.SetAutoLayout(True)
@@ -186,6 +196,52 @@ class Wizard(wx.Panel):
     # Bind menu event to ID
     main_window.Bind(wx.EVT_MENU, main_window.OnMenuChangePage, id=page.Id)
 
+    # Redesign: content canvas color and sidebar navigation button
+    page.SetBackgroundColour(self.content_bg)
+    self.AddNavButton(page)
+
+  ## Adds a navigation button for a page to the sidebar
+  #
+  #  @param page
+  #    `ui.page.Page` instance
+  def AddNavButton(self, page):
+    btn = wx.Button(self.sidebar, label=page.GetLabel(), style=wx.BORDER_NONE|wx.BU_EXACTFIT)
+    btn.Bind(wx.EVT_BUTTON, lambda event, p=page: self.OnNavButton(p))
+    self.nav_buttons[page.GetId()] = btn
+
+    lyt_nav = self.sidebar.GetSizer()
+    if len(self.nav_buttons) == 1:
+      lyt_nav.Add(btn, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 6)
+    else:
+      lyt_nav.Add(btn, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 2)
+
+    self.StyleNavButtons()
+    self.sidebar.Layout()
+    # Recalculate the wizard layout so the sidebar width is applied
+    self.Layout()
+
+  ## Handles a click on a sidebar navigation button
+  def OnNavButton(self, page):
+    self.ShowPage(page.GetId())
+    ui.app.getMainWindow().getMenu(menuid.PAGE).Check(page.GetId(), True)
+
+  ## Restyles the navigation buttons: accent pill for the active page
+  def StyleNavButtons(self):
+    active_id = None
+    for p in self.Pages:
+      if p.IsShown():
+        active_id = p.GetId()
+        break
+
+    for pid, btn in self.nav_buttons.items():
+      if pid == active_id:
+        btn.SetBackgroundColour(self.nav_accent)
+        btn.SetForegroundColour(wx.WHITE)
+      else:
+        btn.SetBackgroundColour(self.sidebar_bg)
+        btn.SetForegroundColour(self.nav_fg)
+      btn.Refresh()
+
   ## Handles displaying a new page when commanded
   def ChangePage(self, event=None):
     event_id = event.GetEventObject().GetId()
@@ -211,6 +267,11 @@ class Wizard(wx.Panel):
       self.GetSizer().Remove(page)
 
     self.Pages = []
+
+    for btn in self.nav_buttons.values():
+      btn.Destroy()
+    self.nav_buttons = {}
+    self.sidebar.Layout()
 
     # Re-enable the buttons if they have been disabled
     self.EnableNext()
@@ -509,6 +570,7 @@ class Wizard(wx.Panel):
     elif not FieldEnabled(self.btn_next):
       self.btn_next.Enable(True)
 
+    self.StyleNavButtons()
     self.Layout()
     wx.PostEvent(ui.app.getMainWindow(), ChangePageEvent(0))
 

@@ -40,6 +40,14 @@ LIGHT_WINDOW_BG = "#fbfcfe"
 LIGHT_CHROME_BG = "#f2f4f8"
 LIGHT_TEXT = "#1c2537"
 
+## Sidebar palette (from redesign mockup)
+SIDEBAR_BG_LIGHT = "#eef1f6"
+SIDEBAR_BG_DARK = "#171d26"
+NAV_FG_LIGHT = "#3d4a63"
+NAV_FG_DARK = "#aab4c8"
+CONTENT_BG_LIGHT = "#fbfcfe"
+CONTENT_BG_DARK = "#12161e"
+
 __css_provider = None
 
 
@@ -269,6 +277,28 @@ def applyTheme(theme):
       __logger.warn("could not set dark theme preference: {}".format(e))
 
   __refreshAllWidgets()
+
+
+## Checks whether the current settings resolve to a dark appearance.
+#
+#  Used by UI components (e.g. the wizard sidebar) to pick their
+#  palette at construction time.
+#
+#  @return
+#    \b \e bool
+def isDarkTheme():
+  theme = getThemeFromConfig()
+  dark = theme == "dark"
+  if theme == "system":
+    # Follow the desktop theme: treat 'dark' GTK themes as dark mode
+    gtk = __getGtk()
+    if gtk:
+      try:
+        theme_name = gtk[0].Settings.get_default().get_property("gtk-theme-name") or ""
+        dark = "dark" in theme_name.lower()
+      except Exception:
+        pass
+  return dark
 
 
 ## Retrieves the theme to apply from user configuration.

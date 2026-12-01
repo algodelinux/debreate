@@ -149,23 +149,17 @@ class Page(ui.page.Page):
 
     # *** Layout *** #
 
-    # Organizing radio buttons
-    lyt_sel_script = BoxSizer(wx.HORIZONTAL)
-    lyt_sel_script.AddMany((
-      (chk_preinst),
-      (chk_postinst),
-      (chk_prerm),
-      (chk_postrm),
-      ))
-
-    lyt_sel_script.AddStretchSpacer(1)
-
-    lyt_sel_script.AddMany((
-      (rb_preinst),
-      (rb_postinst),
-      (rb_prerm),
-      (rb_postrm),
-      ))
+    # NOTE: Radio buttons in a 2x2 grid (redesign): a single row is too
+    # wide and squeezing the Auto-Link panel out of view. Each cell holds
+    # the script's checkbox ("Make this script", shown when the script is
+    # selected) next to its radio button, so nothing overlaps when the
+    # checkbox is displayed.
+    lyt_sel_script = wx.FlexGridSizer(2, 2, 0, 10)
+    for DS, CHK, RB in self.script_objects:
+      lyt_script_opt = BoxSizer(wx.HORIZONTAL)
+      lyt_script_opt.Add(CHK, 0, wx.RIGHT, 4)
+      lyt_script_opt.Add(RB, 0)
+      lyt_sel_script.Add(lyt_script_opt)
 
     # Sizer for left half of scripts panel
     lyt_left = BoxSizer(wx.VERTICAL)
