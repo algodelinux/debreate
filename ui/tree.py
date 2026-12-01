@@ -59,6 +59,7 @@ class PathItem:
 
       executables_binary = (
         "x-executable",
+        "x-pie-executable",
         )
 
       executables_text = (
@@ -84,6 +85,13 @@ class PathItem:
         self.Type = self.Type.split("/")[-1]
 
         if self.Type in executables_binary:
+          self.Type = "executable-binary"
+
+        elif self.Type == "x-sharedlib" and os.access(self.Path, os.X_OK):
+          # FIXME: PIE ELF executables are reported as 'application/x-sharedlib'
+          #        by the 'file' command (libmagic). As a workaround, classify
+          #        them as binary executables when the executable bit is set.
+          #        Real shared libraries keep the 'x-sharedlib' type.
           self.Type = "executable-binary"
 
         elif self.Type in executables_text:
@@ -213,8 +221,36 @@ class DirectoryTree(wx.GenericDirCtrl):
     tree.Bind(wx.EVT_LEFT_UP, self.onDragEnd)
     self.dragging = False
 
+    # highlight executables & symlinks when tree branches are populated
+    tree.Bind(wx.EVT_TREE_ITEM_EXPANDED, self.onItemExpanded)
+    wx.CallAfter(self.updateItemColours, tree.GetRootItem())
+
     # drop target window
     self.drop_target = None
+
+  ## Recolors the children of a tree branch.
+  #
+  #  Executable files are shown in red and symbolic links in the link color,
+  #  mirroring the behavior of the legacy custom directory tree
+  #  (ui.tree._DirectoryTree, now deprecated).
+  def updateItemColours(self, item):
+    if not item or not item.IsOk():
+      return
+    tree = self.GetTreeCtrl()
+    child, cookie = tree.GetFirstChild(item)
+    while child.IsOk():
+      path = self.GetPath(child)
+      if path:
+        if os.path.islink(path):
+          tree.SetItemTextColour(child, COLOR_link)
+        elif not os.path.isdir(path) and os.access(path, os.X_OK):
+          tree.SetItemTextColour(child, COLOR_executable)
+      child, cookie = tree.GetNextChild(item, cookie)
+
+  ## Handles branch expansion to recolor newly populated tree items.
+  def onItemExpanded(self, evt):
+    self.updateItemColours(evt.GetItem())
+    evt.Skip()
 
   ## Opens the context menu.
   def onContextMenu(self, evt):
