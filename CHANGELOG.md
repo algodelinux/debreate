@@ -46,7 +46,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   populated. This replaces the obsolete MIME-based classification of the
   legacy custom tree and resolves the `application/x-sharedlib` reporting
   issue at its root. (`ui/tree.py`)
+- Redesigned wizard layout with a left navigation sidebar: one flat
+  button per page, the active page highlighted as an accent pill, the
+  Previous/Next arrows moved to the top of the sidebar, and
+  theme-aware sidebar/content backgrounds. (`ui/wizard.py`,
+  `dbr/theme.py`)
 
 ### Changed
 
+- Scripts page: the script selectors (checkbox + radio button per
+  script) are now laid out in a 2×2 grid instead of a single wide row,
+  keeping the Auto-Link Executables panel visible next to the script
+  text area, and fixing the overlap of the dynamically shown
+  "Make this script" checkbox with the selected script's radio button.
+  (`wizbin/scripts.py`)
 - BUGS.txt updated to remove fixed entries.
