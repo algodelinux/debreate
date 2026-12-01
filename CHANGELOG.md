@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Fixed
+
+- Files page: elements now resize when the page is narrowed. Both columns of
+  the page's `wx.FlexGridSizer` are growable (1:2 ratio) and the directory
+  tree and file list have explicit minimum sizes so they can shrink. Removes
+  the obsolete wx 2.8 workaround. (`wizbin/files.py`)
+- Progress dialogs no longer resize outside of display boundaries: the target
+  width computed in `UpdateSize` is capped to the display client area
+  (using `wx.Display`, works on Wayland and multi-monitor setups).
+  (`ui/progress.py`)
+- Detailed progress dialog now sizes correctly on construction: cached best
+  size is invalidated before calling `Fit()`, and the task counter label is
+  appended to the sizer as a fallback when the message widget cannot be
+  found. (`ui/progress.py`)
+- Fixed a startup crash (`IndexError`) when the user configuration file
+  contains a malformed `size` or `position` value (fewer than two integers).
+  Values are now validated and fall back to the defaults (`800,640` and
+  `0,0`). (`dbr/config.py`)
+
+### Changed
+
+- BUGS.txt updated to remove fixed entries.
