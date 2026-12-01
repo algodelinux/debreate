@@ -25,6 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   contains a malformed `size` or `position` value (fewer than two integers).
   Values are now validated and fall back to the defaults (`800,640` and
   `0,0`). (`dbr/config.py`)
+- Removed obsolete bug entries from BUGS.txt: gray highlighting of
+  "Other" text area in Menu/Launcher (wx 3.0 only) and Gtk-CRITICAL
+  on changelog entries (GTK 2 era). Both verified as not reproducible
+  with wx 4.2.1 / GTK 3.
 
 ### Added
 

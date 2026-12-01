@@ -1,9 +1,4 @@
 
 -- Known Bugs --
 
-non-priority:
-- file selection via directory tree broken in wx 4.0 & 4.1
-- Menu/Launcher page: Text in 'Other' text area is highlighted in gray when imported
-  - Always occurs with wx 3.0
-- Error occurs sometimes after add changelog entries:
-  - (init.py:4644) Gtk-CRITICAL **: IA__gtk_main_quit: assertion 'main_loops != NULL' failed
+(none)
