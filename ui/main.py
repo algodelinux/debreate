@@ -627,6 +627,13 @@ class MainWindow(wx.Frame):
     cfg_user.setValue("theme", theme)
     cfg_user.save()
 
+    # GTK3 does not reliably restyle all widgets when the theme variant
+    # is toggled at runtime; the theme is always applied fully at startup
+    dlg_notice = wx.MessageDialog(self,
+        GT("The theme has been changed. Restart Debreate for the new theme to be applied completely."),
+        GT("Theme Changed"), style=wx.ICON_INFORMATION|wx.OK)
+    dlg_notice.ShowModal()
+
   ## Opens a dialog for creating/updating list of distribution names cache file
   def OnUpdateDistNamesCache(self, event=None): #@UnusedVariable
     DistNamesCacheDialog().ShowModal()

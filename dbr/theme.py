@@ -35,6 +35,11 @@ DARK_BG = "#1a212b"
 DARK_BG_ALT = "#171d26"
 DARK_FG = "#e6ebf5"
 
+## Background/text pairs used for light mode (from redesign mockup)
+LIGHT_WINDOW_BG = "#fbfcfe"
+LIGHT_CHROME_BG = "#f2f4f8"
+LIGHT_TEXT = "#1c2537"
+
 __css_provider = None
 
 
@@ -119,6 +124,9 @@ notebook header tabs tab label {
 notebook header tabs tab:checked {
   background-color: @BGALT@;
 }
+label {
+  color: @FG@;
+}
 menubar, menu {
   background-color: @BG@;
   color: @FG@;
@@ -132,7 +140,55 @@ scrolledwindow undershoot, scrolledwindow overshoot {
 """.replace("@BG@", DARK_BG).replace("@BGALT@", DARK_BG_ALT).replace("@FG@", DARK_FG)
 
 
+## Builds the light palette CSS (explicit background/foreground pairs
+#  from the redesign mockup, so that switching back from dark mode does
+#  not depend on GTK reverting its own colors).
+def __lightPaletteCss():
+  return """
+/* Debreate light palette */
+textview, textview text, entry {
+  background-color: @BG@;
+  color: @FG@;
+  caret-color: @FG@;
+}
+treeview.view {
+  background-color: @BG@;
+  color: @FG@;
+}
+treeview.view header button {
+  background-color: @BGALT@;
+  color: @FG@;
+}
+notebook header {
+  background-color: @BGALT@;
+}
+notebook header tabs tab {
+  color: @FG@;
+}
+notebook header tabs tab label {
+  color: @FG@;
+}
+notebook header tabs tab:checked {
+  background-color: @BG@;
+}
+label {
+  color: @FG@;
+}
+menubar, menu {
+  background-color: @BGALT@;
+  color: @FG@;
+}
+toolbar {
+  background-color: @BGALT@;
+}
+""".replace("@BG@", LIGHT_WINDOW_BG).replace("@BGALT@", LIGHT_CHROME_BG).replace("@FG@", LIGHT_TEXT)
+
+
 ## Injects the theme CSS into the default screen.
+#
+#  A NEW CssProvider is created and swapped on every call: GTK3 does
+#  not reliably restyle widgets when an existing provider's content is
+#  reloaded, but add/remove of providers always invalidates styles.
 def __applyCss(theme):
   global __css_provider
   gtk = __getGtk()
@@ -143,19 +199,47 @@ def __applyCss(theme):
   css = __accentCss()
   if theme == "dark":
     css += __darkPaletteCss()
+  elif theme == "light":
+    css += __lightPaletteCss()
 
   try:
-    if __css_provider is None:
-      __css_provider = Gtk.CssProvider()
-      screen = Gdk.Screen.get_default()
-      if screen is None:
-        __logger.warn("no default screen available for theming")
-        return
-      Gtk.StyleContext.add_provider_for_screen(screen, __css_provider,
-          Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+    screen = Gdk.Screen.get_default()
+    if screen is None:
+      __logger.warn("no default screen available for theming")
+      return
+
+    # Remove the previous provider (if any) so the style is invalidated
+    if __css_provider is not None:
+      try:
+        Gtk.StyleContext.remove_provider_for_screen(screen, __css_provider)
+      except Exception:
+        pass
+      __css_provider = None
+
+    __css_provider = Gtk.CssProvider()
     __css_provider.load_from_data(css.encode("utf-8"))
+    Gtk.StyleContext.add_provider_for_screen(screen, __css_provider,
+        Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
   except Exception as e:
     __logger.warn("could not apply theme CSS: {}".format(e))
+
+
+## Refreshes all widgets of all toplevel windows so that runtime theme
+#  switches restyle texts painted before the change.
+def __refreshAllWidgets():
+  def refreshWidgets(widget):
+    widget.Refresh()
+    for child in widget.GetChildren():
+      refreshWidgets(child)
+
+  try:
+    app = wx.GetApp()
+    if not app:
+      return
+    for window in wx.GetTopLevelWindows():
+      refreshWidgets(window)
+  except Exception as e:
+    __logger.debug("could not refresh widgets: {}".format(e))
 
 
 ## Applies a UI theme by name.
@@ -183,6 +267,8 @@ def applyTheme(theme):
           theme == "dark")
     except Exception as e:
       __logger.warn("could not set dark theme preference: {}".format(e))
+
+  __refreshAllWidgets()
 
 
 ## Retrieves the theme to apply from user configuration.
