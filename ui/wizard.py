@@ -47,19 +47,25 @@ from ui.panel          import ScrolledPanel
 
 _logger = Logger(__name__)
 
-## Short descriptions displayed at the top of each wizard page (redesign)
-PAGE_DESCRIPTIONS = {
-  pgid.GREETING: GT("Welcome page with information about using Debreate."),
-  pgid.CONTROL: GT("General package information: name, version, maintainer, architecture and description."),
-  pgid.DEPENDS: GT("Runtime dependencies and package relationships (depends, recommends, conflicts)."),
-  pgid.FILES: GT("Choose the files to be installed and their target directories."),
-  pgid.SCRIPTS: GT("Maintainer scripts run before or after installing and removing the package."),
-  pgid.CHANGELOG: GT("The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."),
-  pgid.COPYRIGHT: GT("Copyright and license text for the package."),
-  pgid.MENU: GT("Desktop menu entries and application launchers."),
-  pgid.BUILD: GT("Build the binary .deb package with the selected options."),
-  pgid.SOURCE_PPA: GT("Build a Debian source package, optionally for upload to a PPA, validated with lintian."),
-  }
+## Short descriptions displayed at the top of each wizard page (redesign).
+#
+#  NOTE: Returned by a function so the text is translated at runtime, after
+#  `dbr.language.setTranslator` has been called. A module-level dict would be
+#  evaluated at import time, before the translator is ready.
+def getPageDescription(page_id):
+  descriptions = {
+    pgid.GREETING: GT("Welcome page with information about using Debreate."),
+    pgid.CONTROL: GT("General package information: name, version, maintainer, architecture and description."),
+    pgid.DEPENDS: GT("Runtime dependencies and package relationships (depends, recommends, conflicts)."),
+    pgid.FILES: GT("Choose the files to be installed and their target directories."),
+    pgid.SCRIPTS: GT("Maintainer scripts run before or after installing and removing the package."),
+    pgid.CHANGELOG: GT("The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."),
+    pgid.COPYRIGHT: GT("Copyright and license text for the package."),
+    pgid.MENU: GT("Desktop menu entries and application launchers."),
+    pgid.BUILD: GT("Build the binary .deb package with the selected options."),
+    pgid.SOURCE_PPA: GT("Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."),
+    }
+  return descriptions.get(page_id)
 
 ## Wizard class for Debreate.
 class Wizard(wx.Panel):
@@ -94,6 +100,16 @@ class Wizard(wx.Panel):
     # *** Sidebar palette (from the redesign mockup) *** #
 
     import dbr.theme
+
+    # Apply the palette from the user configuration before reading any
+    # colors: at import time of 'dbr.theme' the config may not be ready
+    # yet, so the palette is re-applied here, when it is guaranteed
+    try:
+      dbr.theme.applyPalette(dbr.theme.getPaletteFromConfig())
+
+    except Exception as e:
+      logger.warn("could not apply startup palette: {}".format(e))
+
     dark = dbr.theme.isDarkTheme()
     self.theme_dark = dark
     self.sidebar_bg = wx.Colour(
@@ -218,7 +234,7 @@ class Wizard(wx.Panel):
     self.AddNavButton(page)
 
     # Redesign: short description shown at the top of the page
-    desc_label = PAGE_DESCRIPTIONS.get(page.GetId())
+    desc_label = getPageDescription(page.GetId())
     if desc_label:
       txt_desc = wx.StaticText(page, label=desc_label)
       txt_desc.Wrap(660)
@@ -241,6 +257,48 @@ class Wizard(wx.Panel):
         page.SetSizer(lyt_desc)
 
       page.Layout()
+
+    # Panel surfaces: white cards over the content canvas (Option A palette)
+    self.ApplyPanelTheme(page)
+
+  ## Applies the panel surface colours to a page
+  #
+  #  Light mode: every panel becomes a white surface over the content
+  #  canvas. Only panels & static text are tinted; native controls keep
+  #  the platform look and AccentButtons keep their success colour
+  def ApplyPanelTheme(self, page):
+    dark_surfaces = dbr.theme.isDarkSurfaces()
+
+    if dark_surfaces:
+      panel_bg = wx.Colour(dbr.theme.PANEL_BG_DARK)
+      canvas_bg = wx.Colour(dbr.theme.CONTENT_BG_DARK)
+      text_fg = wx.Colour("#ffffff")
+
+    else:
+      panel_bg = wx.Colour(dbr.theme.PANEL_BG_LIGHT)
+      canvas_bg = self.content_bg
+      text_fg = None
+
+    def tint(widget, colour):
+      if isinstance(widget, (wx.Panel, wx.StaticText)):
+        widget.SetBackgroundColour(colour)
+
+        # Native text stays dark on dark surfaces unless forced light
+        if dark_surfaces and isinstance(widget, wx.StaticText):
+          widget.SetForegroundColour(text_fg)
+
+      elif dark_surfaces and isinstance(widget, (wx.TextCtrl, wx.Choice,
+          wx.ComboBox, wx.RadioButton, wx.CheckBox, wx.ListBox)):
+        # Input widgets would stay glaring white on dark surfaces
+        widget.SetBackgroundColour(colour)
+        widget.SetForegroundColour(text_fg)
+
+      for child in widget.GetChildren():
+        tint(child, colour)
+
+    # Panels become colored surfaces; other page children keep the canvas
+    for child in page.GetChildren():
+      tint(child, panel_bg if isinstance(child, wx.Panel) else canvas_bg)
 
   ## Adds a navigation button for a page to the sidebar
   #

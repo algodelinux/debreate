@@ -24,7 +24,7 @@ class OutputLog(TextAreaPanel):
 
   ## Adds test to the display area
   def write(self, string):
-    self.AppendText(string)
+    self.MainCtrl.AppendText(string)
 
   ## @todo Doxygen
   def ToggleOutput(self, event=None):
@@ -33,4 +33,4 @@ class OutputLog(TextAreaPanel):
       sys.stderr = self.stderr
     else:
       sys.stdout = self
-      sys.stdout = self
+      sys.stderr = self

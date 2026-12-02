@@ -39,3 +39,7 @@ docs/doxygen
 
 # temporary test files
 test.py
+__pycache__/
+*.pyc
+locale/*/LC_MESSAGES/
+autosoftwareupdate_1.2_source/

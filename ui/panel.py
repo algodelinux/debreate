@@ -75,7 +75,14 @@ class ScrolledPanel(sp, PanelBase):
   def __init__(self, parent, win_id=wx.ID_ANY, pos=wx.DefaultPosition, size=wx.DefaultSize,
         style=wx.HSCROLL|wx.VSCROLL, name="scrolledPanel"):
     sp.__init__(self, parent, win_id, pos, size, style, name)
-    sp.SetupScrolling(self)
+    # Defer scrollbar setup until after the first layout pass.
+    #
+    # Setting up scrolling while the panel still has its default (zero)
+    # size makes GTK3 allocate scrollbars with negative sizes, which
+    # triggers harmless but noisy messages on startup:
+    #   Gtk-CRITICAL **: gtk_box_gadget_distribute:
+    #     assertion 'size >= 0' failed in GtkScrollbar
+    wx.CallAfter(sp.SetupScrolling, self)
 
 
 ## A ui.panel.ScrolledPanel that defines methods to add child sections

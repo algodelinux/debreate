@@ -55,7 +55,9 @@ class AccentButton(Button):
 
     self.SetFont(self.GetFont().MakeBold())
     self.SetForegroundColour(wx.WHITE)
-    self.SetBackgroundColour(wx.Colour("#28a745"))
+    import dbr.theme
+    self.SetBackgroundColour(
+        wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745")))
 
 
 ## The same as wx.BitmapButton but defaults to style=wx.NO_BORDER

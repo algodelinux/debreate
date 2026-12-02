@@ -193,7 +193,18 @@ def main():
   Debreate = debreate_app.getMainWindow()
 
   working_dir = conf_values["workingdir"]
-  Debreate.SetSize(wx.Size(conf_values["size"][0], conf_values["size"][1]))
+  # The main window must always be wider than tall; portrait or below-minimum
+  # sizes from a corrupted/legacy config fall back to the default
+  win_w, win_h = conf_values["size"]
+  # The default size fits the tallest wizard page (Source & PPA) without
+  # scrolling: ~1000x780 covers all panels plus the publish flow
+  win_w = max(int(win_w), 1000)
+  win_h = max(int(win_h), 780)
+
+  if win_h > win_w:
+    win_w, win_h = (1024, 780)
+
+  Debreate.SetSize(wx.Size(win_w, win_h))
   Debreate.SetPosition(wx.Point(conf_values["position"][0], conf_values["position"][1]))
   if conf_values["maximize"]:
     Debreate.Maximize()

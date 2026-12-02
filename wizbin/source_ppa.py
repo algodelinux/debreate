@@ -8,7 +8,9 @@
 ## Source package & PPA page.
 #
 #  Generates a Debian source package (.dsc, source tarballs, .changes) from
-#  the current project data with standard tools, validated with lintian.
+#  the current project data or from an existing binary .deb, with standard
+#  tools, validated with lintian. The progressive flow also signs the
+#  artifacts with the user's GPG key and uploads them to a PPA.
 #
 #  @module wizbin.source_ppa
 
@@ -22,6 +24,10 @@ import ui.app
 import ui.page
 
 from dbr.language       import GT
+import dbr.theme
+
+from dbr.debrebuild     import readDebInfo
+from dbr.debrebuild     import rebuildSourceFromDeb
 from dbr.sourcebuild    import buildSourcePackage
 from libdebreate.ident  import btnid
 from libdebreate.ident  import inputid
@@ -38,6 +44,8 @@ from ui.style           import layout as lyt
 ## IDs for the source packaging options
 ID_FMT_NATIVE = wx.NewId()
 ID_FMT_QUILT = wx.NewId()
+ID_SRC_PROJECT = wx.NewId()
+ID_SRC_DEB = wx.NewId()
 ID_BTN_SIGN = wx.NewId()
 ID_BTN_UPLOAD = wx.NewId()
 
@@ -138,6 +146,45 @@ def _runWithProgress(progress, args, input_text=None):
   return proc.returncode, output
 
 
+## A circular step badge for the publish flow indicator.
+#
+#  Painted with wx.PaintDC so it is a true circle (a plain StaticText
+#  with a background colour renders as a square).
+class StepBadge(wx.Panel):
+  def __init__(self, parent, number):
+    wx.Panel.__init__(self, parent, size=wx.Size(26, 26), style=wx.BORDER_NONE)
+
+    self.SetMinSize(wx.Size(26, 26))
+
+    self.label = str(number)
+    self.clr_bg = wx.Colour("#e4e5ec")
+    self.clr_fg = wx.Colour("#8a8fa0")
+
+    self.Bind(wx.EVT_PAINT, self.OnPaint)
+
+  ## Sets the badge state: background colour, label & text colour
+  def SetState(self, colour, label, fgcolour):
+    self.clr_bg = colour
+    self.label = label
+    self.clr_fg = fgcolour
+    self.Refresh()
+
+  def OnPaint(self, event): #@UnusedVariable
+    dc = wx.PaintDC(self)
+    width, height = self.GetClientSize()
+
+    dc.SetBrush(wx.Brush(self.clr_bg))
+    dc.SetPen(wx.TRANSPARENT_PEN)
+    dc.DrawEllipse(0, 0, width, height)
+
+    dc.SetFont(self.GetFont().MakeBold())
+    dc.SetTextForeground(self.clr_fg)
+
+    text_width, text_height = dc.GetTextExtent(self.label)
+    dc.DrawText(self.label,
+        int((width - text_width) / 2), int((height - text_height) / 2))
+
+
 class Page(ui.page.Page):
   ## Constructor
   #
@@ -146,28 +193,56 @@ class Page(ui.page.Page):
   def __init__(self, parent):
     super().__init__(parent, pgid.SOURCE_PPA)
 
-    # *** Source format *** #
+    # *** Package source *** #
 
-    pnl_format = BorderedPanel(self)
+    self.pnl_source = BorderedPanel(self)
 
-    txt_format = wx.StaticText(pnl_format, label=GT("Source format"))
-    self.rb_native = wx.RadioButton(pnl_format, ID_FMT_NATIVE, GT("Native (3.0) — recommended for scripts & data"),
+    txt_source = wx.StaticText(self.pnl_source, label=GT("Package source"))
+
+    self.rb_src_project = wx.RadioButton(self.pnl_source, ID_SRC_PROJECT, GT("From current project"),
+        name=GT("project"), style=wx.RB_GROUP)
+    self.rb_src_deb = wx.RadioButton(self.pnl_source, ID_SRC_DEB, GT("From binary package (.deb)"),
+        name=GT("binary"))
+
+    # *** Source format (project mode only) *** #
+
+    self.pnl_format = BorderedPanel(self)
+
+    txt_format = wx.StaticText(self.pnl_format, label=GT("Source format"))
+    self.rb_native = wx.RadioButton(self.pnl_format, ID_FMT_NATIVE, GT("Native (3.0) — recommended for scripts & data"),
         name=GT("native"), style=wx.RB_GROUP)
-    self.rb_quilt = wx.RadioButton(pnl_format, ID_FMT_QUILT, GT("Quilt (3.0) — for existing upstream sources"),
+    self.rb_quilt = wx.RadioButton(self.pnl_format, ID_FMT_QUILT, GT("Quilt (3.0) — for existing upstream sources"),
         name=GT("quilt"))
 
     self.rb_native.SetValue(True)
 
+    # *** Binary package (.deb mode only) *** #
+
+    self.txt_deb = wx.StaticText(self.pnl_format, label=GT("Binary package"))
+    self.file_deb = wx.FilePickerCtrl(self.pnl_format, wx.ID_ANY, wx.EmptyString,
+        message=GT("Select the binary package"), wildcard="*.deb")
+
+    # *** Read-only package information (from the binary .deb) *** #
+
+    self.pnl_debinfo = BorderedPanel(self)
+    self.pnl_debinfo.Show(False)
+
+    txt_debinfo = wx.StaticText(self.pnl_debinfo, label=GT("Package information"))
+    self.txt_debinfo = wx.TextCtrl(self.pnl_debinfo,
+        style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2)
+    self.txt_debinfo.SetValue(GT("Select a binary package (.deb)"))
+    self.txt_debinfo.SetMinSize(wx.Size(-1, 90))
+
     # *** Upstream directory (quilt) *** #
 
-    txt_upstream = wx.StaticText(pnl_format, label=GT("Upstream source directory"))
-    self.dir_upstream = wx.DirPickerCtrl(pnl_format, wx.ID_ANY, os.getcwd(),
+    self.txt_upstream = wx.StaticText(self.pnl_format, label=GT("Upstream source directory"))
+    self.dir_upstream = wx.DirPickerCtrl(self.pnl_format, wx.ID_ANY, os.getcwd(),
         message=GT("Select the upstream source directory"))
 
     # *** Distribution (changelog target series) *** #
 
-    txt_distribution = wx.StaticText(pnl_format, label=GT("Distribution (changelog)"))
-    self.chc_distribution = wx.Choice(pnl_format, choices=[
+    txt_distribution = wx.StaticText(self.pnl_format, label=GT("Distribution (changelog)"))
+    self.chc_distribution = wx.Choice(self.pnl_format, choices=[
         "unstable",
         "noble",
         "jammy",
@@ -187,26 +262,38 @@ class Page(ui.page.Page):
 
     # *** Output directory *** #
 
-    txt_output = wx.StaticText(pnl_format, label=GT("Output directory"))
-    self.dir_output = wx.DirPickerCtrl(pnl_format, wx.ID_ANY, os.getcwd(),
+    txt_output = wx.StaticText(self.pnl_format, label=GT("Output directory"))
+    self.dir_output = wx.DirPickerCtrl(self.pnl_format, wx.ID_ANY, os.getcwd(),
         message=GT("Select the output directory"))
 
-    # *** Build button (same style/size as the Build page's) *** #
-
-    btn_build = AccentButton(self, btnid.BUILD, GT("Build Source Package"))
-
-    # *** Step 2: signing (revealed after a successful build) *** #
+    # *** Publish flow: build -> sign -> upload (fixed-height stepper) *** #
 
     self.__last_dsc = None
     self.__last_changes = None
     self.__signed = False
+    self.__step = 1
 
-    self.pnl_sign = BorderedPanel(self)
+    self.pnl_flow = BorderedPanel(self)
 
-    txt_sign = wx.StaticText(self.pnl_sign, label=GT("Signing"))
+    # Step indicator: a badge + a label per step
+    self.__step_marks = []
+    self.__step_labels = []
 
-    txt_gpgkey = wx.StaticText(self.pnl_sign, label=GT("GPG key"))
-    self.chc_gpgkey = wx.Choice(self.pnl_sign)
+    for step_no, step_label in ((1, GT("Build Source Package")), (2, GT("Sign Artifacts")),
+        (3, GT("Upload to PPA"))):
+      mark = StepBadge(self.pnl_flow, step_no)
+      self.__step_marks.append(mark)
+
+      lbl = wx.StaticText(self.pnl_flow, label=step_label)
+      self.__step_labels.append(lbl)
+
+    # Content of the active step: only one of these is shown at a time
+    self.pnl_step_build = wx.Panel(self.pnl_flow)
+    btn_build = AccentButton(self.pnl_step_build, btnid.BUILD, GT("Build Source Package"))
+
+    self.pnl_step_sign = wx.Panel(self.pnl_flow)
+    txt_gpgkey = wx.StaticText(self.pnl_step_sign, label=GT("GPG key"))
+    self.chc_gpgkey = wx.Choice(self.pnl_step_sign)
     self.__gpg_keys = _listSecretKeys()
 
     for label, fpr in self.__gpg_keys:
@@ -215,46 +302,62 @@ class Page(ui.page.Page):
     if self.chc_gpgkey.GetCount():
       self.chc_gpgkey.SetSelection(0)
 
-    btn_sign = AccentButton(self.pnl_sign, ID_BTN_SIGN, GT("Sign Artifacts"))
+    btn_sign = AccentButton(self.pnl_step_sign, ID_BTN_SIGN, GT("Sign Artifacts"))
 
-    # *** Step 3: upload (revealed after successful signing) *** #
+    self.pnl_step_upload = wx.Panel(self.pnl_flow)
+    txt_ppa = wx.StaticText(self.pnl_step_upload, label=GT("PPA target"))
+    self.txt_ppa = wx.TextCtrl(self.pnl_step_upload, value="ppa:algodelinux/ppa")
+    btn_upload = AccentButton(self.pnl_step_upload, ID_BTN_UPLOAD, GT("Upload to PPA"))
 
-    self.pnl_upload = BorderedPanel(self)
+    self.__step_font = self.__step_labels[0].GetFont()
 
-    txt_upload = wx.StaticText(self.pnl_upload, label=GT("Upload"))
+    # One-line result of the last completed step
+    self.txt_step_result = wx.StaticText(self.pnl_flow, label=wx.EmptyString)
+    self.txt_step_result.SetForegroundColour(
+        wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745")))
 
-    txt_ppa = wx.StaticText(self.pnl_upload, label=GT("PPA target"))
-    self.txt_ppa = wx.TextCtrl(self.pnl_upload, value="ppa:algodelinux/ppa")
+    # *** Log output (compact, inside the flow panel) *** #
 
-    btn_upload = AccentButton(self.pnl_upload, ID_BTN_UPLOAD, GT("Upload to PPA"))
-
-    # The later steps stay hidden until the previous one completes
-    self.pnl_sign.Show(False)
-    self.pnl_upload.Show(False)
-
-    # *** Log output *** #
-
-    self.txt_log = wx.TextCtrl(self, style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2|wx.HSCROLL)
-    self.txt_log.SetMinSize(wx.Size(-1, 180))
+    self.txt_log = wx.TextCtrl(self.pnl_flow,
+        style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2|wx.HSCROLL)
+    self.txt_log.SetMinSize(wx.Size(-1, 60))
+    self.txt_log.SetMaxSize(wx.Size(-1, 110))
 
     # *** Event Handling *** #
 
     self.rb_native.Bind(wx.EVT_RADIOBUTTON, self.OnChangeFormat)
     self.rb_quilt.Bind(wx.EVT_RADIOBUTTON, self.OnChangeFormat)
+    self.rb_src_project.Bind(wx.EVT_RADIOBUTTON, self.OnChangeSource)
+    self.rb_src_deb.Bind(wx.EVT_RADIOBUTTON, self.OnChangeSource)
+    self.file_deb.Bind(wx.EVT_FILEPICKER_CHANGED, self.OnDebPicked)
     btn_build.Bind(wx.EVT_BUTTON, self.OnBuildSource)
     btn_sign.Bind(wx.EVT_BUTTON, self.OnSignArtifacts)
     btn_upload.Bind(wx.EVT_BUTTON, self.OnUploadToPPA)
 
     # *** Layout *** #
 
+    lyt_source_opts = BoxSizer(wx.VERTICAL)
+    lyt_source_opts.Add(self.rb_src_project, 0)
+    lyt_source_opts.Add(self.rb_src_deb, 0, wx.TOP, 6)
+
+    lyt_source = BoxSizer(wx.HORIZONTAL)
+    lyt_source.Add(txt_source, 0, wx.TOP, 3)
+    lyt_source.AddSpacer(10)
+    lyt_source.Add(lyt_source_opts, 1, wx.EXPAND)
+
+    self.pnl_source.SetSizer(lyt_source)
+    self.pnl_source.SetAutoLayout(True)
+
     lyt_format_opts = BoxSizer(wx.VERTICAL)
     lyt_format_opts.Add(self.rb_native, 0)
-    lyt_format_opts.Add(self.rb_quilt, 0, wx.TOP, 4)
-    lyt_format_opts.Add(txt_upstream, 0, wx.TOP, 10)
+    lyt_format_opts.Add(self.rb_quilt, 0, wx.TOP, 6)
+    lyt_format_opts.Add(self.txt_deb, 0, wx.TOP, 14)
+    lyt_format_opts.Add(self.file_deb, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_format_opts.Add(self.txt_upstream, 0, wx.TOP, 14)
     lyt_format_opts.Add(self.dir_upstream, 0, wx.EXPAND|wx.TOP, 3)
-    lyt_format_opts.Add(txt_distribution, 0, wx.TOP, 10)
+    lyt_format_opts.Add(txt_distribution, 0, wx.TOP, 14)
     lyt_format_opts.Add(self.chc_distribution, 0, wx.EXPAND|wx.TOP, 3)
-    lyt_format_opts.Add(txt_output, 0, wx.TOP, 10)
+    lyt_format_opts.Add(txt_output, 0, wx.TOP, 14)
     lyt_format_opts.Add(self.dir_output, 0, wx.EXPAND|wx.TOP, 3)
 
     lyt_format = BoxSizer(wx.HORIZONTAL)
@@ -262,51 +365,79 @@ class Page(ui.page.Page):
     lyt_format.AddSpacer(10)
     lyt_format.Add(lyt_format_opts, 1, wx.EXPAND)
 
-    pnl_format.SetSizer(lyt_format)
-    pnl_format.SetAutoLayout(True)
+    self.pnl_format.SetSizer(lyt_format)
+    self.pnl_format.SetAutoLayout(True)
 
-    lyt_sign_opts = BoxSizer(wx.VERTICAL)
-    lyt_sign_opts.Add(txt_gpgkey, 0)
-    lyt_sign_opts.Add(self.chc_gpgkey, 0, wx.EXPAND|wx.TOP, 3)
-    lyt_sign_opts.Add(btn_sign, 0, lyt.ALGN_C|wx.TOP, 8)
+    lyt_debinfo = BoxSizer(wx.VERTICAL)
+    lyt_debinfo.Add(txt_debinfo, 0)
+    lyt_debinfo.Add(self.txt_debinfo, 0, wx.EXPAND|wx.TOP, 3)
 
-    lyt_sign = BoxSizer(wx.HORIZONTAL)
-    lyt_sign.Add(txt_sign, 0, wx.TOP, 3)
-    lyt_sign.AddSpacer(10)
-    lyt_sign.Add(lyt_sign_opts, 1, wx.EXPAND)
+    self.pnl_debinfo.SetSizer(lyt_debinfo)
+    self.pnl_debinfo.SetAutoLayout(True)
 
-    self.pnl_sign.SetSizer(lyt_sign)
-    self.pnl_sign.SetAutoLayout(True)
+    # Step content panels
+    lyt_step_build = BoxSizer(wx.HORIZONTAL)
+    lyt_step_build.AddStretchSpacer()
+    lyt_step_build.Add(btn_build, 0)
+    lyt_step_build.AddStretchSpacer()
+    self.pnl_step_build.SetSizer(lyt_step_build)
 
-    lyt_upload_opts = BoxSizer(wx.VERTICAL)
-    lyt_upload_opts.Add(txt_ppa, 0)
-    lyt_upload_opts.Add(self.txt_ppa, 0, wx.EXPAND|wx.TOP, 3)
-    lyt_upload_opts.Add(btn_upload, 0, lyt.ALGN_C|wx.TOP, 8)
+    lyt_step_sign = BoxSizer(wx.HORIZONTAL)
+    lyt_step_sign.Add(txt_gpgkey, 0, wx.TOP|wx.LEFT, 6)
+    lyt_step_sign.AddSpacer(8)
+    lyt_step_sign.Add(self.chc_gpgkey, 1, wx.EXPAND|wx.TOP|wx.RIGHT, 6)
+    lyt_step_sign.AddSpacer(8)
+    lyt_step_sign.Add(btn_sign, 0, wx.TOP|wx.RIGHT, 6)
+    self.pnl_step_sign.SetSizer(lyt_step_sign)
 
-    lyt_upload = BoxSizer(wx.HORIZONTAL)
-    lyt_upload.Add(txt_upload, 0, wx.TOP, 3)
-    lyt_upload.AddSpacer(10)
-    lyt_upload.Add(lyt_upload_opts, 1, wx.EXPAND)
+    lyt_step_upload = BoxSizer(wx.HORIZONTAL)
+    lyt_step_upload.Add(txt_ppa, 0, wx.TOP|wx.LEFT, 6)
+    lyt_step_upload.AddSpacer(8)
+    lyt_step_upload.Add(self.txt_ppa, 1, wx.EXPAND|wx.TOP|wx.RIGHT, 6)
+    lyt_step_upload.AddSpacer(8)
+    lyt_step_upload.Add(btn_upload, 0, wx.TOP|wx.RIGHT, 6)
+    self.pnl_step_upload.SetSizer(lyt_step_upload)
 
-    self.pnl_upload.SetSizer(lyt_upload)
-    self.pnl_upload.SetAutoLayout(True)
+    # Step indicator row
+    lyt_steps = BoxSizer(wx.HORIZONTAL)
+    lyt_steps.AddStretchSpacer()
 
-    lyt_build = BoxSizer(wx.HORIZONTAL)
-    lyt_build.AddStretchSpacer()
-    lyt_build.Add(btn_build, 0)
-    lyt_build.AddStretchSpacer()
+    for i in range(3):
+      if i:
+        arrow = wx.StaticText(self.pnl_flow, label="\u2192")
+        arrow.SetForegroundColour(wx.Colour("#8a8fa0"))
+        lyt_steps.AddSpacer(12)
+        lyt_steps.Add(arrow, 0, wx.ALIGN_CENTER_VERTICAL)
+        lyt_steps.AddSpacer(12)
+
+      lyt_steps.Add(self.__step_marks[i], 0, wx.ALIGN_CENTER_VERTICAL)
+      lyt_steps.AddSpacer(6)
+      lyt_steps.Add(self.__step_labels[i], 0, wx.ALIGN_CENTER_VERTICAL)
+
+    lyt_steps.AddStretchSpacer()
+
+    lyt_flow = BoxSizer(wx.VERTICAL)
+    lyt_flow.Add(lyt_steps, 0, wx.EXPAND|wx.BOTTOM, 8)
+    lyt_flow.Add(self.pnl_step_build, 0, wx.EXPAND)
+    lyt_flow.Add(self.pnl_step_sign, 0, wx.EXPAND)
+    lyt_flow.Add(self.pnl_step_upload, 0, wx.EXPAND)
+    lyt_flow.Add(self.txt_step_result, 0, wx.TOP, 6)
+    lyt_flow.Add(self.txt_log, 1, wx.EXPAND|wx.TOP, 6)
+
+    self.pnl_flow.SetSizer(lyt_flow)
+    self.pnl_flow.SetAutoLayout(True)
 
     lyt_main = BoxSizer(wx.VERTICAL)
-    lyt_main.Add(pnl_format, 0, wx.EXPAND|wx.ALL, 5)
-    lyt_main.Add(lyt_build, 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 5)
-    lyt_main.Add(self.pnl_sign, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 5)
-    lyt_main.Add(self.pnl_upload, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 5)
-    lyt_main.Add(self.txt_log, 1, wx.EXPAND|wx.ALL, 5)
+    lyt_main.Add(self.pnl_source, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
+    lyt_main.Add(self.pnl_format, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
+    lyt_main.Add(self.pnl_debinfo, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
+    lyt_main.Add(self.pnl_flow, 1, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP|wx.BOTTOM, 20)
 
     self.SetAutoLayout(True)
     self.SetSizer(lyt_main)
     self.Layout()
 
+    self.OnChangeSource()
     self.OnChangeFormat()
 
   ## @override ui.page.Page.init
@@ -327,13 +458,101 @@ class Page(ui.page.Page):
     self.__last_dsc = None
     self.__last_changes = None
     self.__signed = False
-    self.pnl_sign.Show(False)
-    self.pnl_upload.Show(False)
+    self.txt_step_result.SetLabel(wx.EmptyString)
+    self.__setStep(1)
+
+  ## Sets the active step of the publish flow (1: build, 2: sign, 3: upload)
+  def __setStep(self, step):
+    self.__step = step
+
+    clr_done = wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745"))
+    clr_active = wx.Colour(dbr.theme.ACCENT_COLOR)
+    if dbr.theme.isDarkSurfaces():
+      clr_pending = wx.Colour("#30363d")
+      clr_pending_fg = wx.Colour("#b6bac2")
+
+    else:
+      clr_pending = wx.Colour("#e4e5ec")
+      clr_pending_fg = wx.Colour("#8a8fa0")
+
+    for n, mark in enumerate(self.__step_marks, 1):
+      if n < step:
+        mark.SetState(clr_done, "\u2713", wx.WHITE)
+
+      elif n == step:
+        mark.SetState(clr_active, str(n), wx.WHITE)
+
+      else:
+        mark.SetState(clr_pending, str(n), clr_pending_fg)
+
+    for n, lbl in enumerate(self.__step_labels, 1):
+      lbl.SetFont(lbl.GetFont().MakeBold() if n == step else self.__step_font)
+      lbl.Refresh()
+
+    self.pnl_step_build.Show(step == 1)
+    self.pnl_step_sign.Show(step == 2)
+    self.pnl_step_upload.Show(step == 3)
+
+    self.pnl_flow.Layout()
     self.Layout()
 
   ## Enables/disables the upstream directory picker for the selected format
   def OnChangeFormat(self, event=None): #@UnusedVariable
-    self.dir_upstream.Enable(self.rb_quilt.GetValue())
+    self.dir_upstream.Enable(self.rb_quilt.GetValue() and not self.rb_src_deb.GetValue())
+
+  ## Updates the read-only .deb information preview
+  def __UpdateDebInfo(self):
+    deb_path = self.file_deb.GetPath()
+
+    if not deb_path or not os.path.isfile(deb_path):
+      self.txt_debinfo.SetValue(GT("Select a binary package (.deb)"))
+      return
+
+    try:
+      fields = readDebInfo(deb_path)
+
+    except RuntimeError as e:
+      self.txt_debinfo.SetValue(GT("Could not read package information:\n\n{}").format(e))
+      return
+
+    lines = [
+        GT("Package: {}").format(fields.get("Package", GT("(unknown)"))),
+        GT("Version: {}").format(fields.get("Version", GT("(unknown)"))),
+        GT("Architecture: {}").format(fields.get("Architecture", GT("(unknown)"))),
+        GT("Maintainer: {}").format(fields.get("Maintainer", GT("(unknown)"))),
+        "",
+        GT("Description:"),
+        (fields.get("Description", GT("(none)")) or GT("(none)")),
+        ]
+
+    self.txt_debinfo.SetValue("\n".join(lines))
+
+  ## Called when a new .deb is picked
+  def OnDebPicked(self, event=None): #@UnusedVariable
+    self.__UpdateDebInfo()
+
+  ## Shows the options that apply to the selected package source
+  def OnChangeSource(self, event=None): #@UnusedVariable
+    from_deb = self.rb_src_deb.GetValue()
+
+    # Project mode: source format & upstream directory
+    for w in (self.rb_native, self.rb_quilt, self.txt_upstream, self.dir_upstream):
+      w.Show(not from_deb)
+
+    # .deb mode: binary package picker & information preview
+    self.txt_deb.Show(from_deb)
+    self.file_deb.Show(from_deb)
+    self.pnl_debinfo.Show(from_deb)
+    self.__UpdateDebInfo()
+
+    self.pnl_format.Layout()
+    self.Layout()
+
+    # Changing the package source invalidates any previous build
+    self.txt_step_result.SetLabel(wx.EmptyString)
+    self.__setStep(1)
+
+    self.OnChangeFormat()
 
   ## Builds the source package
   def OnBuildSource(self, event=None): #@UnusedVariable
@@ -342,29 +561,45 @@ class Page(ui.page.Page):
     output_dir = self.dir_output.GetPath()
     distribution = self.chc_distribution.GetStringSelection()
 
-    if not native and not os.path.isdir(upstream_dir):
-      ShowErrorDialog(GT("Select a valid upstream source directory for quilt format"))
-      return
+    from_deb = self.rb_src_deb.GetValue()
+
+    deb_path = self.file_deb.GetPath() if from_deb else None
 
     if not os.path.isdir(output_dir):
       ShowErrorDialog(GT("Select a valid output directory"))
       return
 
-    # Minimum required fields on the Control page
-    pg_control = ui.app.getPage(pgid.CONTROL)
-    for input_id in (inputid.PACKAGE, inputid.VERSION, inputid.MAINTAINER, inputid.EMAIL):
-      field = GetField(pg_control, input_id)
-      if not field or not field.GetValue().strip():
-        ShowErrorDialog(GT("Required field is empty on the Control page: {}").format(field.GetName().title() if field else input_id))
+    if from_deb:
+      if not deb_path or not os.path.isfile(deb_path):
+        ShowErrorDialog(GT("Select a valid binary package (.deb)"))
         return
+
+    else:
+      if not native and not os.path.isdir(upstream_dir):
+        ShowErrorDialog(GT("Select a valid upstream source directory for quilt format"))
+        return
+
+      # Minimum required fields on the Control page
+      pg_control = ui.app.getPage(pgid.CONTROL)
+      for input_id in (inputid.PACKAGE, inputid.VERSION, inputid.MAINTAINER, inputid.EMAIL):
+        field = GetField(pg_control, input_id)
+        if not field or not field.GetValue().strip():
+          ShowErrorDialog(GT("Required field is empty on the Control page: {}").format(field.GetName().title() if field else input_id))
+          return
 
     progress = ProgressDialog(ui.app.getMainWindow(), GT("Building source package"),
         GT("Preparing"), maximum=100)
 
     try:
-      changes_file, lintian_output, build_output, warnings = buildSourcePackage(
-          output_dir, native=native, upstream_dir=upstream_dir, progress=progress,
-          distribution=distribution)
+      if from_deb:
+        # Rebuild the source from the binary package
+        changes_file, lintian_output, build_output, warnings = rebuildSourceFromDeb(
+            deb_path, output_dir, distribution=distribution, progress=progress)
+
+      else:
+        changes_file, lintian_output, build_output, warnings = buildSourcePackage(
+            output_dir, native=native, upstream_dir=upstream_dir, progress=progress,
+            distribution=distribution)
     except RuntimeError as e:
       progress.Destroy()
       ShowErrorDialog(str(e))
@@ -396,10 +631,10 @@ class Page(ui.page.Page):
     self.__last_dsc = changes_file.replace("_source.changes", ".dsc")
     self.__signed = False
 
-    # Reveal step 2; step 3 stays hidden until signing succeeds
-    self.pnl_upload.Show(False)
-    self.pnl_sign.Show(True)
-    self.Layout()
+    # Advance the publish flow to the signing step
+    self.txt_step_result.SetLabel(
+        GT("\u2713 Source package built: {}").format(os.path.dirname(changes_file)))
+    self.__setStep(2)
 
     self.txt_log.SetValue("\n".join(log))
 
@@ -449,8 +684,8 @@ class Page(ui.page.Page):
     else:
       log.append(GT("All artifacts signed"))
       self.__signed = True
-      self.pnl_upload.Show(True)
-      self.Layout()
+      self.txt_step_result.SetLabel(GT("\u2713 Artifacts signed"))
+      self.__setStep(3)
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
 

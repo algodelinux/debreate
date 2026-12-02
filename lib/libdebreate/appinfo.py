@@ -15,8 +15,8 @@ from libdbr import paths
 from libdbr import strings
 
 
-__version = (0, 8)
-__version_dev = 9
+__version = (1, 0)
+__version_dev = 0
 __dbr_standard = (1, 0)
 
 ## Retrieves app version.

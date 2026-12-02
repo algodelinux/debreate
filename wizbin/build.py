@@ -116,7 +116,9 @@ class Page(ui.page.Page):
     btn_build = AccentButton(self, btnid.BUILD, GT("Build"))
 
     # Display log
-    dsp_log = OutputLog(self)
+    self.dsp_log = OutputLog(self)
+    # The log starts compact and grows to fill the remaining window space
+    self.dsp_log.SetMinSize(wx.Size(-1, 120))
 
     SetPageToolTips(self)
 
@@ -166,7 +168,7 @@ class Page(ui.page.Page):
 
     lyt_main.AddSpacer(5)
     lyt_main.Add(lyt_buttons, 0, lyt.ALGN_C)
-    lyt_main.Add(dsp_log, 2, wx.EXPAND|wx.ALL, 5)
+    lyt_main.Add(self.dsp_log, 1, wx.EXPAND|wx.ALL, 5)
 
     self.SetAutoLayout(True)
     self.SetSizer(lyt_main)
@@ -585,6 +587,9 @@ class Page(ui.page.Page):
           print(msg)
 
         if not strings.isEmpty(msg):
+          self.dsp_log.write(GT("=== lintian: {} ===\n").format(deb))
+          self.dsp_log.write("{}\n".format(msg))
+
           e1 = GT("Lintian found some issues with the package.")
           e2 = GT("Details saved to {}").format(filename)
 
@@ -602,6 +607,7 @@ class Page(ui.page.Page):
 
       # Build completed successfully
       if not build_status[0]:
+        self.dsp_log.write(GT("=== Build completed: {} ===\n").format(deb_package))
         return (dbrerrno.SUCCESS, deb_package)
 
       if PY_VER_MAJ <= 2:
@@ -881,6 +887,7 @@ class Page(ui.page.Page):
         return
 
       if result:
+        self.dsp_log.write(GT("=== Build failed ===\n{}\n").format(result))
         ShowErrorDialog(GT("Package build failed"), result)
       else:
         ShowErrorDialog(GT("Package build failed with unknown error"))

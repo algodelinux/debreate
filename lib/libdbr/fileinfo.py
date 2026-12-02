@@ -129,6 +129,12 @@ __timestamps = {}
 #    Timestamp string & flag denoting change from a previous timestamp.
 def checkTimestamp(filepath):
   changed = False
+
+  # Missing files (e.g. stale absolute paths from an old project) do not
+  # crash the timestamp check; they simply have no timestamp
+  if not os.path.isfile(filepath):
+    return (None, changed)
+
   ts = os.stat(filepath).st_mtime
   if filepath in __timestamps:
     changed = ts != __timestamps[filepath]

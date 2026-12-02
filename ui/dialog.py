@@ -67,8 +67,33 @@ class BaseDialog(wx.Dialog):
 
     wx.Dialog.__init__(self, parent, ID, title, pos, size, style|wx.RESIZE_BORDER, name)
 
+  ## Applies the active palette's dark surfaces to the dialog & children
+  def ApplyDialogTheme(self):
+    if not dbr.theme.isDarkSurfaces():
+      return
+
+    panel_bg = wx.Colour(dbr.theme.PANEL_BG_DARK)
+    text_fg = wx.Colour(dbr.theme.DARK_FG)
+
+    def tint(widget):
+      if isinstance(widget, wx.StaticText):
+        widget.SetBackgroundColour(panel_bg)
+        widget.SetForegroundColour(text_fg)
+
+      elif isinstance(widget, wx.Panel):
+        widget.SetBackgroundColour(panel_bg)
+
+      for child in widget.GetChildren():
+        tint(child)
+
+    self.SetBackgroundColour(panel_bg)
+    tint(self)
+
   ## Centers on parent then shows dialog in modal form
   def ShowModal(self):
+    # Dialogs are themed right before showing: children are fully built
+    self.ApplyDialogTheme()
+
     if self.GetParent():
       self.CenterOnParent()
     return wx.Dialog.ShowModal(self)

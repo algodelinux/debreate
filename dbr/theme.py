@@ -30,6 +30,9 @@ THEMES = (
 ## Accent color used for selected/default elements (from redesign mockup)
 ACCENT_COLOR = "#4f7cff"
 
+## Success colour used for action buttons & completed steps
+SUCCESS_COLOR = "#28a745"
+
 ## Page description text color (accent-harmonized blue)
 DESC_FG_LIGHT = "#3a63d8"
 DESC_FG_DARK = "#8aa7ff"
@@ -38,7 +41,7 @@ DESC_FG_DARK = "#8aa7ff"
 ## Background/text pairs used for dark mode (from redesign mockup)
 DARK_BG = "#1a212b"
 DARK_BG_ALT = "#171d26"
-DARK_FG = "#e6ebf5"
+DARK_FG = "#ffffff"
 
 ## Background/text pairs used for light mode (from redesign mockup)
 LIGHT_WINDOW_BG = "#fbfcfe"
@@ -50,8 +53,42 @@ SIDEBAR_BG_LIGHT = "#eef1f6"
 SIDEBAR_BG_DARK = "#171d26"
 NAV_FG_LIGHT = "#3d4a63"
 NAV_FG_DARK = "#aab4c8"
-CONTENT_BG_LIGHT = "#fbfcfe"
+CONTENT_BG_LIGHT = "#e6e9f0"
 CONTENT_BG_DARK = "#12161e"
+# Panel surface: pure white cards over the content canvas (Option A palette)
+PANEL_BG_LIGHT = "#ffffff"
+PANEL_BG_DARK = "#232730"
+
+## Color palettes (from the design mockups). Each one sets the light-mode
+## surface colours; the dark theme keeps its own dark constants
+PALETTES = {
+  "blue":    {"label": "Blue (default)", "accent": "#4f7cff", "success": "#28a745",
+              "content_bg": "#e6e9f0", "panel_bg": "#ffffff", "sidebar_bg": "#eef1f6",
+              "nav_fg": "#3d4a63", "desc_fg": "#3a63d8"},
+  "indigo":  {"label": "Indigo", "accent": "#3b5bdb", "success": "#2f9e44",
+              "content_bg": "#edeff7", "panel_bg": "#ffffff", "sidebar_bg": "#edf0fa",
+              "nav_fg": "#3a4370", "desc_fg": "#364fc7"},
+  "mint":    {"label": "Mint", "accent": "#0ca678", "success": "#2f9e44",
+              "content_bg": "#e8f0ec", "panel_bg": "#ffffff", "sidebar_bg": "#e6efe9",
+              "nav_fg": "#2c5a46", "desc_fg": "#087f5b"},
+  "vibrant": {"label": "Vibrant", "accent": "#7c3aed", "success": "#047857",
+              "content_bg": "#f5f3ff", "panel_bg": "#ffffff", "sidebar_bg": "#ede9fe",
+              "nav_fg": "#5b21b6", "desc_fg": "#6d28d9"},
+  }
+
+## Dark-mode surface values for each palette (used when the theme is 'dark')
+PALETTES_DARK = {
+  "blue":    {"content_bg": "#12161e", "panel_bg": "#232730", "sidebar_bg": "#171d26",
+              "nav_fg": "#aab4c8", "desc_fg": "#8aa7ff"},
+  "indigo":  {"content_bg": "#141828", "panel_bg": "#232741", "sidebar_bg": "#171d26",
+              "nav_fg": "#aab4c8", "desc_fg": "#8aa7ff"},
+  "mint":    {"content_bg": "#0f1a15", "panel_bg": "#1e2b24", "sidebar_bg": "#171d26",
+              "nav_fg": "#aab4c8", "desc_fg": "#96e6b3"},
+  "vibrant": {"content_bg": "#14101f", "panel_bg": "#1d1832", "sidebar_bg": "#0d0a17",
+              "nav_fg": "#c4b5fd", "desc_fg": "#a78bfa"},
+  }
+
+DEFAULT_PALETTE = "blue"
 
 __css_provider = None
 
@@ -129,7 +166,7 @@ textview, textview text, entry {
   caret-color: @FG@;
 }
 treeview.view {
-  background-color: @BGALT@;
+  background-color: @BG@;
   color: @FG@;
 }
 treeview.view header button {
@@ -151,6 +188,15 @@ notebook header tabs tab:checked {
 label {
   color: @FG@;
 }
+checkbutton, radiobutton {
+  color: @FG@;
+}
+checkbutton check, radiobutton radio {
+  color: @FG@;
+}
+spinbutton {
+  color: @FG@;
+}
 menubar, menu {
   background-color: @BG@;
   color: @FG@;
@@ -161,7 +207,7 @@ toolbar {
 scrolledwindow undershoot, scrolledwindow overshoot {
   background: none;
 }
-""".replace("@BG@", DARK_BG).replace("@BGALT@", DARK_BG_ALT).replace("@FG@", DARK_FG)
+""".replace("@BG@", PANEL_BG_DARK).replace("@BGALT@", SIDEBAR_BG_DARK).replace("@FG@", DARK_FG)
 
 
 ## Builds the light palette CSS (explicit background/foreground pairs
@@ -220,14 +266,27 @@ def __applyCss(theme):
     return
   Gtk, Gdk = gtk
 
+  # Ensure the user-config palette is applied before reading the surface
+  # constants (the import-time application may have run too early)
+  try:
+    applyPalette(getPaletteFromConfig())
+  except Exception:
+    pass
+
   css = __accentCss()
-  if theme == "dark":
+
+  # Dark widget styling is required when the GTK theme is forced dark OR
+  # the selected color palette uses dark surfaces ('Dark'): native input
+  # widgets would otherwise stay light (white lists, black entry text)
+  dark_widgets = theme == "dark" or getPaletteFromConfig() == "dark"
+
+  if dark_widgets:
     css += __darkPaletteCss()
   elif theme == "light":
     css += __lightPaletteCss()
 
   # Per-theme button chrome colors
-  if theme == "dark":
+  if dark_widgets:
     btn_border = "alpha(#ffffff, 0.16)"
     btn_hover = "alpha(#ffffff, 0.07)"
   else:
@@ -280,6 +339,55 @@ def __refreshAllWidgets():
 #
 #  @param theme
 #    \b \e string : One of dbr.theme.THEMES ("system", "light", "dark").
+## Checks whether the UI is displayed with dark surfaces: either the
+##  system/GTK theme is dark or the selected palette is the dark one
+def isDarkSurfaces():
+  try:
+    return isDarkTheme() or getPaletteFromConfig() == "dark"
+
+  except Exception:
+    return False
+
+
+## Reads the color palette stored in the user configuration
+def getPaletteFromConfig():
+  import libdbr.config
+  palette = libdbr.config.get("user").getValue("palette", DEFAULT_PALETTE)
+  if palette not in PALETTES:
+    palette = DEFAULT_PALETTE
+  return palette
+
+## Applies one of the defined color palettes to the light-mode constants
+def applyPalette(name):
+  global ACCENT_COLOR, SUCCESS_COLOR, CONTENT_BG_LIGHT, PANEL_BG_LIGHT
+  global SIDEBAR_BG_LIGHT, NAV_FG_LIGHT, DESC_FG_LIGHT
+  global CONTENT_BG_DARK, PANEL_BG_DARK, SIDEBAR_BG_DARK, NAV_FG_DARK, DESC_FG_DARK
+
+  if name not in PALETTES:
+    __logger.warn("unknown palette '{}', falling back to '{}'".format(name, DEFAULT_PALETTE))
+    name = DEFAULT_PALETTE
+
+  palette = PALETTES[name]
+  palette_dark = PALETTES_DARK.get(name, PALETTES_DARK[DEFAULT_PALETTE])
+
+  ACCENT_COLOR = palette["accent"]
+  SUCCESS_COLOR = palette["success"]
+  CONTENT_BG_LIGHT = palette["content_bg"]
+  PANEL_BG_LIGHT = palette["panel_bg"]
+  SIDEBAR_BG_LIGHT = palette["sidebar_bg"]
+  NAV_FG_LIGHT = palette["nav_fg"]
+  DESC_FG_LIGHT = palette["desc_fg"]
+
+  CONTENT_BG_DARK = palette_dark["content_bg"]
+  PANEL_BG_DARK = palette_dark["panel_bg"]
+  SIDEBAR_BG_DARK = palette_dark["sidebar_bg"]
+  NAV_FG_DARK = palette_dark["nav_fg"]
+  DESC_FG_DARK = palette_dark["desc_fg"]
+
+  __logger.debug("applying palette: {}".format(name))
+
+
+## Applies the theme selected from the Options menu
 def applyTheme(theme):
   if theme not in THEMES:
     __logger.warn("unknown theme '{}', falling back to 'system'".format(theme))
@@ -338,3 +446,10 @@ def getThemeFromConfig():
   if theme not in THEMES:
     theme = "system"
   return theme
+
+
+# Apply the palette saved in the user configuration at startup
+try:
+  applyPalette(getPaletteFromConfig())
+except Exception as e:
+  __logger.warn("could not apply startup palette: {}".format(e))

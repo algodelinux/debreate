@@ -151,31 +151,50 @@ def createMenuBar(parent):
     else:
       parent.opt_tooltips.Check(GetDefaultConfigValue("tooltips"))
 
-  # *** UI theme (light/dark) *** #
+  # *** Color palette *** #
 
-  menu_theme = wx.Menu()
-  current_theme = dbr.theme.getThemeFromConfig()
+  menu_palette = wx.Menu()
+  current_palette = dbr.theme.getPaletteFromConfig()
+  parent.palette_items = []
 
-  parent.theme_system = wx.MenuItem(menu_theme, menuid.THEME_SYSTEM, GT("Follow system"), kind=wx.ITEM_RADIO)
-  parent.theme_light = wx.MenuItem(menu_theme, menuid.THEME_LIGHT, GT("Light"), kind=wx.ITEM_RADIO)
-  parent.theme_dark = wx.MenuItem(menu_theme, menuid.THEME_DARK, GT("Dark"), kind=wx.ITEM_RADIO)
+  for palette_name, palette_def in dbr.theme.PALETTES.items():
+    palette_item = menu_palette.AppendRadioItem(wx.ID_ANY, GT(palette_def["label"]))
+    parent.palette_items.append((palette_name, palette_item))
+    palette_item.Check(palette_name == current_palette)
+    parent.Bind(wx.EVT_MENU, parent.OnChangePalette, id=palette_item.GetId())
 
-  menu_theme.Append(parent.theme_system)
-  menu_theme.Append(parent.theme_light)
-  menu_theme.Append(parent.theme_dark)
-  parent.menu_opt.AppendSubMenu(menu_theme, GT("Theme"))
+  parent.menu_opt.AppendSubMenu(menu_palette, GT("Theme"))
 
-  # Reflect current theme in menu
-  for theme_name, menu_item in (
-      ("system", parent.theme_system),
-      ("light", parent.theme_light),
-      ("dark", parent.theme_dark),
-      ):
-    menu_item.Check(theme_name == current_theme)
+  # *** Language selector *** #
 
-  parent.Bind(wx.EVT_MENU, parent.OnChangeTheme, id=menuid.THEME_SYSTEM)
-  parent.Bind(wx.EVT_MENU, parent.OnChangeTheme, id=menuid.THEME_LIGHT)
-  parent.Bind(wx.EVT_MENU, parent.OnChangeTheme, id=menuid.THEME_DARK)
+  from dbr.language import getAvailableLocales
+  from dbr.language import getConfiguredLanguage
+  from dbr.language import getLanguageLabel
+
+  menu_language = wx.Menu()
+  current_language = getConfiguredLanguage()  # "system" or empty = system default
+
+  parent.language_items = []
+
+  # First item: follow the system locale
+  item_system = menu_language.AppendRadioItem(wx.ID_ANY, GT("System default"))
+  parent.language_items.append(("system", item_system))
+  item_system.Check(current_language in ("", "system"))
+  parent.Bind(wx.EVT_MENU, parent.OnChangeLanguage, id=item_system.GetId())
+
+  # Second item: force English (the native language, no translation files)
+  item_en = menu_language.AppendRadioItem(wx.ID_ANY, getLanguageLabel("en"))
+  parent.language_items.append(("en", item_en))
+  item_en.Check(current_language == "en")
+  parent.Bind(wx.EVT_MENU, parent.OnChangeLanguage, id=item_en.GetId())
+
+  for l_code in getAvailableLocales():
+    item_lang = menu_language.AppendRadioItem(wx.ID_ANY, getLanguageLabel(l_code))
+    parent.language_items.append((l_code, item_lang))
+    item_lang.Check(current_language == l_code)
+    parent.Bind(wx.EVT_MENU, parent.OnChangeLanguage, id=item_lang.GetId())
+
+  parent.menu_opt.AppendSubMenu(menu_language, GT("Language"))
 
   # *** Option Menu: open logs directory *** #
 

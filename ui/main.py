@@ -259,6 +259,16 @@ class MainWindow(wx.Frame):
       "hugo.posnic@gmail.com"
     )
 
+    # This release (1.0): redesign of the interface, themes and i18n
+    about.AddJobs(
+      "Esteban M. Navas Martín",
+      (
+        "{} (1.0)".format(GT("Developer")),
+        "{} (es)".format(GT("Translation")),
+      ),
+      "esteban@algodelinux.com"
+    )
+
     about.AddJob("Lander Usategui San Juan", GT("General Contributor"), "lander@erlerobotics.com")
 
     about.AddTranslator("Karim Oulad Chalha", "herr.linux88@gmail.com", "ar", )
@@ -582,6 +592,12 @@ class MainWindow(wx.Frame):
       if t.is_alive():
         logger.warn("found active thread at shutdown: {}".format(t_id))
 
+    self.saveSessionConfig()
+    self.Destroy()
+
+  ## Stores the session geometry (size/position/maximize) & working
+  ##  directory in the user configuration
+  def saveSessionConfig(self):
     cfg_user = config.get("user")
     maximized = self.IsMaximized()
     cfg_user.setValue("maximize", maximized)
@@ -595,7 +611,6 @@ class MainWindow(wx.Frame):
       cfg_user.setValue("center", False)
     cfg_user.setValue("workingdir", os.getcwd())
     cfg_user.save()
-    self.Destroy()
 
   ## @todo Doxygen
   def OnToggleTheme(self, event=None): #@UnusedVariable
@@ -610,29 +625,75 @@ class MainWindow(wx.Frame):
     cfg_user.setValue("tooltips", enabled)
     cfg_user.save()
 
-  ## Applies the UI theme selected from the 'Options → Theme' menu
-  def OnChangeTheme(self, event=None): #@UnusedVariable
+  ## Applies the color palette selected from the 'Options → Palette' menu
+  def OnChangePalette(self, event=None): #@UnusedVariable
     import dbr.theme
 
-    if self.theme_system.IsChecked():
-      theme = "system"
-    elif self.theme_light.IsChecked():
-      theme = "light"
-    else:
-      theme = "dark"
+    palette_name = dbr.theme.DEFAULT_PALETTE
 
-    dbr.theme.applyTheme(theme)
+    for name, palette_item in self.palette_items:
+      if palette_item.IsChecked():
+        palette_name = name
+        break
+
+    dbr.theme.applyPalette(palette_name)
 
     cfg_user = config.get("user")
-    cfg_user.setValue("theme", theme)
+    cfg_user.setValue("palette", palette_name)
     cfg_user.save()
 
-    # GTK3 does not reliably restyle all widgets when the theme variant
-    # is toggled at runtime; the theme is always applied fully at startup
+    # The palette is applied fully at startup: relaunch after OK
     dlg_notice = wx.MessageDialog(self,
-        GT("The theme has been changed. Restart Debreate for the new theme to be applied completely."),
+        GT("The theme has been changed. Debreate will restart to apply it."),
         GT("Theme Changed"), style=wx.ICON_INFORMATION|wx.OK)
     dlg_notice.ShowModal()
+    dlg_notice.Destroy()
+
+    # Store the CURRENT session geometry (window size & position) BEFORE
+    # relaunching: the in-memory config still holds the geometry from
+    # this session's startup, so the new process would restore the old
+    # window size if the config were written after launch
+    self.saveSessionConfig()
+
+    # Relaunch the app (the config now contains the final values)
+    python_exec = sys.executable or "python3"
+    subprocess.Popen([python_exec, paths.join(paths.getAppDir(), "init.py")],
+        cwd=paths.getAppDir())
+
+    self.saveConfigAndShutdown()
+
+  ## Applies the language selected from the 'Options → Language' menu
+  #
+  #  The interface language is set at startup, so the app is relaunched
+  #  after saving the preference.
+  def OnChangeLanguage(self, event=None): #@UnusedVariable
+    language_code = "system"
+
+    for l_code, lang_item in self.language_items:
+      if lang_item.IsChecked():
+        language_code = l_code
+        break
+
+    cfg_user = config.get("user")
+    cfg_user.setValue("language", language_code)
+    cfg_user.save()
+
+    # The language is applied at startup: relaunch after OK
+    dlg_notice = wx.MessageDialog(self,
+        GT("The language has been changed. Debreate will restart to apply it."),
+        GT("Language Changed"), style=wx.ICON_INFORMATION|wx.OK)
+    dlg_notice.ShowModal()
+    dlg_notice.Destroy()
+
+    # Store the CURRENT session geometry BEFORE relaunching (see
+    # OnChangePalette for the reasoning)
+    self.saveSessionConfig()
+
+    python_exec = sys.executable or "python3"
+    subprocess.Popen([python_exec, paths.join(paths.getAppDir(), "init.py")],
+        cwd=paths.getAppDir())
+
+    self.saveConfigAndShutdown()
 
   ## Opens a dialog for creating/updating list of distribution names cache file
   def OnUpdateDistNamesCache(self, event=None): #@UnusedVariable
