@@ -14,6 +14,7 @@ import wx
 
 import ui.app
 
+import dbr.theme
 from dbr.language         import GT
 from dbr.workingdir       import ChangeWorkingDirectory
 from globals.bitmaps      import ICON_ERROR
@@ -210,11 +211,20 @@ class DetailedMessageDialog(BaseDialog, ButtonDialog):
     if isinstance(icon, str):
       icon = wx.Bitmap(icon)
 
+    # Redesign: compact dialogs — scale large icons down to 32px
+    if isinstance(icon, wx.Bitmap) and icon.GetHeight() > 32:
+      img = icon.ConvertToImage().Rescale(32, 32, wx.IMAGE_QUALITY_HIGH)
+      icon = wx.Bitmap(img)
+
     icon = wx.StaticBitmap(self, wx.ID_ANY, icon)
 
     txt_message = wx.StaticText(self, label=text)
     if linewrap:
       txt_message.Wrap(linewrap)
+
+    else:
+      # Redesign: keep dialogs compact by wrapping long messages
+      txt_message.Wrap(460)
 
     # self.details needs to be empty for constructor
     self.details = wx.EmptyString
@@ -229,11 +239,14 @@ class DetailedMessageDialog(BaseDialog, ButtonDialog):
 
     lyt_main = wx.GridBagSizer(5, 5)
     lyt_main.SetCols(3)
-    lyt_main.AddGrowableRow(3)
     lyt_main.AddGrowableCol(2)
-    lyt_main.Add(icon, (0, 0), (5, 1), wx.ALIGN_TOP|lyt.PAD_LR|wx.BOTTOM, 20)
-    lyt_main.Add(txt_message, (0, 1), (1, 2), lyt.PAD_RT, 20)
-    lyt_main.Add(self.lyt_urls, (1, 1), (1, 2), wx.RIGHT, 5)
+
+    # Redesign: compact dialogs — the icon spans only its own rows and does
+    # not force the (mostly empty) lower rows to expand; the details row is
+    # only made growable when a detailed view is actually added
+    lyt_main.Add(icon, (0, 0), (2, 1), wx.ALIGN_TOP|wx.LEFT|wx.TOP, 10)
+    lyt_main.Add(txt_message, (0, 1), (1, 2), wx.LEFT|wx.TOP|wx.RIGHT, 10)
+    lyt_main.Add(self.lyt_urls, (1, 1), (1, 2), wx.LEFT|wx.RIGHT, 10)
 
     self.SetAutoLayout(True)
     self.SetSizer(lyt_main)
@@ -242,9 +255,13 @@ class DetailedMessageDialog(BaseDialog, ButtonDialog):
 
     if not strings.isEmpty(details):
       # self.details will be set here
+      lyt_main.AddGrowableRow(3)
       self.CreateDetailedView(details)
 
     else:
+      # Redesign: compact dialogs — wx caches the best size, so it must be
+      # invalidated before Fit or the dialog keeps its old dimensions
+      self.InvalidateBestSize()
       self.Layout()
 
       self.Fit()
@@ -260,7 +277,25 @@ class DetailedMessageDialog(BaseDialog, ButtonDialog):
   #    - FIXME: Rename to SetButtons???
   #    - FIXME: Should delete any previous buttons
   def AddButtons(self, button_ids):
-    self.lyt_buttons = AddCustomButtons(self, button_ids)
+    # Redesign: compact dialogs — plain text buttons instead of 32px icon +
+    # label stacks (each stack was ~50px tall)
+    self.lyt_buttons = BoxSizer(wx.HORIZONTAL)
+
+    for ID in reversed(button_ids):
+      btn = wx.Button(self, ID)
+
+      # Redesign: the affirmative action carries the visual weight (solid
+      # green with bold white text); cancel actions stay neutral so they
+      # follow the system theme
+      if ID in (wx.ID_OK, wx.ID_YES, wx.ID_SAVE):
+        btn.SetFont(btn.GetFont().MakeBold())
+        btn.SetForegroundColour(wx.WHITE)
+        btn.SetBackgroundColour(wx.Colour("#28a745"))
+
+      # Wrapped in a sizer to keep GetButton()/label lookup working
+      lyt_btn = BoxSizer(wx.VERTICAL)
+      lyt_btn.Add(btn, 0, wx.ALIGN_CENTER)
+      self.lyt_buttons.Add(lyt_btn, 0, wx.LEFT, 6)
 
     self.GetSizer().Add(self.lyt_buttons, (4, 2),
         flag=wx.ALIGN_RIGHT|wx.ALIGN_BOTTOM|lyt.PAD_RTB, border=5)

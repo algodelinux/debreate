@@ -30,6 +30,11 @@ THEMES = (
 ## Accent color used for selected/default elements (from redesign mockup)
 ACCENT_COLOR = "#4f7cff"
 
+## Page description text color (accent-harmonized blue)
+DESC_FG_LIGHT = "#3a63d8"
+DESC_FG_DARK = "#8aa7ff"
+
+
 ## Background/text pairs used for dark mode (from redesign mockup)
 DARK_BG = "#1a212b"
 DARK_BG_ALT = "#171d26"
@@ -74,6 +79,17 @@ def __accentCss():
 button {
   border-radius: 8px;
   min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid @BTN_BORDER@;
+  background-image: none;
+  box-shadow: none;
+  transition: all 150ms ease;
+}
+button:hover {
+  border-color: @ACCENT@;
+  background-color: @BTN_HOVER@;
+  background-image: none;
+  transition: all 150ms ease;
 }
 button.default {
   background-color: @ACCENT@;
@@ -209,6 +225,16 @@ def __applyCss(theme):
     css += __darkPaletteCss()
   elif theme == "light":
     css += __lightPaletteCss()
+
+  # Per-theme button chrome colors
+  if theme == "dark":
+    btn_border = "alpha(#ffffff, 0.16)"
+    btn_hover = "alpha(#ffffff, 0.07)"
+  else:
+    btn_border = "alpha(#1c2537, 0.15)"
+    btn_hover = "alpha(#4f7cff, 0.10)"
+
+  css = css.replace("@BTN_BORDER@", btn_border).replace("@BTN_HOVER@", btn_hover)
 
   try:
     screen = Gdk.Screen.get_default()

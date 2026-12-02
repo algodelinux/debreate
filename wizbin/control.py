@@ -117,7 +117,8 @@ class Page(ui.page.Page):
       )
 
     txt_section = wx.StaticText(pnl_recommend, label=GT("Section"), name="section")
-    ti_section = ComboBoxESS(pnl_recommend, choices=opts_section, name=txt_section.Name)
+    ti_section = ComboBoxESS(pnl_recommend, choices=opts_section,
+        name=txt_section.Name, auto_complete=True)
 
     opts_priority = (
       "optional",

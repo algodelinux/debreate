@@ -91,7 +91,7 @@ __defaults = {
   "center": "True",
   "maximize": "False",
   "position": "0,0",
-  "size": "800,640",
+  "size": "960,600",
   "theme": "system",
   "workingdir": paths.getUserHome(),
   "tooltips": "True"

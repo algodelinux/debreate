@@ -17,6 +17,8 @@ import wx
 import ui.app
 import ui.page
 
+import dbr.theme
+
 from dbr.event         import ChangePageEvent
 from dbr.language      import GT
 from globals           import tooltips
@@ -44,6 +46,20 @@ from ui.panel          import ScrolledPanel
 
 
 _logger = Logger(__name__)
+
+## Short descriptions displayed at the top of each wizard page (redesign)
+PAGE_DESCRIPTIONS = {
+  pgid.GREETING: GT("Welcome page with information about using Debreate."),
+  pgid.CONTROL: GT("General package information: name, version, maintainer, architecture and description."),
+  pgid.DEPENDS: GT("Runtime dependencies and package relationships (depends, recommends, conflicts)."),
+  pgid.FILES: GT("Choose the files to be installed and their target directories."),
+  pgid.SCRIPTS: GT("Maintainer scripts run before or after installing and removing the package."),
+  pgid.CHANGELOG: GT("The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."),
+  pgid.COPYRIGHT: GT("Copyright and license text for the package."),
+  pgid.MENU: GT("Desktop menu entries and application launchers."),
+  pgid.BUILD: GT("Build the binary .deb package with the selected options."),
+  pgid.SOURCE_PPA: GT("Build a Debian source package, optionally for upload to a PPA, validated with lintian."),
+  }
 
 ## Wizard class for Debreate.
 class Wizard(wx.Panel):
@@ -79,6 +95,7 @@ class Wizard(wx.Panel):
 
     import dbr.theme
     dark = dbr.theme.isDarkTheme()
+    self.theme_dark = dark
     self.sidebar_bg = wx.Colour(
       dbr.theme.SIDEBAR_BG_DARK if dark else dbr.theme.SIDEBAR_BG_LIGHT)
     self.nav_fg = wx.Colour(
@@ -199,6 +216,31 @@ class Wizard(wx.Panel):
     # Redesign: content canvas color and sidebar navigation button
     page.SetBackgroundColour(self.content_bg)
     self.AddNavButton(page)
+
+    # Redesign: short description shown at the top of the page
+    desc_label = PAGE_DESCRIPTIONS.get(page.GetId())
+    if desc_label:
+      txt_desc = wx.StaticText(page, label=desc_label)
+      txt_desc.Wrap(660)
+      # Fallback to nav colors if the theme module is an older version
+      desc_fg_dark = getattr(dbr.theme, "DESC_FG_DARK", dbr.theme.NAV_FG_DARK)
+      desc_fg_light = getattr(dbr.theme, "DESC_FG_LIGHT", dbr.theme.NAV_FG_LIGHT)
+      txt_desc.SetForegroundColour(wx.Colour(
+          desc_fg_dark if self.theme_dark else desc_fg_light))
+      txt_desc.SetFont(txt_desc.GetFont().MakeBold())
+
+      lyt_desc = BoxSizer(wx.VERTICAL)
+      lyt_desc.Add(txt_desc, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP|wx.BOTTOM, 16)
+
+      page_sizer = page.GetSizer()
+      if page_sizer:
+        lyt_desc.Add(page_sizer, 1, wx.EXPAND)
+        page.SetSizer(lyt_desc, deleteOld=False)
+
+      else:
+        page.SetSizer(lyt_desc)
+
+      page.Layout()
 
   ## Adds a navigation button for a page to the sidebar
   #
@@ -478,6 +520,7 @@ class Wizard(wx.Panel):
       "copyright",
       "launchers",
       "build",
+      "source_ppa",
       ]
 
     for M in mods:
@@ -490,7 +533,9 @@ class Wizard(wx.Panel):
   #  @todo
   #    FIXME: WIP
   def SetModeSrc(self):
-    self.Reset()
+    # NOTE: Source package data is collected from the same pages as the
+    # binary build, plus the 'Source & PPA' page
+    self.SetModeBin()
 
   ## Organizes `ui.page.Page` instances for displaying as pages in wizard.
   #
