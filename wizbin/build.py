@@ -42,6 +42,7 @@ from libdebreate.ident  import inputid
 from libdebreate.ident  import pgid
 from startup            import tests
 from ui.button          import CreateButton
+from ui.button          import AccentButton
 from ui.checklist       import CheckListDialog
 from ui.dialog          import DetailedMessageDialog
 from ui.dialog          import ShowErrorDialog
@@ -112,7 +113,7 @@ class Page(ui.page.Page):
       btn_lint_overrides = CreateButton(self, label=GT("Lintian overrides"))
       btn_lint_overrides.Bind(wx.EVT_BUTTON, self.OnSetLintOverrides)
 
-    btn_build = CreateButton(self, btnid.BUILD, GT("Build"), "build", 64)
+    btn_build = AccentButton(self, btnid.BUILD, GT("Build"))
 
     # Display log
     dsp_log = OutputLog(self)
@@ -148,7 +149,9 @@ class Page(ui.page.Page):
     pnl_options.Layout()
 
     lyt_buttons = BoxSizer(wx.HORIZONTAL)
-    lyt_buttons.Add(btn_build, 1)
+    lyt_buttons.AddStretchSpacer()
+    lyt_buttons.Add(btn_build, 0)
+    lyt_buttons.AddStretchSpacer()
 
     lyt_main = BoxSizer(wx.VERTICAL)
     lyt_main.AddSpacer(10)

@@ -36,6 +36,28 @@ class Button(wx.Button, CommandField):
     CommandField.__init__(self, commands, requireAll)
 
 
+## A native button styled like the dialogs' affirmative action button.
+#
+#  Same look & feel as the redesigned dialogs' OK button: bold label,
+#  white text, solid success color background. Because it is a real
+#  wx.Button, all native rendering (padding, focus, hover) is kept.
+class AccentButton(Button):
+  ## Constructor
+  #
+  #  @param parent
+  #    Parent <b><i>w.Window</i></b> instance
+  #  @param btnId
+  #    <b><i>int</i></b> : identifier for command events
+  #  @param label
+  #    <b><i>string</i></b> : button text
+  def __init__(self, parent, btnId=wx.ID_ANY, label=wx.EmptyString, name=wx.ButtonNameStr):
+    Button.__init__(self, parent, btnId, label, name=name)
+
+    self.SetFont(self.GetFont().MakeBold())
+    self.SetForegroundColour(wx.WHITE)
+    self.SetBackgroundColour(wx.Colour("#28a745"))
+
+
 ## The same as wx.BitmapButton but defaults to style=wx.NO_BORDER
 class CustomButton(wx.BitmapButton, CommandField):
   def __init__(self, parent, bitmap, btnId=wx.ID_ANY, pos=wx.DefaultPosition,
