@@ -147,11 +147,11 @@ def stageLocale(prefix):
       loc_dir = paths.join(dir_target, loc_code, "LC_MESSAGES")
       fileio.makeDir(loc_dir)
       mo_target = paths.join(loc_dir, basename[0:-2] + "mo")
-      # FIXME: Python library for compiling translations?
-      cmd_args = ["msgfmt", "-o", mo_target, filepath]
-      if options.verbose:
-        cmd_args.insert(1, "-v")
-      subprocess.run(cmd_args, check=True)
+      # Compile with the app's own pure-Python compiler (dbr.language)
+      # instead of requiring an external 'msgfmt' installation
+      from dbr.language import compileMO
+      from dbr.language import parsePO
+      compileMO(parsePO(filepath), mo_target)
       if options.verbose:
         print("compile locale '{}'".format(mo_target))
 
@@ -220,6 +220,24 @@ def taskStageSource():
     abspath = paths.join(dir_app, _file)
     checkError((fileio.copyExecutable(abspath, paths.join(root_stage, _file), verbose=options.verbose)))
 
+def normalizePermissions(root):
+  """Normalize permissions to Debian policy.
+
+  Root umask (e.g. staging as root) can produce 775 dirs / 664 files,
+  which lintian flags as non-standard-file-perm. Directories become 755,
+  files 644, and files with any execute bit become 755.
+  """
+  for ROOT, DIRS, FILES in os.walk(root):
+    for _dir in DIRS:
+      os.chmod(paths.join(ROOT, _dir), 0o755)
+    for _file in FILES:
+      _path = paths.join(ROOT, _file)
+      if os.path.islink(_path):
+        continue
+      _mode = os.stat(_path).st_mode
+      os.chmod(_path, 0o755 if _mode & 0o111 else 0o644)
+
+
 def taskInstall():
   if options.prefix == None:
     exitWithError("'prefix' option is required for 'install' task.", errno.EINVAL, True)
@@ -243,10 +261,14 @@ def taskInstall():
   dir_bin = paths.join(dir_install, "bin")
 
   # set executable
-  os.chmod(paths.join(dir_data, "init.py"), 0o775)
+  os.chmod(paths.join(dir_data, "init.py"), 0o755)
 
   createFileLink(paths.join(options.prefix, "share", package_name, cfg.getValue("executable")), paths.join(dir_bin, package_name))
   fileio.writeFile(paths.join(dir_data, "INSTALLED"), "prefix={}".format(options.prefix), verbose=options.verbose)
+
+  # normalize permissions to Debian policy (lintian: non-standard-file-perm)
+  # Runs last so it also covers the symlink and the INSTALLED marker
+  normalizePermissions(dir_install)
 
 def taskUninstall():
   if options.prefix == None:
