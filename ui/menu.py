@@ -278,7 +278,7 @@ def createMenuBar(parent):
 
       parent.Bind(wx.EVT_MENU, parent.OpenPolicyManual, id=link_id)
 
-  mitm_manual = wx.MenuItem(menu_help, wx.ID_HELP, GT("Manual"), GT("Open a usage document"))
+  mitm_manual = wx.MenuItem(menu_help, wx.ID_HELP, "{}\tF1".format(GT("Manual")), GT("Open a usage document"))
   mitm_about = wx.MenuItem(menu_help, wx.ID_ABOUT, GT("About"), GT("About Debreate"))
 
   menu_help.Append(-1, GT("Reference"), parent.menu_policy)

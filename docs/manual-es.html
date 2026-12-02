@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual de uso de Debreate 1.0</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px auto; max-width: 860px;
+         color: #1a1a2e; line-height: 1.55; padding: 0 16px; }
+  h1 { color: #1e3a8a; border-bottom: 3px solid #1e3a8a; padding-bottom: 8px; }
+  h2 { color: #1e3a8a; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 2em; }
+  h3 { color: #334155; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: left; }
+  th { background: #e0e7ff; }
+  code { background: #eef2f7; padding: 1px 5px; border-radius: 4px;
+         font-family: ui-monospace, monospace; }
+  pre { background: #eef2f7; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  blockquote { border-left: 4px solid #94a3b8; margin: 12px 0; padding: 4px 14px;
+               color: #475569; background: #f8fafc; }
+  hr { border: none; border-top: 1px solid #cbd5e1; margin: 2em 0; }
+  a { color: #1d4ed8; }
+</style>
+</head>
+<body>
+
+
+<h1>Manual de uso de Debreate 1.0</h1>
+
+<p><em>Un creador de paquetes para sistemas basados en Debian</em></p>
+
+<hr>
+
+<h2>Índice</h2>
+
+<ol>
+<li><a href="#1-qué-es-debreate">Qué es Debreate</a></li>
+<li><a href="#2-requisitos-y-arranque">Requisitos y arranque</a></li>
+<li><a href="#3-la-interfaz-de-usuario">La interfaz de usuario</a></li>
+<li><a href="#4-las-páginas-del-asistente">Las páginas del asistente</a></li>
+<li><a href="#5-menú-file-proyectos-y-construcción-rápida">Menú File: proyectos y construcción rápida</a></li>
+<li><a href="#6-menú-page-navegación">Menú Page: navegación</a></li>
+<li><a href="#7-menú-options-preferencias">Menú Options: preferencias</a></li>
+<li><a href="#8-menú-help-ayuda-y-referencias">Menú Help: ayuda y referencias</a></li>
+<li><a href="#9-construir-un-paquete-paso-a-paso">Construir un paquete paso a paso</a></li>
+<li><a href="#10-publicar-en-un-ppa-paso-a-paso">Publicar en un PPA paso a paso</a></li>
+<li><a href="#11-configuración-del-usuario">Configuración del usuario</a></li>
+<li><a href="#12-solución-de-problemas">Solución de problemas</a></li>
+</ol>
+
+<hr>
+
+<h2>1. Qué es Debreate</h2>
+
+<p>Debreate es una aplicación gráfica que facilita la creación de paquetes de software para Debian, Ubuntu y derivados:</p>
+
+<ul>
+<li><strong>Paquetes binarios (<code>.deb</code>)</strong>: empaqueta archivos, scripts y metadatos para instalar directamente en un sistema.</li>
+<li><strong>Paquetes fuente (Debian source packages)</strong>: prepara el código fuente, lo firma con GPG y lo sube a un PPA (Personal Package Archive) de Launchpad, con validación mediante <em>lintian</em>.</li>
+</ul>
+
+<p>La versión 1.0 incorpora una interfaz rediseñada con barra lateral de navegación, descripciones de página, paletas de color y soporte completo de idiomas.</p>
+
+<hr>
+
+<h2>2. Requisitos y arranque</h2>
+
+<h3>Requisitos</h3>
+
+<ul>
+<li>Python 3.10 o superior</li>
+<li>wxPython 4</li>
+<li>Herramientas Debian: <code>dpkg-deb</code>, <code>fakeroot</code>, <code>lintian</code>, <code>debhelper</code> (para funcionalidades avanzadas)</li>
+<li>Para firmar y subir: <code>debsign</code>, <code>dput</code> y una clave GPG registrada en Launchpad</li>
+</ul>
+
+<h3>Arranque</h3>
+
+<p>Desde el directorio de la aplicación:</p>
+
+<pre>
+python3 init.py
+</pre>
+
+<p>Si ejecutas la app desde el directorio de instalación (sin instalarla en el sistema), arranca en <em>modo portable</em>: los logs y la configuración se guardan junto a la propia aplicación.</p>
+
+<h3>Opciones de línea de comandos</h3>
+
+<pre>
+python3 init.py --help      # muestra las opciones disponibles
+python3 init.py -l debug    # arranca con registro detallado (debug)
+python3 init.py compile      # recompila los módulos a bytecode
+</pre>
+
+<hr>
+
+<h2>3. La interfaz de usuario</h2>
+
+<p>La ventana principal se organiza en tres zonas:</p>
+
+<ul>
+<li><strong>Barra de menús</strong> (arriba): <code>File</code>, <code>Page</code>, <code>Options</code>, <code>Help</code>.</li>
+<li><strong>Barra lateral</strong> (izquierda): botones de navegación directa a cada página del asistente, resaltando la página activa.</li>
+<li><strong>Área de contenido</strong> (centro): muestra la página seleccionada. Cada página comienza con una <strong>descripción breve en negrita</strong> que resume su función.</li>
+</ul>
+
+<h3>Navegación</h3>
+
+<ul>
+<li>Haz clic en cualquier botón de la barra lateral para saltar a esa página.</li>
+<li>Usa el menú <code>Page</code> para cambiar de página desde el teclado.</li>
+<li>Las páginas pueden visitarse en cualquier orden: no hay que completarlas todas para construir.</li>
+</ul>
+
+<hr>
+
+<h2>4. Las páginas del asistente</h2>
+
+<h3>Information</h3>
+
+<p>Página de bienvenida. Presenta la aplicación y enlaza a un videotutorial.</p>
+
+<h3>Control</h3>
+
+<p>Información general del paquete:</p>
+
+<table>
+<thead><tr><th>Campo</th><th>Descripción</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>Nombre del paquete (sin mayúsculas ni espacios)</td></tr>
+<tr><td>Version</td><td>Versión del software (p. ej. <code>1.0</code>)</td></tr>
+<tr><td>Architecture</td><td><code>all</code> si no hay binarios compilados; <code>amd64</code>, <code>arm64</code>... si los hay</td></tr>
+<tr><td>Section</td><td>Categoría Debian (<code>utils</code>, <code>admin</code>, <code>net</code>, ...)</td></tr>
+<tr><td>Priority</td><td>Normalmente <code>optional</code></td></tr>
+<tr><td>Maintainer</td><td>Nombre y correo del mantenedor</td></tr>
+<tr><td>Description</td><td>Descripción corta y descripción larga</td></tr>
+</tbody></table>
+
+<h3>Depends</h3>
+
+<p>Dependencias y relaciones entre paquetes:</p>
+
+<ul>
+<li><strong>Depends</strong>: paquetes imprescindibles para que funcione.</li>
+<li><strong>Recommends / Suggests</strong>: paquetes recomendados o sugeridos.</li>
+<li><strong>Conflicts / Replaces / Provides</strong>: conflictos, sustituciones y virtuales.</li>
+</ul>
+
+<p>Los campos aceptan listas separadas por comas y comparadores de versión (p. ej. <code>python3 (>= 3.10)</code>).</p>
+
+<h3>Files</h3>
+
+<p>Elije los archivos que se instalarán y sus directorios de destino.</p>
+
+<ul>
+<li><strong>Árbol de origen</strong>: navega por tu sistema y selecciona archivos o directorios completos.</li>
+<li><strong>Target</strong>: directorio de instalación (<code>/usr/bin</code>, <code>/usr/lib</code>, <code>/opt</code>, ...).</li>
+<li>Opciones: listar archivos individualmente, conservar los directorios de primer nivel, y no seguir enlaces simbólicos.</li>
+<li>La lista final muestra cada archivo con su directorio de origen y su destino.</li>
+</ul>
+
+<h3>Scripts</h3>
+
+<p>Scripts del mantenedor que se ejecutan antes o después de instalar/actualizar/eliminar el paquete (<code>preinst</code>, <code>postinst</code>, <code>prerm</code>, <code>postrm</code>). Se escriben directamente en la página; se guardan en el paquete con permisos de ejecución.</p>
+
+<h3>Changelog</h3>
+
+<p>Registro de cambios del paquete. Acepta texto libre; al construir un <strong>paquete fuente</strong> se genera un changelog Debian válido a partir de esta información.</p>
+
+<h3>Copyright</h3>
+
+<p>Texto de copyright y licencia del paquete. Incluye plantillas habituales (GPL, MIT, Creative Commons...) y botones para refrescar o abrir el directorio de licencias.</p>
+
+<h3>Menu</h3>
+
+<p>Entradas de menú y lanzadores de escritorio:</p>
+
+<ul>
+<li>Crea un lanzador para el menú del sistema (tipo <em>Application</em>).</li>
+<li>Campos: <code>Name</code>, <code>Comment</code>, <code>Executable</code>, <code>Icon</code>, categorías, tipos MIME y terminal.</li>
+<li>Opción de usar el nombre de la aplicación como nombre del archivo <code>.desktop</code>.</li>
+<li>Se pueden añadir campos personalizados.</li>
+</ul>
+
+<h3>Build (.deb)</h3>
+
+<p>Construye el paquete binario:</p>
+
+<ol>
+<li>Elige el directorio de salida.</li>
+<li>Revisa las opciones de construcción (permisos, compresión, fichero <code>md5sums</code>).</li>
+<li>Pulsa <strong>Build</strong> y observa el progreso.</li>
+<li>Al terminar, valida el resultado con <em>lintian</em> si está disponible.</li>
+</ol>
+
+<h3>Source & PPA</h3>
+
+<p>Construye un paquete fuente Debian, desde el proyecto actual o desde un paquete binario existente, y opcionalmente lo <strong>firma</strong> y lo <strong>sube a un PPA</strong>. Su flujo se organiza en tres pasos (stepper):</p>
+
+<ol>
+<li><strong>Construir paquete fuente</strong>: genera <code><em>.dsc</code>, <code></em>.orig.tar.<em></code> y <code></em>.debian.tar.*</code>; valida con lintian.</li>
+<li><strong>Firmar artefactos</strong>: selecciona tu clave GPG y firma los archivos generados.</li>
+<li><strong>Subir al PPA</strong>: indica tu PPA de Launchpad y sube el conjunto con <code>dput</code>.</li>
+</ol>
+
+<blockquote>Cada paso se habilita cuando el anterior se completa; puedes detenerte en cualquiera de ellos (por ejemplo, solo construir y firmar sin subir).</blockquote>
+
+<hr>
+
+<h2>5. Menú File: proyectos y construcción rápida</h2>
+
+<table>
+<thead><tr><th>Opción</th><th>Función</th></tr></thead>
+<tbody>
+<tr><td>New project</td><td>Limpia todas las páginas para empezar de cero</td></tr>
+<tr><td>Open</td><td>Abre un proyecto guardado (<code>.dbp</code>)</td></tr>
+<tr><td>Save / Save as</td><td>Guarda el proyecto actual</td></tr>
+<tr><td>Quick Build</td><td>Construye un paquete desde un árbol de construcción existente, sin volver a configurar</td></tr>
+<tr><td>Quit</td><td>Cierra la aplicación</td></tr>
+</tbody></table>
+
+<p>Los proyectos guardados recuerdan el contenido de todas las páginas, incluidos archivos y scripts.</p>
+
+<hr>
+
+<h2>6. Menú Page</h2>
+
+<p>Lista todas las páginas del asistente con marcas de radio. Selecciona una para navegar directamente; la selección se sincroniza con la barra lateral.</p>
+
+<hr>
+
+<h2>7. Menú Options: preferencias</h2>
+
+<h3>Show tooltips</h3>
+
+<p>Activa o desactiva los consejos emergentes de la interfaz.</p>
+
+<h3>Theme (Tema)</h3>
+
+<p>Paleta de color de la interfaz:</p>
+
+<ul>
+<li><strong>Blue</strong> (predeterminada), <strong>Indigo</strong>, <strong>Mint</strong>, <strong>Vibrant</strong>.</li>
+</ul>
+
+<p>Tras elegir una paleta y aceptar el aviso, la aplicación se <strong>reinicia automáticamente</strong> para aplicarla por completo.</p>
+
+<h3>Language (Idioma)</h3>
+
+<p>Idioma de la interfaz:</p>
+
+<ul>
+<li><strong>Predeterminado del sistema</strong>: sigue el idioma de tu sesión (<code>LANG</code>).</li>
+<li><strong>English</strong>, <strong>Español</strong>, <strong>Français</strong>, <strong>Italiano</strong>, <strong>Русский</strong>, <strong>العربية</strong>.</li>
+</ul>
+
+<p>El cambio se guarda en la configuración y la aplicación se reinicia para aplicarlo. Las traducciones se compilan automáticamente al arrancar: no hace falta instalar <code>msgfmt</code>.</p>
+
+<h3>Open logs directory</h3>
+
+<p>Abre el directorio de registro de la aplicación con tu gestor de archivos.</p>
+
+<h3>Cache</h3>
+
+<ul>
+<li><strong>Clear local cache</strong>: borra la caché de la aplicación.</li>
+<li><strong>Update dist names cache</strong>: actualiza la lista de nombres de distribución para el changelog.</li>
+</ul>
+
+<hr>
+
+<h2>8. Menú Help: ayuda y referencias</h2>
+
+<table>
+<thead><tr><th>Opción</th><th>Función</th></tr></thead>
+<tbody>
+<tr><td>Reference</td><td>Enlaces al <em>Debian Policy Manual</em>, etiquetas de lintian, especificación de entradas <code>.desktop</code> y más</td></tr>
+<tr><td>Manual</td><td>Documento de uso en línea</td></tr>
+<tr><td>About</td><td>Versión, autor, créditos y changelog</td></tr>
+</tbody></table>
+
+<hr>
+
+<h2>9. Construir un paquete paso a paso</h2>
+
+<ol>
+<li><strong>Control</strong>: rellena nombre, versión, arquitectura, sección, mantenedor y descripción.</li>
+<li><strong>Depends</strong>: añade las dependencias necesarias.</li>
+<li><strong>Files</strong>: selecciona los archivos y su destino de instalación.</li>
+<li><strong>Scripts</strong> (opcional): añade scripts del mantenedor.</li>
+<li><strong>Changelog / Copyright</strong>: documenta cambios y licencia.</li>
+<li><strong>Menu</strong> (opcional): crea un lanzador de escritorio.</li>
+<li><strong>Build (.deb)</strong>: elige el directorio de salida y pulsa <strong>Build</strong>.</li>
+<li>Instala el resultado con <code>sudo apt install ./paquete.deb</code> o <code>sudo dpkg -i paquete.deb</code>.</li>
+</ol>
+
+<blockquote>Consejo: guarda el proyecto con <code>File → Save</code> antes de construir; así podrás regenerar el paquete tras cualquier cambio con <strong>Quick Build</strong>.</blockquote>
+
+<hr>
+
+<h2>10. Publicar en un PPA paso a paso</h2>
+
+<ol>
+<li>Completa las páginas de <strong>Control</strong>, <strong>Files</strong>, <strong>Changelog</strong> y <strong>Copyright</strong> (obligatorias para el paquete fuente).</li>
+<li>Ve a <strong>Source & PPA</strong>.</li>
+<li>Paso 1: elige el origen (<em>desde el proyecto actual</em> o <em>desde un paquete binario .deb</em>), revisa la salida de lintian y construye.</li>
+<li>Paso 2: selecciona tu clave GPG y firma los artefactos (<code>.dsc</code> y <code>.changes</code>).</li>
+<li>Paso 3: escribe el PPA de destino (p. ej. <code>ppa:usuario/ppa</code>) y sube con <code>dput</code>.</li>
+<li>Launchpad procesará el paquete y, si todo es correcto, publicará los binarios.</li>
+</ol>
+
+<hr>
+
+<h2>11. Configuración del usuario</h2>
+
+<p>La configuración se guarda en <code>~/.config/debreate.conf</code> (en modo portable, junto a la aplicación). Contiene:</p>
+
+<ul>
+<li><code>palette</code>: paleta de color elegida.</li>
+<li><code>language</code>: idioma de la interfaz (<code>system</code> para seguir el idioma del sistema).</li>
+<li><code>tooltips</code>: visibilidad de los consejos.</li>
+<li><code>size</code>, <code>center</code>, <code>workingdir</code>: geometría y carpeta de trabajo.</li>
+</ul>
+
+<p>Puedes cerrar la aplicación, editar el archivo a mano y volver a arrancar si lo necesitas.</p>
+
+<hr>
+
+<h2>12. Solución de problemas</h2>
+
+<p><strong>La interfaz no aparece en español</strong></p>
+<p>Comprueba el menú <code>Options → Language</code>. Si está en <em>Predeterminado del sistema</em>, tu variable <code>LANG</code> debe ser <code>es_ES.UTF-8</code> o similar (<code>locale</code> en un terminal para verlo). También puedes forzar <strong>Español</strong> directamente.</p>
+
+<p><strong>Aparecen mensajes <code>Gtk-CRITICAL ... GtkScrollbar</code> al arrancar</strong></p>
+<p>Son avisos internos de GTK3, conocidos y <strong>sin impacto funcional</strong>. Puedes ignorarlos con seguridad.</p>
+
+<p><strong>Fallo al firmar o subir al PPA</strong></p>
+<p>Verifica que <code>debsign</code> y <code>dput</code> están instalados, que tu clave GPG está registrada en Launchpad y que el changelog tiene el formato Debian correcto.</p>
+
+<p><strong>Un campo no acepta el valor</strong></p>
+<p>Consulta el mensaje de la barra de estado o el log (<code>Options → Open logs directory</code>). La validación sigue las reglas del <em>Debian Policy Manual</em>.</p>
+
+<hr>
+
+<p><em>Manual de Debreate 1.0. Aplicación original de Jordan Irwin (AntumDeluge); versión 1.0 con el rediseño de la interfaz, temas e internacionalización de Esteban M. Navas Martín.</em></p>
+</body>
+</html>

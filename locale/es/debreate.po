@@ -519,7 +519,7 @@ msgid   "Debreate First Run"
 msgstr  "Ejecución Primera de Debreate"
 
 msgid   "Debreate Manual"
-msgstr  "Manual de Normas de Debian"
+msgstr  "Manual de Debreate"
 
 msgid   "Debreate aids in building packages for installation on Debian based systems. Use the arrows located in the top-right corner or the \"Page\" menu to navigate through the program. For some information on Debian packages use the reference links in the \"Help\" menu."
 msgstr  "Debreate ayuda a construir paquetes para instalarlos en sistemas basados en Debian. Use las flechas de la esquina superior derecha o el menú \"Página\" para navegar por el programa. Para información sobre los paquetes Debian use los enlaces de referencia del menú \"Ayuda\"."

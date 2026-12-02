@@ -31,6 +31,16 @@ from urllib.error import HTTPError
 from urllib.error import URLError
 
 import wx
+
+# WebKitGTK (backend of wx.html2.WebView) fails to render without GPU
+# access (virtual machines, XWayland, remote sessions), producing errors
+# like 'Failed to create GBM buffer' / 'DRM_IOCTL_MODE_CREATE_DUMB failed'
+# and a BLANK webview. Disabling hardware compositing before the library
+# loads makes it fall back to software rendering.
+# These environment variables must be set BEFORE importing wx.html2.
+os.environ.setdefault("WEBKIT_DISABLE_COMPOSITING_MODE", "1")
+os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
+
 import wx.html2
 
 import globals.paths
@@ -43,6 +53,7 @@ from dbr.functions        import GetCurrentVersion
 from dbr.functions        import UsingDevelopmentVersion
 from dbr.icon             import Icon
 from dbr.language         import GT
+from dbr.language         import getLocale
 from dbr.timer            import DebreateTimer
 from globals              import threads
 from globals              import tooltips
@@ -426,12 +437,52 @@ class MainWindow(wx.Frame):
 
   ## Action to take when 'Help' is selected from the help menu
   #
-  #  Opens a help dialog if using 'alpha' test. Otherwise, opens
-  #  PDF usage document. If opening usage document fails, attempts
-  #  to open web browser in remote usage page.
-  #
-  #  @todo Use dialog as main method
+  #  Opens the offline manual bundled with the app
+  #  ('docs/manual-<lang>.html'). If not found for the active language,
+  #  falls back to the Spanish manual, then to the legacy online/manual
+  #  PDF behavior.
   def OnHelp(self, event=None): #@UnusedVariable
+    # *** Offline manual (docs/manual-<lang>.html) *** #
+
+    l_code = getLocale() or ""
+    l_base = l_code.split("_")[0] if l_code else ""
+    manual_paths = []
+    for lang in (l_base, "es"):
+      manual_html = paths.join(paths.getAppDir(), "docs", "manual-{}.html".format(lang))
+      if os.path.isfile(manual_html) and manual_html not in manual_paths:
+        manual_paths.append(manual_html)
+
+    if manual_paths:
+      try:
+        manual_dialog = wx.Dialog(self, title=GT("Debreate Manual"),
+            size=wx.Size(900, 640), style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER)
+
+        # NOTE: the webview must be created with its parent and loaded URL
+        # in a single step, and added to a sizer so it is visible
+        webview = wx.html2.WebView.New(manual_dialog, wx.ID_ANY,
+            "file://{}".format(manual_paths[0]))
+
+        lyt_manual = wx.BoxSizer(wx.VERTICAL)
+        lyt_manual.Add(webview, 1, wx.EXPAND|wx.ALL, 8)
+
+        # Standard OK button so the dialog can be closed with mouse/keyboard
+        lyt_btns = manual_dialog.CreateStdDialogButtonSizer(wx.OK)
+        lyt_manual.Add(lyt_btns, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.BOTTOM, 8)
+
+        manual_dialog.SetSizer(lyt_manual)
+        manual_dialog.ShowModal()
+        manual_dialog.Destroy()
+        return
+
+      except Exception as e:
+        # WebView unavailable (e.g. missing backend): open in browser
+        logger.warn("could not display manual dialog: {}".format(e))
+        cmd_xdg_open = paths.getExecutable("xdg-open")
+        if cmd_xdg_open:
+          subprocess.run([cmd_xdg_open, manual_paths[0]])
+
+    # *** Legacy: online manual / local PDF *** #
+
     if tests.isActive("alpha"):
       HelpDialog(self).ShowModal()
     else:
