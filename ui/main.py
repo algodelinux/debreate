@@ -451,7 +451,10 @@ class MainWindow(wx.Frame):
     # and the installed documentation directory (share/doc/<package>).
     manual_dirs = (
       paths.join(paths.getAppDir(), "docs"),
-      paths.join(appinfo.getInstallPrefix(), "share", "doc", appinfo.getName()),
+      # NOTE: the doc directory uses the lowercase Debian package name
+      # ('/usr/share/doc/debreate'), but appinfo.getName() is 'Debreate';
+      # on case-sensitive filesystems the mismatch would be invisible here
+      paths.join(appinfo.getInstallPrefix(), "share", "doc", appinfo.getName().lower()),
       )
     for lang in (l_base, "es"):
       for dir_docs in manual_dirs:

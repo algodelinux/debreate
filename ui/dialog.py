@@ -310,12 +310,13 @@ class DetailedMessageDialog(BaseDialog, ButtonDialog):
       btn = wx.Button(self, ID)
 
       # Redesign: the affirmative action carries the visual weight (solid
-      # green with bold white text); cancel actions stay neutral so they
-      # follow the system theme
+      # accent colour with bold white text); cancel actions stay neutral
+      # so they follow the system theme
       if ID in (wx.ID_OK, wx.ID_YES, wx.ID_SAVE):
+        import dbr.theme
         btn.SetFont(btn.GetFont().MakeBold())
         btn.SetForegroundColour(wx.WHITE)
-        btn.SetBackgroundColour(wx.Colour("#28a745"))
+        btn.SetBackgroundColour(wx.Colour(dbr.theme.ACCENT_COLOR))
 
       # Wrapped in a sizer to keep GetButton()/label lookup working
       lyt_btn = BoxSizer(wx.VERTICAL)
