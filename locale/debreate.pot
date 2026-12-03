@@ -13,7 +13,8 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.8-dev9\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2023-04-15 06:25-0700\n"
+        "POT-Creation-Date: 2026-12-04 10:30+0100
+"
         "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,6 +22,489 @@ msgstr  "Project-Id-Version: Debreate 0.8-dev9\n"
         "MIME-Version: 1.0\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
+
+msgid   "(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"
+msgstr  ""
+
+msgid   "(Launchpad queues the build; check your PPA page or the notification email)"
+msgstr  ""
+
+msgid   "(no output)"
+msgstr  ""
+
+msgid   "(none)"
+msgstr  ""
+
+msgid   "(unknown)"
+msgstr  ""
+
+msgid   "=== Build completed: {} ===\n"
+msgstr  ""
+
+msgid   "=== Build failed ===\n{}\n"
+msgstr  ""
+
+msgid   "=== Launchpad ==="
+msgstr  ""
+
+msgid   "=== debsign ==="
+msgstr  ""
+
+msgid   "=== dput ==="
+msgstr  ""
+
+msgid   "=== gpg ==="
+msgstr  ""
+
+msgid   "=== lintian ==="
+msgstr  ""
+
+msgid   "=== lintian: {} ===\n"
+msgstr  ""
+
+msgid   "All artifacts signed"
+msgstr  ""
+
+msgid   "Architecture: {}"
+msgstr  ""
+
+msgid   "Artifacts written to: {}"
+msgstr  ""
+
+msgid   "Binary package"
+msgstr  ""
+
+msgid   "Binary package not found: {}"
+msgstr  ""
+
+msgid   "Build (.deb)"
+msgstr  ""
+
+msgid   "Build Source Package"
+msgstr  ""
+
+msgid   "Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
+msgstr  ""
+
+msgid   "Build a source package first"
+msgstr  ""
+
+msgid   "Build the binary .deb package with the selected options."
+msgstr  ""
+
+msgid   "Building source package"
+msgstr  ""
+
+msgid   "Cache"
+msgstr  ""
+
+msgid   "Cache lintian tags"
+msgstr  ""
+
+msgid   "Caching Lintian tags"
+msgstr  ""
+
+msgid   "Cancel"
+msgstr  ""
+
+msgid   "Changelog text is required (Changelog page)"
+msgstr  ""
+
+msgid   "Changes file: {}"
+msgstr  ""
+
+msgid   "Choose the files to be installed and their target directories."
+msgstr  ""
+
+msgid   "Cleaning up file permissions"
+msgstr  ""
+
+msgid   "Collecting package information"
+msgstr  ""
+
+msgid   "Command executed: {} {}"
+msgstr  ""
+
+msgid   "Completed with warnings:"
+msgstr  ""
+
+msgid   "Composing changelog"
+msgstr  ""
+
+msgid   "Confirm passphrase"
+msgstr  ""
+
+msgid   "Confirm the key on Launchpad"
+msgstr  ""
+
+msgid   "Contacting Launchpad (authorize debreate in the browser if asked)..."
+msgstr  ""
+
+msgid   "Copyright and license text for the package."
+msgstr  ""
+
+msgid   "Could not create the PPA"
+msgstr  ""
+
+msgid   "Could not read package information:\n\n{}"
+msgstr  ""
+
+msgid   "Could not stage {}: {}"
+msgstr  ""
+
+msgid   "Create"
+msgstr  ""
+
+msgid   "Create GPG Key"
+msgstr  ""
+
+msgid   "Create GPG Key..."
+msgstr  ""
+
+msgid   "Create New PPA"
+msgstr  ""
+
+msgid   "Creating GPG Key"
+msgstr  ""
+
+msgid   "Creating PPA"
+msgstr  ""
+
+msgid   "Creating PPA '{}'..."
+msgstr  ""
+
+msgid   "Creating a new GPG key for {}..."
+msgstr  ""
+
+msgid   "Debreate aids in building packages for installation on Debian based systems. Use the page buttons in the left sidebar, the navigation arrows, or the \"Page\" menu to navigate through the program. For some information on Debian packages use the reference links in the \"Help\" menu."
+msgstr  ""
+
+msgid   "Delete '{}'?"
+msgstr  ""
+
+msgid   "Description"
+msgstr  ""
+
+msgid   "Description:"
+msgstr  ""
+
+msgid   "Desktop menu entries and application launchers."
+msgstr  ""
+
+msgid   "Display name"
+msgstr  ""
+
+msgid   "Display name is required"
+msgstr  ""
+
+msgid   "Distribution (changelog)"
+msgstr  ""
+
+msgid   "Done"
+msgstr  ""
+
+msgid   "Downloads list of available tags recognized by lintian"
+msgstr  ""
+
+msgid   "Ensure files & directories use standard permissions"
+msgstr  ""
+
+msgid   "Enter the PPA target (e.g. ppa:user/ppa)"
+msgstr  ""
+
+msgid   "Failed to create the GPG key"
+msgstr  ""
+
+msgid   "Failed to sign {}:"
+msgstr  ""
+
+msgid   "From binary package (.deb)"
+msgstr  ""
+
+msgid   "From current project"
+msgstr  ""
+
+msgid   "GPG key"
+msgstr  ""
+
+msgid   "General package information: name, version, maintainer, architecture and description."
+msgstr  ""
+
+msgid   "Generating key..."
+msgstr  ""
+
+msgid   "Invalid PPA name: use lowercase letters, digits, '+' or '-',\nstarting with a letter or digit (2-63 characters)"
+msgstr  ""
+
+msgid   "Invalid binary package: no control file found"
+msgstr  ""
+
+msgid   "Invalid control file: missing Package or Version"
+msgstr  ""
+
+msgid   "Invalid email address"
+msgstr  ""
+
+msgid   "Invalid output directory: {}"
+msgstr  ""
+
+msgid   "Key created: {}"
+msgstr  ""
+
+msgid   "Key creation failed:"
+msgstr  ""
+
+msgid   "Language"
+msgstr  ""
+
+msgid   "Language Changed"
+msgstr  ""
+
+msgid   "Lintian Tags"
+msgstr  ""
+
+msgid   "Maintainer scripts run before or after installing and removing the package."
+msgstr  ""
+
+msgid   "Maintainer: {}"
+msgstr  ""
+
+msgid   "Missing required tool: dpkg-buildpackage (install the 'dpkg-dev' package)"
+msgstr  ""
+
+msgid   "Move {} items to trash?"
+msgstr  ""
+
+msgid   "Name and email are required"
+msgstr  ""
+
+msgid   "Name: lowercase letters, digits, '+' or '-' (e.g. 'my-app')"
+msgstr  ""
+
+msgid   "Native (3.0) — recommended for scripts & data"
+msgstr  ""
+
+msgid   "New PPA..."
+msgstr  ""
+
+msgid   "No GPG key found"
+msgstr  ""
+
+msgid   "No GPG secret key found - create one with 'Create GPG Key...'"
+msgstr  ""
+
+msgid   "No copyright provided; consider filling the Copyright page to silence lintian"
+msgstr  ""
+
+msgid   "Output directory"
+msgstr  ""
+
+msgid   "PPA created: {}"
+msgstr  ""
+
+msgid   "PPA creation failed:"
+msgstr  ""
+
+msgid   "PPA name is required"
+msgstr  ""
+
+msgid   "PPA target"
+msgstr  ""
+
+msgid   "Package information"
+msgstr  ""
+
+msgid   "Package name and version are required (Control page)"
+msgstr  ""
+
+msgid   "Package source"
+msgstr  ""
+
+msgid   "Package: {}"
+msgstr  ""
+
+msgid   "Passphrase (optional)"
+msgstr  ""
+
+msgid   "Passphrases do not match"
+msgstr  ""
+
+msgid   "Preparing"
+msgstr  ""
+
+msgid   "Preparing source tree"
+msgstr  ""
+
+msgid   "Public key uploaded to {}"
+msgstr  ""
+
+msgid   "Publishing Key"
+msgstr  ""
+
+msgid   "Quilt (3.0) — for existing upstream sources"
+msgstr  ""
+
+msgid   "Reading package information"
+msgstr  ""
+
+msgid   "Required field is empty on the Control page: {}"
+msgstr  ""
+
+msgid   "Running dpkg-buildpackage"
+msgstr  ""
+
+msgid   "Running lintian"
+msgstr  ""
+
+msgid   "Runtime dependencies and package relationships (depends, recommends, conflicts)."
+msgstr  ""
+
+msgid   "Select a binary package (.deb)"
+msgstr  ""
+
+msgid   "Select a valid binary package (.deb)"
+msgstr  ""
+
+msgid   "Select a valid output directory"
+msgstr  ""
+
+msgid   "Select a valid upstream source directory for quilt format"
+msgstr  ""
+
+msgid   "Select the binary package"
+msgstr  ""
+
+msgid   "Select the output directory"
+msgstr  ""
+
+msgid   "Select the upstream source directory"
+msgstr  ""
+
+msgid   "Sign Artifacts"
+msgstr  ""
+
+msgid   "Sign the artifacts before uploading"
+msgstr  ""
+
+msgid   "Signed {}"
+msgstr  ""
+
+msgid   "Signing artifacts"
+msgstr  ""
+
+msgid   "Signing failed (is the GPG passphrase prompt available?)"
+msgstr  ""
+
+msgid   "Source && PPA"
+msgstr  ""
+
+msgid   "Source format"
+msgstr  ""
+
+msgid   "Source package built successfully"
+msgstr  ""
+
+msgid   "Staging files"
+msgstr  ""
+
+msgid   "Staging source tree"
+msgstr  ""
+
+msgid   "Standardize file permissions"
+msgstr  ""
+
+msgid   "System default"
+msgstr  ""
+
+msgid   "System name: {}"
+msgstr  ""
+
+msgid   "Target: {}"
+msgstr  ""
+
+msgid   "The 'launchpadlib' module is not installed.\nInstall it with: sudo apt install python3-launchpadlib"
+msgstr  ""
+
+msgid   "The fingerprint was copied to the clipboard.\nLaunchpad requires you to confirm the key on your account before\na PPA accepts packages signed with it.\n\nOpen the Launchpad page now?"
+msgstr  ""
+
+msgid   "The following files conflict:"
+msgstr  ""
+
+msgid   "The language has been changed. Debreate will restart to apply it."
+msgstr  ""
+
+msgid   "The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."
+msgstr  ""
+
+msgid   "The theme has been changed. Debreate will restart to apply it."
+msgstr  ""
+
+msgid   "Theme"
+msgstr  ""
+
+msgid   "Theme Changed"
+msgstr  ""
+
+msgid   "URL: {}"
+msgstr  ""
+
+msgid   "Unexpected error while building source package"
+msgstr  ""
+
+msgid   "Unpacking binary package"
+msgstr  ""
+
+msgid   "Upload accepted"
+msgstr  ""
+
+msgid   "Upload failed:"
+msgstr  ""
+
+msgid   "Upload to PPA"
+msgstr  ""
+
+msgid   "Uploading public key to {}..."
+msgstr  ""
+
+msgid   "Uploading to PPA"
+msgstr  ""
+
+msgid   "Uploading to {}..."
+msgstr  ""
+
+msgid   "Uploading {} to {}..."
+msgstr  ""
+
+msgid   "Upstream source directory"
+msgstr  ""
+
+msgid   "Version: {}"
+msgstr  ""
+
+msgid   "Waiting for the GPG passphrase prompt..."
+msgstr  ""
+
+msgid   "Warning: could not detect the new key fingerprint"
+msgstr  ""
+
+msgid   "Warning: could not upload the key to {}"
+msgstr  ""
+
+msgid   "Welcome page with information about using Debreate."
+msgstr  ""
+
+msgid   "Writing debian directory"
+msgstr  ""
+
+msgid   "Writing debian/control"
+msgstr  ""
+
+msgid   "Writing debian/copyright"
+msgstr  ""
+
+msgid   "Writing debian/rules"
+msgstr  ""
 
 msgid   "\"Changes\" section is empty"
 msgstr  ""
@@ -71,9 +555,6 @@ msgid   "Adding custom tags"
 msgstr  ""
 
 msgid   "Adding file {}"
-msgstr  ""
-
-msgid   "Adding file: {}"
 msgstr  ""
 
 msgid   "An error has occurred"
@@ -158,9 +639,6 @@ msgid   "Building"
 msgstr  ""
 
 msgid   "Building Tag List"
-msgstr  ""
-
-msgid   "Building a Debian Package with Debreate"
 msgstr  ""
 
 msgid   "Building debs from Source"
@@ -272,9 +750,6 @@ msgid   "Code Contributor"
 msgstr  ""
 
 msgid   "Collapse"
-msgstr  ""
-
-msgid   "Command executed: {}"
 msgstr  ""
 
 msgid   "Comment"
@@ -430,9 +905,6 @@ msgstr  ""
 msgid   "Debreate Manual"
 msgstr  ""
 
-msgid   "Debreate aids in building packages for installation on Debian based systems. Use the arrows located in the top-right corner or the \"Page\" menu to navigate through the program. For some information on Debian packages use the reference links in the \"Help\" menu."
-msgstr  ""
-
 msgid   "Debreate is up to date!"
 msgstr  ""
 
@@ -500,14 +972,6 @@ msgid   "Do not strip preceding whitespace from regular lines"
 msgstr  ""
 
 msgid   "Don't follow symbolic links"
-msgstr  ""
-
-msgid   "ERROR: Could not locate changelog file:\n"
-        "\t'{}' not found"
-msgstr  ""
-
-msgid   "ERROR: Could not locate license file:\n"
-        "\t'{}' not found"
 msgstr  ""
 
 msgid   "Email"
@@ -583,9 +1047,6 @@ msgstr  ""
 msgid   "File does not exist or is not a regular file: {}"
 msgstr  ""
 
-msgid   "File does not exist: {}"
-msgstr  ""
-
 msgid   "File import did not complete."
 msgstr  ""
 
@@ -605,9 +1066,6 @@ msgid   "Files from selected directories will be added individually to list"
 msgstr  ""
 
 msgid   "Files to be added to package & their target directories"
-msgstr  ""
-
-msgid   "For a video tutorial check the link below."
 msgstr  ""
 
 msgid   "Formatted changelog entries (editable)"
@@ -641,9 +1099,6 @@ msgid   "Head Developer"
 msgstr  ""
 
 msgid   "Help"
-msgstr  ""
-
-msgid   "Help information for page \"{}\""
 msgstr  ""
 
 msgid   "Hide"
@@ -685,19 +1140,10 @@ msgstr  ""
 msgid   "Imported file {} of {}"
 msgstr  ""
 
-msgid   "Importing file: {}"
-msgstr  ""
-
 msgid   "Importing page info from {}"
 msgstr  ""
 
 msgid   "Importing script: {}"
-msgstr  ""
-
-msgid   "Importing {} files"
-msgstr  ""
-
-msgid   "Importing {}: {}"
 msgstr  ""
 
 msgid   "Improperly formatted text may cause launcher to be unusable"
@@ -733,9 +1179,6 @@ msgstr  ""
 msgid   "Install package using a system installer after build"
 msgstr  ""
 
-msgid   "Installation prefix: {}"
-msgstr  ""
-
 msgid   "Installation requires one of the following utilities:"
 msgstr  ""
 
@@ -763,9 +1206,6 @@ msgstr  ""
 msgid   "License template is empty"
 msgstr  ""
 
-msgid   "License template not found: {}"
-msgstr  ""
-
 msgid   "Link:"
 msgstr  ""
 
@@ -788,9 +1228,6 @@ msgid   "List files individually"
 msgstr  ""
 
 msgid   "List new changes here, separated one per line"
-msgstr  ""
-
-msgid   "Loading license template: {}"
 msgstr  ""
 
 msgid   "Long Description"
@@ -991,18 +1428,6 @@ msgstr  ""
 msgid   "Page retrieved was not instance of a window/widget: Page name: {}"
 msgstr  ""
 
-msgid   "Page {} does not override inherited method Get"
-msgstr  ""
-
-msgid   "Page {} does not override inherited method ImportFromFile"
-msgstr  ""
-
-msgid   "Page {} does not override inherited method InitPage"
-msgstr  ""
-
-msgid   "Page {} does not override inherited method IsOkay"
-msgstr  ""
-
 msgid   "Path"
 msgstr  ""
 
@@ -1130,9 +1555,6 @@ msgid   "Remove selected executables from list"
 msgstr  ""
 
 msgid   "Remove selected files from list"
-msgstr  ""
-
-msgid   "Removing selected item {} of {}"
 msgstr  ""
 
 msgid   "Removing temp directory"
@@ -1419,9 +1841,6 @@ msgstr  ""
 msgid   "URL request result: {}"
 msgstr  ""
 
-msgid   "Ubuntu Policy Manual"
-msgstr  ""
-
 msgid   "Unfortunately Debreate does not support unicode yet."
 msgstr  ""
 
@@ -1512,7 +1931,19 @@ msgstr  ""
 msgid   "all = platform independent"
 msgstr  ""
 
+msgid   "binary"
+msgstr  ""
+
 msgid   "debugging"
+msgstr  ""
+
+msgid   "dpkg-buildpackage failed:\n\n{}"
+msgstr  ""
+
+msgid   "dpkg-buildpackage not found"
+msgstr  ""
+
+msgid   "dpkg-deb failed:\n\n{}"
 msgstr  ""
 
 msgid   "errors"
@@ -1527,10 +1958,22 @@ msgstr  ""
 msgid   "in progress"
 msgstr  ""
 
-msgid   "script will be created from text below"
+msgid   "libdbr version: {}"
 msgstr  ""
 
-msgid   "script/executable"
+msgid   "lintian not available; skipped"
+msgstr  ""
+
+msgid   "native"
+msgstr  ""
+
+msgid   "project"
+msgstr  ""
+
+msgid   "quilt"
+msgstr  ""
+
+msgid   "script will be created from text below"
 msgstr  ""
 
 msgid   "tags"
@@ -1539,5 +1982,14 @@ msgstr  ""
 msgid   "wxPython version: {}"
 msgstr  ""
 
-msgid   "{}-{}"
+msgid   "✓ Artifacts signed"
+msgstr  ""
+
+msgid   "✓ GPG key created"
+msgstr  ""
+
+msgid   "✓ PPA created"
+msgstr  ""
+
+msgid   "✓ Source package built: {}"
 msgstr  ""
