@@ -22,6 +22,489 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
 
+msgid   "(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"
+msgstr  "(PPA принимает только загрузки, подписанные ключом GPG, подтверждённым в учётной записи Launchpad)"
+
+msgid   "(Launchpad queues the build; check your PPA page or the notification email)"
+msgstr  "(Launchpad ставит сборку в очередь; проверьте страницу своего PPA или уведомление по электронной почте)"
+
+msgid   "(no output)"
+msgstr  "(нет вывода)"
+
+msgid   "(none)"
+msgstr  "(нет)"
+
+msgid   "(unknown)"
+msgstr  "(неизвестно)"
+
+msgid   "=== Build completed: {} ===\n"
+msgstr  "=== Сборка завершена: {} ===\n"
+
+msgid   "=== Build failed ===\n{}\n"
+msgstr  "=== Сборка не удалась ===\n{}\n"
+
+msgid   "=== Launchpad ==="
+msgstr  "=== Launchpad ==="
+
+msgid   "=== debsign ==="
+msgstr  "=== debsign ==="
+
+msgid   "=== dput ==="
+msgstr  "=== dput ==="
+
+msgid   "=== gpg ==="
+msgstr  "=== gpg ==="
+
+msgid   "=== lintian ==="
+msgstr  "=== lintian ==="
+
+msgid   "=== lintian: {} ===\n"
+msgstr  "=== lintian: {} ===\n"
+
+msgid   "All artifacts signed"
+msgstr  "Все артефакты подписаны"
+
+msgid   "Architecture: {}"
+msgstr  "Архитектура: {}"
+
+msgid   "Artifacts written to: {}"
+msgstr  "Артефакты записаны в: {}"
+
+msgid   "Binary package"
+msgstr  "Бинарный пакет"
+
+msgid   "Binary package not found: {}"
+msgstr  "Бинарный пакет не найден: {}"
+
+msgid   "Build (.deb)"
+msgstr  "Собрать (.deb)"
+
+msgid   "Build Source Package"
+msgstr  "Собрать пакет исходного кода"
+
+msgid   "Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
+msgstr  "Собирает пакет исходного кода Debian из текущего проекта или существующего бинарного пакета .deb, с возможностью подписи и загрузки в PPA. Проверено с помощью lintian."
+
+msgid   "Build a source package first"
+msgstr  "Сначала соберите пакет исходного кода"
+
+msgid   "Build the binary .deb package with the selected options."
+msgstr  "Собирает бинарный пакет .deb с выбранными параметрами."
+
+msgid   "Building source package"
+msgstr  "Сборка пакета исходного кода"
+
+msgid   "Cache"
+msgstr  "Кэш"
+
+msgid   "Cache lintian tags"
+msgstr  "Кэшировать метки lintian"
+
+msgid   "Caching Lintian tags"
+msgstr  "Кэширование меток lintian"
+
+msgid   "Cancel"
+msgstr  "Отмена"
+
+msgid   "Changelog text is required (Changelog page)"
+msgstr  "Текст журнала изменений обязателен (страница Changelog)"
+
+msgid   "Changes file: {}"
+msgstr  "Файл Changes: {}"
+
+msgid   "Choose the files to be installed and their target directories."
+msgstr  "Выберите файлы для установки и целевые каталоги."
+
+msgid   "Cleaning up file permissions"
+msgstr  "Очистка прав доступа к файлам"
+
+msgid   "Collecting package information"
+msgstr  "Сбор сведений о пакете"
+
+msgid   "Command executed: {} {}"
+msgstr  "Выполнена команда: {} {}"
+
+msgid   "Completed with warnings:"
+msgstr  "Завершено с предупреждениями:"
+
+msgid   "Composing changelog"
+msgstr  "Формирование журнала изменений"
+
+msgid   "Confirm passphrase"
+msgstr  "Подтвердите парольную фразу"
+
+msgid   "Confirm the key on Launchpad"
+msgstr  "Подтвердите ключ на Launchpad"
+
+msgid   "Contacting Launchpad (authorize debreate in the browser if asked)..."
+msgstr  "Соединение с Launchpad (при необходимости разрешите debreate в браузере)..."
+
+msgid   "Copyright and license text for the package."
+msgstr  "Текст авторских прав и лицензии для пакета."
+
+msgid   "Could not create the PPA"
+msgstr  "Не удалось создать PPA"
+
+msgid   "Could not read package information:\n\n{}"
+msgstr  "Не удалось прочитать сведения о пакете:\n\n{}"
+
+msgid   "Could not stage {}: {}"
+msgstr  "Не удалось подготовить {}: {}"
+
+msgid   "Create"
+msgstr  "Создать"
+
+msgid   "Create GPG Key"
+msgstr  "Создать ключ GPG"
+
+msgid   "Create GPG Key..."
+msgstr  "Создать ключ GPG..."
+
+msgid   "Create New PPA"
+msgstr  "Создать новый PPA"
+
+msgid   "Creating GPG Key"
+msgstr  "Создание ключа GPG"
+
+msgid   "Creating PPA"
+msgstr  "Создание PPA"
+
+msgid   "Creating PPA '{}'..."
+msgstr  "Создание PPA '{}'..."
+
+msgid   "Creating a new GPG key for {}..."
+msgstr  "Создание нового ключа GPG для {}..."
+
+msgid   "Debreate aids in building packages for installation on Debian based systems. Use the page buttons in the left sidebar, the navigation arrows, or the \"Page\" menu to navigate through the program. For some information on Debian packages use the reference links in the \"Help\" menu."
+msgstr  "Debreate помогает собирать пакеты для установки на системы, основанные на Debian. Для навигации по программе используйте кнопки страниц на левой панели, стрелки навигации или меню «Страница». Сведения о пакетах Debian можно найти по ссылкам в меню «Справка»."
+
+msgid   "Delete '{}'?"
+msgstr  "Удалить «{}»?"
+
+msgid   "Description"
+msgstr  "Описание"
+
+msgid   "Description:"
+msgstr  "Описание:"
+
+msgid   "Desktop menu entries and application launchers."
+msgstr  "Пункты меню рабочего стола и ярлыки запуска приложений."
+
+msgid   "Display name"
+msgstr  "Отображаемое имя"
+
+msgid   "Display name is required"
+msgstr  "Требуется отображаемое имя"
+
+msgid   "Distribution (changelog)"
+msgstr  "Дистрибутив (changelog)"
+
+msgid   "Done"
+msgstr  "Готово"
+
+msgid   "Downloads list of available tags recognized by lintian"
+msgstr  "Загружает список меток, распознаваемых lintian"
+
+msgid   "Ensure files & directories use standard permissions"
+msgstr  "Использовать стандартные права доступа для файлов и каталогов"
+
+msgid   "Enter the PPA target (e.g. ppa:user/ppa)"
+msgstr  "Укажите целевой PPA (например, ppa:user/ppa)"
+
+msgid   "Failed to create the GPG key"
+msgstr  "Не удалось создать ключ GPG"
+
+msgid   "Failed to sign {}:"
+msgstr  "Не удалось подписать {}:"
+
+msgid   "From binary package (.deb)"
+msgstr  "Из бинарного пакета (.deb)"
+
+msgid   "From current project"
+msgstr  "Из текущего проекта"
+
+msgid   "GPG key"
+msgstr  "Ключ GPG"
+
+msgid   "General package information: name, version, maintainer, architecture and description."
+msgstr  "Общие сведения о пакете: имя, версия, сопровождающий, архитектура и описание."
+
+msgid   "Generating key..."
+msgstr  "Создание ключа..."
+
+msgid   "Invalid PPA name: use lowercase letters, digits, '+' or '-',\nstarting with a letter or digit (2-63 characters)"
+msgstr  "Недопустимое имя PPA: используйте строчные буквы, цифры, «+» или «-»,\nначиная с буквы или цифры (2–63 символа)"
+
+msgid   "Invalid binary package: no control file found"
+msgstr  "Неверный бинарный пакет: файл control не найден"
+
+msgid   "Invalid control file: missing Package or Version"
+msgstr  "Неверный файл control: отсутствует Package или Version"
+
+msgid   "Invalid email address"
+msgstr  "Недопустимый адрес электронной почты"
+
+msgid   "Invalid output directory: {}"
+msgstr  "Недопустимый выходной каталог: {}"
+
+msgid   "Key created: {}"
+msgstr  "Ключ создан: {}"
+
+msgid   "Key creation failed:"
+msgstr  "Не удалось создать ключ:"
+
+msgid   "Language"
+msgstr  "Язык"
+
+msgid   "Language Changed"
+msgstr  "Язык изменён"
+
+msgid   "Lintian Tags"
+msgstr  "Метки lintian"
+
+msgid   "Maintainer scripts run before or after installing and removing the package."
+msgstr  "Сценарии сопровождающего, выполняемые до или после установки и удаления пакета."
+
+msgid   "Maintainer: {}"
+msgstr  "Сопровождающий: {}"
+
+msgid   "Missing required tool: dpkg-buildpackage (install the 'dpkg-dev' package)"
+msgstr  "Отсутствует требуемый инструмент: dpkg-buildpackage (установите пакет «dpkg-dev»)"
+
+msgid   "Move {} items to trash?"
+msgstr  "Переместить {} элементов в корзину?"
+
+msgid   "Name and email are required"
+msgstr  "Требуются имя и адрес электронной почты"
+
+msgid   "Name: lowercase letters, digits, '+' or '-' (e.g. 'my-app')"
+msgstr  "Имя: строчные буквы, цифры, «+» или «-» (например, «my-app»)"
+
+msgid   "Native (3.0) — recommended for scripts & data"
+msgstr  "Native (3.0) — рекомендуется для скриптов и данных"
+
+msgid   "New PPA..."
+msgstr  "Новый PPA..."
+
+msgid   "No GPG key found"
+msgstr  "Ключ GPG не найден"
+
+msgid   "No GPG secret key found - create one with 'Create GPG Key...'"
+msgstr  "Секретный ключ GPG не найден; создайте его с помощью «Создать ключ GPG...»"
+
+msgid   "No copyright provided; consider filling the Copyright page to silence lintian"
+msgstr  "Авторские права не указаны; заполните страницу Copyright, чтобы избежать предупреждений lintian"
+
+msgid   "Output directory"
+msgstr  "Выходной каталог"
+
+msgid   "PPA created: {}"
+msgstr  "PPA создан: {}"
+
+msgid   "PPA creation failed:"
+msgstr  "Не удалось создать PPA:"
+
+msgid   "PPA name is required"
+msgstr  "Требуется имя PPA"
+
+msgid   "PPA target"
+msgstr  "Целевой PPA"
+
+msgid   "Package information"
+msgstr  "Сведения о пакете"
+
+msgid   "Package name and version are required (Control page)"
+msgstr  "Требуются имя и версия пакета (страница Control)"
+
+msgid   "Package source"
+msgstr  "Источник пакета"
+
+msgid   "Package: {}"
+msgstr  "Пакет: {}"
+
+msgid   "Passphrase (optional)"
+msgstr  "Парольная фраза (необязательно)"
+
+msgid   "Passphrases do not match"
+msgstr  "Парольные фразы не совпадают"
+
+msgid   "Preparing"
+msgstr  "Подготовка"
+
+msgid   "Preparing source tree"
+msgstr  "Подготовка дерева исходного кода"
+
+msgid   "Public key uploaded to {}"
+msgstr  "Открытый ключ загружен на {}"
+
+msgid   "Publishing Key"
+msgstr  "Публикация ключа"
+
+msgid   "Quilt (3.0) — for existing upstream sources"
+msgstr  "Quilt (3.0) — для существующих исходников upstream"
+
+msgid   "Reading package information"
+msgstr  "Чтение сведений о пакете"
+
+msgid   "Required field is empty on the Control page: {}"
+msgstr  "Обязательное поле пусто на странице Control: {}"
+
+msgid   "Running dpkg-buildpackage"
+msgstr  "Запуск dpkg-buildpackage"
+
+msgid   "Running lintian"
+msgstr  "Запуск lintian"
+
+msgid   "Runtime dependencies and package relationships (depends, recommends, conflicts)."
+msgstr  "Зависимости времени выполнения и связи пакета (depends, recommends, conflicts)."
+
+msgid   "Select a binary package (.deb)"
+msgstr  "Выберите бинарный пакет (.deb)"
+
+msgid   "Select a valid binary package (.deb)"
+msgstr  "Выберите корректный бинарный пакет (.deb)"
+
+msgid   "Select a valid output directory"
+msgstr  "Выберите корректный выходной каталог"
+
+msgid   "Select a valid upstream source directory for quilt format"
+msgstr  "Выберите корректный каталог исходников upstream для формата quilt"
+
+msgid   "Select the binary package"
+msgstr  "Выберите бинарный пакет"
+
+msgid   "Select the output directory"
+msgstr  "Выберите выходной каталог"
+
+msgid   "Select the upstream source directory"
+msgstr  "Выберите каталог исходников upstream"
+
+msgid   "Sign Artifacts"
+msgstr  "Подписать артефакты"
+
+msgid   "Sign the artifacts before uploading"
+msgstr  "Подпишите артефакты перед загрузкой"
+
+msgid   "Signed {}"
+msgstr  "{} подписан"
+
+msgid   "Signing artifacts"
+msgstr  "Подписывание артефактов"
+
+msgid   "Signing failed (is the GPG passphrase prompt available?)"
+msgstr  "Не удалось подписать (доступен ли запрос парольной фразы GPG?)"
+
+msgid   "Source && PPA"
+msgstr  "Исходный код && PPA"
+
+msgid   "Source format"
+msgstr  "Формат исходного кода"
+
+msgid   "Source package built successfully"
+msgstr  "Пакет исходного кода успешно собран"
+
+msgid   "Staging files"
+msgstr  "Подготовка файлов"
+
+msgid   "Staging source tree"
+msgstr  "Подготовка дерева исходного кода"
+
+msgid   "Standardize file permissions"
+msgstr  "Стандартизировать права доступа к файлам"
+
+msgid   "System default"
+msgstr  "Системное значение по умолчанию"
+
+msgid   "System name: {}"
+msgstr  "Имя системы: {}"
+
+msgid   "Target: {}"
+msgstr  "Цель: {}"
+
+msgid   "The 'launchpadlib' module is not installed.\nInstall it with: sudo apt install python3-launchpadlib"
+msgstr  "Модуль «launchpadlib» не установлен.\nУстановите его: sudo apt install python3-launchpadlib"
+
+msgid   "The fingerprint was copied to the clipboard.\nLaunchpad requires you to confirm the key on your account before\na PPA accepts packages signed with it.\n\nOpen the Launchpad page now?"
+msgstr  "Отпечаток скопирован в буфер обмена.\nLaunchpad требует подтвердить ключ в учётной записи, прежде\nчем PPA начнёт принимать подписанные им пакеты.\n\nОткрыть страницу Launchpad сейчас?"
+
+msgid   "The following files conflict:"
+msgstr  "Следующие файлы конфликтуют:"
+
+msgid   "The language has been changed. Debreate will restart to apply it."
+msgstr  "Язык изменён. Debreate перезапустится, чтобы применить его."
+
+msgid   "The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."
+msgstr  "Журнал изменений пакета. Допускается свободный текст; при сборке пакета исходного кода создаётся корректный журнал Debian."
+
+msgid   "The theme has been changed. Debreate will restart to apply it."
+msgstr  "Тема изменена. Debreate перезапустится, чтобы применить её."
+
+msgid   "Theme"
+msgstr  "Тема"
+
+msgid   "Theme Changed"
+msgstr  "Тема изменена"
+
+msgid   "URL: {}"
+msgstr  "URL: {}"
+
+msgid   "Unexpected error while building source package"
+msgstr  "Неожиданная ошибка при сборке пакета исходного кода"
+
+msgid   "Unpacking binary package"
+msgstr  "Распаковка бинарного пакета"
+
+msgid   "Upload accepted"
+msgstr  "Загрузка принята"
+
+msgid   "Upload failed:"
+msgstr  "Не удалось загрузить:"
+
+msgid   "Upload to PPA"
+msgstr  "Загрузить в PPA"
+
+msgid   "Uploading public key to {}..."
+msgstr  "Загрузка открытого ключа на {}..."
+
+msgid   "Uploading to PPA"
+msgstr  "Загрузка в PPA"
+
+msgid   "Uploading to {}..."
+msgstr  "Загрузка на {}..."
+
+msgid   "Uploading {} to {}..."
+msgstr  "Загрузка {} в {}..."
+
+msgid   "Upstream source directory"
+msgstr  "Каталог исходников upstream"
+
+msgid   "Version: {}"
+msgstr  "Версия: {}"
+
+msgid   "Waiting for the GPG passphrase prompt..."
+msgstr  "Ожидание запроса парольной фразы GPG..."
+
+msgid   "Warning: could not detect the new key fingerprint"
+msgstr  "Предупреждение: не удалось определить отпечаток нового ключа"
+
+msgid   "Warning: could not upload the key to {}"
+msgstr  "Предупреждение: не удалось загрузить ключ на {}"
+
+msgid   "Welcome page with information about using Debreate."
+msgstr  "Страница приветствия со сведениями об использовании Debreate."
+
+msgid   "Writing debian directory"
+msgstr  "Запись каталога debian"
+
+msgid   "Writing debian/control"
+msgstr  "Запись debian/control"
+
+msgid   "Writing debian/copyright"
+msgstr  "Запись debian/copyright"
+
+msgid   "Writing debian/rules"
+msgstr  "Запись debian/rules"
+
 msgid   "\"Changes\" section is empty"
 msgstr  ""
 
@@ -71,9 +554,6 @@ msgid   "Adding custom tags"
 msgstr  ""
 
 msgid   "Adding file {}"
-msgstr  ""
-
-msgid   "Adding file: {}"
 msgstr  ""
 
 msgid   "An error has occurred"
@@ -159,9 +639,6 @@ msgstr  "Построение"
 
 msgid   "Building Tag List"
 msgstr  ""
-
-msgid   "Building a Debian Package with Debreate"
-msgstr  "Построение пакетов в Debreate"
 
 msgid   "Building debs from Source"
 msgstr  ""
@@ -272,9 +749,6 @@ msgid   "Code Contributor"
 msgstr  ""
 
 msgid   "Collapse"
-msgstr  ""
-
-msgid   "Command executed: {}"
 msgstr  ""
 
 msgid   "Comment"
@@ -427,12 +901,8 @@ msgstr  "Debreate - построитель deb пакетов"
 msgid   "Debreate First Run"
 msgstr  "Первый запуск Debreate"
 
-#, fuzzy
 msgid   "Debreate Manual"
 msgstr  "О Debian"
-
-msgid   "Debreate aids in building packages for installation on Debian based systems. Use the arrows located in the top-right corner or the \"Page\" menu to navigate through the program. For some information on Debian packages use the reference links in the \"Help\" menu."
-msgstr  "Debreate помогает создавать пакеты для установки в системах базируемых на Debian. Используйте стрелки, расположенные в верхнем правом углу или \"Страница \", чтобы перемещаться по частям программы. Для получения дополнительной информации о пакетах Debian используйте ссылки в \"Помощь \"."
 
 msgid   "Debreate is up to date!"
 msgstr  "Debreate обновлен!"
@@ -452,7 +922,6 @@ msgstr  ""
 msgid   "Delete staged directory"
 msgstr  ""
 
-#, fuzzy
 msgid   "Delete staged directory tree after package has been created"
 msgstr  "Удалить временные папки и дерево после посртоения пакета"
 
@@ -468,7 +937,6 @@ msgstr  ""
 msgid   "Depends"
 msgstr  "Зависимости"
 
-#, fuzzy
 msgid   "Details"
 msgstr  "Подробности"
 
@@ -505,14 +973,6 @@ msgstr  ""
 msgid   "Don't follow symbolic links"
 msgstr  ""
 
-msgid   "ERROR: Could not locate changelog file:\n"
-        "\t'{}' not found"
-msgstr  ""
-
-msgid   "ERROR: Could not locate license file:\n"
-        "\t'{}' not found"
-msgstr  ""
-
 msgid   "Email"
 msgstr  ""
 
@@ -529,7 +989,6 @@ msgid   "Error"
 msgstr  "Ошибка"
 
 msgid   "Error reading changelog: {}\n"
-        "\t"
 msgstr  ""
 
 msgid   "Error retrieving template path: {}"
@@ -586,9 +1045,6 @@ msgstr  ""
 msgid   "File does not exist or is not a regular file: {}"
 msgstr  ""
 
-msgid   "File does not exist: {}"
-msgstr  ""
-
 msgid   "File import did not complete."
 msgstr  ""
 
@@ -609,9 +1065,6 @@ msgstr  ""
 
 msgid   "Files to be added to package & their target directories"
 msgstr  ""
-
-msgid   "For a video tutorial check the link below."
-msgstr  "Для видеоуроков перейдите по ссылке."
 
 msgid   "Formatted changelog entries (editable)"
 msgstr  ""
@@ -645,9 +1098,6 @@ msgstr  ""
 
 msgid   "Help"
 msgstr  "Помощь"
-
-msgid   "Help information for page \"{}\""
-msgstr  ""
 
 msgid   "Hide"
 msgstr  ""
@@ -688,19 +1138,10 @@ msgstr  ""
 msgid   "Imported file {} of {}"
 msgstr  ""
 
-msgid   "Importing file: {}"
-msgstr  ""
-
 msgid   "Importing page info from {}"
 msgstr  ""
 
 msgid   "Importing script: {}"
-msgstr  ""
-
-msgid   "Importing {} files"
-msgstr  ""
-
-msgid   "Importing {}: {}"
 msgstr  ""
 
 msgid   "Improperly formatted text may cause launcher to be unusable"
@@ -736,9 +1177,6 @@ msgstr  "Установить пакет после построения"
 msgid   "Install package using a system installer after build"
 msgstr  ""
 
-msgid   "Installation prefix: {}"
-msgstr  ""
-
 msgid   "Installation requires one of the following utilities:"
 msgstr  ""
 
@@ -766,9 +1204,6 @@ msgstr  "Лицензия"
 msgid   "License template is empty"
 msgstr  ""
 
-msgid   "License template not found: {}"
-msgstr  ""
-
 msgid   "Link:"
 msgstr  ""
 
@@ -791,9 +1226,6 @@ msgid   "List files individually"
 msgstr  ""
 
 msgid   "List new changes here, separated one per line"
-msgstr  ""
-
-msgid   "Loading license template: {}"
 msgstr  ""
 
 msgid   "Long Description"
@@ -994,18 +1426,6 @@ msgstr  ""
 msgid   "Page retrieved was not instance of a window/widget: Page name: {}"
 msgstr  ""
 
-msgid   "Page {} does not override inherited method Get"
-msgstr  ""
-
-msgid   "Page {} does not override inherited method ImportFromFile"
-msgstr  ""
-
-msgid   "Page {} does not override inherited method InitPage"
-msgstr  ""
-
-msgid   "Page {} does not override inherited method IsOkay"
-msgstr  ""
-
 msgid   "Path"
 msgstr  "Путь"
 
@@ -1135,9 +1555,6 @@ msgstr  ""
 msgid   "Remove selected files from list"
 msgstr  ""
 
-msgid   "Removing selected item {} of {}"
-msgstr  ""
-
 msgid   "Removing temp directory"
 msgstr  "Удаление временных папок"
 
@@ -1153,7 +1570,6 @@ msgstr  "Обязательно"
 msgid   "Retrieving checked label: {}"
 msgstr  ""
 
-#, fuzzy
 msgid   "Root directory of build tree"
 msgstr  "Путь создания дерева"
 
@@ -1271,7 +1687,6 @@ msgstr  ""
 msgid   "Source"
 msgstr  "Исходник"
 
-#, fuzzy
 msgid   "SourceForge Project"
 msgstr  "Сохранить текущий проект"
 
@@ -1375,7 +1790,6 @@ msgid   "This could take a VERY long time"
 msgstr  ""
 
 msgid   "This message only displays on the first run, or if\n"
-        "the configuration file becomes corrupted."
 msgstr  ""
 
 msgid   "This options means \"This application exists, but don't display it in the menus\""
@@ -1403,7 +1817,6 @@ msgid   "Title"
 msgstr  ""
 
 msgid   "To delete this file, type the following command in a\n"
-        "terminal:"
 msgstr  ""
 
 msgid   "Total tasks: {}"
@@ -1423,9 +1836,6 @@ msgstr  ""
 
 msgid   "URL request result: {}"
 msgstr  ""
-
-msgid   "Ubuntu Policy Manual"
-msgstr  "Об Ubuntu"
 
 msgid   "Unfortunately Debreate does not support unicode yet."
 msgstr  ""
@@ -1517,8 +1927,20 @@ msgstr  ""
 msgid   "all = platform independent"
 msgstr  ""
 
+msgid   "binary"
+msgstr  "бинарный"
+
 msgid   "debugging"
 msgstr  ""
+
+msgid   "dpkg-buildpackage failed:\n\n{}"
+msgstr  "Ошибка dpkg-buildpackage:\n\n{}"
+
+msgid   "dpkg-buildpackage not found"
+msgstr  "dpkg-buildpackage не найден"
+
+msgid   "dpkg-deb failed:\n\n{}"
+msgstr  "Ошибка dpkg-deb:\n\n{}"
 
 msgid   "errors"
 msgstr  ""
@@ -1532,10 +1954,22 @@ msgstr  ""
 msgid   "in progress"
 msgstr  ""
 
-msgid   "script will be created from text below"
-msgstr  ""
+msgid   "libdbr version: {}"
+msgstr  "Версия libdbr: {}"
 
-msgid   "script/executable"
+msgid   "lintian not available; skipped"
+msgstr  "lintian недоступен; пропущено"
+
+msgid   "native"
+msgstr  "native"
+
+msgid   "project"
+msgstr  "проект"
+
+msgid   "quilt"
+msgstr  "quilt"
+
+msgid   "script will be created from text below"
 msgstr  ""
 
 msgid   "tags"
@@ -1544,201 +1978,15 @@ msgstr  ""
 msgid   "wxPython version: {}"
 msgstr  ""
 
-msgid   "{}-{}"
-msgstr  ""
+msgid   "✓ Artifacts signed"
+msgstr  "✓ Артефакты подписаны"
 
-#~ msgid        "Add File"
-#~ msgstr       "Добавить файл"
+msgid   "✓ GPG key created"
+msgstr  "✓ Ключ GPG создан"
 
-#~ msgid        "Add Folder"
-#~ msgstr       "Добавить папку"
+msgid   "✓ PPA created"
+msgstr  "✓ PPA создан"
 
-#~ msgid        "Append"
-#~ msgstr       "Присоединить"
+msgid   "✓ Source package built: {}"
+msgstr  "✓ Пакет исходного кода собран: {}"
 
-#~ msgid        "Authenticated"
-#~ msgstr       "Аутентифицирован"
-
-#~ msgid        "Authentication failure"
-#~ msgstr       "Ошибка аутентификации"
-
-#~ msgid        "Bad File Name"
-#~ msgstr       "Ошибка в имени файла"
-
-#~ msgid        "Building debs from source"
-#~ msgstr       "Построение Deb из исходников"
-
-#~ msgid        "Cancel"
-#~ msgstr       "Отмена"
-
-#~ msgid        "Checking changelog"
-#~ msgstr       "Проверка изменений"
-
-#~ msgid        "Checking copyright"
-#~ msgstr       "Проверка прапообладателя"
-
-#~ msgid        "Checking create md5sums"
-#~ msgstr       "Проверка создани md5sums"
-
-#~ msgid        "Checking delete build tree"
-#~ msgstr       "Проверка удаления дерева"
-
-#~ msgid        "Checking files"
-#~ msgstr       "Проверка файлов"
-
-#~ msgid        "Checking lintian"
-#~ msgstr       "Проверка lintian"
-
-#~ msgid        "Checking menu launcher"
-#~ msgstr       "Проверка меню запуска"
-
-#~ msgid        "Checking scripts"
-#~ msgstr       "Проверка сценариев"
-
-#~ msgid        "Could not locate \"{}\""
-#~ msgstr       "Невозможно разместить \"{} \""
-
-#~ msgid        "Create checksums for files in package"
-#~ msgstr       "Создать контрольную сумму пакета"
-
-#~ msgid        "Delete all categories?"
-#~ msgstr       "Удалить все категории?"
-
-#~ msgid        "Delete build tree"
-#~ msgstr       "Удалить дерево построения"
-
-#~ msgid        "Delete temporary directory tree after package has been created"
-#~ msgstr       "Удалить временные папки и дерево после посртоения пакета"
-
-#~ msgid        "Dependencies"
-#~ msgstr       "Зависимости"
-
-#~ msgid        "Empty password: Cancelling"
-#~ msgstr       "Пустой пароль: отменено"
-
-#~ msgid        "Extra options"
-#~ msgstr       "Дополнительные опции"
-
-#~ msgid        "Gathering control information"
-#~ msgstr       "Сбор информации"
-
-#~ msgid        "Generate Scripts"
-#~ msgstr       "Генерация сценария"
-
-#~ msgid        "Getting administrative privileges from user"
-#~ msgstr       "Получение административных привилегий для пользователя"
-
-#~ msgid        "Getting files from {}"
-#~ msgstr       "Получить файлы из {}"
-
-#~ msgid        "Go to Build section"
-#~ msgstr       "Перейти к секции построение"
-
-#~ msgid        "Go to Changelog section"
-#~ msgstr       "Перейти к странице изменений"
-
-#~ msgid        "Go to Control section"
-#~ msgstr       "Перейти к странице контроля"
-
-#~ msgid        "Go to Copyright section"
-#~ msgstr       "Перейти к странице правообладатель"
-
-#~ msgid        "Go to Dependencies section"
-#~ msgstr       "Перейти к странице зависимостей"
-
-#~ msgid        "Go to Files section"
-#~ msgstr       "Перейти к странице файлов"
-
-#~ msgid        "Go to Information section"
-#~ msgstr       "Перейти к странице информации"
-
-#~ msgid        "Go to Menu Launcher section"
-#~ msgstr       "Перейти к странице меню"
-
-#~ msgid        "Go to Scripts section"
-#~ msgstr       "Перейти к странице сценариев"
-
-#~ msgid        "Import executables from Files section"
-#~ msgstr       "Импорт из страницы файлов"
-
-#~ msgid        "Import information from Control section"
-#~ msgstr       "Импорт из секции Контроля"
-
-#~ msgid        "Installing Package"
-#~ msgstr       "Установка пакета"
-
-#~ msgid        "Move to Trash"
-#~ msgstr       "Переместить в корзину"
-
-#~ msgid        "Name already used in current directory"
-#~ msgstr       "Имя уже существует в папке"
-
-#~ msgid        "New Folder"
-#~ msgstr       "Новая папка"
-
-#~ msgid        "Next"
-#~ msgstr       "Вперед"
-
-#~ msgid        "Not a valid Debreate project"
-#~ msgstr       "Нет доступных Debreate проектов"
-
-#~ msgid        "One of the required fields is empty"
-#~ msgstr       "Одно из обязательных полей незаполнено"
-
-#~ msgid        "Open launcher file"
-#~ msgstr       "Открыть файл запуска"
-
-#~ msgid        "Other"
-#~ msgstr       "Прочее"
-
-#~ msgid        "Overwrite File?"
-#~ msgstr       "Переписать файл?"
-
-#, fuzzy
-#~ msgid        "Package was installed to system"
-#~ msgstr       "Пакет успешно установлен"
-
-#~ msgid        "Password"
-#~ msgstr       "Пароль"
-
-#~ msgid        "Password mismatch, try again"
-#~ msgstr       "Неверный пароль, попробуйте еще раз"
-
-#~ msgid        "Path Warning"
-#~ msgstr       "Предупреждение"
-
-#~ msgid        "Path to build tree"
-#~ msgstr       "Путь создания дерева"
-
-#~ msgid        "Permission Denied"
-#~ msgstr       "Неразрешимая зависимость"
-
-#~ msgid        "Previous"
-#~ msgstr       "Назад"
-
-#~ msgid        "Save File"
-#~ msgstr       "Сохранить файл"
-
-#~ msgid        "Specifies whether application should be run from a terminal"
-#~ msgstr       "Определяет, должно ли приложение быть запущено из терминала"
-
-#~ msgid        "Start  a new project"
-#~ msgstr       "Новый проект"
-
-#~ msgid        "Text displayed when mouse hovers over launcher"
-#~ msgstr       "Текст при наведении курсора"
-
-#~ msgid        "Text for the launcher"
-#~ msgstr       "Текст при запуске"
-
-#~ msgid        "The package failed to install"
-#~ msgstr       "Ошибка установки пакета"
-
-#~ msgid        "This message only displays on the first run, or if the configuration file becomes corrupted. The default configuration file will now be created. To delete this file, type the following command in a terminal:"
-#~ msgstr       "Это сообщение только выводится на экран при первом запуске, или если конфигурационный файл поврежден. Конфигурационный файл будет теперь создаваться по умолчанию . Чтобы удалить этот файл, введите следующую команду в терминале:"
-
-#~ msgid        "Use custom dialogs"
-#~ msgstr       "Использовать диалог выбора"
-
-#~ msgid        "Use system or custom save/open dialogs"
-#~ msgstr       "Использовать системный или выбраный диалог Сохранить/Открыть"

@@ -24,6 +24,489 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "X-Poedit-Language: Arabic\n"
         "X-Poedit-Country: Morocco\n"
 
+msgid   "(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"
+msgstr  "(لا يقبل PPA إلا التحميلات الموقّعة بمفتاح GPG مؤكَّد في حساب Launchpad)"
+
+msgid   "(Launchpad queues the build; check your PPA page or the notification email)"
+msgstr  "(يضع Launchpad البناء في قائمة الانتظار؛ راجع صفحة PPA أو بريد الإشعار)"
+
+msgid   "(no output)"
+msgstr  "(لا مخرجات)"
+
+msgid   "(none)"
+msgstr  "(لا شيء)"
+
+msgid   "(unknown)"
+msgstr  "(غير معروف)"
+
+msgid   "=== Build completed: {} ===\n"
+msgstr  "=== اكتمل البناء: {} ===\n"
+
+msgid   "=== Build failed ===\n{}\n"
+msgstr  "=== فشل البناء ===\n{}\n"
+
+msgid   "=== Launchpad ==="
+msgstr  "=== Launchpad ==="
+
+msgid   "=== debsign ==="
+msgstr  "=== debsign ==="
+
+msgid   "=== dput ==="
+msgstr  "=== dput ==="
+
+msgid   "=== gpg ==="
+msgstr  "=== gpg ==="
+
+msgid   "=== lintian ==="
+msgstr  "=== lintian ==="
+
+msgid   "=== lintian: {} ===\n"
+msgstr  "=== lintian: {} ===\n"
+
+msgid   "All artifacts signed"
+msgstr  "تم توقيع جميع الملفات"
+
+msgid   "Architecture: {}"
+msgstr  "المعمارية: {}"
+
+msgid   "Artifacts written to: {}"
+msgstr  "تمت كتابة الملفات في: {}"
+
+msgid   "Binary package"
+msgstr  "الحزمة الثنائية"
+
+msgid   "Binary package not found: {}"
+msgstr  "لم يتم العثور على الحزمة الثنائية: {}"
+
+msgid   "Build (.deb)"
+msgstr  "بناء (.deb)"
+
+msgid   "Build Source Package"
+msgstr  "بناء حزمة المصدر"
+
+msgid   "Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
+msgstr  "يبني حزمة مصدر Debian من المشروع الحالي أو من حزمة .deb ثنائية موجودة، مع إمكانية التوقيع والرفع إلى PPA. تم التحقق منه باستخدام lintian."
+
+msgid   "Build a source package first"
+msgstr  "قم أولًا ببناء حزمة المصدر"
+
+msgid   "Build the binary .deb package with the selected options."
+msgstr  "يبني حزمة .deb الثنائية بالخيارات المحددة."
+
+msgid   "Building source package"
+msgstr  "جارٍ بناء حزمة المصدر"
+
+msgid   "Cache"
+msgstr  "ذاكرة مؤقتة"
+
+msgid   "Cache lintian tags"
+msgstr  "خزّن وسوم lintian في الذاكرة المؤقتة"
+
+msgid   "Caching Lintian tags"
+msgstr  "جارٍ تخزين وسوم lintian في الذاكرة المؤقتة"
+
+msgid   "Cancel"
+msgstr  "إلغاء"
+
+msgid   "Changelog text is required (Changelog page)"
+msgstr  "نص سجل التغييرات مطلوب (صفحة Changelog)"
+
+msgid   "Changes file: {}"
+msgstr  "ملف Changes: {}"
+
+msgid   "Choose the files to be installed and their target directories."
+msgstr  "اختر الملفات المراد تثبيتها ومجلداتها الهدف."
+
+msgid   "Cleaning up file permissions"
+msgstr  "جارٍ تنظيف أذونات الملفات"
+
+msgid   "Collecting package information"
+msgstr  "جارٍ جمع معلومات الحزمة"
+
+msgid   "Command executed: {} {}"
+msgstr  "الأمر المنفَّذ: {} {}"
+
+msgid   "Completed with warnings:"
+msgstr  "اكتمل مع تحذيرات:"
+
+msgid   "Composing changelog"
+msgstr  "جارٍ تحرير سجل التغييرات"
+
+msgid   "Confirm passphrase"
+msgstr  "تأكيد عبارة المرور"
+
+msgid   "Confirm the key on Launchpad"
+msgstr  "أكِّد المفتاح في Launchpad"
+
+msgid   "Contacting Launchpad (authorize debreate in the browser if asked)..."
+msgstr  "جارٍ الاتصال بـ Launchpad (صرِّح لـ debreate في المتصفح إن طُلب منك)..."
+
+msgid   "Copyright and license text for the package."
+msgstr  "نص حقوق النشر والترخيص للحزمة."
+
+msgid   "Could not create the PPA"
+msgstr  "تعذّر إنشاء PPA"
+
+msgid   "Could not read package information:\n\n{}"
+msgstr  "تعذّرت قراءة معلومات الحزمة:\n\n{}"
+
+msgid   "Could not stage {}: {}"
+msgstr  "تعذّر تجهيز {}: {}"
+
+msgid   "Create"
+msgstr  "إنشاء"
+
+msgid   "Create GPG Key"
+msgstr  "إنشاء مفتاح GPG"
+
+msgid   "Create GPG Key..."
+msgstr  "إنشاء مفتاح GPG..."
+
+msgid   "Create New PPA"
+msgstr  "إنشاء PPA جديد"
+
+msgid   "Creating GPG Key"
+msgstr  "جارٍ إنشاء مفتاح GPG"
+
+msgid   "Creating PPA"
+msgstr  "جارٍ إنشاء PPA"
+
+msgid   "Creating PPA '{}'..."
+msgstr  "جارٍ إنشاء PPA '{}'..."
+
+msgid   "Creating a new GPG key for {}..."
+msgstr  "جارٍ إنشاء مفتاح GPG جديد لـ {}..."
+
+msgid   "Debreate aids in building packages for installation on Debian based systems. Use the page buttons in the left sidebar, the navigation arrows, or the \"Page\" menu to navigate through the program. For some information on Debian packages use the reference links in the \"Help\" menu."
+msgstr  "يساعد Debreate في بناء الحزم لتثبيتها على الأنظمة المبنية على Debian. استخدم أزرار الصفحات في الشريط الجانبي الأيسر أو أسهم التنقل أو قائمة «الصفحة» للتنقل في البرنامج. وللاستزادة عن حزم Debian استخدم روابط المراجع في قائمة «المساعدة»."
+
+msgid   "Delete '{}'?"
+msgstr  "حذف '{}'؟"
+
+msgid   "Description"
+msgstr  "الوصف"
+
+msgid   "Description:"
+msgstr  "الوصف:"
+
+msgid   "Desktop menu entries and application launchers."
+msgstr  "مدخلات قوائم سطح المكتب ومُطلِقات التطبيقات."
+
+msgid   "Display name"
+msgstr  "الاسم المعروض"
+
+msgid   "Display name is required"
+msgstr  "الاسم المعروض مطلوب"
+
+msgid   "Distribution (changelog)"
+msgstr  "التوزيعة (سجل التغييرات)"
+
+msgid   "Done"
+msgstr  "تم"
+
+msgid   "Downloads list of available tags recognized by lintian"
+msgstr  "ينزّل قائمة الوسوم التي يتعرف عليها lintian"
+
+msgid   "Ensure files & directories use standard permissions"
+msgstr  "التأكد من أن الملفات والمجلدات تستخدم أذونات قياسية"
+
+msgid   "Enter the PPA target (e.g. ppa:user/ppa)"
+msgstr  "أدخل PPA الهدف (مثل ppa:user/ppa)"
+
+msgid   "Failed to create the GPG key"
+msgstr  "فشل إنشاء مفتاح GPG"
+
+msgid   "Failed to sign {}:"
+msgstr  "فشل توقيع {}:"
+
+msgid   "From binary package (.deb)"
+msgstr  "من حزمة ثنائية (.deb)"
+
+msgid   "From current project"
+msgstr  "من المشروع الحالي"
+
+msgid   "GPG key"
+msgstr  "مفتاح GPG"
+
+msgid   "General package information: name, version, maintainer, architecture and description."
+msgstr  "معلومات عامة عن الحزمة: الاسم والإصدار والمشرف والمعمارية والوصف."
+
+msgid   "Generating key..."
+msgstr  "جارٍ توليد المفتاح..."
+
+msgid   "Invalid PPA name: use lowercase letters, digits, '+' or '-',\nstarting with a letter or digit (2-63 characters)"
+msgstr  "اسم PPA غير صالح: استخدم أحرفًا صغيرة أو أرقام أو «+» أو «-»،\nمبتدئًا بحرف أو رقم (من 2 إلى 63 حرفًا)"
+
+msgid   "Invalid binary package: no control file found"
+msgstr  "حزمة ثنائية غير صالحة: لم يتم العثور على ملف control"
+
+msgid   "Invalid control file: missing Package or Version"
+msgstr  "ملف control غير صالح: يفتقد Package أو Version"
+
+msgid   "Invalid email address"
+msgstr  "عنوان بريد إلكتروني غير صالح"
+
+msgid   "Invalid output directory: {}"
+msgstr  "مجلد الإخراج غير صالح: {}"
+
+msgid   "Key created: {}"
+msgstr  "تم إنشاء المفتاح: {}"
+
+msgid   "Key creation failed:"
+msgstr  "فشل إنشاء المفتاح:"
+
+msgid   "Language"
+msgstr  "اللغة"
+
+msgid   "Language Changed"
+msgstr  "تم تغيير اللغة"
+
+msgid   "Lintian Tags"
+msgstr  "وسوم lintian"
+
+msgid   "Maintainer scripts run before or after installing and removing the package."
+msgstr  "برمجيات المشرف النصية التي تُنفَّذ قبل تثبيت الحزمة أو إزالتها أو بعدهما."
+
+msgid   "Maintainer: {}"
+msgstr  "المشرف: {}"
+
+msgid   "Missing required tool: dpkg-buildpackage (install the 'dpkg-dev' package)"
+msgstr  "أداة مطلوبة غير موجودة: dpkg-buildpackage (ثبِّت حزمة 'dpkg-dev')"
+
+msgid   "Move {} items to trash?"
+msgstr  "نقل {} عنصرًا إلى المهملات؟"
+
+msgid   "Name and email are required"
+msgstr  "الاسم والبريد الإلكتروني مطلوبان"
+
+msgid   "Name: lowercase letters, digits, '+' or '-' (e.g. 'my-app')"
+msgstr  "الاسم: أحرف صغيرة أو أرقام أو «+» أو «-» (مثل 'my-app')"
+
+msgid   "Native (3.0) — recommended for scripts & data"
+msgstr  "Native‏ (3.0) — موصى به للبرامج النصية والبيانات"
+
+msgid   "New PPA..."
+msgstr  "PPA جديد..."
+
+msgid   "No GPG key found"
+msgstr  "لم يتم العثور على مفتاح GPG"
+
+msgid   "No GPG secret key found - create one with 'Create GPG Key...'"
+msgstr  "لم يتم العثور على مفتاح GPG سري؛ أنشئ مفتاحًا عبر «إنشاء مفتاح GPG...»"
+
+msgid   "No copyright provided; consider filling the Copyright page to silence lintian"
+msgstr  "لم تُقدَّم حقوق النشر؛ يُستحسن تعبئة صفحة Copyright لكتم تحذيرات lintian"
+
+msgid   "Output directory"
+msgstr  "مجلد الإخراج"
+
+msgid   "PPA created: {}"
+msgstr  "تم إنشاء PPA: {}"
+
+msgid   "PPA creation failed:"
+msgstr  "فشل إنشاء PPA:"
+
+msgid   "PPA name is required"
+msgstr  "اسم PPA مطلوب"
+
+msgid   "PPA target"
+msgstr  "PPA الهدف"
+
+msgid   "Package information"
+msgstr  "معلومات الحزمة"
+
+msgid   "Package name and version are required (Control page)"
+msgstr  "اسم الحزمة وإصدارها مطلوبان (صفحة Control)"
+
+msgid   "Package source"
+msgstr  "مصدر الحزمة"
+
+msgid   "Package: {}"
+msgstr  "الحزمة: {}"
+
+msgid   "Passphrase (optional)"
+msgstr  "عبارة المرور (اختيارية)"
+
+msgid   "Passphrases do not match"
+msgstr  "عبارتا المرور غير متطابقتين"
+
+msgid   "Preparing"
+msgstr  "جارٍ التحضير"
+
+msgid   "Preparing source tree"
+msgstr  "جارٍ تجهيز شجرة المصدر"
+
+msgid   "Public key uploaded to {}"
+msgstr  "تم رفع المفتاح العام إلى {}"
+
+msgid   "Publishing Key"
+msgstr  "جارٍ نشر المفتاح"
+
+msgid   "Quilt (3.0) — for existing upstream sources"
+msgstr  "Quilt‏ (3.0) — لمصادر upstream الموجودة مسبقًا"
+
+msgid   "Reading package information"
+msgstr  "جارٍ قراءة معلومات الحزمة"
+
+msgid   "Required field is empty on the Control page: {}"
+msgstr  "حقل مطلوب فارغ في صفحة Control: {}"
+
+msgid   "Running dpkg-buildpackage"
+msgstr  "جارٍ تشغيل dpkg-buildpackage"
+
+msgid   "Running lintian"
+msgstr  "جارٍ تشغيل lintian"
+
+msgid   "Runtime dependencies and package relationships (depends, recommends, conflicts)."
+msgstr  "تبعيات التشغيل وعلاقات الحزمة (depends, recommends, conflicts)."
+
+msgid   "Select a binary package (.deb)"
+msgstr  "اختر حزمة ثنائية (.deb)"
+
+msgid   "Select a valid binary package (.deb)"
+msgstr  "اختر حزمة ثنائية صالحة (.deb)"
+
+msgid   "Select a valid output directory"
+msgstr  "اختر مجلد إخراج صالحًا"
+
+msgid   "Select a valid upstream source directory for quilt format"
+msgstr  "اختر مجلد مصدر upstream صالحًا لصيغة quilt"
+
+msgid   "Select the binary package"
+msgstr  "اختر الحزمة الثنائية"
+
+msgid   "Select the output directory"
+msgstr  "اختر مجلد الإخراج"
+
+msgid   "Select the upstream source directory"
+msgstr  "اختر مجلد مصدر upstream"
+
+msgid   "Sign Artifacts"
+msgstr  "توقيع الملفات"
+
+msgid   "Sign the artifacts before uploading"
+msgstr  "وقِّع الملفات قبل الرفع"
+
+msgid   "Signed {}"
+msgstr  "تم توقيع {}"
+
+msgid   "Signing artifacts"
+msgstr  "جارٍ توقيع الملفات"
+
+msgid   "Signing failed (is the GPG passphrase prompt available?)"
+msgstr  "فشل التوقيع (هل نافذة إدخال عبارة مرور GPG متاحة؟)"
+
+msgid   "Source && PPA"
+msgstr  "المصدر && PPA"
+
+msgid   "Source format"
+msgstr  "صيغة المصدر"
+
+msgid   "Source package built successfully"
+msgstr  "تم بناء حزمة المصدر بنجاح"
+
+msgid   "Staging files"
+msgstr  "جارٍ تجهيز الملفات"
+
+msgid   "Staging source tree"
+msgstr  "جارٍ تجهيز شجرة المصدر"
+
+msgid   "Standardize file permissions"
+msgstr  "توحيد أذونات الملفات"
+
+msgid   "System default"
+msgstr  "الافتراضي للنظام"
+
+msgid   "System name: {}"
+msgstr  "اسم النظام: {}"
+
+msgid   "Target: {}"
+msgstr  "الهدف: {}"
+
+msgid   "The 'launchpadlib' module is not installed.\nInstall it with: sudo apt install python3-launchpadlib"
+msgstr  "وحدة «launchpadlib» غير مثبتة.\nثبِّتها بالأمر: sudo apt install python3-launchpadlib"
+
+msgid   "The fingerprint was copied to the clipboard.\nLaunchpad requires you to confirm the key on your account before\na PPA accepts packages signed with it.\n\nOpen the Launchpad page now?"
+msgstr  "تم نسخ البصمة إلى الحافظة.\nيتطلب Launchpad تأكيد المفتاح في حسابك قبل\nأن يقبل PPA الحزم الموقّعة به.\n\nأتريد فتح صفحة Launchpad الآن؟"
+
+msgid   "The following files conflict:"
+msgstr  "الملفات التالية متعارضة:"
+
+msgid   "The language has been changed. Debreate will restart to apply it."
+msgstr  "تم تغيير اللغة. سيعاد تشغيل Debreate لتطبيقها."
+
+msgid   "The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."
+msgstr  "سجل تغييرات الحزمة. يُقبل نص حر؛ ويُولَّد سجل تغييرات Debian صالح عند بناء حزمة المصدر."
+
+msgid   "The theme has been changed. Debreate will restart to apply it."
+msgstr  "تم تغيير السمة. سيعاد تشغيل Debreate لتطبيقها."
+
+msgid   "Theme"
+msgstr  "السمة"
+
+msgid   "Theme Changed"
+msgstr  "تم تغيير السمة"
+
+msgid   "URL: {}"
+msgstr  "المسار: {}"
+
+msgid   "Unexpected error while building source package"
+msgstr  "خطأ غير متوقع أثناء بناء حزمة المصدر"
+
+msgid   "Unpacking binary package"
+msgstr  "جارٍ فك حزمة ثنائية"
+
+msgid   "Upload accepted"
+msgstr  "تم قبول الرفع"
+
+msgid   "Upload failed:"
+msgstr  "فشل الرفع:"
+
+msgid   "Upload to PPA"
+msgstr  "رفع إلى PPA"
+
+msgid   "Uploading public key to {}..."
+msgstr  "جارٍ رفع المفتاح العام إلى {}..."
+
+msgid   "Uploading to PPA"
+msgstr  "الرفع إلى PPA"
+
+msgid   "Uploading to {}..."
+msgstr  "جارٍ الرفع إلى {}..."
+
+msgid   "Uploading {} to {}..."
+msgstr  "جارٍ رفع {} إلى {}..."
+
+msgid   "Upstream source directory"
+msgstr  "مجلد مصدر upstream"
+
+msgid   "Version: {}"
+msgstr  "الإصدار: {}"
+
+msgid   "Waiting for the GPG passphrase prompt..."
+msgstr  "في انتظار نافذة عبارة مرور GPG..."
+
+msgid   "Warning: could not detect the new key fingerprint"
+msgstr  "تحذير: تعذّر كشف بصمة المفتاح الجديد"
+
+msgid   "Warning: could not upload the key to {}"
+msgstr  "تحذير: تعذّر رفع المفتاح إلى {}"
+
+msgid   "Welcome page with information about using Debreate."
+msgstr  "صفحة الترحيب التي تحتوي على معلومات عن استخدام Debreate."
+
+msgid   "Writing debian directory"
+msgstr  "جارٍ كتابة مجلد debian"
+
+msgid   "Writing debian/control"
+msgstr  "جارٍ كتابة debian/control"
+
+msgid   "Writing debian/copyright"
+msgstr  "جارٍ كتابة debian/copyright"
+
+msgid   "Writing debian/rules"
+msgstr  "جارٍ كتابة debian/rules"
+
 msgid   "\"Changes\" section is empty"
 msgstr  ""
 
@@ -73,9 +556,6 @@ msgid   "Adding custom tags"
 msgstr  ""
 
 msgid   "Adding file {}"
-msgstr  ""
-
-msgid   "Adding file: {}"
 msgstr  ""
 
 msgid   "An error has occurred"
@@ -161,9 +641,6 @@ msgstr  "بناء"
 
 msgid   "Building Tag List"
 msgstr  ""
-
-msgid   "Building a Debian Package with Debreate"
-msgstr  "إنشاء حزم دبيان بـ Debreate"
 
 msgid   "Building debs from Source"
 msgstr  ""
@@ -276,9 +753,6 @@ msgstr  ""
 msgid   "Collapse"
 msgstr  ""
 
-msgid   "Command executed: {}"
-msgstr  ""
-
 msgid   "Comment"
 msgstr  "تعليق"
 
@@ -348,7 +822,6 @@ msgstr  ""
 msgid   "Could not free stage directory: {}"
 msgstr  ""
 
-#, fuzzy
 msgid   "Could not install package: {}"
 msgstr  "فشلت التثبيت {}"
 
@@ -430,12 +903,8 @@ msgstr  "Debreate - منشئ حزم دبيان"
 msgid   "Debreate First Run"
 msgstr  "Debreate أول إستعمال"
 
-#, fuzzy
 msgid   "Debreate Manual"
 msgstr  "Debreate"
-
-msgid   "Debreate aids in building packages for installation on Debian based systems. Use the arrows located in the top-right corner or the \"Page\" menu to navigate through the program. For some information on Debian packages use the reference links in the \"Help\" menu."
-msgstr  ""
 
 msgid   "Debreate is up to date!"
 msgstr  "Debreate هو الحالي"
@@ -455,7 +924,6 @@ msgstr  ""
 msgid   "Delete staged directory"
 msgstr  ""
 
-#, fuzzy
 msgid   "Delete staged directory tree after package has been created"
 msgstr  "حذف شجرة دليل المؤقت قبل إنشاء الحزمة"
 
@@ -471,7 +939,6 @@ msgstr  ""
 msgid   "Depends"
 msgstr  "تبعية"
 
-#, fuzzy
 msgid   "Details"
 msgstr  "التفاصيل"
 
@@ -508,14 +975,6 @@ msgstr  ""
 msgid   "Don't follow symbolic links"
 msgstr  ""
 
-msgid   "ERROR: Could not locate changelog file:\n"
-        "\t'{}' not found"
-msgstr  ""
-
-msgid   "ERROR: Could not locate license file:\n"
-        "\t'{}' not found"
-msgstr  ""
-
 msgid   "Email"
 msgstr  "بريد إلكتروني"
 
@@ -532,7 +991,6 @@ msgid   "Error"
 msgstr  "خطأ"
 
 msgid   "Error reading changelog: {}\n"
-        "\t"
 msgstr  ""
 
 msgid   "Error retrieving template path: {}"
@@ -589,9 +1047,6 @@ msgstr  ""
 msgid   "File does not exist or is not a regular file: {}"
 msgstr  ""
 
-msgid   "File does not exist: {}"
-msgstr  ""
-
 msgid   "File import did not complete."
 msgstr  ""
 
@@ -612,9 +1067,6 @@ msgstr  ""
 
 msgid   "Files to be added to package & their target directories"
 msgstr  ""
-
-msgid   "For a video tutorial check the link below."
-msgstr  "إضغط على الرابط تحت لمشاهدة فيديو تعليمي."
 
 msgid   "Formatted changelog entries (editable)"
 msgstr  ""
@@ -648,9 +1100,6 @@ msgstr  ""
 
 msgid   "Help"
 msgstr  "مساعدة"
-
-msgid   "Help information for page \"{}\""
-msgstr  ""
 
 msgid   "Hide"
 msgstr  ""
@@ -691,19 +1140,10 @@ msgstr  ""
 msgid   "Imported file {} of {}"
 msgstr  ""
 
-msgid   "Importing file: {}"
-msgstr  ""
-
 msgid   "Importing page info from {}"
 msgstr  ""
 
 msgid   "Importing script: {}"
-msgstr  ""
-
-msgid   "Importing {} files"
-msgstr  ""
-
-msgid   "Importing {}: {}"
 msgstr  ""
 
 msgid   "Improperly formatted text may cause launcher to be unusable"
@@ -739,9 +1179,6 @@ msgstr  "بعد بنائه تثبيت حزمة"
 msgid   "Install package using a system installer after build"
 msgstr  ""
 
-msgid   "Installation prefix: {}"
-msgstr  ""
-
 msgid   "Installation requires one of the following utilities:"
 msgstr  ""
 
@@ -769,9 +1206,6 @@ msgstr  "الترخيص"
 msgid   "License template is empty"
 msgstr  ""
 
-msgid   "License template not found: {}"
-msgstr  ""
-
 msgid   "Link:"
 msgstr  ""
 
@@ -794,9 +1228,6 @@ msgid   "List files individually"
 msgstr  ""
 
 msgid   "List new changes here, separated one per line"
-msgstr  ""
-
-msgid   "Loading license template: {}"
 msgstr  ""
 
 msgid   "Long Description"
@@ -997,18 +1428,6 @@ msgstr  ""
 msgid   "Page retrieved was not instance of a window/widget: Page name: {}"
 msgstr  ""
 
-msgid   "Page {} does not override inherited method Get"
-msgstr  ""
-
-msgid   "Page {} does not override inherited method ImportFromFile"
-msgstr  ""
-
-msgid   "Page {} does not override inherited method InitPage"
-msgstr  ""
-
-msgid   "Page {} does not override inherited method IsOkay"
-msgstr  ""
-
 msgid   "Path"
 msgstr  "مسار"
 
@@ -1138,9 +1557,6 @@ msgstr  ""
 msgid   "Remove selected files from list"
 msgstr  ""
 
-msgid   "Removing selected item {} of {}"
-msgstr  ""
-
 msgid   "Removing temp directory"
 msgstr  "حذف الدليل المؤقت"
 
@@ -1156,7 +1572,6 @@ msgstr  "مطلوب"
 msgid   "Retrieving checked label: {}"
 msgstr  ""
 
-#, fuzzy
 msgid   "Root directory of build tree"
 msgstr  "المسار إلى المجلد المؤقت"
 
@@ -1274,7 +1689,6 @@ msgstr  ""
 msgid   "Source"
 msgstr  "مصدر"
 
-#, fuzzy
 msgid   "SourceForge Project"
 msgstr  "خفظ المشروع الحالي"
 
@@ -1378,7 +1792,6 @@ msgid   "This could take a VERY long time"
 msgstr  ""
 
 msgid   "This message only displays on the first run, or if\n"
-        "the configuration file becomes corrupted."
 msgstr  ""
 
 msgid   "This options means \"This application exists, but don't display it in the menus\""
@@ -1406,7 +1819,6 @@ msgid   "Title"
 msgstr  ""
 
 msgid   "To delete this file, type the following command in a\n"
-        "terminal:"
 msgstr  ""
 
 msgid   "Total tasks: {}"
@@ -1426,9 +1838,6 @@ msgstr  ""
 
 msgid   "URL request result: {}"
 msgstr  ""
-
-msgid   "Ubuntu Policy Manual"
-msgstr  "دليل سياسة أبنتو"
 
 msgid   "Unfortunately Debreate does not support unicode yet."
 msgstr  ""
@@ -1520,8 +1929,20 @@ msgstr  ""
 msgid   "all = platform independent"
 msgstr  ""
 
+msgid   "binary"
+msgstr  "ثنائي"
+
 msgid   "debugging"
 msgstr  ""
+
+msgid   "dpkg-buildpackage failed:\n\n{}"
+msgstr  "فشل dpkg-buildpackage:\n\n{}"
+
+msgid   "dpkg-buildpackage not found"
+msgstr  "لم يتم العثور على dpkg-buildpackage"
+
+msgid   "dpkg-deb failed:\n\n{}"
+msgstr  "فشل dpkg-deb:\n\n{}"
 
 msgid   "errors"
 msgstr  ""
@@ -1535,10 +1956,22 @@ msgstr  ""
 msgid   "in progress"
 msgstr  ""
 
-msgid   "script will be created from text below"
-msgstr  ""
+msgid   "libdbr version: {}"
+msgstr  "إصدار libdbr: {}"
 
-msgid   "script/executable"
+msgid   "lintian not available; skipped"
+msgstr  "lintian غير متاح؛ تم التخطي"
+
+msgid   "native"
+msgstr  "native"
+
+msgid   "project"
+msgstr  "مشروع"
+
+msgid   "quilt"
+msgstr  "quilt"
+
+msgid   "script will be created from text below"
 msgstr  ""
 
 msgid   "tags"
@@ -1547,201 +1980,15 @@ msgstr  ""
 msgid   "wxPython version: {}"
 msgstr  ""
 
-msgid   "{}-{}"
-msgstr  ""
+msgid   "✓ Artifacts signed"
+msgstr  "✓ تم توقيع الملفات"
 
-#~ msgid        "Add File"
-#~ msgstr       "أضف ملف"
+msgid   "✓ GPG key created"
+msgstr  "✓ تم إنشاء مفتاح GPG"
 
-#~ msgid        "Add Folder"
-#~ msgstr       "أضف مجلد"
+msgid   "✓ PPA created"
+msgstr  "✓ تم إنشاء PPA"
 
-#~ msgid        "Append"
-#~ msgstr       "إلحاق"
+msgid   "✓ Source package built: {}"
+msgstr  "✓ تم بناء حزمة المصدر: {}"
 
-#~ msgid        "Authenticated"
-#~ msgstr       "موثق"
-
-#~ msgid        "Authentication failure"
-#~ msgstr       "فشل المصادقة"
-
-#~ msgid        "Bad File Name"
-#~ msgstr       "إسم ملف غير سليم"
-
-#~ msgid        "Building debs from source"
-#~ msgstr       "بناء حزم دبيان من المصدر"
-
-#~ msgid        "Cancel"
-#~ msgstr       "إلغاء"
-
-#~ msgid        "Checking changelog"
-#~ msgstr       "فحص سجل التغييرات"
-
-#~ msgid        "Checking copyright"
-#~ msgstr       "فحص حقوق النشر"
-
-#~ msgid        "Checking create md5sums"
-#~ msgstr       "فحص إنشاء md5sums"
-
-#~ msgid        "Checking delete build tree"
-#~ msgstr       "فحص حذف شجرة الإنشاء"
-
-#~ msgid        "Checking files"
-#~ msgstr       "فحص الملفات"
-
-#~ msgid        "Checking lintian"
-#~ msgstr       "فحص lintian"
-
-#~ msgid        "Checking menu launcher"
-#~ msgstr       "فحص menu launcher"
-
-#~ msgid        "Checking scripts"
-#~ msgstr       "فحص السكربتات"
-
-#~ msgid        "Could not locate \"{}\""
-#~ msgstr       "لا يمكن تحديد موقع \"{}\""
-
-#~ msgid        "Create checksums for files in package"
-#~ msgstr       "إنشاء checksums للملفات في الحزمة"
-
-#~ msgid        "Delete all categories?"
-#~ msgstr       "حذف كل الأصناف؟"
-
-#~ msgid        "Delete build tree"
-#~ msgstr       "حذف شجرة الإنشاء"
-
-#~ msgid        "Delete temporary directory tree after package has been created"
-#~ msgstr       "حذف شجرة دليل المؤقت قبل إنشاء الحزمة"
-
-#~ msgid        "Dependencies"
-#~ msgstr       "إعتماديات"
-
-#~ msgid        "Empty password: Cancelling"
-#~ msgstr       "فارغ كلمة السر : إلغاء"
-
-#~ msgid        "Extra options"
-#~ msgstr       "خيارات إضافية"
-
-#~ msgid        "Gathering control information"
-#~ msgstr       "جمع معلومات التحكم"
-
-#~ msgid        "Getting administrative privileges from user"
-#~ msgstr       "الحصول على امتيازات إدارية من المستخدم"
-
-#~ msgid        "Getting files from {}"
-#~ msgstr       "حصول على الملفات من {}"
-
-#~ msgid        "Go to Build section"
-#~ msgstr       "ذهاب إلى قسم الإنشاء"
-
-#~ msgid        "Go to Changelog section"
-#~ msgstr       "ذهاب إلى قسم سجل التغييرات"
-
-#~ msgid        "Go to Control section"
-#~ msgstr       "ذهاب إلى قسم التحكم"
-
-#~ msgid        "Go to Copyright section"
-#~ msgstr       "ذهاب إلى قسم حقوق النسخ"
-
-#~ msgid        "Go to Dependencies section"
-#~ msgstr       "ذهاب إلى قسم الإعتماديات"
-
-#~ msgid        "Go to Files section"
-#~ msgstr       "ذهاب إلى قسم الملفات"
-
-#~ msgid        "Go to Information section"
-#~ msgstr       "ذهاب إلى قسم المعلومات"
-
-#~ msgid        "Go to Menu Launcher section"
-#~ msgstr       "ذهاب إلى قسم Menu Launcher"
-
-#~ msgid        "Go to Scripts section"
-#~ msgstr       "ذهاب إلى قسم السكربتات"
-
-#~ msgid        "Import executables from Files section"
-#~ msgstr       "إستيراد ملف تنفيذي من قسم الملفات"
-
-#~ msgid        "Import information from Control section"
-#~ msgstr       "إستيراد معلومات من ملف التحكم"
-
-#~ msgid        "Installing Package"
-#~ msgstr       "حزمة تركيب"
-
-#~ msgid        "Karim Oulad Chalha"
-#~ msgstr       "كريم أولاد الشلحة"
-
-#~ msgid        "Move to Trash"
-#~ msgstr       "نقل إلى المهملات"
-
-#~ msgid        "Name already used in current directory"
-#~ msgstr       "إسم حاليا مستعمل في هذا الدليل"
-
-#~ msgid        "New Folder"
-#~ msgstr       "مجلد جديد"
-
-#~ msgid        "Next"
-#~ msgstr       "تالي"
-
-#~ msgid        "Not a valid Debreate project"
-#~ msgstr       "ليس مشروع Debreate سليم"
-
-#~ msgid        "Ok"
-#~ msgstr       "نعم"
-
-#~ msgid        "One of the required fields is empty"
-#~ msgstr       "واحد من الحقول المطلوبة فارغ"
-
-#~ msgid        "Open launcher file"
-#~ msgstr       "فتح ملف المطلقة"
-
-#~ msgid        "Other"
-#~ msgstr       "أخرى"
-
-#~ msgid        "Overwrite File?"
-#~ msgstr       "كتابة فوق الملف؟"
-
-#, fuzzy
-#~ msgid        "Package was installed to system"
-#~ msgstr       "بنجاح تثبيت الحزمة"
-
-#~ msgid        "Password"
-#~ msgstr       "كلمة السر"
-
-#~ msgid        "Password mismatch, try again"
-#~ msgstr       "عدم تطابق كلمة المرور ، حاول مرة أخرى"
-
-#~ msgid        "Path Warning"
-#~ msgstr       "مسار التحذير"
-
-#~ msgid        "Path to build tree"
-#~ msgstr       "المسار إلى المجلد المؤقت"
-
-#~ msgid        "Permission Denied"
-#~ msgstr       "صلاحيات غير كافية"
-
-#~ msgid        "Previous"
-#~ msgstr       "سابق"
-
-#~ msgid        "Save File"
-#~ msgstr       "حفظ الملف"
-
-#~ msgid        "Specifies whether application should be run from a terminal"
-#~ msgstr       "تحديد هل يجب تشغيل التطبيق من الطرفية"
-
-#~ msgid        "Text displayed when mouse hovers over launcher"
-#~ msgstr       "إظهار النص عند مرور الفأرة فوق المطلقة"
-
-#~ msgid        "Text for the launcher"
-#~ msgstr       "نص للمطلقة"
-
-#~ msgid        "The package failed to install"
-#~ msgstr       "فشل لتثبيت حزمة"
-
-#~ msgid        "This message only displays on the first run, or if the configuration file becomes corrupted. The default configuration file will now be created. To delete this file, type the following command in a terminal:"
-#~ msgstr       "هذه الرسالة يعرض أول مرة يتم تشغيل البرنامج ، أو معطوبة إذا يصبح التكوين. سيتم الآن ملف التكوين الافتراضي يتم إنشاؤه. لحذف هذا الملف ، استخدم الأمر التالي :"
-
-#~ msgid        "Use custom dialogs"
-#~ msgstr       "إستعمال حوارات مخصصة"
-
-#~ msgid        "Use system or custom save/open dialogs"
-#~ msgstr       "إستعمال نظام أو تخصيص حوارات حفظ/فتح"
