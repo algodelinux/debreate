@@ -15,7 +15,9 @@
 #  @module wizbin.source_ppa
 
 import os
+import re
 import subprocess
+import threading
 import time
 
 import wx
@@ -28,16 +30,22 @@ import dbr.theme
 
 from dbr.debrebuild     import readDebInfo
 from dbr.debrebuild     import rebuildSourceFromDeb
+from dbr.launchpad      import CreatePPA
+from dbr.launchpad      import GetGPGKeysURL
+from dbr.launchpad      import KEYSERVER
 from dbr.sourcebuild    import buildSourcePackage
 from libdebreate.ident  import btnid
 from libdebreate.ident  import inputid
 from libdebreate.ident  import pgid
 from ui.button          import AccentButton
+from ui.dialog          import BaseDialog
+from ui.dialog          import ConfirmationDialog
 from ui.dialog          import ShowErrorDialog
 from ui.helper          import GetField
 from ui.layout          import BoxSizer
 from ui.panel           import BorderedPanel
 from ui.progress        import ProgressDialog
+from ui.progress        import TimedProgressDialog
 from ui.style           import layout as lyt
 
 
@@ -48,6 +56,11 @@ ID_SRC_PROJECT = wx.NewId()
 ID_SRC_DEB = wx.NewId()
 ID_BTN_SIGN = wx.NewId()
 ID_BTN_UPLOAD = wx.NewId()
+ID_BTN_GPGNEW = wx.NewId()
+ID_BTN_PPANEW = wx.NewId()
+
+## Valid PPA names on Launchpad: lowercase alphanumerics, '+' and '-'
+PPA_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9+-]{1,62}$")
 
 
 ## Detects the running Debian/Ubuntu distribution codename.
@@ -185,6 +198,161 @@ class StepBadge(wx.Panel):
         int((width - text_width) / 2), int((height - text_height) / 2))
 
 
+## Dialog for creating a new GPG key.
+#
+#  Collects the identity (name, email) and an optional passphrase.
+class GPGKeyDialog(BaseDialog):
+  def __init__(self, parent):
+    BaseDialog.__init__(self, parent, wx.ID_ANY, GT("Create GPG Key"))
+
+    self.txt_name = wx.TextCtrl(self)
+    self.txt_email = wx.TextCtrl(self)
+    self.txt_pass = wx.TextCtrl(self, style=wx.TE_PASSWORD)
+    self.txt_pass_confirm = wx.TextCtrl(self, style=wx.TE_PASSWORD)
+
+    lyt_fields = wx.FlexGridSizer(4, 2, 6, 8)
+
+    for label, field in (
+        (GT("Name"), self.txt_name),
+        (GT("Email"), self.txt_email),
+        (GT("Passphrase (optional)"), self.txt_pass),
+        (GT("Confirm passphrase"), self.txt_pass_confirm),
+        ):
+      lyt_fields.Add(wx.StaticText(self, label=label), 0, wx.ALIGN_CENTER_VERTICAL)
+      lyt_fields.Add(field, 0, wx.EXPAND)
+
+    lyt_fields.AddGrowableCol(1)
+
+    btn_create = AccentButton(self, wx.ID_OK, GT("Create"))
+    btn_cancel = AccentButton(self, wx.ID_CANCEL, GT("Cancel"))
+
+    btn_create.Bind(wx.EVT_BUTTON, self.OnConfirm)
+    btn_cancel.Bind(wx.EVT_BUTTON, self.OnCancel)
+
+    lyt_buttons = BoxSizer(wx.HORIZONTAL)
+    lyt_buttons.Add(btn_create, 0)
+    lyt_buttons.AddSpacer(6)
+    lyt_buttons.Add(btn_cancel, 0)
+
+    lyt_main = BoxSizer(wx.VERTICAL)
+    lyt_main.Add(lyt_fields, 0, wx.EXPAND|wx.ALL, 12)
+    lyt_main.Add(lyt_buttons, 0, wx.ALIGN_RIGHT|wx.LEFT|wx.RIGHT|wx.BOTTOM, 12)
+
+    self.SetSizer(lyt_main)
+    self.Fit()
+    self.SetMinSize(self.GetSize())
+
+  ## Values entered in the dialog
+  #
+  #  @return
+  #    \b \e tuple : (name, email, passphrase)
+  def GetValues(self):
+    return (self.txt_name.GetValue().strip(),
+        self.txt_email.GetValue().strip(), self.txt_pass.GetValue())
+
+  ## Validates the fields & closes the dialog on success
+  def OnConfirm(self, event=None):
+    name, email, passphrase = self.GetValues()
+    passphrase_confirm = self.txt_pass_confirm.GetValue()
+
+    if not name or not email:
+      ShowErrorDialog(GT("Name and email are required"), parent=self)
+      return
+
+    if "@" not in email or email.startswith("@") or email.endswith("@"):
+      ShowErrorDialog(GT("Invalid email address"), parent=self)
+      return
+
+    if passphrase != passphrase_confirm:
+      ShowErrorDialog(GT("Passphrases do not match"), parent=self)
+      return
+
+    self.EndModal(wx.ID_OK)
+
+  ## Closes the dialog without creating a key
+  def OnCancel(self, event=None):
+    self.EndModal(wx.ID_CANCEL)
+
+
+## Dialog for creating a new PPA on Launchpad.
+class NewPPADialog(BaseDialog):
+  def __init__(self, parent):
+    BaseDialog.__init__(self, parent, wx.ID_ANY, GT("Create New PPA"))
+
+    self.txt_name = wx.TextCtrl(self)
+    self.txt_display = wx.TextCtrl(self)
+    self.txt_description = wx.TextCtrl(self, style=wx.TE_MULTILINE)
+    self.txt_description.SetMinSize(wx.Size(320, 80))
+
+    lyt_fields = wx.FlexGridSizer(3, 2, 6, 8)
+
+    for label, field in (
+        (GT("Name"), self.txt_name),
+        (GT("Display name"), self.txt_display),
+        (GT("Description"), self.txt_description),
+        ):
+      lyt_fields.Add(wx.StaticText(self, label=label), 0, wx.ALIGN_CENTER_VERTICAL|wx.TOP, 4)
+      lyt_fields.Add(field, 0, wx.EXPAND)
+
+    lyt_fields.AddGrowableCol(1)
+
+    txt_hint = wx.StaticText(self,
+        label=GT("Name: lowercase letters, digits, '+' or '-' (e.g. 'my-app')"))
+
+    btn_create = AccentButton(self, wx.ID_OK, GT("Create"))
+    btn_cancel = AccentButton(self, wx.ID_CANCEL, GT("Cancel"))
+
+    btn_create.Bind(wx.EVT_BUTTON, self.OnConfirm)
+    btn_cancel.Bind(wx.EVT_BUTTON, self.OnCancel)
+
+    lyt_buttons = BoxSizer(wx.HORIZONTAL)
+    lyt_buttons.Add(btn_create, 0)
+    lyt_buttons.AddSpacer(6)
+    lyt_buttons.Add(btn_cancel, 0)
+
+    lyt_main = BoxSizer(wx.VERTICAL)
+    lyt_main.Add(lyt_fields, 0, wx.EXPAND|wx.ALL, 12)
+    lyt_main.Add(txt_hint, 0, wx.LEFT|wx.RIGHT|wx.BOTTOM, 12)
+    lyt_main.Add(lyt_buttons, 0, wx.ALIGN_RIGHT|wx.LEFT|wx.RIGHT|wx.BOTTOM, 12)
+
+    self.SetSizer(lyt_main)
+    self.Fit()
+    self.SetMinSize(self.GetSize())
+
+  ## Values entered in the dialog
+  #
+  #  @return
+  #    \b \e tuple : (name, display_name, description)
+  def GetValues(self):
+    return (self.txt_name.GetValue().strip(),
+        self.txt_display.GetValue().strip(),
+        self.txt_description.GetValue().strip())
+
+  ## Validates the fields & closes the dialog on success
+  def OnConfirm(self, event=None):
+    name, display_name, description = self.GetValues() #@UnusedVariable
+
+    if not name:
+      ShowErrorDialog(GT("PPA name is required"), parent=self)
+      return
+
+    if not PPA_NAME_RE.match(name):
+      ShowErrorDialog(GT(
+          "Invalid PPA name: use lowercase letters, digits, '+' or '-',\n"
+          "starting with a letter or digit (2-63 characters)"), parent=self)
+      return
+
+    if not display_name:
+      ShowErrorDialog(GT("Display name is required"), parent=self)
+      return
+
+    self.EndModal(wx.ID_OK)
+
+  ## Closes the dialog without creating a PPA
+  def OnCancel(self, event=None):
+    self.EndModal(wx.ID_CANCEL)
+
+
 class Page(ui.page.Page):
   ## Constructor
   #
@@ -294,19 +462,18 @@ class Page(ui.page.Page):
     self.pnl_step_sign = wx.Panel(self.pnl_flow)
     txt_gpgkey = wx.StaticText(self.pnl_step_sign, label=GT("GPG key"))
     self.chc_gpgkey = wx.Choice(self.pnl_step_sign)
-    self.__gpg_keys = _listSecretKeys()
+    self.__refreshGPGKeys()
 
-    for label, fpr in self.__gpg_keys:
-      self.chc_gpgkey.Append("{} ({})".format(label, fpr[-8:]), fpr)
-
-    if self.chc_gpgkey.GetCount():
-      self.chc_gpgkey.SetSelection(0)
+    btn_gpgnew = AccentButton(self.pnl_step_sign, ID_BTN_GPGNEW, GT("Create GPG Key..."))
+    btn_gpgnew.Bind(wx.EVT_BUTTON, self.OnCreateGPGKey)
 
     btn_sign = AccentButton(self.pnl_step_sign, ID_BTN_SIGN, GT("Sign Artifacts"))
 
     self.pnl_step_upload = wx.Panel(self.pnl_flow)
     txt_ppa = wx.StaticText(self.pnl_step_upload, label=GT("PPA target"))
     self.txt_ppa = wx.TextCtrl(self.pnl_step_upload, value="ppa:algodelinux/ppa")
+    btn_ppanew = AccentButton(self.pnl_step_upload, ID_BTN_PPANEW, GT("New PPA..."))
+    btn_ppanew.Bind(wx.EVT_BUTTON, self.OnNewPPA)
     btn_upload = AccentButton(self.pnl_step_upload, ID_BTN_UPLOAD, GT("Upload to PPA"))
 
     self.__step_font = self.__step_labels[0].GetFont()
@@ -385,7 +552,9 @@ class Page(ui.page.Page):
     lyt_step_sign = BoxSizer(wx.HORIZONTAL)
     lyt_step_sign.Add(txt_gpgkey, 0, wx.TOP|wx.LEFT, 6)
     lyt_step_sign.AddSpacer(8)
-    lyt_step_sign.Add(self.chc_gpgkey, 1, wx.EXPAND|wx.TOP|wx.RIGHT, 6)
+    lyt_step_sign.Add(self.chc_gpgkey, 1, wx.EXPAND|wx.TOP, 6)
+    lyt_step_sign.AddSpacer(8)
+    lyt_step_sign.Add(btn_gpgnew, 0, wx.TOP, 6)
     lyt_step_sign.AddSpacer(8)
     lyt_step_sign.Add(btn_sign, 0, wx.TOP|wx.RIGHT, 6)
     self.pnl_step_sign.SetSizer(lyt_step_sign)
@@ -393,7 +562,9 @@ class Page(ui.page.Page):
     lyt_step_upload = BoxSizer(wx.HORIZONTAL)
     lyt_step_upload.Add(txt_ppa, 0, wx.TOP|wx.LEFT, 6)
     lyt_step_upload.AddSpacer(8)
-    lyt_step_upload.Add(self.txt_ppa, 1, wx.EXPAND|wx.TOP|wx.RIGHT, 6)
+    lyt_step_upload.Add(self.txt_ppa, 1, wx.EXPAND|wx.TOP, 6)
+    lyt_step_upload.AddSpacer(8)
+    lyt_step_upload.Add(btn_ppanew, 0, wx.TOP, 6)
     lyt_step_upload.AddSpacer(8)
     lyt_step_upload.Add(btn_upload, 0, wx.TOP|wx.RIGHT, 6)
     self.pnl_step_upload.SetSizer(lyt_step_upload)
@@ -640,8 +811,10 @@ class Page(ui.page.Page):
 
   ## Signs the artifacts of the last build with the selected GPG key
   def OnSignArtifacts(self, event=None): #@UnusedVariable
-    if self.chc_gpgkey.GetSelection() == wx.NOT_FOUND:
-      ShowErrorDialog(GT("No GPG secret key found"))
+    selection = self.chc_gpgkey.GetSelection()
+
+    if selection == wx.NOT_FOUND or not self.chc_gpgkey.GetClientData(selection):
+      ShowErrorDialog(GT("No GPG secret key found - create one with 'Create GPG Key...'"))
       return
 
     if not self.__last_changes or not os.path.isfile(self.__last_changes):
@@ -688,6 +861,169 @@ class Page(ui.page.Page):
       self.__setStep(3)
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
+
+  ## Repopulates the GPG key choice from the user's keyring
+  def __refreshGPGKeys(self):
+    self.chc_gpgkey.Clear()
+    self.__gpg_keys = _listSecretKeys()
+
+    for label, fpr in self.__gpg_keys:
+      self.chc_gpgkey.Append("{} ({})".format(label, fpr[-8:]), fpr)
+
+    if self.chc_gpgkey.GetCount():
+      self.chc_gpgkey.SetSelection(0)
+
+    else:
+      # Placeholder so the control is never empty & cryptic
+      self.chc_gpgkey.Append(GT("No GPG key found"), None)
+      self.chc_gpgkey.SetSelection(0)
+
+  ## Creates a new GPG key & publishes it on the Ubuntu keyserver.
+  #
+  #  Launchpad requires the key to be confirmed on the user's account
+  #  (fingerprint checked on the web) before a PPA accepts uploads signed
+  #  with it, so the user is offered to open the Launchpad page afterwards.
+  def OnCreateGPGKey(self, event=None): #@UnusedVariable
+    dialog = GPGKeyDialog(ui.app.getMainWindow())
+    confirmed = dialog.ShowModal() == wx.ID_OK
+    name, email, passphrase = dialog.GetValues()
+    dialog.Destroy()
+
+    if not confirmed:
+      return
+
+    uid = "{} <{}>".format(name, email)
+    known_keys = [fpr for _, fpr in _listSecretKeys()]
+
+    cmd = ["gpg", "--batch", "--yes", "--quick-generate-key", uid, "ed25519", "sign", "0"]
+
+    if passphrase:
+      cmd = ["gpg", "--batch", "--yes", "--pinentry-mode", "loopback",
+          "--passphrase-fd", "0", "--quick-generate-key", uid, "ed25519", "sign", "0"]
+
+    log = [GT("=== gpg ==="), GT("Creating a new GPG key for {}...").format(uid)]
+
+    progress = ProgressDialog(ui.app.getMainWindow(), GT("Creating GPG Key"),
+        GT("Generating key..."))
+
+    try:
+      returncode, output = _runWithProgress(progress, cmd, input_text=(passphrase or None))
+
+    finally:
+      progress.Destroy()
+
+    if returncode:
+      log.append(GT("Key creation failed:"))
+      if output:
+        log.append(output)
+      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      ShowErrorDialog(GT("Failed to create the GPG key"), details=output)
+      return
+
+    # Detect the new key as the one that was not in the keyring before
+    new_keys = [fpr for _, fpr in _listSecretKeys() if fpr not in known_keys]
+    fpr = new_keys[-1] if new_keys else None
+
+    if not fpr:
+      log.append(GT("Warning: could not detect the new key fingerprint"))
+      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      return
+
+    log.append(GT("Key created: {}").format(fpr))
+
+    # Publish the public key so Launchpad can find it
+    progress = ProgressDialog(ui.app.getMainWindow(), GT("Publishing Key"),
+        GT("Uploading public key to {}...").format(KEYSERVER))
+
+    try:
+      returncode, output = _runWithProgress(progress,
+          ("gpg", "--send-keys", "--keyserver", KEYSERVER, fpr))
+
+    finally:
+      progress.Destroy()
+
+    if returncode:
+      log.append(GT("Warning: could not upload the key to {}").format(KEYSERVER))
+      if output:
+        log.append(output)
+
+    else:
+      log.append(GT("Public key uploaded to {}").format(KEYSERVER))
+
+    self.__refreshGPGKeys()
+
+    # Preselect the new key
+    for i in range(self.chc_gpgkey.GetCount()):
+      if self.chc_gpgkey.GetClientData(i) == fpr:
+        self.chc_gpgkey.SetSelection(i)
+        break
+
+    self.txt_step_result.SetLabel(GT("\u2713 GPG key created"))
+    self.txt_log.AppendText("\n\n" + "\n".join(log))
+
+    # Copy the fingerprint & offer to open the Launchpad confirmation page
+    if wx.TheClipboard and wx.TheClipboard.Open():
+      wx.TheClipboard.SetData(wx.TextDataObject(fpr))
+      wx.TheClipboard.Close()
+
+    confirm = ConfirmationDialog(ui.app.getMainWindow(),
+        GT("Confirm the key on Launchpad"),
+        GT("The fingerprint was copied to the clipboard.\n"
+            "Launchpad requires you to confirm the key on your account before\n"
+            "a PPA accepts packages signed with it.\n\nOpen the Launchpad page now?"))
+
+    if confirm.Confirmed():
+      wx.LaunchDefaultBrowser(GetGPGKeysURL())
+
+    confirm.Destroy()
+
+  ## Opens the 'Create New PPA' dialog & creates the PPA via the Launchpad API
+  def OnNewPPA(self, event=None): #@UnusedVariable
+    dialog = NewPPADialog(ui.app.getMainWindow())
+    confirmed = dialog.ShowModal() == wx.ID_OK
+    name, display_name, description = dialog.GetValues()
+    dialog.Destroy()
+
+    if not confirmed:
+      return
+
+    log = [GT("=== Launchpad ==="), GT("Creating PPA '{}'...").format(name)]
+
+    progress = TimedProgressDialog(ui.app.getMainWindow(), GT("Creating PPA"),
+        GT("Contacting Launchpad (authorize debreate in the browser if asked)..."))
+    progress.Start()
+    wx.GetApp().Yield()
+
+    def worker():
+      try:
+        info = CreatePPA(name, display_name, description)
+        wx.CallAfter(self.__onPPACreated, progress, info, None)
+
+      except Exception as error:
+        wx.CallAfter(self.__onPPACreated, progress, None, str(error))
+
+    threading.Thread(target=worker, daemon=True).start()
+
+  ## Callback run on the main thread when the PPA creation finishes
+  def __onPPACreated(self, progress, info, error):
+    progress.Stop()
+
+    if error:
+      self.txt_log.AppendText("\n\n".join((
+          GT("=== Launchpad ==="), GT("PPA creation failed:"), error)))
+      ShowErrorDialog(GT("Could not create the PPA"), details=error)
+      return
+
+    self.txt_ppa.SetValue(info["address"])
+
+    self.txt_step_result.SetLabel(GT("\u2713 PPA created"))
+
+    self.txt_log.AppendText("\n\n".join((
+        GT("=== Launchpad ==="),
+        GT("PPA created: {}").format(info["address"]),
+        GT("URL: {}").format(info["url"]),
+        GT("(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"),
+        )))
 
   ## Uploads the signed artifacts of the last build to the target PPA
   def OnUploadToPPA(self, event=None): #@UnusedVariable
