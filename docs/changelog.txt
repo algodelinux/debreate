@@ -1,3 +1,13 @@
+1.1
+- New: create GPG keys from the publish wizard (Sign step), with automatic
+  upload to keyserver.ubuntu.com and a shortcut to the Launchpad key
+  confirmation page
+- New: create new PPAs from the publish wizard (Upload step) via the
+  Launchpad API (launchpadlib, OAuth token cached locally)
+- i18n: regenerated translation template and all catalogs (es, fr, it,
+  ru, ar); removed obsolete and duplicate entries
+- debian/control: Recommends gnupg, dput, devscripts, python3-launchpadlib
+
 1.0
 - Redesigned interface with left navigation sidebar & bold page headers
 - New stepper flow on the Source & PPA page (source → sign → upload)

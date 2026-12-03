@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1] - 2026-12-03
+
+### Added
+
+- Publish wizard (**Build → Source & PPA**): the Sign step can now create a
+  new GPG key (ed25519 by default) when none is found, upload it to
+  keyserver.ubuntu.com automatically, and open the Launchpad key confirmation
+  page so the user can register the fingerprint in their account.
+  (`wizbin/source_ppa.py`)
+- Publish wizard: the Upload step can now create a new PPA on Launchpad
+  (name, display name, description) through the Launchpad REST API via
+  launchpadlib, with the OAuth token cached locally for later runs.
+  (`wizbin/source_ppa.py`, `lib/libdebreate/launchpad.py`)
+- i18n: regenerated the translation template and all catalogs
+  (es, fr, it, ru, ar); obsolete and duplicate entries removed.
+
+### Changed
+
+- debian/control: added `Recommends: gnupg, dput, devscripts,
+  python3-launchpadlib` so the publish workflow is fully functional
+  out of the box on a standard desktop install.
+
+## [1.0] - 2026-12-03
+
 ### Fixed
 
 - Files page: elements now resize when the page is narrowed. Both columns of
