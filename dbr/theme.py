@@ -352,7 +352,12 @@ def isDarkSurfaces():
 ## Reads the color palette stored in the user configuration
 def getPaletteFromConfig():
   import libdbr.config
-  palette = libdbr.config.get("user").getValue("palette", DEFAULT_PALETTE)
+  cfg = libdbr.config.get("user")
+  # The 'user' config is not registered until startup.initConfig() runs, but
+  # this module may be imported earlier (e.g. via ui.wizard). Fall back silently.
+  if not cfg:
+    return DEFAULT_PALETTE
+  palette = cfg.getValue("palette", DEFAULT_PALETTE)
   if palette not in PALETTES:
     palette = DEFAULT_PALETTE
   return palette

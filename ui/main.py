@@ -447,10 +447,17 @@ class MainWindow(wx.Frame):
     l_code = getLocale() or ""
     l_base = l_code.split("_")[0] if l_code else ""
     manual_paths = []
+    # Candidate manual directories: app dir (running from source/portable)
+    # and the installed documentation directory (share/doc/<package>).
+    manual_dirs = (
+      paths.join(paths.getAppDir(), "docs"),
+      paths.join(appinfo.getInstallPrefix(), "share", "doc", appinfo.getName()),
+      )
     for lang in (l_base, "es"):
-      manual_html = paths.join(paths.getAppDir(), "docs", "manual-{}.html".format(lang))
-      if os.path.isfile(manual_html) and manual_html not in manual_paths:
-        manual_paths.append(manual_html)
+      for dir_docs in manual_dirs:
+        manual_html = paths.join(dir_docs, "manual-{}.html".format(lang))
+        if os.path.isfile(manual_html) and manual_html not in manual_paths:
+          manual_paths.append(manual_html)
 
     if manual_paths:
       try:
