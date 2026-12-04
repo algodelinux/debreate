@@ -297,6 +297,7 @@ class MenuId(FieldId):
     self.OPENLOGS = self.NewId()
     self.OPTIONS = self.NewId()
     self.PAGE = self.NewId()
+    self.PROJECTDIR = self.NewId()
     self.QBUILD = self.NewId()
     self.RENAME = btnid.RENAME
     self.SAVE = btnid.SAVE

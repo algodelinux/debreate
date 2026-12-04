@@ -47,6 +47,8 @@ import globals.paths
 import ui.app
 
 from dbr.config           import GetDefaultConfigValue
+from dbr.config           import GetProjectDir
+from dbr.config           import SetProjectDir
 from dbr.event            import EVT_CHANGE_PAGE
 from dbr.event            import EVT_TIMER_STOP
 from dbr.functions        import GetCurrentVersion
@@ -148,6 +150,7 @@ class MainWindow(wx.Frame):
     self.Bind(wx.EVT_MENU, self.OnQuit, id=menuid.EXIT)
 
     self.Bind(wx.EVT_MENU, self.OnToggleToolTips, id=menuid.TOOLTIPS)
+    self.Bind(wx.EVT_MENU, self.OnSetProjectDir, id=menuid.PROJECTDIR)
     self.Bind(wx.EVT_MENU, self.OnUpdateDistNamesCache, id=menuid.DIST)
     self.Bind(wx.EVT_MENU, self.onCacheLintianTags, id=menuid.LINTTAGS)
 
@@ -676,6 +679,19 @@ class MainWindow(wx.Frame):
   ## @todo Doxygen
   def OnToggleTheme(self, event=None): #@UnusedVariable
     self.ToggleTheme(self)
+
+  ## Lets the user choose the directory where project files are stored
+  def OnSetProjectDir(self, event=None): #@UnusedVariable
+    dia = wx.DirDialog(self, GT("Choose the projects directory"), GetProjectDir(),
+        style=wx.DD_DEFAULT_STYLE|wx.DD_NEW_DIR_BUTTON)
+
+    if dia.ShowModal() != wx.ID_OK:
+      return
+
+    project_dir = dia.GetPath()
+    dia.Destroy()
+
+    SetProjectDir(project_dir)
 
   ## Shows or hides tooltips
   def OnToggleToolTips(self, event=None): #@UnusedVariable

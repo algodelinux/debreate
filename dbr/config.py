@@ -93,6 +93,7 @@ __defaults = {
   "position": "0,0",
   "size": "960,600",
   "theme": "system",
+  "projectdir": paths.join(paths.getUserHome(), "Debreate projects"),
   "workingdir": paths.getUserHome(),
   "tooltips": "True"
 }
@@ -103,6 +104,7 @@ __defaults_handlers = {
   "position": _IntPair,
   "size": _IntPair,
   "theme": str,
+  "projectdir": str,
   "workingdir": str,
   "tooltips": bool
 }
@@ -125,6 +127,7 @@ def getConfiguration():
     "position": getIntPair("position"),
     "size": getIntPair("size"),
     "theme": cfg_user.getValue("theme", __defaults["theme"]),
+    "projectdir": cfg_user.getValue("projectdir", __defaults["projectdir"]),
     "workingdir": cfg_user.getValue("workingdir", __defaults["workingdir"]),
     "tooltips": cfg_user.getBool("tooltips", __defaults["tooltips"])
   }
@@ -133,6 +136,37 @@ def getDefault(key):
   if key not in __defaults:
     return None
   return __defaults[key]
+
+
+## Retrieves the directory where generated project files (.dbp) are stored.
+#
+#  @return
+#    \b \e string : Absolute path to the projects directory.
+def GetProjectDir():
+  cfg_user = libdbr.config.get("user")
+
+  if not cfg_user:
+    return __defaults["projectdir"]
+
+  return cfg_user.getValue("projectdir", __defaults["projectdir"])
+
+
+## Stores a new projects directory in the user configuration.
+#
+#  @param path
+#    \b \e string : New projects directory.
+def SetProjectDir(path):
+  cfg_user = libdbr.config.get("user")
+
+  if not cfg_user:
+    __logger.error("cannot set projects directory, user config not initialized")
+
+    return False
+
+  cfg_user.setValue("projectdir", path)
+  cfg_user.save()
+
+  return True
 
 
 ## @todo Doxygen

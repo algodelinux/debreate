@@ -151,6 +151,12 @@ def createMenuBar(parent):
     else:
       parent.opt_tooltips.Check(GetDefaultConfigValue("tooltips"))
 
+  # Project directory (.dbp files)
+  parent.opt_projectdir = wx.MenuItem(parent.menu_opt, menuid.PROJECTDIR,
+      GT("Set project directory"), GT("Choose where project files are stored"))
+
+  parent.menu_opt.Append(parent.opt_projectdir)
+
   # *** Color palette *** #
 
   menu_palette = wx.Menu()

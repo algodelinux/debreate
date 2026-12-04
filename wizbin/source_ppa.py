@@ -764,10 +764,11 @@ class Page(ui.page.Page):
     try:
       if from_deb:
         # Rebuild the source from the binary package
-        changes_file, lintian_output, build_output, warnings = rebuildSourceFromDeb(
+        changes_file, lintian_output, build_output, warnings, project_file = rebuildSourceFromDeb(
             deb_path, output_dir, distribution=distribution, progress=progress)
 
       else:
+        project_file = None
         changes_file, lintian_output, build_output, warnings = buildSourcePackage(
             output_dir, native=native, upstream_dir=upstream_dir, progress=progress,
             distribution=distribution)
@@ -793,6 +794,10 @@ class Page(ui.page.Page):
     log.append("")
     log.append(GT("Artifacts written to: {}").format(os.path.dirname(changes_file)))
     log.append(GT("Changes file: {}").format(os.path.basename(changes_file)))
+
+    if project_file:
+      log.append(GT("Project file: {}").format(project_file))
+
     log.append("")
     log.append(GT("=== lintian ==="))
     log.append(lintian_output or GT("(no output)"))

@@ -23,6 +23,8 @@ import subprocess
 import tempfile
 
 from libdbr.logger     import Logger
+from libdebreate       import appinfo
+from dbr.config         import GetProjectDir
 from dbr.language       import GT
 from dbr.sourcebuild    import DH_COMPAT
 from dbr.sourcebuild    import RULES_TEMPLATE
@@ -94,7 +96,7 @@ def _readShippedChangelog(tree_dir, package):
 #  @param progress
 #    Progress dialog with an \c Update(percent, message) method, or \c None.
 #  @return
-#    \b \e tuple : (tree_dir, package, version, ctrl_fields)
+#    \b \e tuple : (tree_dir, package, version, ctrl_fields, project_file)
 def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress=None):
   def UpdateProgress(percent, message):
     if progress:
@@ -249,10 +251,159 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
     if os.path.isfile(conffiles):
       shutil.copy(conffiles, os.path.join(dir_debian, "conffiles"))
 
-    return (tree_dir, package, version, ctrl_fields)
+    # *** Reusable Debreate project file *** #
+
+    UpdateProgress(58, GT("Writing Debreate project file"))
+
+    project_file = writeProjectFile(
+        unpack_dir, tree_dir, package, version, ctrl_fields, shipped, changelog_text)
+
+    return (tree_dir, package, version, ctrl_fields, project_file)
 
   finally:
     shutil.rmtree(unpack_dir, ignore_errors=True)
+
+
+## Composes a Debreate project file (.dbp) from an unpacked binary package.
+#
+#  The generated file can be reopened with File -> Open Project to modify or
+#  rebuild the package from the staged source tree. It is written to the
+#  projects directory configured by the user ('projectdir' key in
+#  ~/.config/debreate.conf, default '$HOME/Debreate projects').
+#
+#  @param unpack_dir
+#    Directory where the binary package has been unpacked (contains
+#    'DEBIAN/' plus the installed files).
+#  @param tree_dir
+#    Staged source tree; its files are referenced as the sources of the
+#    project's file list.
+#  @param package
+#    Package name (used for the project file name).
+#  @param version
+#    Package version (informational).
+#  @param ctrl_fields
+#    Parsed control fields of the binary package.
+#  @param shipped_changelog
+#    Changelog text shipped inside the binary, or None.
+#  @param fallback_changelog
+#    Debian-formatted changelog composed during staging.
+#  @return
+#    Absolute path to the written project file.
+def writeProjectFile(unpack_dir, tree_dir, package, version, ctrl_fields,
+    shipped_changelog, fallback_changelog):
+  # *** Control section *** #
+
+  ctrl_order = ("Package", "Version", "Section", "Priority", "Architecture",
+      "Maintainer", "Homepage", "Essential", "Depends", "Pre-Depends",
+      "Recommends", "Suggests", "Enhances", "Conflicts", "Replaces",
+      "Provides", "Breaks")
+
+  ctrl_lines = []
+  for name in ctrl_order:
+    if name not in ctrl_fields:
+      continue
+    value = ctrl_fields[name].strip()
+    if value:
+      ctrl_lines.append("{}: {}".format(name, value))
+
+  # 'Description': first line is the synopsis, the rest is long description
+  description = ctrl_fields.get("Description", "").strip()
+
+  if description:
+    desc_lines = description.split("\n")
+    ctrl_lines.append("Description: {}".format(desc_lines[0].strip()))
+    ctrl_lines.extend(desc_lines[1:])
+
+  ctrl_section = "<<CTRL>>\n{}<</CTRL>>".format("\n".join(ctrl_lines) + "\n")
+
+  # *** Files section *** #
+
+  file_lines = []
+  for root, dirs, files in os.walk(tree_dir):
+    # 'debian/' is not part of the installed file list
+    if root == tree_dir and "debian" in dirs:
+      dirs.remove("debian")
+
+    for fname in sorted(files):
+      abs_path = os.path.join(root, fname)
+      rel = os.path.relpath(abs_path, tree_dir)
+      rel_dir = os.path.dirname(rel)
+      target_dir = "/" + rel_dir if rel_dir not in ("", ".") else "/"
+
+      # Executable files are marked with a trailing '*'
+      if os.access(abs_path, os.X_OK):
+        abs_path = "{}*".format(abs_path)
+
+      file_lines.append("{} -> {} -> {}".format(abs_path, fname, target_dir))
+
+  if file_lines:
+    files_section = "<<FILES>>\n1\n{}<</FILES>>".format("\n".join(file_lines) + "\n")
+  else:
+    files_section = "<<FILES>>\n0\n<</FILES>>"
+
+  # *** Scripts section *** #
+
+  script_names = (("preinst", "PREINST"), ("postinst", "POSTINST"),
+      ("prerm", "PRERM"), ("postrm", "POSTRM"))
+
+  script_lines = []
+  for sname, stag in script_names:
+    s_path = os.path.join(unpack_dir, "DEBIAN", sname)
+
+    if os.path.isfile(s_path):
+      with open(s_path, "r", encoding="utf-8", errors="replace") as fin:
+        s_body = fin.read().rstrip("\n")
+
+      script_lines.append("<<{}>>\n1\n{}\n<</{}>>".format(stag, s_body, stag))
+
+    else:
+      script_lines.append("<<{}>>\n0\n<</{}>>".format(stag, stag))
+
+  scripts_section = "<<SCRIPTS>>\n{}\n<</SCRIPTS>>".format("\n".join(script_lines))
+
+  # *** Changelog section *** #
+
+  changelog_text = shipped_changelog or fallback_changelog or ""
+
+  changelog_section = "<<CHANGELOG>>\n<<DEST>>DEFAULT<</DEST>>\n{}<</CHANGELOG>>".format(
+      changelog_text.rstrip("\n") + "\n")
+
+  # *** Copyright section (optional) *** #
+
+  copyright_section = None
+  cpright_path = os.path.join(unpack_dir, "usr", "share", "doc", package, "copyright")
+
+  if os.path.isfile(cpright_path):
+    with open(cpright_path, "r", encoding="utf-8", errors="replace") as fin:
+      copyright_section = "<<COPYRIGHT>>\n{}<</COPYRIGHT>>".format(
+          fin.read().rstrip("\n") + "\n")
+
+  # *** Menu section (not managed here) *** #
+
+  menu_section = "<<MENU>>\n0\n<</MENU>>"
+
+  sections = ["[DEBREATE-{}]".format(appinfo.getVersionString()),
+      ctrl_section, files_section, scripts_section, changelog_section]
+
+  if copyright_section:
+    sections.append(copyright_section)
+
+  sections.append(menu_section)
+
+  # Write the project file to the directory configured by the user
+  # ('projectdir' in ~/.config/debreate.conf)
+  project_dir = GetProjectDir()
+
+  if not project_dir:
+    project_dir = os.path.dirname(tree_dir)
+
+  os.makedirs(project_dir, exist_ok=True)
+
+  project_path = os.path.join(project_dir, "{}.dbp".format(package))
+
+  fileio_writeFile(project_path, "\n".join(sections) + "\n")
+
+  return project_path
 
 
 ## Reads the control fields of a binary .deb without unpacking it.
@@ -282,14 +433,14 @@ def readDebInfo(deb_path):
 #  tree, runs 'dpkg-buildpackage -S -us -uc' and optionally lintian.
 #
 #  @return
-#    \b \e tuple : (changes_file, lintian_output, build_output, warnings)
+#    \b \e tuple : (changes_file, lintian_output, build_output, warnings, project_file)
 def rebuildSourceFromDeb(deb_path, output_dir, distribution="unstable", progress=None):
   def UpdateProgress(percent, message):
     if progress:
       progress.Update(percent, message)
 
-  tree_dir, package, version, _ctrl = prepareSourceFromDeb(deb_path, output_dir,
-      distribution=distribution, progress=progress)
+  tree_dir, package, version, _ctrl, project_file = prepareSourceFromDeb(deb_path,
+      output_dir, distribution=distribution, progress=progress)
 
   warnings = []
 
@@ -336,4 +487,4 @@ def rebuildSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
 
   UpdateProgress(100, GT("Done"))
 
-  return (changes_file, lintian_output, build_output, warnings)
+  return (changes_file, lintian_output, build_output, warnings, project_file)
