@@ -63,10 +63,21 @@ ID_BTN_PPANEW = wx.NewId()
 PPA_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9+-]{1,62}$")
 
 
-## Detects the running Debian/Ubuntu distribution codename.
+## Debian releases + Ubuntu series offered in the publish wizard.
+#
+#  Several can be checked at once: one source package is built per
+#  checked distribution. Launchpad PPAs only accept Ubuntu series, so
+#  Debian builds are signed and left in the output directory for
+#  upload to other repositories.
+DEBIAN_RELEASES = ("unstable", "trixie", "bookworm", "bullseye")
+UBUNTU_SERIES = ("devel", "noble", "jammy", "focal", "bionic")
+DISTRIBUTIONS = DEBIAN_RELEASES + UBUNTU_SERIES
+
+
+## Detects the running Ubuntu/Debian series codename.
 #
 #  @return
-#    \b \e string or \c None
+#    Codename string or None if it cannot be determined.
 def _detectDistribution():
   try:
     with open("/etc/os-release", "r") as f:
@@ -407,26 +418,22 @@ class Page(ui.page.Page):
     self.dir_upstream = wx.DirPickerCtrl(self.pnl_format, wx.ID_ANY, os.getcwd(),
         message=GT("Select the upstream source directory"))
 
-    # *** Distribution (changelog target series) *** #
+    # *** Distributions (changelog target series) *** #
 
-    txt_distribution = wx.StaticText(self.pnl_format, label=GT("Distribution (changelog)"))
-    self.chc_distribution = wx.Choice(self.pnl_format, choices=[
-        "unstable",
-        "noble",
-        "jammy",
-        "focal",
-        "devel",
-        ])
+    txt_distribution = wx.StaticText(self.pnl_format,
+        label=GT("Distributions (changelog)"))
 
-    # Auto-detect the running Ubuntu/Debian series
+    # Debian + Ubuntu series; several can be checked and one source
+    # package is built per checked distribution
+    self.lst_distributions = wx.CheckListBox(self.pnl_format, choices=list(DISTRIBUTIONS))
+
+    # Check the running series by default (fallback: unstable)
     detected = _detectDistribution()
-    if detected and detected not in self.chc_distribution.GetStrings():
-      self.chc_distribution.Append(detected)
+    if detected and detected not in DISTRIBUTIONS:
+      self.lst_distributions.Append(detected)
 
-    if detected:
-      self.chc_distribution.SetStringSelection(detected)
-    else:
-      self.chc_distribution.SetStringSelection("unstable")
+    default_check = detected if detected in self.lst_distributions.GetStrings() else "unstable"
+    self.lst_distributions.Check(self.lst_distributions.FindString(default_check))
 
     # *** Output directory *** #
 
@@ -436,8 +443,7 @@ class Page(ui.page.Page):
 
     # *** Publish flow: build -> sign -> upload (fixed-height stepper) *** #
 
-    self.__last_dsc = None
-    self.__last_changes = None
+    self.__last_artifacts = []
     self.__signed = False
     self.__step = 1
 
@@ -523,7 +529,7 @@ class Page(ui.page.Page):
     lyt_format_opts.Add(self.txt_upstream, 0, wx.TOP, 14)
     lyt_format_opts.Add(self.dir_upstream, 0, wx.EXPAND|wx.TOP, 3)
     lyt_format_opts.Add(txt_distribution, 0, wx.TOP, 14)
-    lyt_format_opts.Add(self.chc_distribution, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_format_opts.Add(self.lst_distributions, 0, wx.EXPAND|wx.TOP, 3)
     lyt_format_opts.Add(txt_output, 0, wx.TOP, 14)
     lyt_format_opts.Add(self.dir_output, 0, wx.EXPAND|wx.TOP, 3)
 
@@ -626,8 +632,7 @@ class Page(ui.page.Page):
   ## @override ui.page.Page.reset
   def reset(self):
     self.txt_log.SetValue(wx.EmptyString)
-    self.__last_dsc = None
-    self.__last_changes = None
+    self.__last_artifacts = []
     self.__signed = False
     self.txt_step_result.SetLabel(wx.EmptyString)
     self.__setStep(1)
@@ -730,7 +735,13 @@ class Page(ui.page.Page):
     native = self.rb_native.GetValue()
     upstream_dir = self.dir_upstream.GetPath()
     output_dir = self.dir_output.GetPath()
-    distribution = self.chc_distribution.GetStringSelection()
+
+    # One source package is built per checked distribution
+    distributions = list(self.lst_distributions.GetCheckedStrings())
+
+    if not distributions:
+      ShowErrorDialog(GT("Check at least one distribution"))
+      return
 
     from_deb = self.rb_src_deb.GetValue()
 
@@ -758,20 +769,42 @@ class Page(ui.page.Page):
           ShowErrorDialog(GT("Required field is empty on the Control page: {}").format(field.GetName().title() if field else input_id))
           return
 
-    progress = ProgressDialog(ui.app.getMainWindow(), GT("Building source package"),
-        GT("Preparing"), maximum=100)
+    progress = ProgressDialog(ui.app.getMainWindow(),
+        GT("Building source packages"), GT("Preparing"), maximum=100)
+
+    # Build results per distribution
+    results = []
 
     try:
-      if from_deb:
-        # Rebuild the source from the binary package
-        changes_file, lintian_output, build_output, warnings, project_file = rebuildSourceFromDeb(
-            deb_path, output_dir, distribution=distribution, progress=progress)
+      for distribution in distributions:
+        progress.Update(0, GT("Building for {}...").format(distribution))
 
-      else:
-        project_file = None
-        changes_file, lintian_output, build_output, warnings = buildSourcePackage(
-            output_dir, native=native, upstream_dir=upstream_dir, progress=progress,
-            distribution=distribution)
+        # Each distribution gets its own source package, with the
+        # codename appended to the Debian version ('~<dist>') so the
+        # artifact names don't collide. 'unstable' keeps the plain
+        # version, following Debian convention.
+        version_suffix = "" if distribution == "unstable" else "~{}".format(distribution)
+
+        if from_deb:
+          # Rebuild the source from the binary package
+          changes_file, lintian_output, build_output, warnings, project_file = rebuildSourceFromDeb(
+              deb_path, output_dir, distribution=distribution, progress=progress,
+              version_suffix=version_suffix)
+
+        else:
+          project_file = None
+          changes_file, lintian_output, build_output, warnings = buildSourcePackage(
+              output_dir, native=native, upstream_dir=upstream_dir, progress=progress,
+              distribution=distribution, version_suffix=version_suffix)
+
+        results.append({
+          "distribution": distribution,
+          "changes_file": changes_file,
+          "lintian_output": lintian_output,
+          "warnings": warnings,
+          "project_file": project_file,
+          })
+
     except RuntimeError as e:
       progress.Destroy()
       ShowErrorDialog(str(e))
@@ -784,32 +817,31 @@ class Page(ui.page.Page):
     progress.Destroy()
 
     log = []
-    if warnings:
-      log.append(GT("Completed with warnings:"))
-      for warning in warnings:
-        log.append("  ⚠ {}".format(warning))
+
+    for res in results:
+      log.append(GT("=== {} ===").format(res["distribution"]))
+
+      if res["warnings"]:
+        for warning in res["warnings"]:
+          log.append("  ⚠ {}".format(warning))
+
+      log.append(GT("Source package built successfully"))
+      log.append(GT("Changes file: {}").format(res["changes_file"]))
+
+      if res["project_file"]:
+        log.append(GT("Project file: {}").format(res["project_file"]))
+
+      log.append(GT("=== lintian ({}) ===").format(res["distribution"]))
+      log.append(res["lintian_output"] or GT("(no output)"))
       log.append("")
 
-    log.append(GT("Source package built successfully"))
-    log.append("")
-    log.append(GT("Artifacts written to: {}").format(os.path.dirname(changes_file)))
-    log.append(GT("Changes file: {}").format(os.path.basename(changes_file)))
-
-    if project_file:
-      log.append(GT("Project file: {}").format(project_file))
-
-    log.append("")
-    log.append(GT("=== lintian ==="))
-    log.append(lintian_output or GT("(no output)"))
-
     # Remember the artifacts for the sign & upload actions
-    self.__last_changes = changes_file
-    self.__last_dsc = changes_file.replace("_source.changes", ".dsc")
+    self.__last_artifacts = [(r["changes_file"], r["distribution"]) for r in results]
     self.__signed = False
 
     # Advance the publish flow to the signing step
     self.txt_step_result.SetLabel(
-        GT("\u2713 Source package built: {}").format(os.path.dirname(changes_file)))
+        GT("\u2713 {} source package(s) built").format(len(results)))
     self.__setStep(2)
 
     self.txt_log.SetValue("\n".join(log))
@@ -822,7 +854,7 @@ class Page(ui.page.Page):
       ShowErrorDialog(GT("No GPG secret key found - create one with 'Create GPG Key...'"))
       return
 
-    if not self.__last_changes or not os.path.isfile(self.__last_changes):
+    if not self.__last_artifacts:
       ShowErrorDialog(GT("Build a source package first"))
       return
 
@@ -835,22 +867,23 @@ class Page(ui.page.Page):
         GT("Waiting for the GPG passphrase prompt..."))
 
     try:
-      for artifact in (self.__last_dsc, self.__last_changes):
-        if not artifact or not os.path.isfile(artifact):
-          continue
+      for changes_file, _dist in self.__last_artifacts:
+        for artifact in (changes_file.replace("_source.changes", ".dsc"), changes_file):
+          if not artifact or not os.path.isfile(artifact):
+            continue
 
-        returncode, output = _runWithProgress(progress,
-            ("debsign", "-k", fpr, artifact))
+          returncode, output = _runWithProgress(progress,
+              ("debsign", "-k", fpr, artifact))
 
-        if returncode:
-          failed = True
-          log.append(GT("Failed to sign {}:").format(os.path.basename(artifact)))
+          if returncode:
+            failed = True
+            log.append(GT("Failed to sign {}:").format(os.path.basename(artifact)))
 
-        else:
-          log.append(GT("Signed {}").format(os.path.basename(artifact)))
+          else:
+            log.append(GT("Signed {}").format(os.path.basename(artifact)))
 
-        if output:
-          log.append(output)
+          if output:
+            log.append(output)
 
     finally:
       progress.Destroy()
@@ -1032,7 +1065,7 @@ class Page(ui.page.Page):
 
   ## Uploads the signed artifacts of the last build to the target PPA
   def OnUploadToPPA(self, event=None): #@UnusedVariable
-    if not self.__last_changes or not os.path.isfile(self.__last_changes):
+    if not self.__last_artifacts:
       ShowErrorDialog(GT("Build a source package first"))
       return
 
@@ -1046,26 +1079,42 @@ class Page(ui.page.Page):
       ShowErrorDialog(GT("Enter the PPA target (e.g. ppa:user/ppa)"))
       return
 
-    log = [GT("=== dput ==="), GT("Uploading {} to {}...").format(os.path.basename(self.__last_changes), ppa)]
+    # PPAs only build Ubuntu series; Debian distributions are left in the
+    # output directory for the user's own repository.
+    uploadable = [a for a in self.__last_artifacts if a[1] in UBUNTU_SERIES]
+    skipped = [a for a in self.__last_artifacts if a[1] not in UBUNTU_SERIES]
+
+    if not uploadable:
+      ShowErrorDialog(GT("None of the built distributions can be uploaded to a PPA (Ubuntu series only)"))
+      return
+
+    log = [GT("=== dput ===")]
+
+    for changes_file, dist in skipped:
+      log.append(GT("({} is a Debian distribution; its artifacts are left in the output directory)").format(dist))
 
     progress = ProgressDialog(ui.app.getMainWindow(), GT("Uploading to PPA"),
         GT("Uploading to {}...").format(ppa))
 
+    failed = False
+
     try:
-      returncode, output = _runWithProgress(progress,
-          ("dput", ppa, self.__last_changes), input_text="y\n")
+      for changes_file, dist in uploadable:
+        log.append(GT("Uploading {} ({}) to {}...").format(os.path.basename(changes_file), dist, ppa))
+        returncode, output = _runWithProgress(progress,
+            ("dput", ppa, changes_file), input_text="y\n")
+        if output:
+          log.append(output)
+        if returncode:
+          failed = True
+          log.append(GT("Upload failed for {}").format(dist))
+        else:
+          log.append(GT("Upload accepted for {}").format(dist))
 
     finally:
       progress.Destroy()
 
-    if returncode:
-      log.append(GT("Upload failed:"))
-
-    else:
-      log.append(GT("Upload accepted"))
+    if not failed:
       log.append(GT("(Launchpad queues the build; check your PPA page or the notification email)"))
-
-    if output:
-      log.append(output)
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))

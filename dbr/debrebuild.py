@@ -26,6 +26,7 @@ from libdbr.logger     import Logger
 from libdebreate       import appinfo
 from dbr.config         import GetProjectDir
 from dbr.language       import GT
+from dbr.sourcebuild    import CHANGELOG_HEADING
 from dbr.sourcebuild    import DH_COMPAT
 from dbr.sourcebuild    import RULES_TEMPLATE
 from dbr.sourcebuild    import fileio_writeFile
@@ -97,7 +98,7 @@ def _readShippedChangelog(tree_dir, package):
 #    Progress dialog with an \c Update(percent, message) method, or \c None.
 #  @return
 #    \b \e tuple : (tree_dir, package, version, ctrl_fields, project_file)
-def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress=None):
+def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress=None, version_suffix=""):
   def UpdateProgress(percent, message):
     if progress:
       progress.Update(percent, message)
@@ -136,7 +137,7 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
       ctrl_fields = parseControl(f.read())
 
     package = ctrl_fields.get("Package", "").strip()
-    version = ctrl_fields.get("Version", "").strip()
+    version = ctrl_fields.get("Version", "").strip() + version_suffix
 
     if not package or not version:
       raise RuntimeError(GT("Invalid control file: missing Package or Version"))
@@ -157,6 +158,15 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
       changelog_text, _ = formatChangelog(
           "Repackaged as source from the binary package {}.".format(os.path.basename(deb_path)),
           package, version, maintainer, email, distribution=distribution)
+
+    # dpkg-buildpackage takes the version from debian/changelog, so the
+    # heading must carry the target distribution's version (with suffix)
+    head_line = changelog_text.splitlines()[0] if changelog_text else ""
+
+    if CHANGELOG_HEADING.match(head_line):
+      rest = head_line.split(";", 1)[1]  # urgency=...
+      changelog_text = "{} ({}) {};{}".format(package, version, distribution, rest) + \
+          changelog_text[len(head_line):]
 
     # *** Stage the source tree *** #
 
@@ -434,13 +444,13 @@ def readDebInfo(deb_path):
 #
 #  @return
 #    \b \e tuple : (changes_file, lintian_output, build_output, warnings, project_file)
-def rebuildSourceFromDeb(deb_path, output_dir, distribution="unstable", progress=None):
+def rebuildSourceFromDeb(deb_path, output_dir, distribution="unstable", progress=None, version_suffix=""):
   def UpdateProgress(percent, message):
     if progress:
       progress.Update(percent, message)
 
   tree_dir, package, version, _ctrl, project_file = prepareSourceFromDeb(deb_path,
-      output_dir, distribution=distribution, progress=progress)
+      output_dir, distribution=distribution, progress=progress, version_suffix=version_suffix)
 
   warnings = []
 

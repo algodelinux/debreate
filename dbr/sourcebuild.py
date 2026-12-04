@@ -216,7 +216,7 @@ def formatSourceControl(ctrl_fields):
 #    \c None for no progress reporting.
 #  @return
 #    \b \e tuple : (changes_file, lintian_output, build_output, warnings)
-def buildSourcePackage(output_dir, native=True, upstream_dir=None, progress=None, distribution="unstable"):
+def buildSourcePackage(output_dir, native=True, upstream_dir=None, progress=None, distribution="unstable", version_suffix=""):
   import wx
 
   import dbr.language
@@ -250,7 +250,7 @@ def buildSourcePackage(output_dir, native=True, upstream_dir=None, progress=None
   package = fld_package.GetValue().strip()
   version = fld_version.GetValue().strip()
   package = "-".join(package.split())
-  version = "".join(version.split())
+  version = "".join(version.split()) + version_suffix
 
   if not package or not version:
     raise RuntimeError(GT("Package name and version are required (Control page)"))
