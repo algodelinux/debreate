@@ -7,9 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-04
+
+### Added
+
+- Source & PPA wizard: one source package per selected distribution
+  (Ubuntu series: devel, noble, jammy, focal, bionic; Debian releases:
+  unstable, trixie, bookworm, bullseye), with the version sealed per
+  distribution (`1.2.1~noble`, ...). Signing signs every build; upload
+  sends only Ubuntu series via dput, leaving Debian artifacts in the
+  output directory.
+
+### Fixed
+
+- i18n: template regenerated from a fresh extraction of the code
+  (664 entries); fixed double-escaped msgids that never matched;
+  Spanish at 100% coverage.
+
+## [1.2] - 2026-12-04
+
+### Added
+
+- Publish wizard: building a source package from a binary now also writes
+  a reusable Debreate project file (`<package>.dbp`), so the package can
+  be reopened and rebuilt later with File -> Open Project.
+- New configurable projects directory for the generated project files,
+  selectable from **Options → Set project directory** (`projectdir` key
+  in `debreate.conf`, default `~/Debreate projects`, created on first
+  use). (`dbr/config.py`, `ui/menu.py`, `ui/main.py`,
+  `lib/libdebreate/ident.py`)
+
+### Fixed
+
+- i18n: fixed three catalog msgids with double-escaped newlines that
+  would never have matched at runtime; completed their translations in
+  all languages. Added the new strings of this release to the template
+  and all catalogs (es, fr, it, ru, ar).
+
 ## [1.1] - 2026-12-03
 
 ### Added
+
 
 - Publish wizard (**Build → Source & PPA**): the Sign step can now create a
   new GPG key (ed25519 by default) when none is found, upload it to

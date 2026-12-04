@@ -1,3 +1,24 @@
+1.2.1
+- New: Source & PPA wizard builds one source package per selected
+  distribution, supporting Ubuntu series (devel, noble, jammy, focal,
+  bionic) and Debian releases (unstable, trixie, bookworm, bullseye),
+  with the version sealed per distribution (e.g. 1.2.1~noble)
+- Upload step uploads only Ubuntu series via dput (Launchpad PPAs do not
+  build Debian packages); Debian artifacts stay in the output directory
+- i18n: template and all catalogs (es, fr, it, ru, ar) regenerated from
+  a fresh extraction; fixed double-escaped template entries that never
+  matched the code; Spanish at 100% coverage
+
+1.2
+- New: building a source package from a binary (Source & PPA wizard) also
+  writes a reusable Debreate project file (<package>.dbp)
+- New: configurable projects directory for the generated project files,
+  selectable from Options -> Set project directory ('projectdir' key in
+  debreate.conf, default: ~/Debreate projects)
+- i18n: added the new strings to the translation template and all catalogs
+  (es, fr, it, ru, ar) and fixed three msgids with double-escaped newlines
+  that would never match at runtime
+
 1.1
 - New: create GPG keys from the publish wizard (Sign step), with automatic
   upload to keyserver.ubuntu.com and a shortcut to the Launchpad key
