@@ -1,5 +1,6 @@
 msgid   ""
-msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-02 23:59:00+0100\nLast-Translator: Esteban Manuel Navas Martin <esteban@algodelinux.com>\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-04 12:00+0100
+Last-Translator: Esteban Manuel Navas Martin <esteban@algodelinux.com>\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 msgid   "(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"
 msgstr  "(Un PPA solo acepta subidas firmadas con una clave GPG confirmada en la cuenta de Launchpad)"
@@ -967,8 +968,8 @@ msgstr  "Mejora a"
 msgid   "Error"
 msgstr  "Error"
 
-msgid   "Error reading changelog: {}\n"
-msgstr  ""
+msgid   "Error reading changelog: {}\n\t"
+msgstr  "Error al leer el changelog: {}\n\t"
 
 msgid   "Error retrieving template path: {}"
 msgstr  "Error al obtener la ruta de la plantilla: {}"
@@ -1769,7 +1770,8 @@ msgid   "This could take a VERY long time"
 msgstr  "Esto puede tardar MUCHO tiempo"
 
 msgid   "This message only displays on the first run, or if\n"
-msgstr  ""
+        "the configuration file becomes corrupted."
+msgstr  "Este mensaje solo se muestra en la primera ejecución, o si\nel archivo de configuración se corrompe."
 
 msgid   "This options means \"This application exists, but don't display it in the menus\""
 msgstr  "Esta opción significa \"Esta aplicación existe, pero no se muestra en los menús\""
@@ -1796,7 +1798,8 @@ msgid   "Title"
 msgstr  "Título"
 
 msgid   "To delete this file, type the following command in a\n"
-msgstr  ""
+        "terminal:"
+msgstr  "Para borrar este archivo, escriba el siguiente comando en una\nterminal:"
 
 msgid   "Total tasks: {}"
 msgstr  "Tareas totales: {}"
@@ -1968,3 +1971,18 @@ msgstr  "✓ PPA creado"
 
 msgid   "✓ Source package built: {}"
 msgstr  "✓ Paquete fuente construido: {}"
+
+msgid   "Choose the projects directory"
+msgstr  "Elija el directorio de proyectos"
+
+msgid   "Choose where project files are stored"
+msgstr  "Elija dónde se guardan los archivos de proyecto"
+
+msgid   "Project file: {}"
+msgstr  "Archivo de proyecto: {}"
+
+msgid   "Set project directory"
+msgstr  "Establecer directorio de proyectos"
+
+msgid   "Writing Debreate project file"
+msgstr  "Escribiendo el archivo de proyecto de Debreate"

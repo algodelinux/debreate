@@ -14,7 +14,8 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2016-12-10 19:56+0100\n"
+        "PO-Revision-Date: 2026-12-04 12:00+0100
+"
         "Last-Translator: Philippe Dalet <philippe.dalet@ac-toulouse.fr>\n"
         "Language-Team: French <philippe.dalet@ac-toulouse.fr>\n"
         "Language: fr\n"
@@ -989,8 +990,8 @@ msgstr  "Améliorations"
 msgid   "Error"
 msgstr  "Erreur"
 
-msgid   "Error reading changelog: {}\n"
-msgstr  "Erreur de lecture de changelog: {}\n"
+msgid   "Error reading changelog: {}\n\t"
+msgstr  "Erreur de lecture du changelog : {}\n\t"
 
 msgid   "Error retrieving template path: {}"
 msgstr  ""
@@ -1791,7 +1792,8 @@ msgid   "This could take a VERY long time"
 msgstr  "Cela peut prendre un temps TRES long"
 
 msgid   "This message only displays on the first run, or if\n"
-msgstr  "Ce message s'affiche uniquement lors de la première fois, où si\n"
+        "the configuration file becomes corrupted."
+msgstr  "Ce message ne s'affiche qu'au premier lancement, ou si\nle fichier de configuration devient corrompu."
 
 msgid   "This options means \"This application exists, but don't display it in the menus\""
 msgstr  "Cette option signifie \"Cette application existe, mais ne l'affiche pas dans les menus\""
@@ -1818,7 +1820,8 @@ msgid   "Title"
 msgstr  "Titre"
 
 msgid   "To delete this file, type the following command in a\n"
-msgstr  "Pour supprimer ce fichier, tapez la commande suivante dans un\n"
+        "terminal:"
+msgstr  "Pour supprimer ce fichier, tapez la commande suivante dans un\nterminal :"
 
 msgid   "Total tasks: {}"
 msgstr  "Total des tâches: {}"
@@ -1991,3 +1994,17 @@ msgstr  "✓ PPA créé"
 msgid   "✓ Source package built: {}"
 msgstr  "✓ Paquet source construit : {}"
 
+msgid   "Choose the projects directory"
+msgstr  "Choisissez le répertoire des projets"
+
+msgid   "Choose where project files are stored"
+msgstr  "Choisissez où stocker les fichiers de projet"
+
+msgid   "Project file: {}"
+msgstr  "Fichier de projet : {}"
+
+msgid   "Set project directory"
+msgstr  "Définir le répertoire des projets"
+
+msgid   "Writing Debreate project file"
+msgstr  "Écriture du fichier de projet Debreate"

@@ -1993,3 +1993,18 @@ msgstr  ""
 
 msgid   "✓ Source package built: {}"
 msgstr  ""
+
+msgid   "Choose the projects directory"
+msgstr  ""
+
+msgid   "Choose where project files are stored"
+msgstr  ""
+
+msgid   "Project file: {}"
+msgstr  ""
+
+msgid   "Set project directory"
+msgstr  ""
+
+msgid   "Writing Debreate project file"
+msgstr  ""

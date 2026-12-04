@@ -14,7 +14,8 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2016-12-09 03:03-0800\n"
+        "PO-Revision-Date: 2026-12-04 12:00+0100
+"
         "Last-Translator: Zhmurkov Sergey <LL@li.org>\n"
         "Language-Team: Russian <LL@li.org>\n"
         "Language: ru\n"
@@ -988,8 +989,8 @@ msgstr  "Улучшения"
 msgid   "Error"
 msgstr  "Ошибка"
 
-msgid   "Error reading changelog: {}\n"
-msgstr  ""
+msgid   "Error reading changelog: {}\n\t"
+msgstr  "Ошибка чтения changelog: {}\n\t"
 
 msgid   "Error retrieving template path: {}"
 msgstr  ""
@@ -1790,7 +1791,8 @@ msgid   "This could take a VERY long time"
 msgstr  ""
 
 msgid   "This message only displays on the first run, or if\n"
-msgstr  ""
+        "the configuration file becomes corrupted."
+msgstr  "Это сообщение отображается только при первом запуске или если\nфайл конфигурации повреждён."
 
 msgid   "This options means \"This application exists, but don't display it in the menus\""
 msgstr  ""
@@ -1817,7 +1819,8 @@ msgid   "Title"
 msgstr  ""
 
 msgid   "To delete this file, type the following command in a\n"
-msgstr  ""
+        "terminal:"
+msgstr  "Чтобы удалить этот файл, введите следующую команду в\nтерминале:"
 
 msgid   "Total tasks: {}"
 msgstr  ""
@@ -1990,3 +1993,17 @@ msgstr  "✓ PPA создан"
 msgid   "✓ Source package built: {}"
 msgstr  "✓ Пакет исходного кода собран: {}"
 
+msgid   "Choose the projects directory"
+msgstr  "Выберите каталог проектов"
+
+msgid   "Choose where project files are stored"
+msgstr  "Выберите, где хранить файлы проектов"
+
+msgid   "Project file: {}"
+msgstr  "Файл проекта: {}"
+
+msgid   "Set project directory"
+msgstr  "Выбрать каталог проектов"
+
+msgid   "Writing Debreate project file"
+msgstr  "Запись файла проекта Debreate"

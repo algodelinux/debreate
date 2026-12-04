@@ -14,7 +14,8 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2016-12-09 02:58-0800\n"
+        "PO-Revision-Date: 2026-12-04 12:00+0100
+"
         "Last-Translator: Karim Oulad Chalha <herr.linux88@gmail.com>\n"
         "Language-Team: Arabic <herr.linux88@gmail.com>\n"
         "Language: ar\n"
@@ -990,8 +991,8 @@ msgstr  "يعزز"
 msgid   "Error"
 msgstr  "خطأ"
 
-msgid   "Error reading changelog: {}\n"
-msgstr  ""
+msgid   "Error reading changelog: {}\n\t"
+msgstr  "خطأ في قراءة سجل التغييرات: {}\n\t"
 
 msgid   "Error retrieving template path: {}"
 msgstr  ""
@@ -1792,7 +1793,8 @@ msgid   "This could take a VERY long time"
 msgstr  ""
 
 msgid   "This message only displays on the first run, or if\n"
-msgstr  ""
+        "the configuration file becomes corrupted."
+msgstr  "تظهر هذه الرسالة عند التشغيل الأول فقط، أو إذا\nتلف ملف الإعدادات."
 
 msgid   "This options means \"This application exists, but don't display it in the menus\""
 msgstr  ""
@@ -1819,7 +1821,8 @@ msgid   "Title"
 msgstr  ""
 
 msgid   "To delete this file, type the following command in a\n"
-msgstr  ""
+        "terminal:"
+msgstr  "لحذف هذا الملف، اكتب الأمر التالي في\nطرفية:"
 
 msgid   "Total tasks: {}"
 msgstr  ""
@@ -1992,3 +1995,17 @@ msgstr  "✓ تم إنشاء PPA"
 msgid   "✓ Source package built: {}"
 msgstr  "✓ تم بناء حزمة المصدر: {}"
 
+msgid   "Choose the projects directory"
+msgstr  "اختر مجلد المشاريع"
+
+msgid   "Choose where project files are stored"
+msgstr  "اختر مكان تخزين ملفات المشاريع"
+
+msgid   "Project file: {}"
+msgstr  "ملف المشروع: {}"
+
+msgid   "Set project directory"
+msgstr  "تعيين مجلد المشاريع"
+
+msgid   "Writing Debreate project file"
+msgstr  "كتابة ملف مشروع Debreate"
