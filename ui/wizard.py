@@ -186,6 +186,24 @@ class Wizard(wx.Panel):
     self.SetAutoLayout(True)
     self.Layout()
 
+  ## Adds a palette-adapted separator line to the sidebar navigation.
+  #
+  #  A 1-pixel line whose colour is a blend of the sidebar background
+  #  & foreground colours, so it fits the active palette (light/dark).
+  def __addNavSeparator(self, lyt_nav):
+    bg = self.sidebar_bg
+    fg = self.nav_fg
+    sep_colour = wx.Colour(
+        (bg.Red() + fg.Red()) // 2,
+        (bg.Green() + fg.Green()) // 2,
+        (bg.Blue() + fg.Blue()) // 2,
+        )
+
+    sep = wx.Panel(self.sidebar, size=wx.Size(-1, 1))
+    sep.SetBackgroundColour(sep_colour)
+    self.nav_separators.append(sep)
+    lyt_nav.Add(sep, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 4)
+
   ## Add a new page to the wizard
   #
   #  @param page
@@ -229,13 +247,14 @@ class Wizard(wx.Panel):
     page_menu = main_window.getMenu(menuid.PAGE)
 
     # The source pages ('Build source' & 'Import source') get their own
-    # section, separated from the package pages
-    if page.Id in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
+    # section in the page menu: one separator above 'Build source' and
+    # one below 'Import source' (a single line between them)
+    if page.Id == pgid.SOURCE_PPA:
       page_menu.AppendSeparator()
 
     page_menu.Append(wx.MenuItem(page_menu, page.GetId(), page.GetLabel(), kind=wx.ITEM_RADIO))
 
-    if page.Id in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
+    if page.Id == pgid.SOURCE_IMPORT:
       page_menu.AppendSeparator()
 
     # Bind menu event to ID
@@ -323,21 +342,18 @@ class Wizard(wx.Panel):
 
     lyt_nav = self.sidebar.GetSizer()
 
-    # The source pages get their own section in the sidebar navigation
-    if page.GetId() in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
-      sep = wx.StaticLine(self.sidebar, style=wx.LI_HORIZONTAL)
-      self.nav_separators.append(sep)
-      lyt_nav.Add(sep, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 2)
+    # One separator above 'Build source' & one below 'Import source'
+    # (a single line between them)
+    if page.GetId() == pgid.SOURCE_PPA:
+      self.__addNavSeparator(lyt_nav)
 
     if len(self.nav_buttons) == 1:
       lyt_nav.Add(btn, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 6)
     else:
       lyt_nav.Add(btn, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 2)
 
-    if page.GetId() in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
-      sep = wx.StaticLine(self.sidebar, style=wx.LI_HORIZONTAL)
-      self.nav_separators.append(sep)
-      lyt_nav.Add(sep, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 2)
+    if page.GetId() == pgid.SOURCE_IMPORT:
+      self.__addNavSeparator(lyt_nav)
 
     self.StyleNavButtons()
     self.sidebar.Layout()
