@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 11:30+0100
+        "PO-Revision-Date: 2026-12-09 12:30+0100
 "
         "Last-Translator: Philippe Dalet <philippe.dalet@ac-toulouse.fr>\n"
         "Language-Team: French <philippe.dalet@ac-toulouse.fr>\n"
@@ -1819,6 +1819,9 @@ msgstr  "Merci d'utiliser  Debreate"
 
 msgid   "The 'launchpadlib' module is not installed.\nInstall it with: sudo apt install python3-launchpadlib"
 msgstr  "Le module « launchpadlib » n'est pas installé.\nInstallez-le avec : sudo apt install python3-launchpadlib"
+
+msgid   "The .dsc and .changes files are signed with the selected key"
+msgstr  "Les fichiers .dsc et .changes sont signés avec la clé sélectionnée"
 
 msgid   "The cache file exists but may not have been updated"
 msgstr  ""

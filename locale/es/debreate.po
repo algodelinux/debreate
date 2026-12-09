@@ -1,5 +1,5 @@
 msgid   ""
-msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-09 11:30+0100
+msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-09 12:30+0100
 Last-Translator: Esteban Manuel Navas Martin <esteban@algodelinux.com>\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 msgid   "\"Changes\" section is empty"
 msgstr  "La sección \"Cambios\" está vacía"
@@ -1797,6 +1797,9 @@ msgstr  "Gracias por usar Debreate"
 
 msgid   "The 'launchpadlib' module is not installed.\nInstall it with: sudo apt install python3-launchpadlib"
 msgstr  "El módulo \"launchpadlib\" no está instalado.\nInstálelo con: sudo apt install python3-launchpadlib"
+
+msgid   "The .dsc and .changes files are signed with the selected key"
+msgstr  "Se firman los ficheros .dsc y .changes con la clave seleccionada"
 
 msgid   "The cache file exists but may not have been updated"
 msgstr  "El archivo de caché existe pero puede no estar actualizado"

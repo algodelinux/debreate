@@ -12,7 +12,7 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 1.2\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2026-12-09 11:30\n"
+        "POT-Creation-Date: 2026-12-09 12:30\n"
         "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1815,6 +1815,9 @@ msgid   "Thank you for using Debreate."
 msgstr  ""
 
 msgid   "The 'launchpadlib' module is not installed.\nInstall it with: sudo apt install python3-launchpadlib"
+msgstr  ""
+
+msgid   "The .dsc and .changes files are signed with the selected key"
 msgstr  ""
 
 msgid   "The cache file exists but may not have been updated"
