@@ -25,6 +25,7 @@ import ui.page
 
 import dbr.theme
 
+from dbr.config           import GetProjectDir
 from dbr.language         import GT
 from dbr.launchpad        import CreatePPA
 from dbr.launchpad        import GetGPGKeysURL
@@ -372,6 +373,28 @@ class Page(ui.page.Page):
     if not self.__dsc_path:
       ShowErrorDialog(GT("Select a valid source package (.dsc)"))
       return
+
+    # Ask before overwriting an existing project file
+    try:
+      source_name = readSourceInfo(self.__dsc_path)["Source"]
+
+    except (RuntimeError, OSError):
+      source_name = None
+
+    if source_name:
+      project_dir = GetProjectDir() or os.path.dirname(os.path.abspath(self.__dsc_path))
+      project_path = os.path.join(project_dir, "{}.dbp".format(source_name))
+
+      if os.path.isfile(project_path):
+        confirm = ConfirmationDialog(ui.app.getMainWindow(),
+            GT("Project file already exists"),
+            GT("The project file '{}' already exists.\n\nOverwrite it?").format(project_path))
+
+        if not confirm.Confirmed():
+          confirm.Destroy()
+          return
+
+        confirm.Destroy()
 
     progress = ProgressDialog(ui.app.getMainWindow(),
         GT("Importing project from source package"), GT("Preparing"), maximum=100)
