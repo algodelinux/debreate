@@ -174,7 +174,7 @@ class Page(ui.page.Page):
     self.__step_labels = []
 
     for step_no, step_label in ((1, GT("Project")), (2, GT("Build Deb Package")),
-        (3, GT("Sign Artifacts")), (4, GT("Upload to PPA"))):
+        (3, GT("Sign")), (4, GT("Upload to PPA"))):
       mark = StepBadge(self.pnl_flow, step_no)
       self.__step_marks.append(mark)
 
@@ -223,7 +223,7 @@ class Page(ui.page.Page):
     btn_gpgnew = AccentButton(self.pnl_step_sign, wx.ID_ANY, GT("Create GPG Key..."))
     btn_gpgnew.Bind(wx.EVT_BUTTON, self.OnCreateGPGKey)
 
-    btn_sign = AccentButton(self.pnl_step_sign, wx.ID_ANY, GT("Sign Artifacts"))
+    btn_sign = AccentButton(self.pnl_step_sign, wx.ID_ANY, GT("Sign"))
 
     self.pnl_step_upload = wx.Panel(self.pnl_flow)
     txt_ppa = wx.StaticText(self.pnl_step_upload, label=GT("PPA target"))

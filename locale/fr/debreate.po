@@ -2237,3 +2237,6 @@ msgstr  ""
 
 msgid   "Could not create project {}: {}"
 msgstr  ""
+
+msgid   "Sign"
+msgstr  ""

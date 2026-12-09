@@ -509,7 +509,7 @@ class Page(ui.page.Page):
     self.__step_marks = []
     self.__step_labels = []
 
-    for step_no, step_label in ((1, GT("Build Source Package")), (2, GT("Sign Artifacts")),
+    for step_no, step_label in ((1, GT("Build Source Package")), (2, GT("Sign")),
         (3, GT("Upload to PPA"))):
       mark = StepBadge(self.pnl_flow, step_no)
       self.__step_marks.append(mark)
@@ -532,7 +532,7 @@ class Page(ui.page.Page):
     btn_gpgnew = AccentButton(self.pnl_step_sign, ID_BTN_GPGNEW, GT("Create GPG Key..."))
     btn_gpgnew.Bind(wx.EVT_BUTTON, self.OnCreateGPGKey)
 
-    btn_sign = AccentButton(self.pnl_step_sign, ID_BTN_SIGN, GT("Sign Artifacts"))
+    btn_sign = AccentButton(self.pnl_step_sign, ID_BTN_SIGN, GT("Sign"))
 
     self.pnl_step_upload = wx.Panel(self.pnl_flow)
     txt_ppa = wx.StaticText(self.pnl_step_upload, label=GT("PPA target"))
@@ -952,11 +952,11 @@ class Page(ui.page.Page):
       log.append(GT("Source package built successfully"))
       log.append(GT("Changes file: {}").format(res["changes_file"]))
 
-      if res["project_file"]:
-        log.append(GT("Project file: {}").format(res["project_file"]))
-
       if res["project_created"]:
         log.append(GT("Project created: {}").format(res["project_created"]))
+
+      elif res["project_file"]:
+        log.append(GT("Project file: {}").format(res["project_file"]))
 
       log.append(GT("=== lintian ({}) ===").format(res["distribution"]))
       log.append(res["lintian_output"] or GT("(no output)"))
@@ -995,23 +995,25 @@ class Page(ui.page.Page):
 
     try:
       for changes_file, _dist in self.__last_artifacts:
-        for artifact in (changes_file.replace("_source.changes", ".dsc"), changes_file):
-          if not artifact or not os.path.isfile(artifact):
-            continue
+        # NOTE: signing the .changes is enough: 'debsign' signs the
+        # referenced .dsc & .buildinfo as part of it. Signing the .dsc
+        # separately first only triggers an 'already signed' prompt.
+        if not changes_file or not os.path.isfile(changes_file):
+          continue
 
-          returncode, output = _runWithProgress(progress,
-              ("debsign", "-k", fpr, os.path.basename(artifact)),
-              cwd=os.path.dirname(artifact))
+        returncode, output = _runWithProgress(progress,
+            ("debsign", "-k", fpr, os.path.basename(changes_file)),
+            cwd=os.path.dirname(changes_file))
 
-          if returncode:
-            failed = True
-            log.append(GT("Failed to sign {}:").format(os.path.basename(artifact)))
+        if returncode:
+          failed = True
+          log.append(GT("Failed to sign {}:").format(os.path.basename(changes_file)))
 
-          else:
-            log.append(GT("Signed {}").format(os.path.basename(artifact)))
+        else:
+          log.append(GT("Signed {}").format(os.path.basename(changes_file)))
 
-          if output:
-            log.append(output)
+        if output:
+          log.append(output)
 
     finally:
       progress.Destroy()
