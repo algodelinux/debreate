@@ -254,7 +254,7 @@ class Wizard(wx.Panel):
 
     page_menu.Append(wx.MenuItem(page_menu, page.GetId(), page.GetLabel(), kind=wx.ITEM_RADIO))
 
-    if page.Id == pgid.SOURCE_IMPORT:
+    if page.Id in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
       page_menu.AppendSeparator()
 
     # Bind menu event to ID
@@ -352,7 +352,7 @@ class Wizard(wx.Panel):
     else:
       lyt_nav.Add(btn, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 2)
 
-    if page.GetId() == pgid.SOURCE_IMPORT:
+    if page.GetId() in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
       self.__addNavSeparator(lyt_nav)
 
     self.StyleNavButtons()
