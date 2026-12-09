@@ -195,8 +195,10 @@ def copyDscForDistribution(dsc_path, distribution):
     PARTS = LINE.split()
 
     if PARTS and PARTS[-1].endswith(TARBALL_SUFFIXES):
+      # Keep the leading space: entries are continuation lines of the
+      # 'Files'/'Checksums-*' fields, and parsers reject them without it
       PARTS[-1] = PARTS[-1].replace(version, new_version)
-      LINE = " ".join(PARTS) + "\n"
+      LINE = " " + " ".join(PARTS) + "\n"
 
     out.append(LINE)
 
@@ -331,7 +333,9 @@ def copyChangesForDistribution(changes_path, distribution):
         PARTS[0] = hashlib.new(HASH_ALGO[section], data).hexdigest()
         PARTS[1] = str(len(data))
         PARTS[-1] = os.path.basename(new_dsc_path)
-        out.append(" ".join(PARTS) + "\n")
+        # Keep the leading space: entries are continuation lines of the
+        # 'Files'/'Checksums-*' fields, and parsers reject them without it
+        out.append(" " + " ".join(PARTS) + "\n")
         continue
 
       # Source files must still match the checksums recorded at import time
@@ -352,7 +356,7 @@ def copyChangesForDistribution(changes_path, distribution):
       if version_suffix and name.endswith(TARBALL_SUFFIXES):
         # Reference the per-series copy of the tarball (same content, new name)
         PARTS[-1] = name.replace(version, new_version)
-        LINE = " ".join(PARTS) + "\n"
+        LINE = " " + " ".join(PARTS) + "\n"
 
     out.append(LINE)
 
