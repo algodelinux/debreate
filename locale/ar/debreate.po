@@ -2189,3 +2189,15 @@ msgstr  "✓ تم بناء {} حزمة/حزم Deb"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ تم بناء {} حزمة/حزم مصدرية"
+
+msgid   "Copyright file missing"
+msgstr  "ملف حقوق النشر مفقود"
+
+msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
+msgstr  "لا يتضمن الحزمة المصدر ملف حقوق نشر.\n\nهل تريد اختيار ملف لتضمينه في المشروع؟"
+
+msgid   "Select a copyright file"
+msgstr  "اختر ملف حقوق نشر"
+
+msgid   "No copyright file found in the source package"
+msgstr  "لم يتم العثور على ملف حقوق النشر في الحزمة المصدر"

@@ -2185,3 +2185,15 @@ msgstr  ""
 
 msgid   "✓ {} source package(s) built"
 msgstr  ""
+
+msgid   "Copyright file missing"
+msgstr  ""
+
+msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
+msgstr  ""
+
+msgid   "Select a copyright file"
+msgstr  ""
+
+msgid   "No copyright file found in the source package"
+msgstr  ""

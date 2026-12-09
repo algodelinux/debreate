@@ -2187,3 +2187,15 @@ msgstr  "✓ Собрано пакетов Deb: {}"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ собрано пакетов исходного кода: {}"
+
+msgid   "Copyright file missing"
+msgstr  "Отсутствует файл авторских прав"
+
+msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
+msgstr  "Пакет исходного кода не содержит файла авторских прав.\n\nВыбрать файл для включения в проект?"
+
+msgid   "Select a copyright file"
+msgstr  "Выберите файл авторских прав"
+
+msgid   "No copyright file found in the source package"
+msgstr  "В пакете исходного кода не найден файл авторских прав"

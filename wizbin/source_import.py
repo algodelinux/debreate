@@ -34,7 +34,7 @@ from dbr.launchpad        import KEYSERVER
 from dbr.sourceimport     import buildDebFromProject
 from dbr.sourceimport     import copyChangesForDistribution
 from dbr.sourceimport     import findChangesFile
-from dbr.sourceimport     import prepareProjectFromSource
+from dbr.sourceimport     import prepareProjectFromSource, sourceHasCopyright
 from dbr.sourceimport     import readChangesDistribution
 from dbr.sourceimport     import readSourceInfo
 from libdebreate.ident    import btnid
@@ -513,11 +513,33 @@ class Page(ui.page.Page):
 
         confirm.Destroy()
 
+    # Launchpad warns about sources without a copyright file; give the user
+    # the chance to select one before the project is created
+    copyright_path = None
+
+    if not sourceHasCopyright(self.__dsc_path):
+      confirm = ConfirmationDialog(ui.app.getMainWindow(),
+          GT("Copyright file missing"),
+          GT("The source package does not include a copyright file.\\n\\nWould you like to select one to include in the project?"))
+
+      confirmed = confirm.Confirmed()
+      confirm.Destroy()
+
+      if confirmed:
+        picker = wx.FileDialog(ui.app.getMainWindow(), GT("Select a copyright file"),
+            style=wx.FD_OPEN)
+
+        if picker.ShowModal() == wx.ID_OK:
+          copyright_path = picker.GetPath()
+
+        picker.Destroy()
+
     progress = ProgressDialog(ui.app.getMainWindow(),
         GT("Importing project from source package"), GT("Preparing"), maximum=100)
 
     try:
-      project_file, warnings = prepareProjectFromSource(self.__dsc_path, progress=progress)
+      project_file, warnings = prepareProjectFromSource(self.__dsc_path, progress=progress,
+          copyright_path=copyright_path)
 
     except RuntimeError as e:
       progress.Destroy()

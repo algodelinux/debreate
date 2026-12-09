@@ -2166,3 +2166,15 @@ msgstr  "✓ {} paquete(s) Deb construido(s)"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ {} paquete(s) fuente construidos"
+
+msgid   "Copyright file missing"
+msgstr  "Falta el fichero de copyright"
+
+msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
+msgstr  "El paquete fuente no incluye un fichero de copyright.\n\n¿Desea seleccionar uno para incluirlo en el proyecto?"
+
+msgid   "Select a copyright file"
+msgstr  "Seleccionar un fichero de copyright"
+
+msgid   "No copyright file found in the source package"
+msgstr  "No se encontró ningún fichero de copyright en el paquete fuente"

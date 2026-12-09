@@ -133,6 +133,40 @@ def findChangesFile(dsc_fields, dsc_path):
   return None
 
 
+## Checks whether the source package ships a 'debian/copyright' file.
+#
+#  Launchpad warns about uploads without a copyright file ("No copyright
+#  file found"); the user is given the chance to select one when importing.
+#
+#  @param dsc_path
+#    Path to the .dsc file.
+#  @return
+#    \b \e bool : True if a 'debian/copyright' entry is found in any of the
+#    tarballs referenced by the .dsc.
+def sourceHasCopyright(dsc_path):
+  dsc_fields = readSourceInfo(dsc_path)
+  dir_dsc = os.path.dirname(os.path.abspath(dsc_path))
+
+  for LINE in dsc_fields.get("Files", "").split("\n"):
+    for PART in LINE.strip().split():
+      if PART.endswith(TARBALL_SUFFIXES):
+        tarball = os.path.join(dir_dsc, PART)
+
+        if not os.path.isfile(tarball):
+          continue
+
+        try:
+          with tarfile.open(tarball, "r:*") as TAR:
+            for NAME in TAR.getnames():
+              if NAME == "debian/copyright" or NAME.endswith("/debian/copyright"):
+                return True
+
+        except (tarfile.TarError, IOError, OSError):
+          pass
+
+  return False
+
+
 ## Reads the 'Distribution' field of a .changes file.
 #
 #  Launchpad determines the target series of a PPA upload from this field.
@@ -651,7 +685,7 @@ def buildDebFromProject(dbp_path, out_dir, distribution=None):
 #    Progress dialog with an \c Update(percent, message) method, or \c None.
 #  @return
 #    \b \e tuple : (project_file, warnings)
-def prepareProjectFromSource(dsc_path, progress=None):
+def prepareProjectFromSource(dsc_path, progress=None, copyright_path=None):
   def UpdateProgress(percent, message):
     if progress:
       progress.Update(percent, message)
@@ -771,9 +805,17 @@ def prepareProjectFromSource(dsc_path, progress=None):
   cpright_src = os.path.join(dir_debian, "copyright")
   cpright_dst = os.path.join(stage_dir, "usr", "share", "doc", package)
 
+  # The user may have selected a copyright file when the source package
+  # does not ship one (Launchpad: "No copyright file found")
+  if not os.path.isfile(cpright_src) and copyright_path and os.path.isfile(copyright_path):
+    cpright_src = copyright_path
+
   if os.path.isfile(cpright_src):
     os.makedirs(cpright_dst, exist_ok=True)
     shutil.copy2(cpright_src, os.path.join(cpright_dst, "copyright"))
+
+  else:
+    warnings.append(GT("No copyright file found in the source package"))
 
   # *** Installed files list (from the binary package if available) *** #
 
