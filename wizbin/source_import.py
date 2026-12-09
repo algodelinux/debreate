@@ -209,7 +209,9 @@ class Page(ui.page.Page):
 
     for i in range(len(self.__step_marks)):
       if i:
-        lyt_steps.AddSpacer(12)
+        lyt_steps.AddSpacer(8)
+        lyt_steps.Add(wx.StaticText(self.pnl_flow, label="\u2192"), 0, wx.ALIGN_CENTER_VERTICAL)
+        lyt_steps.AddSpacer(8)
 
       lyt_steps.Add(self.__step_marks[i], 0, wx.ALIGN_CENTER_VERTICAL)
       lyt_steps.AddSpacer(6)
