@@ -583,18 +583,35 @@ class Page(ui.page.Page):
     self.pnl_source.SetSizer(lyt_source)
     self.pnl_source.SetAutoLayout(True)
 
+    # Source format: single row (native | quilt)
+    lyt_format_row = BoxSizer(wx.HORIZONTAL)
+    lyt_format_row.Add(self.rb_native, 0)
+    lyt_format_row.Add(self.rb_quilt, 0, wx.LEFT, 16)
+
+    # Left column: distributions checklist
+    lyt_format_left = BoxSizer(wx.VERTICAL)
+    lyt_format_left.Add(txt_distribution, 0)
+    lyt_format_left.Add(self.lst_distributions, 0, wx.EXPAND|wx.TOP, 3)
+
+    # Right column: binary package / upstream dir, output dir & note
+    lyt_format_right = BoxSizer(wx.VERTICAL)
+    lyt_format_right.Add(self.txt_deb, 0)
+    lyt_format_right.Add(self.file_deb, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_format_right.Add(self.txt_upstream, 0, wx.TOP, 10)
+    lyt_format_right.Add(self.dir_upstream, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_format_right.Add(txt_output, 0, wx.TOP, 10)
+    lyt_format_right.Add(self.dir_output, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_format_right.Add(txt_dist_note, 0, wx.TOP, 3)
+
+    # Two columns sharing the panel width (like the reference mockup)
+    lyt_format_cols = BoxSizer(wx.HORIZONTAL)
+    lyt_format_cols.Add(lyt_format_left, 0, wx.EXPAND)
+    lyt_format_cols.AddSpacer(16)
+    lyt_format_cols.Add(lyt_format_right, 1, wx.EXPAND)
+
     lyt_format_opts = BoxSizer(wx.VERTICAL)
-    lyt_format_opts.Add(self.rb_native, 0)
-    lyt_format_opts.Add(self.rb_quilt, 0, wx.TOP, 6)
-    lyt_format_opts.Add(self.txt_deb, 0, wx.TOP, 14)
-    lyt_format_opts.Add(self.file_deb, 0, wx.EXPAND|wx.TOP, 3)
-    lyt_format_opts.Add(self.txt_upstream, 0, wx.TOP, 14)
-    lyt_format_opts.Add(self.dir_upstream, 0, wx.EXPAND|wx.TOP, 3)
-    lyt_format_opts.Add(txt_distribution, 0, wx.TOP, 14)
-    lyt_format_opts.Add(self.lst_distributions, 0, wx.EXPAND|wx.TOP, 3)
-    lyt_format_opts.Add(txt_dist_note, 0, wx.TOP, 3)
-    lyt_format_opts.Add(txt_output, 0, wx.TOP, 14)
-    lyt_format_opts.Add(self.dir_output, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_format_opts.Add(lyt_format_row, 0, wx.EXPAND)
+    lyt_format_opts.Add(lyt_format_cols, 1, wx.EXPAND|wx.TOP, 10)
 
     lyt_format = BoxSizer(wx.HORIZONTAL)
     lyt_format.Add(txt_format, 0, wx.TOP, 3)
