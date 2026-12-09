@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 09:30+0100
+        "PO-Revision-Date: 2026-12-09 11:30+0100
 "
         "Last-Translator: Zhmurkov Sergey <LL@li.org>\n"
         "Language-Team: Russian <LL@li.org>\n"
@@ -42,6 +42,9 @@ msgstr  "(не найдено)"
 
 msgid   "(unknown)"
 msgstr  "(неизвестно)"
+
+msgid   "({} is a Debian distribution; it cannot be uploaded to a PPA)"
+msgstr  "({} — дистрибутив Debian; его нельзя загрузить в PPA)"
 
 msgid   "({} is a Debian distribution; its artifacts are left in the output directory)"
 msgstr  "({} — дистрибутив Debian; его артефакты остаются в каталоге вывода)"
@@ -208,6 +211,9 @@ msgstr  "Собрать (.deb)"
 msgid   "Build Complete"
 msgstr  ""
 
+msgid   "Build Deb Package"
+msgstr  "Собрать пакет Deb"
+
 msgid   "Build Source Package"
 msgstr  "Собрать пакет исходного кода"
 
@@ -219,6 +225,9 @@ msgstr  "Построить проект из существующего дер�
 
 msgid   "Build a source package first"
 msgstr  "Сначала соберите пакет исходного кода"
+
+msgid   "Build failed"
+msgstr  "Сборка не удалась"
 
 msgid   "Build preparation failed"
 msgstr  ""
@@ -234,6 +243,9 @@ msgstr  "Построение"
 
 msgid   "Building Tag List"
 msgstr  ""
+
+msgid   "Building deb packages"
+msgstr  "Сборка пакетов Deb"
 
 msgid   "Building debs from Source"
 msgstr  ""
@@ -490,11 +502,17 @@ msgstr  "Невозможно определить местоположение 
 msgid   "Could not open project file"
 msgstr  ""
 
+msgid   "Could not prepare a .changes file for {}"
+msgstr  "Не удалось подготовить файл .changes для {}"
+
 msgid   "Could not read package information:\n\n{}"
 msgstr  "Не удалось прочитать сведения о пакете:\n\n{}"
 
 msgid   "Could not retrieve file list"
 msgstr  ""
+
+msgid   "Could not save the project file"
+msgstr  "Не удалось сохранить файл проекта"
 
 msgid   "Could not stage {}: {}"
 msgstr  "Не удалось подготовить {}: {}"
@@ -522,6 +540,9 @@ msgstr  "Создать новый PPA"
 
 msgid   "Create Project"
 msgstr  "Создать проект"
+
+msgid   "Create a project first"
+msgstr  "Сначала создайте проект"
 
 msgid   "Create md5sums file"
 msgstr  "Создать файл md5sums"
@@ -582,6 +603,9 @@ msgstr  ""
 
 msgid   "Custom filename to use for launcher"
 msgstr  ""
+
+msgid   "Deb package ({}): {}"
+msgstr  "Пакет Deb ({}): {}"
 
 msgid   "Debian Policy Manual"
 msgstr  "О Debian"
@@ -685,8 +709,14 @@ msgstr  "Вывод на экран уведомления в системной
 msgid   "Distribution"
 msgstr  "Распространитель"
 
+msgid   "Distributions"
+msgstr  "Дистрибутивы"
+
 msgid   "Distributions (changelog)"
 msgstr  "Дистрибутивы (changelog)"
+
+msgid   "Distributions (one package per distribution)"
+msgstr  "Дистрибутивы (по одному пакету на дистрибутив)"
 
 msgid   "Do not strip preceding whitespace from regular lines"
 msgstr  ""
@@ -765,6 +795,9 @@ msgstr  "Не удалось создать ключ GPG"
 
 msgid   "Failed to set cursor"
 msgstr  ""
+
+msgid   "Failed to sign {}"
+msgstr  "Не удалось подписать {}"
 
 msgid   "Failed to sign {}:"
 msgstr  "Не удалось подписать {}:"
@@ -1156,6 +1189,9 @@ msgstr  ""
 msgid   "None of the built distributions can be uploaded to a PPA (Ubuntu series only)"
 msgstr  "Ни один из собранных дистрибутивов нельзя отправить в PPA (только выпуски Ubuntu)"
 
+msgid   "None of the checked distributions can be uploaded to a PPA (Ubuntu series only)"
+msgstr  "Ни один из отмеченных дистрибутивов нельзя загрузить в PPA (только серии Ubuntu)"
+
 msgid   "Not a valid Debreate project: {}"
 msgstr  ""
 
@@ -1167,6 +1203,9 @@ msgstr  ""
 
 msgid   "One of the required fields is empty:"
 msgstr  ""
+
+msgid   "Only Ubuntu series are uploaded to the PPA; Debian distributions are left in the output directory"
+msgstr  "В PPA загружаются только серии Ubuntu; дистрибутивы Debian остаются в каталоге вывода"
 
 msgid   "Open"
 msgstr  "Открыть проект"
@@ -1384,11 +1423,17 @@ msgstr  ""
 msgid   "Progress"
 msgstr  "Процесс"
 
+msgid   "Project file already exists"
+msgstr  "Файл проекта уже существует"
+
 msgid   "Project file: {}"
 msgstr  "Файл проекта: {}"
 
 msgid   "Project files may be missing in file list."
 msgstr  ""
+
+msgid   "Project saved: {}"
+msgstr  "Проект сохранён: {}"
 
 msgid   "Provides"
 msgstr  ""
@@ -1510,6 +1555,9 @@ msgstr  "Сохранить проект"
 msgid   "Save Launcher"
 msgstr  "Сохранить средство запуска"
 
+msgid   "Save Project..."
+msgstr  "Сохранить проект..."
+
 msgid   "Save as"
 msgstr  ""
 
@@ -1524,6 +1572,9 @@ msgstr  "Сохранить проект с новым именем"
 
 msgid   "Save failed"
 msgstr  "Ошибка сохранения"
+
+msgid   "Save the project as..."
+msgstr  "Сохранить проект как..."
 
 msgid   "Scanning default tags"
 msgstr  ""
@@ -1798,6 +1849,9 @@ msgstr  "Язык изменён. Debreate перезапустится, что�
 msgid   "The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."
 msgstr  "Журнал изменений пакета. Допускается свободный текст; при сборке пакета исходного кода создаётся корректный журнал Debian."
 
+msgid   "The project file '{}' already exists.\n\nOverwrite it?"
+msgstr  "Файл проекта '{}' уже существует.\n\nПерезаписать его?"
+
 msgid   "The theme has been changed. Debreate will restart to apply it."
 msgstr  "Тема изменена. Debreate перезапустится, чтобы применить её."
 
@@ -1870,6 +1924,9 @@ msgstr  "URL: {}"
 msgid   "Unexpected error while building source package"
 msgstr  "Неожиданная ошибка при сборке пакета исходного кода"
 
+msgid   "Unexpected error while building the deb package"
+msgstr  "Неожиданная ошибка при сборке пакета Deb"
+
 msgid   "Unexpected error while importing the source package"
 msgstr  "Непредвиденная ошибка при импорте пакета исходных кодов"
 
@@ -1912,9 +1969,6 @@ msgstr  ""
 msgid   "Updating cache ..."
 msgstr  ""
 
-msgid   "Upload accepted"
-msgstr  "Загрузка принята"
-
 msgid   "Upload accepted for {}"
 msgstr  "Отправка принята для {}"
 
@@ -1923,9 +1977,6 @@ msgstr  "Ошибка загрузки"
 
 msgid   "Upload failed for {}"
 msgstr  "Не удалось отправить {}"
-
-msgid   "Upload failed:"
-msgstr  "Ошибка загрузки:"
 
 msgid   "Upload to PPA"
 msgstr  "Загрузить в PPA"
@@ -1941,9 +1992,6 @@ msgstr  "Загрузка на {}..."
 
 msgid   "Uploading {} ({}) to {}..."
 msgstr  "Отправка {} ({}) в {}..."
-
-msgid   "Uploading {} to {}..."
-msgstr  "Загрузка {} в {}..."
 
 msgid   "Upstream source directory"
 msgstr  "Каталог исходников upstream"
@@ -2083,6 +2131,9 @@ msgstr  ""
 msgid   "wxPython version: {}"
 msgstr  ""
 
+msgid   "⚠ Built with failures"
+msgstr  "⚠ Собрано с ошибками"
+
 msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
 msgstr  "⚠ Файл .changes не найден рядом с .dsc; для подписи и загрузки он необходим"
 
@@ -2098,8 +2149,14 @@ msgstr  "✓ PPA создан"
 msgid   "✓ Project created"
 msgstr  "✓ Проект создан"
 
+msgid   "✓ Project saved"
+msgstr  "✓ Проект сохранён"
+
 msgid   "✓ Uploaded to PPA"
 msgstr  "✓ Загружено в PPA"
+
+msgid   "✓ {} deb package(s) built"
+msgstr  "✓ Собрано пакетов Deb: {}"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ собрано пакетов исходного кода: {}"

@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 09:30+0100
+        "PO-Revision-Date: 2026-12-09 11:30+0100
 "
         "Last-Translator: Karim Oulad Chalha <herr.linux88@gmail.com>\n"
         "Language-Team: Arabic <herr.linux88@gmail.com>\n"
@@ -44,6 +44,9 @@ msgstr  "(غير موجود)"
 
 msgid   "(unknown)"
 msgstr  "(غير معروف)"
+
+msgid   "({} is a Debian distribution; it cannot be uploaded to a PPA)"
+msgstr  "({} هو توزيعة دبيان؛ لا يمكن رفعه إلى مستودع PPA)"
 
 msgid   "({} is a Debian distribution; its artifacts are left in the output directory)"
 msgstr  "({} هو توزيعة دبيان؛ تبقى ملفاته في مجلد الإخراج)"
@@ -210,6 +213,9 @@ msgstr  "بناء (.deb)"
 msgid   "Build Complete"
 msgstr  ""
 
+msgid   "Build Deb Package"
+msgstr  "بناء حزمة Deb"
+
 msgid   "Build Source Package"
 msgstr  "بناء حزمة المصدر"
 
@@ -221,6 +227,9 @@ msgstr  "إنشاء حزمة من مجلد موجودة مسبقا"
 
 msgid   "Build a source package first"
 msgstr  "قم أولًا ببناء حزمة المصدر"
+
+msgid   "Build failed"
+msgstr  "فشل البناء"
 
 msgid   "Build preparation failed"
 msgstr  ""
@@ -236,6 +245,9 @@ msgstr  "بناء"
 
 msgid   "Building Tag List"
 msgstr  ""
+
+msgid   "Building deb packages"
+msgstr  "جارٍ بناء حزم Deb"
 
 msgid   "Building debs from Source"
 msgstr  ""
@@ -492,11 +504,17 @@ msgstr  "لا يمكن تحديد موقع الملفات التالية:"
 msgid   "Could not open project file"
 msgstr  ""
 
+msgid   "Could not prepare a .changes file for {}"
+msgstr  "تعذّر تحضير ملف .changes لـ {}"
+
 msgid   "Could not read package information:\n\n{}"
 msgstr  "تعذّرت قراءة معلومات الحزمة:\n\n{}"
 
 msgid   "Could not retrieve file list"
 msgstr  ""
+
+msgid   "Could not save the project file"
+msgstr  "تعذّر حفظ ملف المشروع"
 
 msgid   "Could not stage {}: {}"
 msgstr  "تعذّر تجهيز {}: {}"
@@ -524,6 +542,9 @@ msgstr  "إنشاء PPA جديد"
 
 msgid   "Create Project"
 msgstr  "إنشاء المشروع"
+
+msgid   "Create a project first"
+msgstr  "أنشئ مشروعًا أولاً"
 
 msgid   "Create md5sums file"
 msgstr  "أنشئ ملف md5sums"
@@ -584,6 +605,9 @@ msgstr  ""
 
 msgid   "Custom filename to use for launcher"
 msgstr  ""
+
+msgid   "Deb package ({}): {}"
+msgstr  "حزمة Deb ({}): {}"
 
 msgid   "Debian Policy Manual"
 msgstr  "دليل سياسة دبيان"
@@ -687,8 +711,14 @@ msgstr  "إظهار إشعار في شريط النظام عند الإطلاق"
 msgid   "Distribution"
 msgstr  "توزيعة"
 
+msgid   "Distributions"
+msgstr  "التوزيعات"
+
 msgid   "Distributions (changelog)"
 msgstr  "التوزيعات (سجل التغييرات)"
+
+msgid   "Distributions (one package per distribution)"
+msgstr  "التوزيعات (حزمة واحدة لكل توزيعة)"
 
 msgid   "Do not strip preceding whitespace from regular lines"
 msgstr  ""
@@ -767,6 +797,9 @@ msgstr  "فشل إنشاء مفتاح GPG"
 
 msgid   "Failed to set cursor"
 msgstr  ""
+
+msgid   "Failed to sign {}"
+msgstr  "فشل توقيع {}"
 
 msgid   "Failed to sign {}:"
 msgstr  "فشل توقيع {}:"
@@ -1158,6 +1191,9 @@ msgstr  ""
 msgid   "None of the built distributions can be uploaded to a PPA (Ubuntu series only)"
 msgstr  "لا يمكن رفع أي من التوزيعات المبنية إلى PPA (سلاسل أوبونتو فقط)"
 
+msgid   "None of the checked distributions can be uploaded to a PPA (Ubuntu series only)"
+msgstr  "لا يمكن رفع أي من التوزيعات المحددة إلى مستودع PPA (سلاسل أوبونتو فقط)"
+
 msgid   "Not a valid Debreate project: {}"
 msgstr  ""
 
@@ -1169,6 +1205,9 @@ msgstr  ""
 
 msgid   "One of the required fields is empty:"
 msgstr  ""
+
+msgid   "Only Ubuntu series are uploaded to the PPA; Debian distributions are left in the output directory"
+msgstr  "تُرفع إلى مستودع PPA سلاسل أوبونتو فقط؛ وتُترك توزيعات دبيان في مجلد الإخراج"
 
 msgid   "Open"
 msgstr  "مفتوحة"
@@ -1386,11 +1425,17 @@ msgstr  ""
 msgid   "Progress"
 msgstr  "تقدم"
 
+msgid   "Project file already exists"
+msgstr  "ملف المشروع موجود مسبقًا"
+
 msgid   "Project file: {}"
 msgstr  "ملف المشروع: {}"
 
 msgid   "Project files may be missing in file list."
 msgstr  ""
+
+msgid   "Project saved: {}"
+msgstr  "تم حفظ المشروع: {}"
 
 msgid   "Provides"
 msgstr  ""
@@ -1512,6 +1557,9 @@ msgstr  "حفظ مشروع Debreate"
 msgid   "Save Launcher"
 msgstr  "حفظ المطلقة"
 
+msgid   "Save Project..."
+msgstr  "حفظ المشروع..."
+
 msgid   "Save as"
 msgstr  ""
 
@@ -1526,6 +1574,9 @@ msgstr  "حفظ المشروع الحالي بإسم ملف جديد"
 
 msgid   "Save failed"
 msgstr  "فشل الحفظ"
+
+msgid   "Save the project as..."
+msgstr  "حفظ المشروع باسم..."
 
 msgid   "Scanning default tags"
 msgstr  ""
@@ -1800,6 +1851,9 @@ msgstr  "تم تغيير اللغة. سيعاد تشغيل Debreate لتطبيق
 msgid   "The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."
 msgstr  "سجل تغييرات الحزمة. يُقبل نص حر؛ ويُولَّد سجل تغييرات Debian صالح عند بناء حزمة المصدر."
 
+msgid   "The project file '{}' already exists.\n\nOverwrite it?"
+msgstr  "ملف المشروع '{}' موجود مسبقًا.\n\nهل تريد الكتابة فوقه؟"
+
 msgid   "The theme has been changed. Debreate will restart to apply it."
 msgstr  "تم تغيير السمة. سيعاد تشغيل Debreate لتطبيقها."
 
@@ -1872,6 +1926,9 @@ msgstr  "المسار: {}"
 msgid   "Unexpected error while building source package"
 msgstr  "خطأ غير متوقع أثناء بناء حزمة المصدر"
 
+msgid   "Unexpected error while building the deb package"
+msgstr  "خطأ غير متوقع أثناء بناء حزمة Deb"
+
 msgid   "Unexpected error while importing the source package"
 msgstr  "خطأ غير متوقع أثناء استيراد حزمة المصدر"
 
@@ -1914,9 +1971,6 @@ msgstr  ""
 msgid   "Updating cache ..."
 msgstr  ""
 
-msgid   "Upload accepted"
-msgstr  "تم قبول الرفع"
-
 msgid   "Upload accepted for {}"
 msgstr  "تم قبول الرفع لـ {}"
 
@@ -1925,9 +1979,6 @@ msgstr  "فشل الرفع"
 
 msgid   "Upload failed for {}"
 msgstr  "فشل رفع {}"
-
-msgid   "Upload failed:"
-msgstr  "فشل الرفع:"
 
 msgid   "Upload to PPA"
 msgstr  "رفع إلى PPA"
@@ -1943,9 +1994,6 @@ msgstr  "جارٍ الرفع إلى {}..."
 
 msgid   "Uploading {} ({}) to {}..."
 msgstr  "رفع {} ({}) إلى {}..."
-
-msgid   "Uploading {} to {}..."
-msgstr  "جارٍ رفع {} إلى {}..."
 
 msgid   "Upstream source directory"
 msgstr  "مجلد مصدر upstream"
@@ -2085,6 +2133,9 @@ msgstr  ""
 msgid   "wxPython version: {}"
 msgstr  ""
 
+msgid   "⚠ Built with failures"
+msgstr  "⚠ تم البناء مع وجود إخفاقات"
+
 msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
 msgstr  "⚠ لم يتم العثور على ملف .changes بجانب .dsc؛ التوقيع والرفع يتطلبان وجوده"
 
@@ -2100,8 +2151,14 @@ msgstr  "✓ تم إنشاء PPA"
 msgid   "✓ Project created"
 msgstr  "✓ تم إنشاء المشروع"
 
+msgid   "✓ Project saved"
+msgstr  "✓ تم حفظ المشروع"
+
 msgid   "✓ Uploaded to PPA"
 msgstr  "✓ تم الرفع إلى PPA"
+
+msgid   "✓ {} deb package(s) built"
+msgstr  "✓ تم بناء {} حزمة/حزم Deb"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ تم بناء {} حزمة/حزم مصدرية"
