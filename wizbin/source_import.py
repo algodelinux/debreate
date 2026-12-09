@@ -106,7 +106,7 @@ class _DscPicker(wx.Panel):
 
   ## Shows the translatable placeholder instead of '(None)'
   def __showPlaceholder(self):
-    self.txt_path.SetValue(GT("Select a source package (.dsc)"))
+    self.txt_path.SetValue("(None)")
     self.txt_path.SetForegroundColour(wx.Colour(128, 128, 128))
 
   ## Opens the file dialog & fires the change handler on success
@@ -274,6 +274,7 @@ class Page(ui.page.Page):
     lyt_source = BoxSizer(wx.VERTICAL)
     lyt_source.Add(txt_source, 0)
     lyt_source.Add(self.file_dsc, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_source.AddSpacer(6)
 
     self.pnl_source.SetSizer(lyt_source)
     self.pnl_source.SetAutoLayout(True)
