@@ -1,3 +1,15 @@
+1.2.2
+- New: the Distribution field in the Changelog page is editable; names
+  typed by the user are remembered in debreate.conf ('dist_list' key)
+- New: the distributions list of Source & PPA includes the remembered
+  custom names (they are built like Debian releases, not uploaded)
+- New: a complete default debreate.conf is written on the first run
+- New: GetOSDistNames() merges a static list of Debian/Ubuntu names when
+  the dist names cache is unavailable, instead of returning only the
+  locally detected names
+- Fixed: the config parsers rejected keys with empty values
+  (e.g. 'dist_list = '), logging a false warning on every start
+
 1.2.1
 - New: Source & PPA wizard builds one source package per selected
   distribution, supporting Ubuntu series (devel, noble, jammy, focal,

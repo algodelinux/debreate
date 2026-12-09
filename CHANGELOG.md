@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-09
+
+### Added
+
+- Changelog page: the Distribution field is now editable; custom
+  distribution names are remembered in `debreate.conf` (`dist_list` key)
+  and included in the distributions list of Source & PPA.
+- Startup: a complete default `debreate.conf` is written on the first run.
+- `GetOSDistNames()` merges a static list of Debian/Ubuntu distribution
+  names when the dist names cache is unavailable, instead of returning
+  only the locally detected names.
+
+### Fixed
+
+- Config parsers no longer reject keys with empty values
+  (e.g. `dist_list = `), which logged a false warning on every start.
+  (`lib/libdbr/config.py`)
+
+
 ## [1.2.1] - 2026-12-04
 
 ### Added
