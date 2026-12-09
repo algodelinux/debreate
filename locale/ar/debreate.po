@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 13:30+0100
+        "PO-Revision-Date: 2026-12-09 15:00+0100
 "
         "Last-Translator: Karim Oulad Chalha <herr.linux88@gmail.com>\n"
         "Language-Team: Arabic <herr.linux88@gmail.com>\n"
@@ -338,6 +338,9 @@ msgstr  ""
 
 msgid   "Checks the package for warnings & errors according to lintian specifications"
 msgstr  ""
+
+msgid   "Checksum mismatch for {}: the file changed since the source package was imported"
+msgstr  "عدم تطابق المجموع الاختباري لـ {}: تغيّر الملف منذ استيراد حزمة المصدر"
 
 msgid   "Choose Directory"
 msgstr  "إختر دليل"
@@ -827,6 +830,9 @@ msgstr  ""
 
 msgid   "File list failed to resize. Forcing manual resize to target width: {}"
 msgstr  ""
+
+msgid   "File listed in the .changes not found: {}"
+msgstr  "الملف المذكور في .changes غير موجود: {}"
 
 msgid   "File not found: {}"
 msgstr  ""
@@ -1511,6 +1517,9 @@ msgstr  ""
 
 msgid   "Remove selected files from list"
 msgstr  ""
+
+msgid   "Removed binary package entries from the .changes (a PPA only accepts source uploads)"
+msgstr  "تمت إزالة إدخالات الحزم الثنائية من ملف .changes (مستودع PPA يقبل المصادر فقط)"
 
 msgid   "Removing temp directory"
 msgstr  "حذف الدليل المؤقت"

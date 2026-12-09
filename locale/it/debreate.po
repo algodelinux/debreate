@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 13:30+0100
+        "PO-Revision-Date: 2026-12-09 15:00+0100
 "
         "Last-Translator: Jordan Irwin <antumdeluge@gmail.com>\n"
         "Language-Team: Italian <antumdeluge@gmail.com>\n"
@@ -336,6 +336,9 @@ msgstr  ""
 
 msgid   "Checks the package for warnings & errors according to lintian specifications"
 msgstr  ""
+
+msgid   "Checksum mismatch for {}: the file changed since the source package was imported"
+msgstr  "Checksum non corrispondente per {}: il file è stato modificato dopo l'importazione del pacchetto sorgente"
 
 msgid   "Choose Directory"
 msgstr  "Scegliere una Directory"
@@ -825,6 +828,9 @@ msgstr  ""
 
 msgid   "File list failed to resize. Forcing manual resize to target width: {}"
 msgstr  ""
+
+msgid   "File listed in the .changes not found: {}"
+msgstr  "File elencato nel file .changes non trovato: {}"
 
 msgid   "File not found: {}"
 msgstr  ""
@@ -1509,6 +1515,9 @@ msgstr  ""
 
 msgid   "Remove selected files from list"
 msgstr  ""
+
+msgid   "Removed binary package entries from the .changes (a PPA only accepts source uploads)"
+msgstr  "Le voci dei pacchetti binari sono state rimosse dal file .changes (un PPA accetta solo sorgenti)"
 
 msgid   "Removing temp directory"
 msgstr  "Eliminare la directory temporanea"
