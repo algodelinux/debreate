@@ -205,9 +205,22 @@ def GetProjectDir():
   cfg_user = libdbr.config.get("user")
 
   if not cfg_user:
-    return __defaults["projectdir"]
+    project_dir = __defaults["projectdir"]
 
-  return cfg_user.getValue("projectdir", __defaults["projectdir"])
+  else:
+    project_dir = cfg_user.getValue("projectdir", __defaults["projectdir"])
+
+  # Make sure the directory exists (e.g. on the first run, before any
+  # project has been saved)
+  try:
+    if not os.path.isdir(project_dir):
+      __logger.debug("creating projects directory: {}".format(project_dir))
+      os.makedirs(project_dir)
+
+  except OSError as e:
+    __logger.error("could not create the projects directory '{}': {}".format(project_dir, e))
+
+  return project_dir
 
 
 ## Stores a new projects directory in the user configuration.
