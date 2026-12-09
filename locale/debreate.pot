@@ -12,7 +12,7 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 1.2\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2026-12-09 13:30\n"
+        "POT-Creation-Date: 2026-12-09 15:00\n"
         "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -333,6 +333,9 @@ msgid   "Checking {}"
 msgstr  ""
 
 msgid   "Checks the package for warnings & errors according to lintian specifications"
+msgstr  ""
+
+msgid   "Checksum mismatch for {}: the file changed since the source package was imported"
 msgstr  ""
 
 msgid   "Choose Directory"
@@ -822,6 +825,9 @@ msgid   "File import did not complete."
 msgstr  ""
 
 msgid   "File list failed to resize. Forcing manual resize to target width: {}"
+msgstr  ""
+
+msgid   "File listed in the .changes not found: {}"
 msgstr  ""
 
 msgid   "File not found: {}"
@@ -1506,6 +1512,9 @@ msgid   "Remove selected executables from list"
 msgstr  ""
 
 msgid   "Remove selected files from list"
+msgstr  ""
+
+msgid   "Removed binary package entries from the .changes (a PPA only accepts source uploads)"
 msgstr  ""
 
 msgid   "Removing temp directory"

@@ -1,5 +1,5 @@
 msgid   ""
-msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-09 13:30+0100
+msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-09 15:00+0100
 Last-Translator: Esteban Manuel Navas Martin <esteban@algodelinux.com>\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 msgid   "\"Changes\" section is empty"
 msgstr  "La sección \"Cambios\" está vacía"
@@ -315,6 +315,9 @@ msgstr  "Comprobando {}"
 
 msgid   "Checks the package for warnings & errors according to lintian specifications"
 msgstr  "Comprueba el paquete de advertencias y errores según las especificaciones de lintian"
+
+msgid   "Checksum mismatch for {}: the file changed since the source package was imported"
+msgstr  "No coincide el checksum de {}: el fichero cambió desde que se importó el paquete fuente"
 
 msgid   "Choose Directory"
 msgstr  "Seleccionar Directorio"
@@ -804,6 +807,9 @@ msgstr  "La importación de archivos no completó."
 
 msgid   "File list failed to resize. Forcing manual resize to target width: {}"
 msgstr  "La lista de archivos no pudo redimensionarse. Forzando redimensionado manual al ancho objetivo: {}"
+
+msgid   "File listed in the .changes not found: {}"
+msgstr  "Fichero listado en el .changes no encontrado: {}"
 
 msgid   "File not found: {}"
 msgstr  "No se encuentra el archivo: {}"
@@ -1488,6 +1494,9 @@ msgstr  "Eliminar ejecutables seleccionados de la lista"
 
 msgid   "Remove selected files from list"
 msgstr  "Eliminar archivos seleccionados de la lista"
+
+msgid   "Removed binary package entries from the .changes (a PPA only accepts source uploads)"
+msgstr  "Se eliminaron las entradas de paquetes binarios del .changes (un PPA solo acepta fuentes)"
 
 msgid   "Removing temp directory"
 msgstr  "Eliminando la ruta provisional"

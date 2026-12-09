@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 13:30+0100
+        "PO-Revision-Date: 2026-12-09 15:00+0100
 "
         "Last-Translator: Philippe Dalet <philippe.dalet@ac-toulouse.fr>\n"
         "Language-Team: French <philippe.dalet@ac-toulouse.fr>\n"
@@ -337,6 +337,9 @@ msgstr  "En train de vérifier {}"
 
 msgid   "Checks the package for warnings & errors according to lintian specifications"
 msgstr  "Vérifie le paquet (avertissements et erreurs) selon les spécifications de lintian"
+
+msgid   "Checksum mismatch for {}: the file changed since the source package was imported"
+msgstr  "Somme de contrôle incompatible pour {} : le fichier a changé depuis l'importation du paquet source"
 
 msgid   "Choose Directory"
 msgstr  "Choisir un répertoire"
@@ -826,6 +829,9 @@ msgstr  ""
 
 msgid   "File list failed to resize. Forcing manual resize to target width: {}"
 msgstr  "Impossible de redimensionner la liste de fichiers. Forcer le redimensionnement manuel à la largeur de la cible: {}"
+
+msgid   "File listed in the .changes not found: {}"
+msgstr  "Fichier listé dans le .changes introuvable : {}"
 
 msgid   "File not found: {}"
 msgstr  "Fichier non trouvé: {}"
@@ -1510,6 +1516,9 @@ msgstr  "Supprime les exécutables sélectionnés de la liste"
 
 msgid   "Remove selected files from list"
 msgstr  "Supprime les fichiers sélectionnés de la liste"
+
+msgid   "Removed binary package entries from the .changes (a PPA only accepts source uploads)"
+msgstr  "Les entrées de paquets binaires ont été retirées du .changes (un PPA n'accepte que des sources)"
 
 msgid   "Removing temp directory"
 msgstr  "En train d'enlever le répertoire temporaire"
