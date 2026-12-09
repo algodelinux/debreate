@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 15:00+0100
+        "PO-Revision-Date: 2026-12-09 16:30+0100
 "
         "Last-Translator: Philippe Dalet <philippe.dalet@ac-toulouse.fr>\n"
         "Language-Team: French <philippe.dalet@ac-toulouse.fr>\n"
@@ -436,6 +436,9 @@ msgstr  ""
 
 msgid   "Container of meta data of a menu entry"
 msgstr  "Le conteneur de métadonnées d'une entrée de menu"
+
+msgid   "Continue"
+msgstr  "Continuer"
 
 msgid   "Continue?"
 msgstr  "Continuer ?"
@@ -1718,6 +1721,9 @@ msgstr  "Signature des artefacts"
 msgid   "Signing failed (is the GPG passphrase prompt available?)"
 msgstr  "Échec de la signature (l'invite de phrase secrète GPG est-il disponible ?)"
 
+msgid   "Skipped: no binary packages built"
+msgstr  "Ignoré : aucun paquet binaire n'a été construit"
+
 msgid   "Source"
 msgstr  "Source"
 
@@ -2158,6 +2164,9 @@ msgstr  "⚠ Aucun fichier .changes trouvé à côté du .dsc ; la signature et 
 
 msgid   "✓ Artifacts signed"
 msgstr  "✓ Artefacts signés"
+
+msgid   "✓ Build skipped"
+msgstr  "✓ Compilation ignorée"
 
 msgid   "✓ GPG key created"
 msgstr  "✓ Clé GPG créée"

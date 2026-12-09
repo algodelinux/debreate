@@ -12,7 +12,7 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 1.2\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2026-12-09 15:00\n"
+        "POT-Creation-Date: 2026-12-09 16:30\n"
         "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -432,6 +432,9 @@ msgid   "Contacting remote sites"
 msgstr  ""
 
 msgid   "Container of meta data of a menu entry"
+msgstr  ""
+
+msgid   "Continue"
 msgstr  ""
 
 msgid   "Continue?"
@@ -1715,6 +1718,9 @@ msgstr  ""
 msgid   "Signing failed (is the GPG passphrase prompt available?)"
 msgstr  ""
 
+msgid   "Skipped: no binary packages built"
+msgstr  ""
+
 msgid   "Source"
 msgstr  ""
 
@@ -2154,6 +2160,9 @@ msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need o
 msgstr  ""
 
 msgid   "✓ Artifacts signed"
+msgstr  ""
+
+msgid   "✓ Build skipped"
 msgstr  ""
 
 msgid   "✓ GPG key created"

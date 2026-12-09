@@ -1,5 +1,5 @@
 msgid   ""
-msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-09 15:00+0100
+msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-09 16:30+0100
 Last-Translator: Esteban Manuel Navas Martin <esteban@algodelinux.com>\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 msgid   "\"Changes\" section is empty"
 msgstr  "La sección \"Cambios\" está vacía"
@@ -414,6 +414,9 @@ msgstr  "Contactando con sitios remotos"
 
 msgid   "Container of meta data of a menu entry"
 msgstr  "Contenedor de metadatos de una entrada de menú"
+
+msgid   "Continue"
+msgstr  "Continuar"
 
 msgid   "Continue?"
 msgstr  "¿Continuar?"
@@ -1696,6 +1699,9 @@ msgstr  "Firmando artefactos"
 msgid   "Signing failed (is the GPG passphrase prompt available?)"
 msgstr  "La firma falló (¿está disponible el diálogo de contraseña de GPG?)"
 
+msgid   "Skipped: no binary packages built"
+msgstr  "Omitido: no se construyó ningún paquete binario"
+
 msgid   "Source"
 msgstr  "Fuente"
 
@@ -2136,6 +2142,9 @@ msgstr  "⚠ No se encontró ningún fichero .changes junto al .dsc; para firmar
 
 msgid   "✓ Artifacts signed"
 msgstr  "✓ Artefactos firmados"
+
+msgid   "✓ Build skipped"
+msgstr  "✓ Compilación omitida"
 
 msgid   "✓ GPG key created"
 msgstr  "✓ Clave GPG creada"
