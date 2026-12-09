@@ -72,6 +72,7 @@ class Page(ui.page.Page):
     self.__project_file = None
     self.__built_deb = None
     self.__signed = False
+    self.__signed_changes = {}
     self.__step = 1
 
     # *** Source package *** #
@@ -159,13 +160,17 @@ class Page(ui.page.Page):
     btn_upload = AccentButton(self.pnl_step_upload, wx.ID_ANY, GT("Upload to PPA"))
 
     # Target series: Launchpad builds the series named in the 'Distribution'
-    # field of the .changes file, so one signed copy is uploaded per checked
-    # series. PPAs only build Ubuntu series, so only those are offered.
-    txt_distributions = wx.StaticText(self.pnl_step_upload, label=GT("Distributions"))
+    # field of the .changes file, so one signed .changes copy is generated &
+    # signed in the Sign Artifacts step per checked series, and uploaded in
+    # the next step. PPAs only build Ubuntu series, so only those are offered.
+    txt_distributions = wx.StaticText(self.pnl_step_sign, label=GT("Distributions"))
 
-    self.lst_distributions = wx.CheckListBox(self.pnl_step_upload,
+    self.lst_distributions = wx.CheckListBox(self.pnl_step_sign,
         choices=list(UBUNTU_SERIES))
     self.lst_distributions.SetMinSize(wx.Size(-1, 96))
+
+    txt_sign_dists_note = wx.StaticText(self.pnl_step_sign,
+        label=GT("One signed .changes copy is generated per checked distribution"))
 
     detected = _detectDistribution()
 
@@ -241,11 +246,14 @@ class Page(ui.page.Page):
     lyt_sign_row.Add(txt_gpgkey, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
     lyt_sign_row.Add(self.chc_gpgkey, 1, wx.EXPAND|wx.LEFT, 6)
     lyt_sign_row.Add(btn_gpgnew, 0, wx.LEFT, 6)
-    lyt_sign_row.Add(btn_sign, 0, wx.LEFT|wx.RIGHT, 6)
 
     lyt_step_sign = BoxSizer(wx.VERTICAL)
     lyt_step_sign.Add(lyt_sign_row, 0, wx.EXPAND)
     lyt_step_sign.Add(txt_sign_note, 0, wx.LEFT|wx.TOP, 3)
+    lyt_step_sign.Add(txt_distributions, 0, wx.TOP, 6)
+    lyt_step_sign.Add(self.lst_distributions, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_step_sign.Add(txt_sign_dists_note, 0, wx.LEFT|wx.TOP, 3)
+    lyt_step_sign.Add(btn_sign, 0, wx.TOP, 6)
 
     self.pnl_step_sign.SetSizer(lyt_step_sign)
     self.pnl_step_sign.SetAutoLayout(True)
@@ -258,8 +266,6 @@ class Page(ui.page.Page):
 
     lyt_step_upload = BoxSizer(wx.VERTICAL)
     lyt_step_upload.Add(lyt_ppa_row, 0, wx.EXPAND)
-    lyt_step_upload.Add(txt_distributions, 0, wx.TOP, 6)
-    lyt_step_upload.Add(self.lst_distributions, 0, wx.EXPAND|wx.TOP, 3)
 
     self.pnl_step_upload.SetSizer(lyt_step_upload)
     self.pnl_step_upload.SetAutoLayout(True)
@@ -306,6 +312,7 @@ class Page(ui.page.Page):
     self.__project_file = None
     self.__built_deb = None
     self.__signed = False
+    self.__signed_changes = {}
     self.txt_step_result.SetLabel(wx.EmptyString)
     self.__setStep(1)
 
@@ -382,6 +389,7 @@ class Page(ui.page.Page):
     self.__project_file = None
     self.__built_deb = None
     self.__signed = False
+    self.__signed_changes = {}
 
     if self.__dsc_path:
       try:
@@ -585,13 +593,21 @@ class Page(ui.page.Page):
 
     fpr = self.chc_gpgkey.GetClientData(self.chc_gpgkey.GetSelection())
 
+    distributions = list(self.lst_distributions.GetCheckedStrings())
+
+    if not distributions:
+      ShowErrorDialog(GT("Check at least one distribution"))
+      return
+
     log = [GT("=== debsign ===")]
     failed = False
+    self.__signed_changes = {}
 
     progress = ProgressDialog(ui.app.getMainWindow(), GT("Signing artifacts"),
         GT("Waiting for the GPG passphrase prompt..."))
 
     try:
+      # The shared .dsc & the original .changes are signed once
       for artifact in (self.__dsc_path, self.__changes_file):
         returncode, output = _runWithProgress(progress,
             ("debsign", "-k", fpr, artifact))
@@ -605,6 +621,38 @@ class Page(ui.page.Page):
 
         if output:
           log.append(output)
+
+      if not failed:
+        # One signed .changes copy per checked distribution; Launchpad builds
+        # the series named in the 'Distribution' field of the .changes file
+        for dist in distributions:
+          try:
+            changes_file = copyChangesForDistribution(self.__changes_file, dist)
+
+          except (IOError, OSError):
+            failed = True
+            log.append(GT("Could not prepare a .changes file for {}").format(dist))
+            continue
+
+          if changes_file != self.__changes_file:
+            # Answer 'n' to debsign's "already signed, use the current
+            # signature?" prompt: the copy has different checksums, so the
+            # old signature would be invalid and dput would reject it
+            returncode, output = _runWithProgress(progress,
+                ("debsign", "-k", fpr, changes_file), input_text="n\n")
+
+            if output:
+              log.append(output)
+
+            if returncode:
+              failed = True
+              log.append(GT("Failed to sign {}").format(
+                  os.path.basename(changes_file)))
+              continue
+
+          log.append(GT("Signed {} ({})").format(
+              os.path.basename(changes_file), dist))
+          self.__signed_changes[dist] = changes_file
 
     finally:
       progress.Destroy()
@@ -780,32 +828,11 @@ class Page(ui.page.Page):
       ShowErrorDialog(GT("Enter the PPA target (e.g. ppa:user/ppa)"))
       return
 
-    distributions = list(self.lst_distributions.GetCheckedStrings())
-
-    if not distributions:
-      ShowErrorDialog(GT("Check at least one distribution"))
+    if not self.__signed_changes:
+      ShowErrorDialog(GT("Sign the artifacts before uploading"))
       return
-
-    # PPAs only build Ubuntu series
-    uploadable = [D for D in distributions if D in UBUNTU_SERIES]
-    skipped = [D for D in distributions if D not in UBUNTU_SERIES]
-
-    if not uploadable:
-      ShowErrorDialog(GT("None of the checked distributions can be uploaded to a PPA (Ubuntu series only)"))
-      return
-
-    selection = self.chc_gpgkey.GetSelection()
-
-    if selection == wx.NOT_FOUND or not self.chc_gpgkey.GetClientData(selection):
-      ShowErrorDialog(GT("No GPG secret key found - create one with 'Create GPG Key...'"))
-      return
-
-    fpr = self.chc_gpgkey.GetClientData(selection)
 
     log = [GT("=== dput ===")]
-
-    for dist in skipped:
-      log.append(GT("({} is a Debian distribution; it cannot be uploaded to a PPA)").format(dist))
 
     progress = ProgressDialog(ui.app.getMainWindow(), GT("Uploading to PPA"),
         GT("Uploading to {}...").format(ppa))
@@ -813,32 +840,10 @@ class Page(ui.page.Page):
     failed = False
 
     try:
-      for dist in uploadable:
-        # A per-series .changes copy is written unless the original already
-        # targets this series; Launchpad builds the series named in the
-        # 'Distribution' field of the .changes file
-        try:
-          changes_file = copyChangesForDistribution(self.__changes_file, dist)
-
-        except (IOError, OSError):
-          failed = True
-          log.append(GT("Could not prepare a .changes file for {}").format(dist))
-          continue
-
-        if changes_file != self.__changes_file:
-          # Answer 'n' to debsign's "already signed, use the current
-          # signature?" prompt: the copy has different checksums, so the
-          # old signature would be invalid and dput would reject it
-          returncode, output = _runWithProgress(progress,
-              ("debsign", "-k", fpr, changes_file), input_text="n\n")
-
-          if output:
-            log.append(output)
-
-          if returncode:
-            failed = True
-            log.append(GT("Failed to sign {}").format(os.path.basename(changes_file)))
-            continue
+      # The per-series .changes files were generated & signed in the
+      # 'Sign Artifacts' step; here they are only uploaded
+      for dist in sorted(self.__signed_changes):
+        changes_file = self.__signed_changes[dist]
 
         log.append(GT("Uploading {} ({}) to {}...").format(
             os.path.basename(changes_file), dist, ppa))
