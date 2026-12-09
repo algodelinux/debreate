@@ -26,6 +26,7 @@ import ui.app
 import ui.page
 
 from dbr.config        import GetDistributionList
+from dbr.config        import GetProjectDir
 from dbr.language       import GT
 import dbr.theme
 
@@ -450,7 +451,10 @@ class Page(ui.page.Page):
     # *** Output directory *** #
 
     txt_output = wx.StaticText(self.pnl_format, label=GT("Output directory"))
-    self.dir_output = wx.DirPickerCtrl(self.pnl_format, wx.ID_ANY, os.getcwd(),
+    # Default to the configured projects directory, but the user can
+    # still pick any other one
+    self.dir_output = wx.DirPickerCtrl(self.pnl_format, wx.ID_ANY,
+        GetProjectDir() or os.getcwd(),
         message=GT("Select the output directory"))
 
     # *** Publish flow: build -> sign -> upload (fixed-height stepper) *** #
