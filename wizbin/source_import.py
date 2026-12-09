@@ -272,8 +272,8 @@ class Page(ui.page.Page):
     # *** Layout *** #
 
     lyt_source = BoxSizer(wx.VERTICAL)
-    lyt_source.Add(txt_source, 0)
-    lyt_source.Add(self.file_dsc, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_source.Add(txt_source, 0, wx.LEFT|wx.RIGHT, 4)
+    lyt_source.Add(self.file_dsc, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 4)
     lyt_source.AddSpacer(6)
 
     self.pnl_source.SetSizer(lyt_source)
