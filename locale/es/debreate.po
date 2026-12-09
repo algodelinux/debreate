@@ -2218,3 +2218,6 @@ msgstr  "No se pudo crear el proyecto {}: {}"
 
 msgid   "Sign"
 msgstr  "Firmar"
+
+msgid   "The build output is shown here"
+msgstr  "Aquí se muestra la salida de la construcción"

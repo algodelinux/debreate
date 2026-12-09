@@ -551,10 +551,12 @@ class Page(ui.page.Page):
     # *** Log output (compact, inside the flow panel) *** #
 
     self.txt_log = wx.TextCtrl(self.pnl_flow,
-        style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2|wx.HSCROLL)
+        style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2|wx.HSCROLL|wx.BORDER_SUNKEN)
     # The log takes most of the remaining vertical space (no max cap:
     # it grows when the window is enlarged)
     self.txt_log.SetMinSize(wx.Size(-1, 220))
+    # Placeholder so the (empty) log area is clearly visible
+    self.txt_log.SetValue(GT("The build output is shown here"))
 
     # *** Event Handling *** #
 
@@ -696,7 +698,7 @@ class Page(ui.page.Page):
 
   ## @override ui.page.Page.reset
   def reset(self):
-    self.txt_log.SetValue(wx.EmptyString)
+    self.txt_log.SetValue(GT("The build output is shown here"))
     self.__last_artifacts = []
     self.__signed = False
     self.txt_step_result.SetLabel(wx.EmptyString)

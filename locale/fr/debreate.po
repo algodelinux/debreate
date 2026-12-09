@@ -2240,3 +2240,6 @@ msgstr  ""
 
 msgid   "Sign"
 msgstr  ""
+
+msgid   "The build output is shown here"
+msgstr  ""
