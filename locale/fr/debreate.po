@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 09:30+0100
+        "PO-Revision-Date: 2026-12-09 11:30+0100
 "
         "Last-Translator: Philippe Dalet <philippe.dalet@ac-toulouse.fr>\n"
         "Language-Team: French <philippe.dalet@ac-toulouse.fr>\n"
@@ -43,6 +43,9 @@ msgstr  "(introuvable)"
 
 msgid   "(unknown)"
 msgstr  "(inconnu)"
+
+msgid   "({} is a Debian distribution; it cannot be uploaded to a PPA)"
+msgstr  "({} est une distribution Debian ; elle ne peut pas être envoyée sur un PPA)"
 
 msgid   "({} is a Debian distribution; its artifacts are left in the output directory)"
 msgstr  "({} est une distribution Debian ; ses artefacts restent dans le répertoire de sortie)"
@@ -209,6 +212,9 @@ msgstr  "Construire (.deb)"
 msgid   "Build Complete"
 msgstr  "Construction terminée"
 
+msgid   "Build Deb Package"
+msgstr  "Construire le paquet Deb"
+
 msgid   "Build Source Package"
 msgstr  "Construire le paquet source"
 
@@ -220,6 +226,9 @@ msgstr  "Construire un paquet à partir d'un arbre de construction existant"
 
 msgid   "Build a source package first"
 msgstr  "Construisez d'abord un paquet source"
+
+msgid   "Build failed"
+msgstr  "Échec de la construction"
 
 msgid   "Build preparation failed"
 msgstr  "Préparation de la construction a échoué"
@@ -235,6 +244,9 @@ msgstr  "En train de Construire"
 
 msgid   "Building Tag List"
 msgstr  ""
+
+msgid   "Building deb packages"
+msgstr  "Construction des paquets Deb"
 
 msgid   "Building debs from Source"
 msgstr  ""
@@ -491,11 +503,17 @@ msgstr  "Ne peut localiser les fichiers suivants:"
 msgid   "Could not open project file"
 msgstr  ""
 
+msgid   "Could not prepare a .changes file for {}"
+msgstr  "Impossible de préparer un fichier .changes pour {}"
+
 msgid   "Could not read package information:\n\n{}"
 msgstr  "Impossible de lire les informations du paquet :\n\n{}"
 
 msgid   "Could not retrieve file list"
 msgstr  ""
+
+msgid   "Could not save the project file"
+msgstr  "Impossible d'enregistrer le fichier projet"
 
 msgid   "Could not stage {}: {}"
 msgstr  "Impossible de préparer {} : {}"
@@ -523,6 +541,9 @@ msgstr  "Créer un nouveau PPA"
 
 msgid   "Create Project"
 msgstr  "Créer le projet"
+
+msgid   "Create a project first"
+msgstr  "Créez d'abord un projet"
 
 msgid   "Create md5sums file"
 msgstr  "Créer un fichier md5sums"
@@ -583,6 +604,9 @@ msgstr  ""
 
 msgid   "Custom filename to use for launcher"
 msgstr  "Fichier particulier à utiliser par le lanceur"
+
+msgid   "Deb package ({}): {}"
+msgstr  "Paquet Deb ({}) : {}"
 
 msgid   "Debian Policy Manual"
 msgstr  "Manuel des Normes Debian"
@@ -686,8 +710,14 @@ msgstr  "Affiche une notification dans le panneau système lors du lancement"
 msgid   "Distribution"
 msgstr  "Distribution"
 
+msgid   "Distributions"
+msgstr  "Distributions"
+
 msgid   "Distributions (changelog)"
 msgstr  "Distributions (changelog)"
+
+msgid   "Distributions (one package per distribution)"
+msgstr  "Distributions (un paquet par distribution)"
 
 msgid   "Do not strip preceding whitespace from regular lines"
 msgstr  ""
@@ -766,6 +796,9 @@ msgstr  "Échec de la création de la clé GPG"
 
 msgid   "Failed to set cursor"
 msgstr  ""
+
+msgid   "Failed to sign {}"
+msgstr  "Échec de la signature de {}"
 
 msgid   "Failed to sign {}:"
 msgstr  "Échec de la signature de {} :"
@@ -1157,6 +1190,9 @@ msgstr  "Pas d'accès en écriture au répertoire cible"
 msgid   "None of the built distributions can be uploaded to a PPA (Ubuntu series only)"
 msgstr  "Aucune des distributions construites ne peut être envoyée à un PPA (séries Ubuntu uniquement)"
 
+msgid   "None of the checked distributions can be uploaded to a PPA (Ubuntu series only)"
+msgstr  "Aucune des distributions cochées ne peut être envoyée sur un PPA (séries Ubuntu uniquement)"
+
 msgid   "Not a valid Debreate project: {}"
 msgstr  ""
 
@@ -1168,6 +1204,9 @@ msgstr  "Une ligne descriptions/synopsys"
 
 msgid   "One of the required fields is empty:"
 msgstr  ""
+
+msgid   "Only Ubuntu series are uploaded to the PPA; Debian distributions are left in the output directory"
+msgstr  "Seules les séries Ubuntu sont envoyées sur le PPA ; les distributions Debian restent dans le répertoire de sortie"
 
 msgid   "Open"
 msgstr  "Ouvrir"
@@ -1385,11 +1424,17 @@ msgstr  "Traitement des fichiers"
 msgid   "Progress"
 msgstr  "Progression"
 
+msgid   "Project file already exists"
+msgstr  "Le fichier projet existe déjà"
+
 msgid   "Project file: {}"
 msgstr  "Fichier de projet : {}"
 
 msgid   "Project files may be missing in file list."
 msgstr  ""
+
+msgid   "Project saved: {}"
+msgstr  "Projet enregistré : {}"
 
 msgid   "Provides"
 msgstr  ""
@@ -1511,6 +1556,9 @@ msgstr  "Sauver un projet Debreate"
 msgid   "Save Launcher"
 msgstr  "Sauve le lanceur"
 
+msgid   "Save Project..."
+msgstr  "Enregistrer le projet..."
+
 msgid   "Save as"
 msgstr  "Sauver sous"
 
@@ -1525,6 +1573,9 @@ msgstr  "Sauver le projet courant sous un nouveau nom"
 
 msgid   "Save failed"
 msgstr  "Sauvegarde échouée"
+
+msgid   "Save the project as..."
+msgstr  "Enregistrer le projet sous..."
 
 msgid   "Scanning default tags"
 msgstr  ""
@@ -1799,6 +1850,9 @@ msgstr  "La langue a été modifiée. Debreate va redémarrer pour l'appliquer."
 msgid   "The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."
 msgstr  "Le changelog du paquet. Le texte libre est accepté ; un changelog Debian valide est généré lors de la construction d'un paquet source."
 
+msgid   "The project file '{}' already exists.\n\nOverwrite it?"
+msgstr  "Le fichier projet '{}' existe déjà.\n\nVoulez-vous le remplacer ?"
+
 msgid   "The theme has been changed. Debreate will restart to apply it."
 msgstr  "Le thème a été modifié. Debreate va redémarrer pour l'appliquer."
 
@@ -1871,6 +1925,9 @@ msgstr  "URL : {}"
 msgid   "Unexpected error while building source package"
 msgstr  "Erreur inattendue pendant la construction du paquet source"
 
+msgid   "Unexpected error while building the deb package"
+msgstr  "Erreur inattendue lors de la construction du paquet Deb"
+
 msgid   "Unexpected error while importing the source package"
 msgstr  "Erreur inattendue lors de l'import du paquet source"
 
@@ -1913,9 +1970,6 @@ msgstr  "Mets à jour l'état des fichiers et leur disponibilité"
 msgid   "Updating cache ..."
 msgstr  ""
 
-msgid   "Upload accepted"
-msgstr  "Téléversement accepté"
-
 msgid   "Upload accepted for {}"
 msgstr  "Envoi accepté pour {}"
 
@@ -1924,9 +1978,6 @@ msgstr  "Échec du téléversement"
 
 msgid   "Upload failed for {}"
 msgstr  "Échec de l'envoi pour {}"
-
-msgid   "Upload failed:"
-msgstr  "Échec du téléversement :"
 
 msgid   "Upload to PPA"
 msgstr  "Envoyer vers le PPA"
@@ -1942,9 +1993,6 @@ msgstr  "Envoi vers {}..."
 
 msgid   "Uploading {} ({}) to {}..."
 msgstr  "Envoi de {} ({}) vers {}..."
-
-msgid   "Uploading {} to {}..."
-msgstr  "Téléversement de {} vers {}..."
 
 msgid   "Upstream source directory"
 msgstr  "Répertoire source upstream"
@@ -2084,6 +2132,9 @@ msgstr  ""
 msgid   "wxPython version: {}"
 msgstr  "wxPython version: {}"
 
+msgid   "⚠ Built with failures"
+msgstr  "⚠ Construit avec des échecs"
+
 msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
 msgstr  "⚠ Aucun fichier .changes trouvé à côté du .dsc ; la signature et le téléversement en exigent un"
 
@@ -2099,8 +2150,14 @@ msgstr  "✓ PPA créé"
 msgid   "✓ Project created"
 msgstr  "✓ Projet créé"
 
+msgid   "✓ Project saved"
+msgstr  "✓ Projet enregistré"
+
 msgid   "✓ Uploaded to PPA"
 msgstr  "✓ Téléversé vers le PPA"
+
+msgid   "✓ {} deb package(s) built"
+msgstr  "✓ {} paquet(s) Deb construit(s)"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ {} paquet(s) source construit(s)"

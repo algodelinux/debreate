@@ -12,7 +12,7 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 1.2\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2026-12-09 09:30\n"
+        "POT-Creation-Date: 2026-12-09 11:30\n"
         "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -39,6 +39,9 @@ msgid   "(not found)"
 msgstr  ""
 
 msgid   "(unknown)"
+msgstr  ""
+
+msgid   "({} is a Debian distribution; it cannot be uploaded to a PPA)"
 msgstr  ""
 
 msgid   "({} is a Debian distribution; its artifacts are left in the output directory)"
@@ -206,6 +209,9 @@ msgstr  ""
 msgid   "Build Complete"
 msgstr  ""
 
+msgid   "Build Deb Package"
+msgstr  ""
+
 msgid   "Build Source Package"
 msgstr  ""
 
@@ -216,6 +222,9 @@ msgid   "Build a package from an existing build tree"
 msgstr  ""
 
 msgid   "Build a source package first"
+msgstr  ""
+
+msgid   "Build failed"
 msgstr  ""
 
 msgid   "Build preparation failed"
@@ -231,6 +240,9 @@ msgid   "Building"
 msgstr  ""
 
 msgid   "Building Tag List"
+msgstr  ""
+
+msgid   "Building deb packages"
 msgstr  ""
 
 msgid   "Building debs from Source"
@@ -488,10 +500,16 @@ msgstr  ""
 msgid   "Could not open project file"
 msgstr  ""
 
+msgid   "Could not prepare a .changes file for {}"
+msgstr  ""
+
 msgid   "Could not read package information:\n\n{}"
 msgstr  ""
 
 msgid   "Could not retrieve file list"
+msgstr  ""
+
+msgid   "Could not save the project file"
 msgstr  ""
 
 msgid   "Could not stage {}: {}"
@@ -519,6 +537,9 @@ msgid   "Create New PPA"
 msgstr  ""
 
 msgid   "Create Project"
+msgstr  ""
+
+msgid   "Create a project first"
 msgstr  ""
 
 msgid   "Create md5sums file"
@@ -579,6 +600,9 @@ msgid   "Custom Fields"
 msgstr  ""
 
 msgid   "Custom filename to use for launcher"
+msgstr  ""
+
+msgid   "Deb package ({}): {}"
 msgstr  ""
 
 msgid   "Debian Policy Manual"
@@ -683,7 +707,13 @@ msgstr  ""
 msgid   "Distribution"
 msgstr  ""
 
+msgid   "Distributions"
+msgstr  ""
+
 msgid   "Distributions (changelog)"
+msgstr  ""
+
+msgid   "Distributions (one package per distribution)"
 msgstr  ""
 
 msgid   "Do not strip preceding whitespace from regular lines"
@@ -762,6 +792,9 @@ msgid   "Failed to create the GPG key"
 msgstr  ""
 
 msgid   "Failed to set cursor"
+msgstr  ""
+
+msgid   "Failed to sign {}"
 msgstr  ""
 
 msgid   "Failed to sign {}:"
@@ -1154,6 +1187,9 @@ msgstr  ""
 msgid   "None of the built distributions can be uploaded to a PPA (Ubuntu series only)"
 msgstr  ""
 
+msgid   "None of the checked distributions can be uploaded to a PPA (Ubuntu series only)"
+msgstr  ""
+
 msgid   "Not a valid Debreate project: {}"
 msgstr  ""
 
@@ -1164,6 +1200,9 @@ msgid   "One line descriptions/synopsis"
 msgstr  ""
 
 msgid   "One of the required fields is empty:"
+msgstr  ""
+
+msgid   "Only Ubuntu series are uploaded to the PPA; Debian distributions are left in the output directory"
 msgstr  ""
 
 msgid   "Open"
@@ -1382,10 +1421,16 @@ msgstr  ""
 msgid   "Progress"
 msgstr  ""
 
+msgid   "Project file already exists"
+msgstr  ""
+
 msgid   "Project file: {}"
 msgstr  ""
 
 msgid   "Project files may be missing in file list."
+msgstr  ""
+
+msgid   "Project saved: {}"
 msgstr  ""
 
 msgid   "Provides"
@@ -1508,6 +1553,9 @@ msgstr  ""
 msgid   "Save Launcher"
 msgstr  ""
 
+msgid   "Save Project..."
+msgstr  ""
+
 msgid   "Save as"
 msgstr  ""
 
@@ -1521,6 +1569,9 @@ msgid   "Save current project with a new filename"
 msgstr  ""
 
 msgid   "Save failed"
+msgstr  ""
+
+msgid   "Save the project as..."
 msgstr  ""
 
 msgid   "Scanning default tags"
@@ -1796,6 +1847,9 @@ msgstr  ""
 msgid   "The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."
 msgstr  ""
 
+msgid   "The project file '{}' already exists.\n\nOverwrite it?"
+msgstr  ""
+
 msgid   "The theme has been changed. Debreate will restart to apply it."
 msgstr  ""
 
@@ -1868,6 +1922,9 @@ msgstr  ""
 msgid   "Unexpected error while building source package"
 msgstr  ""
 
+msgid   "Unexpected error while building the deb package"
+msgstr  ""
+
 msgid   "Unexpected error while importing the source package"
 msgstr  ""
 
@@ -1910,9 +1967,6 @@ msgstr  ""
 msgid   "Updating cache ..."
 msgstr  ""
 
-msgid   "Upload accepted"
-msgstr  ""
-
 msgid   "Upload accepted for {}"
 msgstr  ""
 
@@ -1920,9 +1974,6 @@ msgid   "Upload failed"
 msgstr  ""
 
 msgid   "Upload failed for {}"
-msgstr  ""
-
-msgid   "Upload failed:"
 msgstr  ""
 
 msgid   "Upload to PPA"
@@ -1938,9 +1989,6 @@ msgid   "Uploading to {}..."
 msgstr  ""
 
 msgid   "Uploading {} ({}) to {}..."
-msgstr  ""
-
-msgid   "Uploading {} to {}..."
 msgstr  ""
 
 msgid   "Upstream source directory"
@@ -2081,6 +2129,9 @@ msgstr  ""
 msgid   "wxPython version: {}"
 msgstr  ""
 
+msgid   "⚠ Built with failures"
+msgstr  ""
+
 msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
 msgstr  ""
 
@@ -2096,7 +2147,13 @@ msgstr  ""
 msgid   "✓ Project created"
 msgstr  ""
 
+msgid   "✓ Project saved"
+msgstr  ""
+
 msgid   "✓ Uploaded to PPA"
+msgstr  ""
+
+msgid   "✓ {} deb package(s) built"
 msgstr  ""
 
 msgid   "✓ {} source package(s) built"
