@@ -2218,3 +2218,14 @@ msgstr  ""
 msgid   "✓ Project loaded"
 msgstr  ""
 
+msgid   "Build from deb"
+msgstr  ""
+
+msgid   "Build a Debian source package from an existing binary package"
+msgstr  ""
+
+msgid   "Import Source"
+msgstr  ""
+
+msgid   "Import a Debian source package as a Debreate project"
+msgstr  ""

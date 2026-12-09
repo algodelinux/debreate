@@ -286,6 +286,7 @@ class MenuId(FieldId):
     self.COLLAPSE = self.NewId()
     self.COMPRESS = self.NewId()
     self.DEBUG = self.NewId()
+    self.DEBBUILD = self.NewId()
     self.DIST = self.NewId()
     self.EXIT = btnid.EXIT
     self.EXPAND = self.NewId()
@@ -303,6 +304,7 @@ class MenuId(FieldId):
     self.RENAME = btnid.RENAME
     self.SAVE = btnid.SAVE
     self.SAVEAS = self.AddStaticId(wx.ID_SAVEAS)
+    self.SRCIMPORT = self.NewId()
     self.THEME = self.NewId()
     self.THEME_SYSTEM = self.NewId()
     self.THEME_LIGHT = self.NewId()

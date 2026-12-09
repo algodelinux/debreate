@@ -147,6 +147,8 @@ class MainWindow(wx.Frame):
     self.Bind(wx.EVT_MENU, self.OnProjectSave, id=menuid.SAVE)
     self.Bind(wx.EVT_MENU, self.OnProjectSave, id=menuid.SAVEAS)
     self.Bind(wx.EVT_MENU, self.OnQuickBuild, id=menuid.QBUILD)
+    self.Bind(wx.EVT_MENU, self.OnBuildFromDeb, id=menuid.DEBBUILD)
+    self.Bind(wx.EVT_MENU, self.OnSourceImport, id=menuid.SRCIMPORT)
     self.Bind(wx.EVT_MENU, self.OnQuit, id=menuid.EXIT)
 
     self.Bind(wx.EVT_MENU, self.OnToggleToolTips, id=menuid.TOOLTIPS)
@@ -642,6 +644,14 @@ class MainWindow(wx.Frame):
     QB = QuickBuild(self)
     QB.ShowModal()
     QB.Destroy()
+
+  ## Changes wizard page to 'Source & PPA' (build a source package from an existing binary package)
+  def OnBuildFromDeb(self, event=None): #@UnusedVariable
+    self.Wizard.ShowPage(pgid.SOURCE_PPA)
+
+  ## Changes wizard page to 'Import Source Package'
+  def OnSourceImport(self, event=None): #@UnusedVariable
+    self.Wizard.ShowPage(pgid.SOURCE_IMPORT)
 
   ## Shows a dialog to confirm quit and write window settings to config file
   def OnQuit(self, event=None): #@UnusedVariable

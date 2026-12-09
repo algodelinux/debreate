@@ -2195,3 +2195,14 @@ msgstr  "Proyecto existente cargado: {}"
 msgid   "✓ Project loaded"
 msgstr  "✓ Proyecto cargado"
 
+msgid   "Build from deb"
+msgstr  "Construir desde deb"
+
+msgid   "Build a Debian source package from an existing binary package"
+msgstr  "Construye un paquete fuente Debian a partir de un paquete binario existente"
+
+msgid   "Import Source"
+msgstr  "Importar fuente"
+
+msgid   "Import a Debian source package as a Debreate project"
+msgstr  "Importa un paquete fuente Debian como proyecto de Debreate"

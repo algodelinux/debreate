@@ -197,6 +197,12 @@ def createMenuBar(parent):
     None,
     (menuid.QBUILD, GT("Quick Build"), GT("Build a package from an existing build tree"), ICON_CLOCK,),
     None,
+    (menuid.DEBBUILD, GT("Build from deb"),
+        GT("Build a Debian source package from an existing binary package"), GetMenuIcon("save", "button"),),
+    None,
+    (menuid.SRCIMPORT, GT("Import Source"),
+        GT("Import a Debian source package as a Debreate project"), GetMenuIcon("folder-open"),),
+    None,
     (menuid.EXIT, GT("Quit"), GT("Exit Debreate"), GetMenuIcon("exit", "button"),),
     ]
 
