@@ -74,6 +74,13 @@ OS_upstream_codename = GetOSInfo("DISTRIB_CODENAME", True)
 ## File where distribution code names cache is stored
 FILE_distnames = os.path.join(getCacheDir(), "distnames")
 
+## Static distribution names used as fallback when the cache file is unavailable.
+#
+#  Mirrors DEBIAN_RELEASES/UBUNTU_SERIES from wizbin/source_ppa.py.
+STATIC_DEBIAN_DISTS = ("unstable", "sid", "trixie", "bookworm", "bullseye")
+STATIC_UBUNTU_DISTS = ("devel", "noble", "jammy", "focal", "bionic")
+STATIC_DIST_NAMES = STATIC_DEBIAN_DISTS + STATIC_UBUNTU_DISTS
+
 ## Retrieves distribution names from remote Debian site.
 #
 #  Release information is parsed from https://wiki.debian.org/DebianReleases. The default function
@@ -382,6 +389,12 @@ def GetOSDistNames():
         if NAME not in dist_names:
           # Put Debian names first
           dist_names.insert(0, NAME)
+
+    # Fallback: if no cache is available, merge static distribution names so
+    # the user still gets a usable list without network access.
+    for NAME in STATIC_DIST_NAMES:
+      if NAME not in dist_names:
+        dist_names.append(NAME)
 
   _logger.debug("parsed distribution names: {}".format(dist_names))
   return tuple(dist_names)

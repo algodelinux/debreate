@@ -25,6 +25,7 @@ import wx
 import ui.app
 import ui.page
 
+from dbr.config        import GetDistributionList
 from dbr.language       import GT
 import dbr.theme
 
@@ -425,7 +426,14 @@ class Page(ui.page.Page):
 
     # Debian + Ubuntu series; several can be checked and one source
     # package is built per checked distribution
-    self.lst_distributions = wx.CheckListBox(self.pnl_format, choices=list(DISTRIBUTIONS))
+    dist_choices = list(DISTRIBUTIONS)
+
+    # Include user-defined distribution names (Changelog page)
+    for NAME in GetDistributionList():
+      if NAME not in dist_choices:
+        dist_choices.append(NAME)
+
+    self.lst_distributions = wx.CheckListBox(self.pnl_format, choices=dist_choices)
 
     # Check the running series by default (fallback: unstable)
     detected = _detectDistribution()
@@ -731,6 +739,24 @@ class Page(ui.page.Page):
     self.OnChangeFormat()
 
   ## Builds the source package
+  ## Repopulates the distribution list, preserving checked items.
+  #
+  #  Called when a new distribution name is remembered on the Changelog
+  #  page, so it is selectable here without restarting the application.
+  def reloadDistributions(self):
+    dist_choices = list(DISTRIBUTIONS)
+
+    for NAME in GetDistributionList():
+      if NAME not in dist_choices:
+        dist_choices.append(NAME)
+
+    # Preserve the current checks; drop names no longer listed
+    checked = [N for N in self.lst_distributions.GetCheckedStrings()
+        if N in dist_choices]
+
+    self.lst_distributions.Set(dist_choices)
+    self.lst_distributions.SetCheckedStrings(checked)
+
   def OnBuildSource(self, event=None): #@UnusedVariable
     native = self.rb_native.GetValue()
     upstream_dir = self.dir_upstream.GetPath()

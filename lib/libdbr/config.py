@@ -106,8 +106,9 @@ class Config:
       key_value = li.split("=", 1)
       key = key_value[0].strip()
       value = key_value[1].strip()
-      # check for empty key or value or invalid characters in key
-      if not key or not value or re.search(r" |\t", key):
+      # check for empty key or invalid characters in key
+      # NOTE: empty values are allowed
+      if not key or re.search(r" |\t", key):
         _logger.warn("malformed line in config ({}:{}): '{}'"
             .format(self.__filepath, lidx, line_orig))
         continue
@@ -552,8 +553,9 @@ def __parseLines(filepath=None):
     key_value = line.split("=", 1)
     key = key_value[0].strip()
     value = key_value[1].strip()
-    # check for empty key or value or invalid characters in key
-    if not key or not value or re.search(r" |\t", key):
+    # check for empty key or invalid characters in key
+    # NOTE: empty values are allowed
+    if not key or re.search(r" |\t", key):
       _logger.warn("malformed line in config ({}): '{}'".format(lidx, line_orig))
       continue
     lines.append((key, value))

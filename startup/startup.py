@@ -53,6 +53,13 @@ def initConfig():
   # initialize configuration file
   cfg_user = config.add("user", file_cfg)
 
+  if first_run:
+    # write a complete default configuration on first run
+    from dbr.config import getDefaultConfig
+    for KEY, VALUE in getDefaultConfig().items():
+      cfg_user.setValue(KEY, VALUE)
+    cfg_user.save()
+
   global initialized
   initialized = True
 

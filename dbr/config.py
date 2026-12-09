@@ -95,7 +95,8 @@ __defaults = {
   "theme": "system",
   "projectdir": paths.join(paths.getUserHome(), "Debreate projects"),
   "workingdir": paths.getUserHome(),
-  "tooltips": "True"
+  "tooltips": "True",
+  "dist_list": ""
 }
 
 __defaults_handlers = {
@@ -106,7 +107,8 @@ __defaults_handlers = {
   "theme": str,
   "projectdir": str,
   "workingdir": str,
-  "tooltips": bool
+  "tooltips": bool,
+  "dist_list": str
 }
 
 def getConfiguration():
@@ -129,13 +131,70 @@ def getConfiguration():
     "theme": cfg_user.getValue("theme", __defaults["theme"]),
     "projectdir": cfg_user.getValue("projectdir", __defaults["projectdir"]),
     "workingdir": cfg_user.getValue("workingdir", __defaults["workingdir"]),
-    "tooltips": cfg_user.getBool("tooltips", __defaults["tooltips"])
+    "tooltips": cfg_user.getBool("tooltips", __defaults["tooltips"]),
+    "dist_list": cfg_user.getValue("dist_list", __defaults["dist_list"])
   }
 
 def getDefault(key):
   if key not in __defaults:
     return None
   return __defaults[key]
+
+
+## Retrieves a copy of all default configuration values.
+#
+#  @return
+#    \b \e dict : Default key/value pairs.
+def getDefaultConfig():
+  return dict(__defaults)
+
+
+## Retrieves the list of user-defined distribution names.
+#
+#  @return
+#    \b \e tuple : Distribution names without duplicates.
+def GetDistributionList():
+  cfg_user = libdbr.config.get("user")
+
+  if not cfg_user:
+    return tuple()
+
+  dist_list = cfg_user.getList("dist_list", __defaults["dist_list"], sep=",")
+
+  names = []
+  for NAME in dist_list:
+    NAME = NAME.strip()
+    if NAME and NAME not in names:
+      names.append(NAME)
+
+  return tuple(names)
+
+
+## Adds a new distribution name to the user configuration, if not already stored.
+#
+#  @param name
+#    \b \e string : Distribution name to remember.
+#  @return
+#    \b \e boolean : True if the name was added.
+def AddDistributionName(name):
+  cfg_user = libdbr.config.get("user")
+
+  if not cfg_user:
+    __logger.error("cannot add distribution name, user config not initialized")
+
+    return False
+
+  dist_list = list(GetDistributionList())
+
+  if name in dist_list:
+    return False
+
+  dist_list.append(name)
+
+  cfg_user.setValue("dist_list", strings.toString(dist_list, ","))
+  cfg_user.save()
+
+  return True
 
 
 ## Retrieves the directory where generated project files (.dbp) are stored.

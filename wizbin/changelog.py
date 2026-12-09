@@ -13,6 +13,10 @@ import wx
 import ui.app
 import ui.page
 
+import ui.app
+
+from dbr.config       import AddDistributionName
+from dbr.config       import GetDistributionList
 from dbr.language      import GT
 from f_export.ftarget  import FileOTarget
 from globals.bitmaps   import ICON_WARNING
@@ -59,12 +63,20 @@ class Page(ui.page.Page):
     txt_version = wx.StaticText(self, label=GT("Version"), name="version")
     self.ti_version = TextArea(self, inputid.VERSION, name=txt_version.Name)
 
-    dist_names = GetOSDistNames()
+    dist_names = list(GetOSDistNames())
+
+    # Include user-defined distribution names from the configuration
+    for NAME in GetDistributionList():
+      if NAME not in dist_names:
+        dist_names.append(NAME)
 
     txt_dist = wx.StaticText(self, label=GT("Distribution"), name="dist")
 
     if dist_names:
-      self.ti_dist = ComboBox(self, inputid.DIST, choices=dist_names, name=txt_dist.Name)
+      # Editable combo: any distribution name can be typed, not only the
+      # listed ones; unknown names are remembered for future sessions
+      self.ti_dist = ComboBox(self, inputid.DIST, choices=dist_names,
+          style=wx.CB_DROPDOWN, name=txt_dist.Name)
 
     # Use regular text input if could not retrieve distribution names list
     else:
@@ -188,10 +200,27 @@ class Page(ui.page.Page):
 
     package = self.ti_package.GetValue()
     version = self.ti_version.GetValue()
-    dist = self.ti_dist.GetValue()
+    dist = self.ti_dist.GetValue().strip()
     urgency = self.sel_urgency.GetStringSelection()
     maintainer = self.ti_maintainer.GetValue()
     email = self.ti_email.GetValue()
+
+    # Remember a newly typed distribution name for future sessions and
+    # make it available in the Source & PPA wizard as well
+    if dist and isinstance(self.ti_dist, ComboBox) \
+        and self.ti_dist.FindString(dist) == wx.NOT_FOUND:
+
+      if AddDistributionName(dist):
+        self.reloadDistNames()
+
+        try:
+          page_source = ui.app.getPage(pgid.SOURCE_PPA)
+
+          if hasattr(page_source, "reloadDistributions"):
+            page_source.reloadDistributions()
+
+        except Exception:
+          pass
 
     new_changes = FormatChangelog(new_changes, package, version, dist, urgency,
         maintainer, email, self.chk_indentation.GetValue())
@@ -313,6 +342,14 @@ class Page(ui.page.Page):
   #    `True` if interface supports drop down list.
   def reloadDistNames(self):
     if isinstance(self.ti_dist, ComboBox):
-      self.ti_dist.Set(GetOSDistNames())
+      dist_names = list(GetOSDistNames())
+
+      for NAME in GetDistributionList():
+        if NAME not in dist_names:
+          dist_names.append(NAME)
+
+      self.ti_dist.Set(dist_names)
+
       return True
+
     return False
