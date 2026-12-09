@@ -450,7 +450,7 @@ class Page(ui.page.Page):
     self.txt_debinfo = wx.TextCtrl(self.pnl_debinfo,
         style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2)
     self.txt_debinfo.SetValue(GT("Select a binary package (.deb)"))
-    self.txt_debinfo.SetMinSize(wx.Size(-1, 90))
+    self.txt_debinfo.SetMinSize(wx.Size(-1, 76))
 
     # *** Upstream directory (quilt) *** #
 
@@ -473,6 +473,8 @@ class Page(ui.page.Page):
         dist_choices.append(NAME)
 
     self.lst_distributions = wx.CheckListBox(self.pnl_format, choices=dist_choices)
+    # Compact: 4 rows are enough (it scrolls)
+    self.lst_distributions.SetMinSize(wx.Size(-1, 96))
 
     # Check the running series by default (fallback: unstable)
     detected = _detectDistribution()
@@ -550,8 +552,9 @@ class Page(ui.page.Page):
 
     self.txt_log = wx.TextCtrl(self.pnl_flow,
         style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2|wx.HSCROLL)
-    self.txt_log.SetMinSize(wx.Size(-1, 60))
-    self.txt_log.SetMaxSize(wx.Size(-1, 110))
+    # The log takes most of the remaining vertical space (no max cap:
+    # it grows when the window is enlarged)
+    self.txt_log.SetMinSize(wx.Size(-1, 220))
 
     # *** Event Handling *** #
 
@@ -667,10 +670,10 @@ class Page(ui.page.Page):
     self.pnl_flow.SetAutoLayout(True)
 
     lyt_main = BoxSizer(wx.VERTICAL)
-    lyt_main.Add(self.pnl_source, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
-    lyt_main.Add(self.pnl_format, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
-    lyt_main.Add(self.pnl_debinfo, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
-    lyt_main.Add(self.pnl_flow, 1, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP|wx.BOTTOM, 20)
+    lyt_main.Add(self.pnl_source, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 10)
+    lyt_main.Add(self.pnl_format, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 10)
+    lyt_main.Add(self.pnl_debinfo, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 10)
+    lyt_main.Add(self.pnl_flow, 1, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP|wx.BOTTOM, 10)
 
     self.SetAutoLayout(True)
     self.SetSizer(lyt_main)
