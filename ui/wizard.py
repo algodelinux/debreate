@@ -123,6 +123,8 @@ class Wizard(wx.Panel):
 
     # Navigation buttons, keyed by page ID (populated in AddPage)
     self.nav_buttons = {}
+    # Separator lines around the source pages' nav buttons
+    self.nav_separators = []
 
     # Left navigation sidebar (fixed width from the mockup)
     self.sidebar = wx.Panel(self)
@@ -320,10 +322,22 @@ class Wizard(wx.Panel):
     self.nav_buttons[page.GetId()] = btn
 
     lyt_nav = self.sidebar.GetSizer()
+
+    # The source pages get their own section in the sidebar navigation
+    if page.GetId() in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
+      sep = wx.StaticLine(self.sidebar, style=wx.LI_HORIZONTAL)
+      self.nav_separators.append(sep)
+      lyt_nav.Add(sep, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 2)
+
     if len(self.nav_buttons) == 1:
       lyt_nav.Add(btn, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 6)
     else:
       lyt_nav.Add(btn, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 2)
+
+    if page.GetId() in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
+      sep = wx.StaticLine(self.sidebar, style=wx.LI_HORIZONTAL)
+      self.nav_separators.append(sep)
+      lyt_nav.Add(sep, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 2)
 
     self.StyleNavButtons()
     self.sidebar.Layout()
@@ -381,6 +395,10 @@ class Wizard(wx.Panel):
     for btn in self.nav_buttons.values():
       btn.Destroy()
     self.nav_buttons = {}
+
+    for sep in self.nav_separators:
+      sep.Destroy()
+    self.nav_separators = []
     self.sidebar.Layout()
 
     # Re-enable the buttons if they have been disabled
