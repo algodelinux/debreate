@@ -92,6 +92,20 @@ def GetMenuIcon(name, cat=None, size=32, fallback=None):
       except Exception:
         logger.debug("Failed to render SVG icon: {}".format(svg_path))
 
+    # Try a Papirus PNG icon (works without wx.svg)
+    png_path = paths.join(getBitmapsDir(), "menu", "16", "{}.png".format(papirus))
+
+    if os.path.isfile(png_path):
+      bmp = GetBitmap(papirus, 16, "menu")
+
+      if bmp.IsOk():
+        img = bmp.ConvertToImage()
+
+        if img.GetWidth() != 16 or img.GetHeight() != 16:
+          img = img.Scale(16, 16, wx.IMAGE_QUALITY_HIGH)
+
+        return wx.Bitmap(img)
+
   if fallback is not None:
     return fallback
 
