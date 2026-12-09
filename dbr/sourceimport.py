@@ -11,6 +11,7 @@
 #  @module dbr.sourceimport
 
 import gzip
+import hashlib
 import os
 import re
 import shutil
@@ -157,8 +158,15 @@ def readChangesDistribution(changes_path):
 #
 #  Launchpad builds the series named in the 'Distribution' field of the
 #  .changes file, so uploading the same source to several series requires one
-#  re-signed .changes per series. The copy keeps the original checksums and
-#  signature payload; it must be re-signed after being modified.
+#  re-signed .changes per series. The copy must be re-signed after being
+#  modified.
+#
+#  Binary package entries (.deb/.udeb/.ddeb) are REMOVED from the copy: PPAs
+#  only accept source uploads, and the .deb files may have been rebuilt by the
+#  'Build Deb Package' step (overwriting the originals and breaking their
+#  recorded checksums). The checksums of the remaining (source) files are
+#  verified; a RuntimeError is raised if any of them changed since the
+#  source package was imported.
 #
 #  @param changes_path
 #    Path to the original .changes file.
@@ -166,19 +174,69 @@ def readChangesDistribution(changes_path):
 #    Target distribution/series name.
 #  @return
 #    \b \e string : Path to the per-series .changes copy, or the original
-#    path unchanged when it already targets the requested series.
+#    path unchanged when it already targets the requested series and no
+#    binary entries had to be removed.
 def copyChangesForDistribution(changes_path, distribution):
   with open(changes_path, "r", encoding="utf-8") as f:
     lines = f.readlines()
 
+  changes_dir = os.path.dirname(os.path.abspath(changes_path))
+
+  HASH_ALGO = {
+      "Files": "md5",
+      "Checksums-Sha1": "sha1",
+      "Checksums-Sha256": "sha256",
+      "Checksums-Md5": "md5",
+      }
+
   current = None
+  section = None
+  stripped = False
 
-  for INDEX, LINE in enumerate(lines):
-    if LINE.startswith("Distribution:"):
-      current = LINE.split(":", 1)[1].strip()
-      lines[INDEX] = "Distribution: {}\n".format(distribution)
+  out = []
 
-  if current == distribution:
+  for LINE in lines:
+    # A line without leading whitespace starts a new field
+    if LINE.strip() and not LINE[0].isspace():
+      field = LINE.split(":", 1)[0]
+      section = field if field in HASH_ALGO else None
+
+      if LINE.startswith("Distribution:"):
+        current = LINE.split(":", 1)[1].strip()
+        LINE = "Distribution: {}\n".format(distribution)
+
+      out.append(LINE)
+      continue
+
+    if section and LINE.strip():
+      PARTS = LINE.split()
+      # The last token of an entry line is always the file name
+      name = PARTS[-1]
+
+      if name.endswith((".deb", ".udeb", ".ddeb")):
+        stripped = True
+        continue
+
+      # Source files must still match the checksums recorded at import time
+      file_path = os.path.join(changes_dir, name)
+
+      if not os.path.isfile(file_path):
+        raise RuntimeError(GT("File listed in the .changes not found: {}").format(name))
+
+      if os.path.getsize(file_path) != int(PARTS[1]):
+        raise RuntimeError(GT("Checksum mismatch for {}: the file changed since the source package was imported").format(name))
+
+      with open(file_path, "rb") as f_:
+        digest = hashlib.new(HASH_ALGO[section], f_.read()).hexdigest()
+
+      if digest != PARTS[0]:
+        raise RuntimeError(GT("Checksum mismatch for {}: the file changed since the source package was imported").format(name))
+
+    out.append(LINE)
+
+  lines = out
+
+  if current == distribution and not stripped:
     return changes_path
 
   base = os.path.basename(changes_path)
@@ -186,7 +244,7 @@ def copyChangesForDistribution(changes_path, distribution):
   if base.endswith(".changes"):
     base = base[:-len(".changes")]
 
-  new_path = os.path.join(os.path.dirname(os.path.abspath(changes_path)),
+  new_path = os.path.join(changes_dir,
       "{}_{}.changes".format(base, distribution))
 
   with open(new_path, "w", encoding="utf-8") as f:

@@ -15,6 +15,7 @@
 #  @module wizbin.source_import
 
 import os
+import re
 import shutil
 import threading
 
@@ -623,15 +624,29 @@ class Page(ui.page.Page):
           log.append(output)
 
       if not failed:
+        # Binary entries are stripped from the copies: a PPA only accepts
+        # source uploads, and the .deb files may have been rebuilt
+        try:
+          with open(self.__changes_file, "r", encoding="utf-8") as f:
+            changes_text = f.read()
+
+          if re.search(r"^ \S+ \d+ \S+( \S+)? \S+\.deb\r?\n", changes_text, re.M):
+            log.append(GT("Removed binary package entries from the .changes (a PPA only accepts source uploads)"))
+
+        except (IOError, OSError):
+          pass
+
         # One signed .changes copy per checked distribution; Launchpad builds
         # the series named in the 'Distribution' field of the .changes file
         for dist in distributions:
           try:
             changes_file = copyChangesForDistribution(self.__changes_file, dist)
 
-          except (IOError, OSError):
+          except (IOError, OSError, RuntimeError) as e:
             failed = True
             log.append(GT("Could not prepare a .changes file for {}").format(dist))
+            if str(e):
+              log.append(str(e))
             continue
 
           if changes_file != self.__changes_file:
