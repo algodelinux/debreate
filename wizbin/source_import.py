@@ -72,8 +72,10 @@ class _DscPicker(wx.Panel):
     self.btn_browse = AccentButton(self, wx.ID_ANY, "...")
 
     lyt = BoxSizer(wx.HORIZONTAL)
+    lyt.AddSpacer(2)
     lyt.Add(self.txt_path, 1, wx.EXPAND)
-    lyt.Add(self.btn_browse, 0, wx.LEFT, 6)
+    lyt.Add(self.btn_browse, 0, wx.LEFT, 10)
+    lyt.AddSpacer(2)
 
     self.SetSizer(lyt)
     self.SetAutoLayout(True)
