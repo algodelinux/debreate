@@ -24,12 +24,15 @@ import ui.page
 
 import dbr.theme
 
+from dbr.config           import GetDistributionList
 from dbr.language         import GT
 from dbr.launchpad        import CreatePPA
 from dbr.launchpad        import GetGPGKeysURL
 from dbr.launchpad        import KEYSERVER
+from dbr.sourceimport     import copyChangesForDistribution
 from dbr.sourceimport     import findChangesFile
 from dbr.sourceimport     import prepareProjectFromSource
+from dbr.sourceimport     import readChangesDistribution
 from dbr.sourceimport     import readSourceInfo
 from libdebreate.ident    import btnid
 from libdebreate.ident    import pgid
@@ -40,9 +43,12 @@ from ui.layout            import BoxSizer
 from ui.panel             import BorderedPanel
 from ui.progress          import ProgressDialog
 from ui.progress          import TimedProgressDialog
+from wizbin.source_ppa    import DISTRIBUTIONS
 from wizbin.source_ppa    import GPGKeyDialog
 from wizbin.source_ppa    import NewPPADialog
 from wizbin.source_ppa    import StepBadge
+from wizbin.source_ppa    import UBUNTU_SERIES
+from wizbin.source_ppa    import _detectDistribution
 from wizbin.source_ppa    import _listSecretKeys
 from wizbin.source_ppa    import _runWithProgress
 
@@ -118,6 +124,28 @@ class Page(ui.page.Page):
     btn_ppanew.Bind(wx.EVT_BUTTON, self.OnNewPPA)
     btn_upload = AccentButton(self.pnl_step_upload, wx.ID_ANY, GT("Upload to PPA"))
 
+    # Target series: Launchpad builds the series named in the 'Distribution'
+    # field of the .changes file, so one signed copy is uploaded per checked
+    # Ubuntu series
+    txt_distributions = wx.StaticText(self.pnl_step_upload, label=GT("Distributions"))
+
+    dist_choices = list(DISTRIBUTIONS)
+
+    for NAME in GetDistributionList():
+      if NAME not in dist_choices:
+        dist_choices.append(NAME)
+
+    self.lst_distributions = wx.CheckListBox(self.pnl_step_upload, choices=dist_choices)
+    self.lst_distributions.SetMinSize(wx.Size(-1, 96))
+
+    detected = _detectDistribution()
+
+    if detected and detected not in dist_choices:
+      self.lst_distributions.Append(detected)
+
+    default_check = detected if detected in self.lst_distributions.GetStrings() else "unstable"
+    self.lst_distributions.Check(self.lst_distributions.FindString(default_check))
+
     self.__step_font = self.__step_labels[0].GetFont()
 
     # One-line result of the last completed step
@@ -181,11 +209,16 @@ class Page(ui.page.Page):
     self.pnl_step_sign.SetSizer(lyt_step_sign)
     self.pnl_step_sign.SetAutoLayout(True)
 
-    lyt_step_upload = BoxSizer(wx.HORIZONTAL)
-    lyt_step_upload.Add(txt_ppa, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
-    lyt_step_upload.Add(self.txt_ppa, 1, wx.EXPAND|wx.LEFT, 6)
-    lyt_step_upload.Add(btn_ppanew, 0, wx.LEFT, 6)
-    lyt_step_upload.Add(btn_upload, 0, wx.LEFT|wx.RIGHT, 6)
+    lyt_ppa_row = BoxSizer(wx.HORIZONTAL)
+    lyt_ppa_row.Add(txt_ppa, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
+    lyt_ppa_row.Add(self.txt_ppa, 1, wx.EXPAND|wx.LEFT, 6)
+    lyt_ppa_row.Add(btn_ppanew, 0, wx.LEFT, 6)
+    lyt_ppa_row.Add(btn_upload, 0, wx.LEFT|wx.RIGHT, 6)
+
+    lyt_step_upload = BoxSizer(wx.VERTICAL)
+    lyt_step_upload.Add(lyt_ppa_row, 0, wx.EXPAND)
+    lyt_step_upload.Add(txt_distributions, 0, wx.TOP, 6)
+    lyt_step_upload.Add(self.lst_distributions, 0, wx.EXPAND|wx.TOP, 3)
 
     self.pnl_step_upload.SetSizer(lyt_step_upload)
     self.pnl_step_upload.SetAutoLayout(True)
@@ -309,6 +342,15 @@ class Page(ui.page.Page):
             self.__dsc_path)
       except RuntimeError:
         self.__changes_file = None
+
+    if self.__changes_file:
+      dist = readChangesDistribution(self.__changes_file)
+
+      if dist:
+        if self.lst_distributions.FindString(dist) == wx.NOT_FOUND:
+          self.lst_distributions.Append(dist)
+
+        self.lst_distributions.SetCheckedStrings([dist])
 
     self.__UpdateInfo()
 
@@ -573,8 +615,32 @@ class Page(ui.page.Page):
       ShowErrorDialog(GT("Enter the PPA target (e.g. ppa:user/ppa)"))
       return
 
-    log = [GT("=== dput ==="),
-        GT("Uploading {} to {}...").format(os.path.basename(self.__changes_file), ppa)]
+    distributions = list(self.lst_distributions.GetCheckedStrings())
+
+    if not distributions:
+      ShowErrorDialog(GT("Check at least one distribution"))
+      return
+
+    # PPAs only build Ubuntu series
+    uploadable = [D for D in distributions if D in UBUNTU_SERIES]
+    skipped = [D for D in distributions if D not in UBUNTU_SERIES]
+
+    if not uploadable:
+      ShowErrorDialog(GT("None of the checked distributions can be uploaded to a PPA (Ubuntu series only)"))
+      return
+
+    selection = self.chc_gpgkey.GetSelection()
+
+    if selection == wx.NOT_FOUND or not self.chc_gpgkey.GetClientData(selection):
+      ShowErrorDialog(GT("No GPG secret key found - create one with 'Create GPG Key...'"))
+      return
+
+    fpr = self.chc_gpgkey.GetClientData(selection)
+
+    log = [GT("=== dput ===")]
+
+    for dist in skipped:
+      log.append(GT("({} is a Debian distribution; it cannot be uploaded to a PPA)").format(dist))
 
     progress = ProgressDialog(ui.app.getMainWindow(), GT("Uploading to PPA"),
         GT("Uploading to {}...").format(ppa))
@@ -582,17 +648,44 @@ class Page(ui.page.Page):
     failed = False
 
     try:
-      returncode, output = _runWithProgress(progress,
-          ("dput", ppa, self.__changes_file), input_text="y\n")
+      for dist in uploadable:
+        # A per-series .changes copy is written unless the original already
+        # targets this series; Launchpad builds the series named in the
+        # 'Distribution' field of the .changes file
+        try:
+          changes_file = copyChangesForDistribution(self.__changes_file, dist)
 
-      if output:
-        log.append(output)
+        except (IOError, OSError):
+          failed = True
+          log.append(GT("Could not prepare a .changes file for {}").format(dist))
+          continue
 
-      if returncode:
-        failed = True
-        log.append(GT("Upload failed:"))
-      else:
-        log.append(GT("Upload accepted"))
+        if changes_file != self.__changes_file:
+          returncode, output = _runWithProgress(progress,
+              ("debsign", "-k", fpr, changes_file))
+
+          if output:
+            log.append(output)
+
+          if returncode:
+            failed = True
+            log.append(GT("Failed to sign {}").format(os.path.basename(changes_file)))
+            continue
+
+        log.append(GT("Uploading {} ({}) to {}...").format(
+            os.path.basename(changes_file), dist, ppa))
+
+        returncode, output = _runWithProgress(progress,
+            ("dput", ppa, changes_file), input_text="y\n")
+
+        if output:
+          log.append(output)
+
+        if returncode:
+          failed = True
+          log.append(GT("Upload failed for {}").format(dist))
+        else:
+          log.append(GT("Upload accepted for {}").format(dist))
 
     finally:
       progress.Destroy()

@@ -130,6 +130,69 @@ def findChangesFile(dsc_fields, dsc_path):
   return None
 
 
+## Reads the 'Distribution' field of a .changes file.
+#
+#  Launchpad determines the target series of a PPA upload from this field.
+#
+#  @param changes_path
+#    Path to the .changes file.
+#  @return
+#    \b \e string : Distribution name, or None if the file cannot be read or
+#    has no such field.
+def readChangesDistribution(changes_path):
+  try:
+    with open(changes_path, "r", encoding="utf-8") as f:
+      for LINE in f:
+        if LINE.startswith("Distribution:"):
+          return LINE.split(":", 1)[1].strip()
+  except (IOError, OSError):
+    return None
+
+  return None
+
+
+## Writes a copy of a .changes file with 'Distribution' set to a target series.
+#
+#  Launchpad builds the series named in the 'Distribution' field of the
+#  .changes file, so uploading the same source to several series requires one
+#  re-signed .changes per series. The copy keeps the original checksums and
+#  signature payload; it must be re-signed after being modified.
+#
+#  @param changes_path
+#    Path to the original .changes file.
+#  @param distribution
+#    Target distribution/series name.
+#  @return
+#    \b \e string : Path to the per-series .changes copy, or the original
+#    path unchanged when it already targets the requested series.
+def copyChangesForDistribution(changes_path, distribution):
+  with open(changes_path, "r", encoding="utf-8") as f:
+    lines = f.readlines()
+
+  current = None
+
+  for INDEX, LINE in enumerate(lines):
+    if LINE.startswith("Distribution:"):
+      current = LINE.split(":", 1)[1].strip()
+      lines[INDEX] = "Distribution: {}\n".format(distribution)
+
+  if current == distribution:
+    return changes_path
+
+  base = os.path.basename(changes_path)
+
+  if base.endswith(".changes"):
+    base = base[:-len(".changes")]
+
+  new_path = os.path.join(os.path.dirname(os.path.abspath(changes_path)),
+      "{}_{}.changes".format(base, distribution))
+
+  with open(new_path, "w", encoding="utf-8") as f:
+    f.writelines(lines)
+
+  return new_path
+
+
 ## Finds a binary package built from the source, using the .changes file.
 #
 #  The .deb files listed in the .changes next to the .dsc are inspected; the
