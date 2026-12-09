@@ -200,11 +200,14 @@ class Page(ui.page.Page):
     if detected and detected not in dist_choices:
       self.lst_build_distributions.Append(detected)
 
-    default_check = detected if detected in self.lst_build_distributions.GetStrings() else "unstable"
-    self.lst_build_distributions.Check(self.lst_build_distributions.FindString(default_check))
+    # No distribution is checked by default: the binary build is optional
+    # (a 'Continue' button allows skipping to the Sign Artifacts step)
 
     btn_build = AccentButton(self.pnl_step_build, btnid.BUILD, GT("Build Deb Package"))
     btn_build.Bind(wx.EVT_BUTTON, self.OnBuildDeb)
+
+    self.btn_continue = AccentButton(self.pnl_step_build, wx.ID_ANY, GT("Continue"))
+    self.btn_continue.Bind(wx.EVT_BUTTON, self.OnContinueBuild)
 
     self.pnl_step_sign = wx.Panel(self.pnl_flow)
     txt_gpgkey = wx.StaticText(self.pnl_step_sign, label=GT("GPG key"))
@@ -300,10 +303,14 @@ class Page(ui.page.Page):
     self.pnl_step_project.SetSizer(lyt_step_project)
     self.pnl_step_project.SetAutoLayout(True)
 
+    lyt_step_build_buttons = BoxSizer(wx.HORIZONTAL)
+    lyt_step_build_buttons.Add(btn_build, 0)
+    lyt_step_build_buttons.Add(self.btn_continue, 0, wx.LEFT, 6)
+
     lyt_step_build = BoxSizer(wx.VERTICAL)
     lyt_step_build.Add(txt_build_dists, 0)
     lyt_step_build.Add(self.lst_build_distributions, 0, wx.EXPAND|wx.TOP, 3)
-    lyt_step_build.Add(btn_build, 0, wx.TOP, 6)
+    lyt_step_build.Add(lyt_step_build_buttons, 0, wx.TOP, 6)
 
     self.pnl_step_build.SetSizer(lyt_step_build)
     self.pnl_step_build.SetAutoLayout(True)
@@ -536,6 +543,19 @@ class Page(ui.page.Page):
 
     self.txt_log.SetValue("\n".join(log))
     self.__setStep(2)
+
+  ## Skips the binary build & moves on to the Sign Artifacts step
+  def OnContinueBuild(self, event=None): #@UnusedVariable
+    if not self.__project_file or not os.path.isfile(self.__project_file):
+      ShowErrorDialog(GT("Create a project first"))
+      return
+
+    self.__built_deb = None
+
+    log = [GT("Skipped: no binary packages built")]
+    self.txt_step_result.SetLabel(GT("\u2713 Build skipped"))
+    self.txt_log.AppendText("\n\n" + "\n".join(log))
+    self.__setStep(3)
 
   ## Builds a binary .deb package from the created project file
   def OnBuildDeb(self, event=None): #@UnusedVariable
