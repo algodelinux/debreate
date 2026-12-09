@@ -26,7 +26,6 @@ import ui.page
 import dbr.theme
 
 from dbr.config           import GetDistributionList
-from dbr.config           import GetProjectDir
 from dbr.language         import GT
 from dbr.launchpad        import CreatePPA
 from dbr.launchpad        import GetGPGKeysURL
@@ -35,6 +34,7 @@ from dbr.sourceimport     import buildDebFromProject
 from dbr.sourceimport     import copyChangesForDistribution
 from dbr.sourceimport     import exportProjectForDistribution
 from dbr.sourceimport     import findChangesFile
+from dbr.sourceimport     import getProjectPathForSource
 from dbr.sourceimport     import prepareProjectFromSource, sourceHasCopyright
 from dbr.sourceimport     import readChangesDistribution
 from dbr.sourceimport     import readSourceInfo
@@ -173,7 +173,7 @@ class Page(ui.page.Page):
     self.__step_marks = []
     self.__step_labels = []
 
-    for step_no, step_label in ((1, GT("Create Project")), (2, GT("Build Deb Package")),
+    for step_no, step_label in ((1, GT("Project")), (2, GT("Build Deb Package")),
         (3, GT("Sign Artifacts")), (4, GT("Upload to PPA"))):
       mark = StepBadge(self.pnl_flow, step_no)
       self.__step_marks.append(mark)
@@ -487,10 +487,28 @@ class Page(ui.page.Page):
       if dist and dist in UBUNTU_SERIES:
         self.lst_distributions.SetCheckedStrings([dist])
 
+    # If a project for this source already exists, load it instead of
+    # forcing a new one to be created
+    if self.__dsc_path:
+      try:
+        project_path = getProjectPathForSource(self.__dsc_path)
+
+      except (RuntimeError, OSError):
+        project_path = None
+
+      if project_path and os.path.isfile(project_path):
+        self.__project_file = project_path
+
     self.__UpdateInfo()
 
-    self.txt_step_result.SetLabel(wx.EmptyString)
-    self.__setStep(1)
+    if self.__project_file:
+      self.txt_step_result.SetLabel(GT("\u2713 Project loaded"))
+      self.txt_log.SetValue(GT("Existing project loaded: {}").format(self.__project_file))
+      self.__setStep(2)
+
+    else:
+      self.txt_step_result.SetLabel(wx.EmptyString)
+      self.__setStep(1)
 
   ## Creates the .dbp project file from the picked source package
   def OnCreateProject(self, event=None): #@UnusedVariable
@@ -506,10 +524,13 @@ class Page(ui.page.Page):
       source_name = None
 
     if source_name:
-      project_dir = GetProjectDir() or os.path.dirname(os.path.abspath(self.__dsc_path))
-      project_path = os.path.join(project_dir, "{}.dbp".format(source_name))
+      try:
+        project_path = getProjectPathForSource(self.__dsc_path)
 
-      if os.path.isfile(project_path):
+      except (RuntimeError, OSError):
+        project_path = None
+
+      if project_path and os.path.isfile(project_path):
         confirm = ConfirmationDialog(ui.app.getMainWindow(),
             GT("Project file already exists"),
             GT("The project file '{}' already exists.\n\nOverwrite it?").format(project_path))

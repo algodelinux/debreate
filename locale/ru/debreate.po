@@ -2204,3 +2204,15 @@ msgstr  ""
 msgid   "Missing 'Version' field in the project file"
 msgstr  ""
 
+
+msgid   "Project"
+msgstr  ""
+
+
+msgid   "Existing project loaded: {}"
+msgstr  ""
+
+
+msgid   "✓ Project loaded"
+msgstr  ""
+

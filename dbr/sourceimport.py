@@ -188,6 +188,36 @@ def readChangesDistribution(changes_path):
   return None
 
 
+## Returns the expected project file path for a source package.
+#
+#  Projects are named after their source package, '<source>_<version>.dbp'
+#  (e.g. 'pkgsync_3.22~jammy.dbp'), so importing the same source again
+#  finds the existing project instead of creating a duplicate.
+#
+#  @param dsc_path
+#    Path of the .dsc file.
+#  @param project_dir
+#    Directory to look in; defaults to the user's projects directory
+#    (or the directory of the .dsc when none is configured).
+#  @return
+#    \b \e string : Expected path of the project file.
+def getProjectPathForSource(dsc_path, project_dir=None):
+  dsc_fields = readSourceInfo(dsc_path)
+  source_name = dsc_fields["Source"]
+  version = dsc_fields.get("Version", "")
+
+  if not project_dir:
+    project_dir = GetProjectDir() or os.path.dirname(os.path.abspath(dsc_path))
+
+  if version:
+    basename = "{}_{}.dbp".format(source_name, version)
+
+  else:
+    basename = "{}.dbp".format(source_name)
+
+  return os.path.join(project_dir, basename)
+
+
 ## Creates a per-series copy of the .dsc file and its source tarball,
 ## versioned with a '~<series>' suffix.
 #
@@ -927,6 +957,19 @@ def prepareProjectFromSource(dsc_path, progress=None, copyright_path=None):
   try:
     project_file = writeProjectFile(stage_dir, tree_dir, package, version,
         ctrl_fields, shipped_changelog, None)
+
+    # Name the project after the source package: '<source>_<version>.dbp',
+    # so 'Import Source Package' finds it on a later import of the same source
+    if version:
+      new_project_file = os.path.join(os.path.dirname(project_file),
+          "{}_{}.dbp".format(source_name, version))
+
+      if new_project_file != project_file:
+        if os.path.isfile(new_project_file):
+          os.remove(new_project_file)
+
+        os.rename(project_file, new_project_file)
+        project_file = new_project_file
 
   finally:
     for D in temp_dirs:

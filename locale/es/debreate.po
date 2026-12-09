@@ -2183,3 +2183,15 @@ msgstr  "Falta la sección 'CTRL' en el fichero de proyecto"
 msgid   "Missing 'Version' field in the project file"
 msgstr  "Falta el campo 'Version' en el fichero de proyecto"
 
+
+msgid   "Project"
+msgstr  "Proyecto"
+
+
+msgid   "Existing project loaded: {}"
+msgstr  "Proyecto existente cargado: {}"
+
+
+msgid   "✓ Project loaded"
+msgstr  "✓ Proyecto cargado"
+
