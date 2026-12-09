@@ -496,9 +496,6 @@ msgstr  "No se pudo leer la información del paquete:\n\n{}"
 msgid   "Could not retrieve file list"
 msgstr  "No se pudo obtener la lista de archivos"
 
-msgid   "Could not save the project file"
-msgstr  "No se pudo guardar el fichero de proyecto"
-
 msgid   "Could not stage {}: {}"
 msgstr  "No se pudo preparar {}: {}"
 
@@ -1423,9 +1420,6 @@ msgstr  "Archivo de proyecto: {}"
 msgid   "Project files may be missing in file list."
 msgstr  "Pueden faltar archivos de proyecto en la lista de archivos."
 
-msgid   "Project saved: {}"
-msgstr  "Proyecto guardado: {}"
-
 msgid   "Provides"
 msgstr  "Proporciona"
 
@@ -1549,9 +1543,6 @@ msgstr  "Guardar Proyecto de Debreate"
 msgid   "Save Launcher"
 msgstr  "Guardar el Acceso"
 
-msgid   "Save Project..."
-msgstr  "Guardar proyecto..."
-
 msgid   "Save as"
 msgstr  "Guardar como"
 
@@ -1566,9 +1557,6 @@ msgstr  "Guardar proyecto actual con nombre nuevo"
 
 msgid   "Save failed"
 msgstr  "Al guardar se falló"
-
-msgid   "Save the project as..."
-msgstr  "Guardar el proyecto como..."
 
 msgid   "Scanning default tags"
 msgstr  "Escaneando etiquetas predeterminadas"
@@ -2154,9 +2142,6 @@ msgstr  "✓ PPA creado"
 
 msgid   "✓ Project created"
 msgstr  "✓ Proyecto creado"
-
-msgid   "✓ Project saved"
-msgstr  "✓ Proyecto guardado"
 
 msgid   "✓ Uploaded to PPA"
 msgstr  "✓ Subido al PPA"

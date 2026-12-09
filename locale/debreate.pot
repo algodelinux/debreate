@@ -515,9 +515,6 @@ msgstr  ""
 msgid   "Could not retrieve file list"
 msgstr  ""
 
-msgid   "Could not save the project file"
-msgstr  ""
-
 msgid   "Could not stage {}: {}"
 msgstr  ""
 
@@ -1442,9 +1439,6 @@ msgstr  ""
 msgid   "Project files may be missing in file list."
 msgstr  ""
 
-msgid   "Project saved: {}"
-msgstr  ""
-
 msgid   "Provides"
 msgstr  ""
 
@@ -1568,9 +1562,6 @@ msgstr  ""
 msgid   "Save Launcher"
 msgstr  ""
 
-msgid   "Save Project..."
-msgstr  ""
-
 msgid   "Save as"
 msgstr  ""
 
@@ -1584,9 +1575,6 @@ msgid   "Save current project with a new filename"
 msgstr  ""
 
 msgid   "Save failed"
-msgstr  ""
-
-msgid   "Save the project as..."
 msgstr  ""
 
 msgid   "Scanning default tags"
@@ -2172,9 +2160,6 @@ msgid   "✓ PPA created"
 msgstr  ""
 
 msgid   "✓ Project created"
-msgstr  ""
-
-msgid   "✓ Project saved"
 msgstr  ""
 
 msgid   "✓ Uploaded to PPA"

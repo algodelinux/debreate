@@ -519,9 +519,6 @@ msgstr  "تعذّرت قراءة معلومات الحزمة:\n\n{}"
 msgid   "Could not retrieve file list"
 msgstr  ""
 
-msgid   "Could not save the project file"
-msgstr  "تعذّر حفظ ملف المشروع"
-
 msgid   "Could not stage {}: {}"
 msgstr  "تعذّر تجهيز {}: {}"
 
@@ -1446,9 +1443,6 @@ msgstr  "ملف المشروع: {}"
 msgid   "Project files may be missing in file list."
 msgstr  ""
 
-msgid   "Project saved: {}"
-msgstr  "تم حفظ المشروع: {}"
-
 msgid   "Provides"
 msgstr  ""
 
@@ -1572,9 +1566,6 @@ msgstr  "حفظ مشروع Debreate"
 msgid   "Save Launcher"
 msgstr  "حفظ المطلقة"
 
-msgid   "Save Project..."
-msgstr  "حفظ المشروع..."
-
 msgid   "Save as"
 msgstr  ""
 
@@ -1589,9 +1580,6 @@ msgstr  "حفظ المشروع الحالي بإسم ملف جديد"
 
 msgid   "Save failed"
 msgstr  "فشل الحفظ"
-
-msgid   "Save the project as..."
-msgstr  "حفظ المشروع باسم..."
 
 msgid   "Scanning default tags"
 msgstr  ""
@@ -2177,9 +2165,6 @@ msgstr  "✓ تم إنشاء PPA"
 
 msgid   "✓ Project created"
 msgstr  "✓ تم إنشاء المشروع"
-
-msgid   "✓ Project saved"
-msgstr  "✓ تم حفظ المشروع"
 
 msgid   "✓ Uploaded to PPA"
 msgstr  "✓ تم الرفع إلى PPA"

@@ -517,9 +517,6 @@ msgstr  "Impossibile leggere le informazioni del pacchetto:\n\n{}"
 msgid   "Could not retrieve file list"
 msgstr  ""
 
-msgid   "Could not save the project file"
-msgstr  "Impossibile salvare il file di progetto"
-
 msgid   "Could not stage {}: {}"
 msgstr  "Impossibile preparare {}: {}"
 
@@ -1444,9 +1441,6 @@ msgstr  "File di progetto: {}"
 msgid   "Project files may be missing in file list."
 msgstr  ""
 
-msgid   "Project saved: {}"
-msgstr  "Progetto salvato: {}"
-
 msgid   "Provides"
 msgstr  ""
 
@@ -1570,9 +1564,6 @@ msgstr  "Salva Progetto di Debreate"
 msgid   "Save Launcher"
 msgstr  "Salva di Menu Lanciatore"
 
-msgid   "Save Project..."
-msgstr  "Salva progetto..."
-
 msgid   "Save as"
 msgstr  ""
 
@@ -1587,9 +1578,6 @@ msgstr  "Salva il progetto in corso con nuovo nome"
 
 msgid   "Save failed"
 msgstr  "Salva fallito"
-
-msgid   "Save the project as..."
-msgstr  "Salva il progetto come..."
 
 msgid   "Scanning default tags"
 msgstr  ""
@@ -2175,9 +2163,6 @@ msgstr  "✓ PPA creato"
 
 msgid   "✓ Project created"
 msgstr  "✓ Progetto creato"
-
-msgid   "✓ Project saved"
-msgstr  "✓ Progetto salvato"
 
 msgid   "✓ Uploaded to PPA"
 msgstr  "✓ Caricato sul PPA"

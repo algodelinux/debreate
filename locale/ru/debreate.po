@@ -517,9 +517,6 @@ msgstr  "Не удалось прочитать сведения о пакете
 msgid   "Could not retrieve file list"
 msgstr  ""
 
-msgid   "Could not save the project file"
-msgstr  "Не удалось сохранить файл проекта"
-
 msgid   "Could not stage {}: {}"
 msgstr  "Не удалось подготовить {}: {}"
 
@@ -1444,9 +1441,6 @@ msgstr  "Файл проекта: {}"
 msgid   "Project files may be missing in file list."
 msgstr  ""
 
-msgid   "Project saved: {}"
-msgstr  "Проект сохранён: {}"
-
 msgid   "Provides"
 msgstr  ""
 
@@ -1570,9 +1564,6 @@ msgstr  "Сохранить проект"
 msgid   "Save Launcher"
 msgstr  "Сохранить средство запуска"
 
-msgid   "Save Project..."
-msgstr  "Сохранить проект..."
-
 msgid   "Save as"
 msgstr  ""
 
@@ -1587,9 +1578,6 @@ msgstr  "Сохранить проект с новым именем"
 
 msgid   "Save failed"
 msgstr  "Ошибка сохранения"
-
-msgid   "Save the project as..."
-msgstr  "Сохранить проект как..."
 
 msgid   "Scanning default tags"
 msgstr  ""
@@ -2175,9 +2163,6 @@ msgstr  "✓ PPA создан"
 
 msgid   "✓ Project created"
 msgstr  "✓ Проект создан"
-
-msgid   "✓ Project saved"
-msgstr  "✓ Проект сохранён"
 
 msgid   "✓ Uploaded to PPA"
 msgstr  "✓ Загружено в PPA"
