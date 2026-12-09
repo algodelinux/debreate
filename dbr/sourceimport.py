@@ -236,6 +236,15 @@ def copyChangesForDistribution(changes_path, distribution):
 
   lines = out
 
+  if stripped:
+    # Binaries were removed, so this is a source-only upload. Launchpad
+    # rejects mixed uploads when Architecture still lists a binary arch
+    # ("Mismatch in binaryfulness").
+    for i, LINE in enumerate(lines):
+      if LINE.startswith("Architecture:"):
+        lines[i] = "Architecture: source\n"
+        break
+
   if current == distribution and not stripped:
     return changes_path
 
