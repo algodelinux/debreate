@@ -16,7 +16,6 @@
 
 import os
 import re
-import shutil
 import threading
 
 import wx
@@ -182,8 +181,6 @@ class Page(ui.page.Page):
     # Content of the active step: only one of these is shown at a time
     self.pnl_step_project = wx.Panel(self.pnl_flow)
     btn_project = AccentButton(self.pnl_step_project, btnid.BUILD, GT("Create Project"))
-    btn_saveproj = AccentButton(self.pnl_step_project, wx.ID_ANY, GT("Save Project..."))
-    btn_saveproj.Bind(wx.EVT_BUTTON, self.OnSaveProject)
 
     self.pnl_step_build = wx.Panel(self.pnl_flow)
     txt_build_dists = wx.StaticText(self.pnl_step_build,
@@ -299,7 +296,6 @@ class Page(ui.page.Page):
 
     lyt_step_project = BoxSizer(wx.HORIZONTAL)
     lyt_step_project.Add(btn_project, 0)
-    lyt_step_project.Add(btn_saveproj, 0, wx.LEFT, 6)
 
     self.pnl_step_project.SetSizer(lyt_step_project)
     self.pnl_step_project.SetAutoLayout(True)
@@ -607,36 +603,6 @@ class Page(ui.page.Page):
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
     self.__setStep(3)
-
-  ## Saves a copy of the created project file to a location chosen by the user
-  def OnSaveProject(self, event=None): #@UnusedVariable
-    if not self.__project_file or not os.path.isfile(self.__project_file):
-      ShowErrorDialog(GT("Create a project first"))
-      return
-
-    dialog = wx.FileDialog(ui.app.getMainWindow(),
-        message=GT("Save the project as..."),
-        defaultFile=os.path.basename(self.__project_file),
-        wildcard="Debreate project (*.dbp)|*.dbp",
-        style=wx.FD_SAVE|wx.FD_OVERWRITE_PROMPT)
-
-    if dialog.ShowModal() != wx.ID_OK:
-      dialog.Destroy()
-      return
-
-    save_path = dialog.GetPath()
-    dialog.Destroy()
-
-    try:
-      shutil.copyfile(self.__project_file, save_path)
-
-    except (IOError, OSError):
-      ShowErrorDialog(GT("Could not save the project file"), save_path)
-      return
-
-    log = [GT("Project saved: {}").format(save_path), GT("\u2713 Project saved")]
-    self.txt_step_result.SetLabel(GT("\u2713 Project saved"))
-    self.txt_log.AppendText("\n\n" + "\n".join(log))
 
   ## Repopulates the GPG key choice from the user's keyring
   def __refreshGPGKeys(self):
