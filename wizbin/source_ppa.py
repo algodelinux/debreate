@@ -443,6 +443,10 @@ class Page(ui.page.Page):
     default_check = detected if detected in self.lst_distributions.GetStrings() else "unstable"
     self.lst_distributions.Check(self.lst_distributions.FindString(default_check))
 
+    # Hint: PPAs only build Ubuntu series
+    txt_dist_note = wx.StaticText(self.pnl_format,
+        label=GT("Only Ubuntu series are uploaded to the PPA; Debian distributions are left in the output directory"))
+
     # *** Output directory *** #
 
     txt_output = wx.StaticText(self.pnl_format, label=GT("Output directory"))
@@ -538,6 +542,7 @@ class Page(ui.page.Page):
     lyt_format_opts.Add(self.dir_upstream, 0, wx.EXPAND|wx.TOP, 3)
     lyt_format_opts.Add(txt_distribution, 0, wx.TOP, 14)
     lyt_format_opts.Add(self.lst_distributions, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_format_opts.Add(txt_dist_note, 0, wx.TOP, 3)
     lyt_format_opts.Add(txt_output, 0, wx.TOP, 14)
     lyt_format_opts.Add(self.dir_output, 0, wx.EXPAND|wx.TOP, 3)
 
