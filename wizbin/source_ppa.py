@@ -145,10 +145,12 @@ def _listSecretKeys():
 #    Optional text written to the subprocess' stdin.
 #  @return
 #    \b \e tuple : (returncode, combined_output)
-def _runWithProgress(progress, args, input_text=None):
+def _runWithProgress(progress, args, input_text=None, cwd=None):
+  # NOTE: devscripts tools (debsign, dput) mishandle paths containing
+  # spaces, so callers pass a basename + the artifact directory as 'cwd'
   proc = subprocess.Popen(args,
       stdin=(subprocess.PIPE if input_text else subprocess.DEVNULL),
-      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=cwd)
 
   if input_text and proc.stdin:
     try:
@@ -915,7 +917,8 @@ class Page(ui.page.Page):
             continue
 
           returncode, output = _runWithProgress(progress,
-              ("debsign", "-k", fpr, artifact))
+              ("debsign", "-k", fpr, os.path.basename(artifact)),
+              cwd=os.path.dirname(artifact))
 
           if returncode:
             failed = True
@@ -1144,7 +1147,8 @@ class Page(ui.page.Page):
       for changes_file, dist in uploadable:
         log.append(GT("Uploading {} ({}) to {}...").format(os.path.basename(changes_file), dist, ppa))
         returncode, output = _runWithProgress(progress,
-            ("dput", ppa, changes_file), input_text="y\n")
+            ("dput", ppa, os.path.basename(changes_file)),
+            input_text="y\n", cwd=os.path.dirname(changes_file))
         if output:
           log.append(output)
         if returncode:
