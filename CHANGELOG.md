@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3] - 2026-12-09
+
+### Added
+
+- New 'Import Source Package' wizard page: import a Debian source package
+  (`.dsc` + tarball + `.changes`) into a Debreate project (`.dbp`),
+  reusable from `File -> Open Project`.
+- Multi-distribution binary build from the imported project: one `.deb`
+  per selected distribution, versioned `~codename` (`unstable`
+  unsuffixed).
+- Sign & upload to a PPA from the page: per-series `.changes` copies with
+  their own `~series` versions, plus per-series `.dsc` and source tarball
+  copies (Launchpad refuses the same source version in more than one
+  series of the same PPA).
+- Missing `debian/copyright` detection on import: a selected copyright
+  file is stored in the project and shipped in the rebuilt debs.
+
+### Fixed
+
+- Launchpad 'Mismatch in binaryfulness' rejection of source-only uploads:
+  `Architecture` is set to `source` when binaries are stripped from the
+  per-series copies.
+- dput 'No Files field in upload control file' rejection: rewritten
+  Files/Checksums entries keep their continuation space.
+- Stale dput `.upload` markers are removed before uploading, so retries
+  after a Launchpad rejection are never skipped.
+
+### Changed
+
+- i18n: template and all catalogs updated for the new page; obsolete
+  'Save Project' strings removed.
+
 ## [1.2.2] - 2026-12-09
 
 ### Added

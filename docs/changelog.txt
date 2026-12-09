@@ -1,3 +1,27 @@
+1.3
+- New: 'Import Source Package' wizard page: import a Debian source package
+  (.dsc + tarball + .changes) into a Debreate project (.dbp), reusable
+  from File -> Open Project
+- New: multi-distribution binary build from the imported project: one
+  .deb per selected distribution, versioned '~codename' (unstable
+  unsuffixed)
+- New: sign & upload to a PPA directly from the page: per-series .changes
+  copies with their own '~series' versions plus per-series .dsc and
+  tarball copies (Launchpad refuses the same source version in more than
+  one series of the same PPA)
+- New: missing debian/copyright detection on import; a selected
+  copyright file is stored in the project and shipped in the rebuilt
+  debs
+- Fixed: Launchpad 'Mismatch in binaryfulness' rejection of source-only
+  uploads (Architecture is now set to 'source' when binaries are
+  stripped from the copies)
+- Fixed: dput 'No Files field in upload control file' rejection
+  (rewritten Files/Checksums entries keep their continuation space)
+- Fixed: stale dput '.upload' markers are removed before uploading so
+  retries after a rejection are never skipped
+- i18n: template and all catalogs (es, fr, it, ru, ar) updated for the
+  new page; obsolete 'Save Project' strings removed
+
 1.2.2
 - New: the Distribution field in the Changelog page is editable; names
   typed by the user are remembered in debreate.conf ('dist_list' key)
