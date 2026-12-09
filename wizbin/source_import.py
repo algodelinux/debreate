@@ -129,8 +129,7 @@ class Page(ui.page.Page):
 
     self.txt_log = wx.TextCtrl(self.pnl_flow,
         style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2|wx.HSCROLL)
-    self.txt_log.SetMinSize(wx.Size(-1, 60))
-    self.txt_log.SetMaxSize(wx.Size(-1, 110))
+    self.txt_log.SetMinSize(wx.Size(-1, 120))
 
     # *** Event Handling *** #
 
