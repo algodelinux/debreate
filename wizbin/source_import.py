@@ -15,6 +15,7 @@
 #  @module wizbin.source_import
 
 import os
+import shutil
 import threading
 
 import wx
@@ -24,11 +25,11 @@ import ui.page
 
 import dbr.theme
 
-from dbr.config           import GetDistributionList
 from dbr.language         import GT
 from dbr.launchpad        import CreatePPA
 from dbr.launchpad        import GetGPGKeysURL
 from dbr.launchpad        import KEYSERVER
+from dbr.sourceimport     import buildDebFromProject
 from dbr.sourceimport     import copyChangesForDistribution
 from dbr.sourceimport     import findChangesFile
 from dbr.sourceimport     import prepareProjectFromSource
@@ -43,7 +44,6 @@ from ui.layout            import BoxSizer
 from ui.panel             import BorderedPanel
 from ui.progress          import ProgressDialog
 from ui.progress          import TimedProgressDialog
-from wizbin.source_ppa    import DISTRIBUTIONS
 from wizbin.source_ppa    import GPGKeyDialog
 from wizbin.source_ppa    import NewPPADialog
 from wizbin.source_ppa    import StepBadge
@@ -66,6 +66,8 @@ class Page(ui.page.Page):
 
     self.__dsc_path = None
     self.__changes_file = None
+    self.__project_file = None
+    self.__built_deb = None
     self.__signed = False
     self.__step = 1
 
@@ -95,8 +97,8 @@ class Page(ui.page.Page):
     self.__step_marks = []
     self.__step_labels = []
 
-    for step_no, step_label in ((1, GT("Create Project")), (2, GT("Sign Artifacts")),
-        (3, GT("Upload to PPA"))):
+    for step_no, step_label in ((1, GT("Create Project")), (2, GT("Build Deb Package")),
+        (3, GT("Sign Artifacts")), (4, GT("Upload to PPA"))):
       mark = StepBadge(self.pnl_flow, step_no)
       self.__step_marks.append(mark)
 
@@ -106,6 +108,12 @@ class Page(ui.page.Page):
     # Content of the active step: only one of these is shown at a time
     self.pnl_step_project = wx.Panel(self.pnl_flow)
     btn_project = AccentButton(self.pnl_step_project, btnid.BUILD, GT("Create Project"))
+    btn_saveproj = AccentButton(self.pnl_step_project, wx.ID_ANY, GT("Save Project..."))
+    btn_saveproj.Bind(wx.EVT_BUTTON, self.OnSaveProject)
+
+    self.pnl_step_build = wx.Panel(self.pnl_flow)
+    btn_build = AccentButton(self.pnl_step_build, btnid.BUILD, GT("Build Deb Package"))
+    btn_build.Bind(wx.EVT_BUTTON, self.OnBuildDeb)
 
     self.pnl_step_sign = wx.Panel(self.pnl_flow)
     txt_gpgkey = wx.StaticText(self.pnl_step_sign, label=GT("GPG key"))
@@ -126,25 +134,17 @@ class Page(ui.page.Page):
 
     # Target series: Launchpad builds the series named in the 'Distribution'
     # field of the .changes file, so one signed copy is uploaded per checked
-    # Ubuntu series
+    # series. PPAs only build Ubuntu series, so only those are offered.
     txt_distributions = wx.StaticText(self.pnl_step_upload, label=GT("Distributions"))
 
-    dist_choices = list(DISTRIBUTIONS)
-
-    for NAME in GetDistributionList():
-      if NAME not in dist_choices:
-        dist_choices.append(NAME)
-
-    self.lst_distributions = wx.CheckListBox(self.pnl_step_upload, choices=dist_choices)
+    self.lst_distributions = wx.CheckListBox(self.pnl_step_upload,
+        choices=list(UBUNTU_SERIES))
     self.lst_distributions.SetMinSize(wx.Size(-1, 96))
 
     detected = _detectDistribution()
 
-    if detected and detected not in dist_choices:
-      self.lst_distributions.Append(detected)
-
-    default_check = detected if detected in self.lst_distributions.GetStrings() else "unstable"
-    self.lst_distributions.Check(self.lst_distributions.FindString(default_check))
+    if detected in UBUNTU_SERIES:
+      self.lst_distributions.Check(self.lst_distributions.FindString(detected))
 
     self.__step_font = self.__step_labels[0].GetFont()
 
@@ -196,9 +196,16 @@ class Page(ui.page.Page):
 
     lyt_step_project = BoxSizer(wx.HORIZONTAL)
     lyt_step_project.Add(btn_project, 0)
+    lyt_step_project.Add(btn_saveproj, 0, wx.LEFT, 6)
 
     self.pnl_step_project.SetSizer(lyt_step_project)
     self.pnl_step_project.SetAutoLayout(True)
+
+    lyt_step_build = BoxSizer(wx.HORIZONTAL)
+    lyt_step_build.Add(btn_build, 0)
+
+    self.pnl_step_build.SetSizer(lyt_step_build)
+    self.pnl_step_build.SetAutoLayout(True)
 
     lyt_step_sign = BoxSizer(wx.HORIZONTAL)
     lyt_step_sign.Add(txt_gpgkey, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
@@ -226,6 +233,7 @@ class Page(ui.page.Page):
     lyt_flow = BoxSizer(wx.VERTICAL)
     lyt_flow.Add(lyt_steps, 0, wx.EXPAND|wx.BOTTOM, 8)
     lyt_flow.Add(self.pnl_step_project, 0, wx.EXPAND)
+    lyt_flow.Add(self.pnl_step_build, 0, wx.EXPAND)
     lyt_flow.Add(self.pnl_step_sign, 0, wx.EXPAND)
     lyt_flow.Add(self.pnl_step_upload, 0, wx.EXPAND)
     lyt_flow.Add(self.txt_step_result, 0, wx.TOP, 6)
@@ -261,11 +269,13 @@ class Page(ui.page.Page):
   def reset(self):
     self.__dsc_path = None
     self.__changes_file = None
+    self.__project_file = None
+    self.__built_deb = None
     self.__signed = False
     self.txt_step_result.SetLabel(wx.EmptyString)
     self.__setStep(1)
 
-  ## Sets the active step of the import flow (1: project, 2: sign, 3: upload)
+  ## Sets the active step of the import flow (1: create, 2: build, 3: sign, 4: upload)
   def __setStep(self, step):
     self.__step = step
 
@@ -294,8 +304,9 @@ class Page(ui.page.Page):
       lbl.Refresh()
 
     self.pnl_step_project.Show(step == 1)
-    self.pnl_step_sign.Show(step == 2)
-    self.pnl_step_upload.Show(step == 3)
+    self.pnl_step_build.Show(step == 2)
+    self.pnl_step_sign.Show(step == 3)
+    self.pnl_step_upload.Show(step == 4)
 
     self.pnl_flow.Layout()
     self.Layout()
@@ -334,6 +345,8 @@ class Page(ui.page.Page):
 
     self.__dsc_path = dsc_path if dsc_path and os.path.isfile(dsc_path) else None
     self.__changes_file = None
+    self.__project_file = None
+    self.__built_deb = None
     self.__signed = False
 
     if self.__dsc_path:
@@ -346,10 +359,7 @@ class Page(ui.page.Page):
     if self.__changes_file:
       dist = readChangesDistribution(self.__changes_file)
 
-      if dist:
-        if self.lst_distributions.FindString(dist) == wx.NOT_FOUND:
-          self.lst_distributions.Append(dist)
-
+      if dist and dist in UBUNTU_SERIES:
         self.lst_distributions.SetCheckedStrings([dist])
 
     self.__UpdateInfo()
@@ -381,6 +391,8 @@ class Page(ui.page.Page):
 
     progress.Destroy()
 
+    self.__project_file = project_file
+
     log = [GT("Project file: {}").format(project_file)]
 
     for warning in warnings:
@@ -394,6 +406,77 @@ class Page(ui.page.Page):
 
     self.txt_log.SetValue("\n".join(log))
     self.__setStep(2)
+
+  ## Builds a binary .deb package from the created project file
+  def OnBuildDeb(self, event=None): #@UnusedVariable
+    if not self.__project_file or not os.path.isfile(self.__project_file):
+      ShowErrorDialog(GT("Create a project first"))
+      return
+
+    if self.__dsc_path:
+      out_dir = os.path.dirname(os.path.abspath(self.__dsc_path))
+    else:
+      out_dir = os.path.dirname(os.path.abspath(self.__project_file))
+
+    progress = ProgressDialog(ui.app.getMainWindow(),
+        GT("Building deb package"), GT("Preparing"), maximum=1)
+
+    try:
+      deb_path, output = buildDebFromProject(self.__project_file, out_dir)
+
+    except RuntimeError as e:
+      progress.Destroy()
+      ShowErrorDialog(GT("Package build failed"), str(e))
+      self.txt_log.AppendText("\n\n" + GT("=== Build failed ===\n{}\n").format(e))
+      return
+
+    except Exception as e:
+      progress.Destroy()
+      ShowErrorDialog(GT("Unexpected error while building the deb package"), str(e))
+      return
+
+    progress.Destroy()
+
+    self.__built_deb = deb_path
+
+    log = [GT("Deb package: {}").format(deb_path), GT("\u2713 Deb package built")]
+    self.txt_step_result.SetLabel(GT("\u2713 Deb package built"))
+
+    if output:
+      log.append(output.strip())
+
+    self.txt_log.AppendText("\n\n" + "\n".join(log))
+    self.__setStep(3)
+
+  ## Saves a copy of the created project file to a location chosen by the user
+  def OnSaveProject(self, event=None): #@UnusedVariable
+    if not self.__project_file or not os.path.isfile(self.__project_file):
+      ShowErrorDialog(GT("Create a project first"))
+      return
+
+    dialog = wx.FileDialog(ui.app.getMainWindow(),
+        message=GT("Save the project as..."),
+        defaultFile=os.path.basename(self.__project_file),
+        wildcard="Debreate project (*.dbp)|*.dbp",
+        style=wx.FD_SAVE|wx.FD_OVERWRITE_PROMPT)
+
+    if dialog.ShowModal() != wx.ID_OK:
+      dialog.Destroy()
+      return
+
+    save_path = dialog.GetPath()
+    dialog.Destroy()
+
+    try:
+      shutil.copyfile(self.__project_file, save_path)
+
+    except (IOError, OSError):
+      ShowErrorDialog(GT("Could not save the project file"), save_path)
+      return
+
+    log = [GT("Project saved: {}").format(save_path), GT("\u2713 Project saved")]
+    self.txt_step_result.SetLabel(GT("\u2713 Project saved"))
+    self.txt_log.AppendText("\n\n" + "\n".join(log))
 
   ## Repopulates the GPG key choice from the user's keyring
   def __refreshGPGKeys(self):
@@ -452,7 +535,7 @@ class Page(ui.page.Page):
       log.append(GT("All artifacts signed"))
       self.__signed = True
       self.txt_step_result.SetLabel(GT("\u2713 Artifacts signed"))
-      self.__setStep(3)
+      self.__setStep(4)
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
 

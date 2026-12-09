@@ -10,7 +10,9 @@
 #
 #  @module dbr.sourceimport
 
+import gzip
 import os
+import re
 import shutil
 import subprocess
 import tarfile
@@ -225,6 +227,193 @@ def findBinaryPackage(dsc_fields, dsc_path):
               return deb_path
 
   return None
+
+
+## Builds a binary .deb package from a Debreate project file (.dbp).
+#
+#  Stages the project's file list, control fields, maintainer scripts,
+#  changelog & copyright into a temporary tree and runs 'dpkg-deb -b' on it.
+#
+#  @param dbp_path
+#    Path to the .dbp project file.
+#  @param out_dir
+#    Directory where the .deb will be written.
+#  @return
+#    (deb_path, output) : path of the built .deb and the builder's output.
+#  @except RuntimeError
+#    The project could not be parsed or 'dpkg-deb' failed.
+def buildDebFromProject(dbp_path, out_dir):
+  with open(dbp_path, "r", encoding="utf-8") as f:
+    text = f.read()
+
+  def get_body(tag, whole=text):
+    start = "<<{}>>".format(tag)
+    end = "<</{}>>".format(tag)
+    i = whole.find(start)
+
+    if i < 0:
+      return None
+
+    i += len(start)
+    j = whole.find(end, i)
+
+    if j < 0:
+      raise RuntimeError("malformed project file: unclosed section '{}'".format(tag))
+
+    return whole[i:j]
+
+  def strip_first_line(body):
+    if body.startswith("\n"):
+      body = body[1:]
+
+    return body
+
+  ## *** Control section *** #
+
+  ctrl_body = get_body("CTRL")
+
+  if ctrl_body is None:
+    raise RuntimeError("invalid project file: no CTRL section")
+
+  ctrl_lines = []
+
+  for LINE in ctrl_body.strip("\n").split("\n"):
+    if not LINE.strip():
+      ctrl_lines.append(" .")
+
+    elif re.match(r"^[A-Za-z][A-Za-z0-9-]*:", LINE) or not ctrl_lines:
+      ctrl_lines.append(LINE.rstrip())
+
+    else:
+      # Long-description continuation lines must be indented
+      ctrl_lines.append(" " + LINE.strip())
+
+  fields = {}
+
+  for LINE in ctrl_lines:
+    if ":" in LINE and not LINE.startswith(" "):
+      key, value = LINE.split(":", 1)
+      fields[key.strip()] = value.strip()
+
+  package = fields.get("Package")
+
+  if not package:
+    raise RuntimeError("invalid project file: no 'Package' field")
+
+  version = fields.get("Version", "1.0")
+  arch = fields.get("Architecture", "all")
+
+  ## *** Stage tree *** #
+
+  stage_dir = tempfile.mkdtemp(prefix="dbp__")
+
+  try:
+    dir_debian = os.path.join(stage_dir, "DEBIAN")
+    os.makedirs(dir_debian)
+
+    ## *** Files section *** #
+
+    total_size = 0
+    files_body = get_body("FILES")
+
+    if files_body:
+      lines = strip_first_line(files_body).strip("\n").split("\n")
+
+      if lines and lines[0].strip() == "1":
+        for ENTRY in lines[1:]:
+          parts = [P.strip() for P in ENTRY.split("->")]
+
+          if len(parts) < 3 or not os.path.isfile(parts[0].rstrip("*")):
+            continue
+
+          src, name, dest = parts[0], parts[1], parts[2]
+          executable = src.endswith("*")
+
+          if executable:
+            src = src[:-1]
+
+          tgt = os.path.join(stage_dir, dest.lstrip("/"), name)
+          os.makedirs(os.path.dirname(tgt), exist_ok=True)
+          shutil.copy2(src, tgt)
+          total_size += os.path.getsize(src)
+
+          if executable:
+            os.chmod(tgt, 0o755)
+
+    ## *** Scripts section *** #
+
+    scripts_body = get_body("SCRIPTS")
+
+    if scripts_body:
+      for TAG, NAME in (("PREINST", "preinst"), ("POSTINST", "postinst"),
+          ("PRERM", "prerm"), ("POSTRM", "postrm")):
+        body = get_body(TAG, whole=scripts_body)
+
+        if body is None:
+          continue
+
+        flag = strip_first_line(body).strip("\n").split("\n", 1)[0].strip()
+
+        if flag != "1":
+          continue
+
+        script_body = strip_first_line(body).strip("\n").split("\n", 1)[1]
+        s_path = os.path.join(dir_debian, NAME)
+
+        with open(s_path, "w", encoding="utf-8") as f:
+          f.write(script_body.rstrip("\n") + "\n")
+
+        os.chmod(s_path, 0o755)
+
+    ## *** Docs: changelog & copyright *** #
+
+    dir_doc = os.path.join(stage_dir, "usr", "share", "doc", package)
+    os.makedirs(dir_doc, exist_ok=True)
+
+    changelog_body = get_body("CHANGELOG")
+
+    if changelog_body:
+      changelog_body = strip_first_line(changelog_body)
+      marker_start = "<<DEST>>DEFAULT<</DEST>>"
+
+      if changelog_body.startswith(marker_start):
+        changelog_body = changelog_body[len(marker_start):]
+
+      with open(os.path.join(dir_doc, "changelog.Debian.gz"), "wb") as f:
+        f.write(gzip.compress(changelog_body.strip("\n").encode("utf-8") + b"\n"))
+
+    copyright_body = get_body("COPYRIGHT")
+
+    if copyright_body:
+      with open(os.path.join(dir_doc, "copyright"), "w", encoding="utf-8") as f:
+        f.write(strip_first_line(copyright_body).strip("\n") + "\n")
+
+    ## *** DEBIAN/control *** #
+
+    ctrl_lines.insert(0, "Installed-Size: {}".format(max(total_size // 1024, 1)))
+
+    with open(os.path.join(dir_debian, "control"), "w", encoding="utf-8") as f:
+      f.write("\n".join(ctrl_lines) + "\n")
+
+    ## *** Build *** #
+
+    os.makedirs(out_dir, exist_ok=True)
+    deb_path = os.path.join(out_dir, "{}_{}_{}.deb".format(package, version, arch))
+
+    fakeroot = shutil.which("fakeroot")
+    dpkg_deb = shutil.which("dpkg-deb") or "dpkg-deb"
+    cmd = ([fakeroot] if fakeroot else []) + [dpkg_deb, "-b", stage_dir, deb_path]
+
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    output = (result.stdout or "") + (result.stderr or "")
+
+    if result.returncode:
+      raise RuntimeError(output.strip() or "dpkg-deb failed with unknown error")
+
+    return deb_path, output
+
+  finally:
+    shutil.rmtree(stage_dir, ignore_errors=True)
 
 
 ## Creates a Debreate project file (.dbp) from a Debian source package.
