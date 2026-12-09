@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-04 12:00+0100
+        "PO-Revision-Date: 2026-12-09 09:30+0100
 "
         "Last-Translator: Zhmurkov Sergey <LL@li.org>\n"
         "Language-Team: Russian <LL@li.org>\n"
@@ -22,7 +22,6 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "MIME-Version: 1.0\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
-
 msgid   "\"Changes\" section is empty"
 msgstr  ""
 
@@ -37,6 +36,9 @@ msgstr  "(нет вывода)"
 
 msgid   "(none)"
 msgstr  "(нет)"
+
+msgid   "(not found)"
+msgstr  "(не найдено)"
 
 msgid   "(unknown)"
 msgstr  "(неизвестно)"
@@ -181,6 +183,9 @@ msgstr  "Бинарный пакет"
 
 msgid   "Binary package not found: {}"
 msgstr  "Бинарный пакет не найден: {}"
+
+msgid   "Binary: {}"
+msgstr  "Бинарный пакет: {}"
 
 msgid   "Blue text = directory"
 msgstr  ""
@@ -497,6 +502,9 @@ msgstr  "Не удалось подготовить {}: {}"
 msgid   "Could not start progress dialog timer"
 msgstr  ""
 
+msgid   "Could not unpack the binary package; the project file list was left empty"
+msgstr  "Не удалось распаковать бинарный пакет; список файлов проекта остался пустым"
+
 msgid   "Counting Files"
 msgstr  ""
 
@@ -511,6 +519,9 @@ msgstr  "Создать ключ GPG..."
 
 msgid   "Create New PPA"
 msgstr  "Создать новый PPA"
+
+msgid   "Create Project"
+msgstr  "Создать проект"
 
 msgid   "Create md5sums file"
 msgstr  "Создать файл md5sums"
@@ -553,6 +564,9 @@ msgstr  "Создание md5sums"
 
 msgid   "Creating menu launcher"
 msgstr  "Создание меню запуска"
+
+msgid   "Creating project file"
+msgstr  "Создание файла проекта"
 
 msgid   "Creating scripts"
 msgstr  "Создание сценария"
@@ -743,6 +757,9 @@ msgstr  ""
 msgid   "Extra Options"
 msgstr  "Дополнительные опции"
 
+msgid   "Extracting source tarball"
+msgstr  "Распаковка исходного архива"
+
 msgid   "Failed to create the GPG key"
 msgstr  "Не удалось создать ключ GPG"
 
@@ -866,6 +883,15 @@ msgstr  "Импорт"
 msgid   "Import Cancelled"
 msgstr  ""
 
+msgid   "Import Source Package"
+msgstr  "Импортировать пакет исходных кодов"
+
+msgid   "Import a source package first"
+msgstr  "Сначала импортируйте пакет исходных кодов"
+
+msgid   "Import an existing Debian source package (.dsc) as a Debreate project, and optionally sign its artifacts and upload them to a PPA."
+msgstr  "Импортирует существующий пакет исходных кодов Debian (.dsc) как проект Debreate и, при желании, подписывает его артефакты и загружает их в PPA."
+
 msgid   "Import files marked as executable from Files page"
 msgstr  ""
 
@@ -880,6 +906,9 @@ msgstr  ""
 
 msgid   "Importing page info from {}"
 msgstr  ""
+
+msgid   "Importing project from source package"
+msgstr  "Импорт проекта из пакета исходных кодов"
 
 msgid   "Importing script: {}"
 msgstr  ""
@@ -937,6 +966,9 @@ msgstr  "Недопустимый адрес электронной почты"
 
 msgid   "Invalid output directory: {}"
 msgstr  "Недопустимый выходной каталог: {}"
+
+msgid   "Invalid source package: no 'Source' field"
+msgstr  "Недопустимый пакет исходных кодов: отсутствует поле 'Source'"
 
 msgid   "Is the staged directory formatted correctly?"
 msgstr  ""
@@ -1094,11 +1126,23 @@ msgstr  ""
 msgid   "Next page"
 msgstr  ""
 
+msgid   "No 'debian' directory found in source tree"
+msgstr  "Каталог 'debian' не найден в дереве исходных кодов"
+
+msgid   "No .changes file found next to the .dsc file"
+msgstr  "Файл .changes не найден рядом с .dsc"
+
 msgid   "No GPG key found"
 msgstr  "Ключ GPG не найден"
 
 msgid   "No GPG secret key found - create one with 'Create GPG Key...'"
 msgstr  "Секретный ключ GPG не найден; создайте его с помощью «Создать ключ GPG...»"
+
+msgid   "No binary package found; the project file list was left empty"
+msgstr  "Бинарный пакет не найден; список файлов проекта остался пустым"
+
+msgid   "No binary package stanza found in the control file"
+msgstr  "Не найдено описание бинарного пакета в файле control"
 
 msgid   "No copyright provided; consider filling the Copyright page to silence lintian"
 msgstr  "Авторские права не указаны; заполните страницу Copyright, чтобы избежать предупреждений lintian"
@@ -1376,6 +1420,9 @@ msgstr  "Выйти?"
 msgid   "Reading package information"
 msgstr  "Чтение сведений о пакете"
 
+msgid   "Reading source package"
+msgstr  "Чтение пакета исходных кодов"
+
 msgid   "Recommended"
 msgstr  "Рекомендовано"
 
@@ -1526,11 +1573,17 @@ msgstr  "См. \"man 1 strip\""
 msgid   "Select a binary package (.deb)"
 msgstr  "Выберите бинарный пакет (.deb)"
 
+msgid   "Select a source package (.dsc)"
+msgstr  "Выберите пакет исходных кодов (.dsc)"
+
 msgid   "Select a valid binary package (.deb)"
 msgstr  "Выберите корректный бинарный пакет (.deb)"
 
 msgid   "Select a valid output directory"
 msgstr  "Выберите корректный выходной каталог"
+
+msgid   "Select a valid source package (.dsc)"
+msgstr  "Выберите допустимый пакет исходных кодов (.dsc)"
 
 msgid   "Select a valid upstream source directory for quilt format"
 msgstr  "Выберите корректный каталог исходников upstream для формата quilt"
@@ -1540,6 +1593,9 @@ msgstr  "Выберите бинарный пакет"
 
 msgid   "Select the output directory"
 msgstr  "Выберите выходной каталог"
+
+msgid   "Select the source package (.dsc)"
+msgstr  "Выберите пакет исходных кодов (.dsc)"
 
 msgid   "Select the upstream source directory"
 msgstr  "Выберите каталог исходников upstream"
@@ -1604,8 +1660,17 @@ msgstr  "Исходный код && PPA"
 msgid   "Source format"
 msgstr  "Формат исходного кода"
 
+msgid   "Source package (.dsc)"
+msgstr  "Пакет исходных кодов (.dsc)"
+
 msgid   "Source package built successfully"
 msgstr  "Пакет исходного кода успешно собран"
+
+msgid   "Source package not found: {}"
+msgstr  "Пакет исходных кодов не найден: {}"
+
+msgid   "Source tarball not found next to the .dsc file"
+msgstr  "Исходный архив не найден рядом с файлом .dsc"
 
 msgid   "SourceForge Project"
 msgstr  "Сохранить текущий проект"
@@ -1805,6 +1870,9 @@ msgstr  "URL: {}"
 msgid   "Unexpected error while building source package"
 msgstr  "Неожиданная ошибка при сборке пакета исходного кода"
 
+msgid   "Unexpected error while importing the source package"
+msgstr  "Непредвиденная ошибка при импорте пакета исходных кодов"
+
 msgid   "Unfortunately Debreate does not support unicode yet."
 msgstr  ""
 
@@ -1844,11 +1912,20 @@ msgstr  ""
 msgid   "Updating cache ..."
 msgstr  ""
 
+msgid   "Upload accepted"
+msgstr  "Загрузка принята"
+
 msgid   "Upload accepted for {}"
 msgstr  "Отправка принята для {}"
 
+msgid   "Upload failed"
+msgstr  "Ошибка загрузки"
+
 msgid   "Upload failed for {}"
 msgstr  "Не удалось отправить {}"
+
+msgid   "Upload failed:"
+msgstr  "Ошибка загрузки:"
 
 msgid   "Upload to PPA"
 msgstr  "Загрузить в PPA"
@@ -1864,6 +1941,9 @@ msgstr  "Загрузка на {}..."
 
 msgid   "Uploading {} ({}) to {}..."
 msgstr  "Отправка {} ({}) в {}..."
+
+msgid   "Uploading {} to {}..."
+msgstr  "Загрузка {} в {}..."
 
 msgid   "Upstream source directory"
 msgstr  "Каталог исходников upstream"
@@ -2003,6 +2083,9 @@ msgstr  ""
 msgid   "wxPython version: {}"
 msgstr  ""
 
+msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
+msgstr  "⚠ Файл .changes не найден рядом с .dsc; для подписи и загрузки он необходим"
+
 msgid   "✓ Artifacts signed"
 msgstr  "✓ Артефакты подписаны"
 
@@ -2012,6 +2095,11 @@ msgstr  "✓ Ключ GPG создан"
 msgid   "✓ PPA created"
 msgstr  "✓ PPA создан"
 
+msgid   "✓ Project created"
+msgstr  "✓ Проект создан"
+
+msgid   "✓ Uploaded to PPA"
+msgstr  "✓ Загружено в PPA"
+
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ собрано пакетов исходного кода: {}"
-

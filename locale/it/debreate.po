@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-04 12:00+0100
+        "PO-Revision-Date: 2026-12-09 09:30+0100
 "
         "Last-Translator: Jordan Irwin <antumdeluge@gmail.com>\n"
         "Language-Team: Italian <antumdeluge@gmail.com>\n"
@@ -22,7 +22,6 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "MIME-Version: 1.0\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
-
 msgid   "\"Changes\" section is empty"
 msgstr  "Sezione \"Modifiche\" è vuota"
 
@@ -37,6 +36,9 @@ msgstr  "(nessun output)"
 
 msgid   "(none)"
 msgstr  "(nessuno)"
+
+msgid   "(not found)"
+msgstr  "(non trovato)"
 
 msgid   "(unknown)"
 msgstr  "(sconosciuto)"
@@ -181,6 +183,9 @@ msgstr  "Pacchetto binario"
 
 msgid   "Binary package not found: {}"
 msgstr  "Pacchetto binario non trovato: {}"
+
+msgid   "Binary: {}"
+msgstr  "Binario: {}"
 
 msgid   "Blue text = directory"
 msgstr  ""
@@ -497,6 +502,9 @@ msgstr  "Impossibile preparare {}: {}"
 msgid   "Could not start progress dialog timer"
 msgstr  ""
 
+msgid   "Could not unpack the binary package; the project file list was left empty"
+msgstr  "Impossibile spacchettare il pacchetto binario; l'elenco dei file del progetto resta vuoto"
+
 msgid   "Counting Files"
 msgstr  ""
 
@@ -511,6 +519,9 @@ msgstr  "Crea chiave GPG..."
 
 msgid   "Create New PPA"
 msgstr  "Crea nuovo PPA"
+
+msgid   "Create Project"
+msgstr  "Crea progetto"
 
 msgid   "Create md5sums file"
 msgstr  "Creare il file md5sums"
@@ -553,6 +564,9 @@ msgstr  "Creazione il checksum"
 
 msgid   "Creating menu launcher"
 msgstr  "Creazione di menu lanciatore"
+
+msgid   "Creating project file"
+msgstr  "Creazione del file di progetto"
 
 msgid   "Creating scripts"
 msgstr  "Creazione di script"
@@ -743,6 +757,9 @@ msgstr  ""
 msgid   "Extra Options"
 msgstr  "Opzioni Aggiuntive"
 
+msgid   "Extracting source tarball"
+msgstr  "Estrazione dell'archivio sorgente"
+
 msgid   "Failed to create the GPG key"
 msgstr  "Creazione della chiave GPG non riuscita"
 
@@ -866,6 +883,15 @@ msgstr  "Importare"
 msgid   "Import Cancelled"
 msgstr  ""
 
+msgid   "Import Source Package"
+msgstr  "Importa pacchetto sorgente"
+
+msgid   "Import a source package first"
+msgstr  "Importa prima un pacchetto sorgente"
+
+msgid   "Import an existing Debian source package (.dsc) as a Debreate project, and optionally sign its artifacts and upload them to a PPA."
+msgstr  "Importa un pacchetto sorgente Debian esistente (.dsc) come progetto Debreate e, facoltativamente, firma i suoi artefatti e li carica su un PPA."
+
 msgid   "Import files marked as executable from Files page"
 msgstr  ""
 
@@ -880,6 +906,9 @@ msgstr  ""
 
 msgid   "Importing page info from {}"
 msgstr  ""
+
+msgid   "Importing project from source package"
+msgstr  "Importazione del progetto dal pacchetto sorgente"
 
 msgid   "Importing script: {}"
 msgstr  ""
@@ -937,6 +966,9 @@ msgstr  "Indirizzo e-mail non valido"
 
 msgid   "Invalid output directory: {}"
 msgstr  "Directory di output non valida: {}"
+
+msgid   "Invalid source package: no 'Source' field"
+msgstr  "Pacchetto sorgente non valido: manca il campo 'Source'"
 
 msgid   "Is the staged directory formatted correctly?"
 msgstr  ""
@@ -1094,11 +1126,23 @@ msgstr  ""
 msgid   "Next page"
 msgstr  ""
 
+msgid   "No 'debian' directory found in source tree"
+msgstr  "Nessuna directory 'debian' trovata nell'albero sorgente"
+
+msgid   "No .changes file found next to the .dsc file"
+msgstr  "Nessun file .changes trovato accanto al .dsc"
+
 msgid   "No GPG key found"
 msgstr  "Nessuna chiave GPG trovata"
 
 msgid   "No GPG secret key found - create one with 'Create GPG Key...'"
 msgstr  "Nessuna chiave segreta GPG trovata; creane una con «Crea chiave GPG...»"
+
+msgid   "No binary package found; the project file list was left empty"
+msgstr  "Nessun pacchetto binario trovato; l'elenco dei file del progetto resta vuoto"
+
+msgid   "No binary package stanza found in the control file"
+msgstr  "Nessuna stanza di pacchetto binario trovata nel file control"
 
 msgid   "No copyright provided; consider filling the Copyright page to silence lintian"
 msgstr  "Nessun copyright fornito; valuta di compilare la pagina Copyright per evitare avvisi di lintian"
@@ -1376,6 +1420,9 @@ msgstr  "Esci?"
 msgid   "Reading package information"
 msgstr  "Lettura delle informazioni del pacchetto"
 
+msgid   "Reading source package"
+msgstr  "Lettura del pacchetto sorgente"
+
 msgid   "Recommended"
 msgstr  "Consigliato"
 
@@ -1526,11 +1573,17 @@ msgstr  "Vedi \"man 1 strip\""
 msgid   "Select a binary package (.deb)"
 msgstr  "Seleziona un pacchetto binario (.deb)"
 
+msgid   "Select a source package (.dsc)"
+msgstr  "Seleziona un pacchetto sorgente (.dsc)"
+
 msgid   "Select a valid binary package (.deb)"
 msgstr  "Seleziona un pacchetto binario valido (.deb)"
 
 msgid   "Select a valid output directory"
 msgstr  "Seleziona una directory di output valida"
+
+msgid   "Select a valid source package (.dsc)"
+msgstr  "Seleziona un pacchetto sorgente valido (.dsc)"
 
 msgid   "Select a valid upstream source directory for quilt format"
 msgstr  "Seleziona una directory sorgente upstream valida per il formato quilt"
@@ -1540,6 +1593,9 @@ msgstr  "Seleziona il pacchetto binario"
 
 msgid   "Select the output directory"
 msgstr  "Seleziona la directory di output"
+
+msgid   "Select the source package (.dsc)"
+msgstr  "Seleziona il pacchetto sorgente (.dsc)"
 
 msgid   "Select the upstream source directory"
 msgstr  "Seleziona la directory sorgente upstream"
@@ -1604,8 +1660,17 @@ msgstr  "Sorgente && PPA"
 msgid   "Source format"
 msgstr  "Formato sorgente"
 
+msgid   "Source package (.dsc)"
+msgstr  "Pacchetto sorgente (.dsc)"
+
 msgid   "Source package built successfully"
 msgstr  "Pacchetto sorgente compilato con successo"
+
+msgid   "Source package not found: {}"
+msgstr  "Pacchetto sorgente non trovato: {}"
+
+msgid   "Source tarball not found next to the .dsc file"
+msgstr  "Archivio sorgente non trovato accanto al file .dsc"
 
 msgid   "SourceForge Project"
 msgstr  "Salva progetto in corso"
@@ -1805,6 +1870,9 @@ msgstr  "URL: {}"
 msgid   "Unexpected error while building source package"
 msgstr  "Errore imprevisto durante la compilazione del pacchetto sorgente"
 
+msgid   "Unexpected error while importing the source package"
+msgstr  "Errore imprevisto durante l'importazione del pacchetto sorgente"
+
 msgid   "Unfortunately Debreate does not support unicode yet."
 msgstr  ""
 
@@ -1844,11 +1912,20 @@ msgstr  ""
 msgid   "Updating cache ..."
 msgstr  ""
 
+msgid   "Upload accepted"
+msgstr  "Caricamento accettato"
+
 msgid   "Upload accepted for {}"
 msgstr  "Caricamento accettato per {}"
 
+msgid   "Upload failed"
+msgstr  "Caricamento non riuscito"
+
 msgid   "Upload failed for {}"
 msgstr  "Caricamento non riuscito per {}"
+
+msgid   "Upload failed:"
+msgstr  "Caricamento non riuscito:"
 
 msgid   "Upload to PPA"
 msgstr  "Invia al PPA"
@@ -1864,6 +1941,9 @@ msgstr  "Invio a {}..."
 
 msgid   "Uploading {} ({}) to {}..."
 msgstr  "Caricamento di {} ({}) su {}..."
+
+msgid   "Uploading {} to {}..."
+msgstr  "Caricamento di {} su {}..."
 
 msgid   "Upstream source directory"
 msgstr  "Directory sorgente upstream"
@@ -2003,6 +2083,9 @@ msgstr  ""
 msgid   "wxPython version: {}"
 msgstr  ""
 
+msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
+msgstr  "⚠ Nessun file .changes trovato accanto al .dsc; per firmare e caricare è necessario"
+
 msgid   "✓ Artifacts signed"
 msgstr  "✓ Artefatti firmati"
 
@@ -2012,6 +2095,11 @@ msgstr  "✓ Chiave GPG creata"
 msgid   "✓ PPA created"
 msgstr  "✓ PPA creato"
 
+msgid   "✓ Project created"
+msgstr  "✓ Progetto creato"
+
+msgid   "✓ Uploaded to PPA"
+msgstr  "✓ Caricato sul PPA"
+
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ {} pacchetto/i sorgente compilati"
-

@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-04 12:00+0100
+        "PO-Revision-Date: 2026-12-09 09:30+0100
 "
         "Last-Translator: Karim Oulad Chalha <herr.linux88@gmail.com>\n"
         "Language-Team: Arabic <herr.linux88@gmail.com>\n"
@@ -24,7 +24,6 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Content-Transfer-Encoding: 8bit\n"
         "X-Poedit-Language: Arabic\n"
         "X-Poedit-Country: Morocco\n"
-
 msgid   "\"Changes\" section is empty"
 msgstr  ""
 
@@ -39,6 +38,9 @@ msgstr  "(لا مخرجات)"
 
 msgid   "(none)"
 msgstr  "(لا شيء)"
+
+msgid   "(not found)"
+msgstr  "(غير موجود)"
 
 msgid   "(unknown)"
 msgstr  "(غير معروف)"
@@ -183,6 +185,9 @@ msgstr  "الحزمة الثنائية"
 
 msgid   "Binary package not found: {}"
 msgstr  "لم يتم العثور على الحزمة الثنائية: {}"
+
+msgid   "Binary: {}"
+msgstr  "الحزمة الثنائية: {}"
 
 msgid   "Blue text = directory"
 msgstr  ""
@@ -499,6 +504,9 @@ msgstr  "تعذّر تجهيز {}: {}"
 msgid   "Could not start progress dialog timer"
 msgstr  ""
 
+msgid   "Could not unpack the binary package; the project file list was left empty"
+msgstr  "تعذر فك الحزمة الثنائية؛ بقيت قائمة ملفات المشروع فارغة"
+
 msgid   "Counting Files"
 msgstr  ""
 
@@ -513,6 +521,9 @@ msgstr  "إنشاء مفتاح GPG..."
 
 msgid   "Create New PPA"
 msgstr  "إنشاء PPA جديد"
+
+msgid   "Create Project"
+msgstr  "إنشاء المشروع"
 
 msgid   "Create md5sums file"
 msgstr  "أنشئ ملف md5sums"
@@ -555,6 +566,9 @@ msgstr  "إنشاء md5sums"
 
 msgid   "Creating menu launcher"
 msgstr  "إنشاء menu launcher"
+
+msgid   "Creating project file"
+msgstr  "جارٍ إنشاء ملف المشروع"
 
 msgid   "Creating scripts"
 msgstr  "إنشاء سكربت"
@@ -745,6 +759,9 @@ msgstr  ""
 msgid   "Extra Options"
 msgstr  "خيارات إضافية"
 
+msgid   "Extracting source tarball"
+msgstr  "استخراج الأرشيف المصدر"
+
 msgid   "Failed to create the GPG key"
 msgstr  "فشل إنشاء مفتاح GPG"
 
@@ -868,6 +885,15 @@ msgstr  "إستورد"
 msgid   "Import Cancelled"
 msgstr  ""
 
+msgid   "Import Source Package"
+msgstr  "استيراد حزمة المصدر"
+
+msgid   "Import a source package first"
+msgstr  "استورد حزمة مصدر أولاً"
+
+msgid   "Import an existing Debian source package (.dsc) as a Debreate project, and optionally sign its artifacts and upload them to a PPA."
+msgstr  "يستورد حزمة مصدر دبيان موجودة (.dsc) كمشروع Debreate، مع إمكانية توقيع ملفاتها ورفعها إلى PPA."
+
 msgid   "Import files marked as executable from Files page"
 msgstr  ""
 
@@ -882,6 +908,9 @@ msgstr  ""
 
 msgid   "Importing page info from {}"
 msgstr  ""
+
+msgid   "Importing project from source package"
+msgstr  "استيراد المشروع من حزمة المصدر"
 
 msgid   "Importing script: {}"
 msgstr  ""
@@ -939,6 +968,9 @@ msgstr  "عنوان بريد إلكتروني غير صالح"
 
 msgid   "Invalid output directory: {}"
 msgstr  "مجلد الإخراج غير صالح: {}"
+
+msgid   "Invalid source package: no 'Source' field"
+msgstr  "حزمة مصدر غير صالحة: الحقل 'Source' مفقود"
 
 msgid   "Is the staged directory formatted correctly?"
 msgstr  ""
@@ -1096,11 +1128,23 @@ msgstr  ""
 msgid   "Next page"
 msgstr  ""
 
+msgid   "No 'debian' directory found in source tree"
+msgstr  "لم يتم العثور على دليل 'debian' في شجرة المصدر"
+
+msgid   "No .changes file found next to the .dsc file"
+msgstr  "لم يتم العثور على ملف .changes بجانب .dsc"
+
 msgid   "No GPG key found"
 msgstr  "لم يتم العثور على مفتاح GPG"
 
 msgid   "No GPG secret key found - create one with 'Create GPG Key...'"
 msgstr  "لم يتم العثور على مفتاح GPG سري؛ أنشئ مفتاحًا عبر «إنشاء مفتاح GPG...»"
+
+msgid   "No binary package found; the project file list was left empty"
+msgstr  "لم يتم العثور على حزمة ثنائية؛ بقيت قائمة ملفات المشروع فارغة"
+
+msgid   "No binary package stanza found in the control file"
+msgstr  "لم يتم العثور على تعريف حزمة ثنائية في ملف control"
 
 msgid   "No copyright provided; consider filling the Copyright page to silence lintian"
 msgstr  "لم تُقدَّم حقوق النشر؛ يُستحسن تعبئة صفحة Copyright لكتم تحذيرات lintian"
@@ -1378,6 +1422,9 @@ msgstr  "خروج؟"
 msgid   "Reading package information"
 msgstr  "جارٍ قراءة معلومات الحزمة"
 
+msgid   "Reading source package"
+msgstr  "قراءة حزمة المصدر"
+
 msgid   "Recommended"
 msgstr  "موصى به"
 
@@ -1528,11 +1575,17 @@ msgstr  "انظر \"man 1 strip\""
 msgid   "Select a binary package (.deb)"
 msgstr  "اختر حزمة ثنائية (.deb)"
 
+msgid   "Select a source package (.dsc)"
+msgstr  "اختر حزمة مصدر (.dsc)"
+
 msgid   "Select a valid binary package (.deb)"
 msgstr  "اختر حزمة ثنائية صالحة (.deb)"
 
 msgid   "Select a valid output directory"
 msgstr  "اختر مجلد إخراج صالحًا"
+
+msgid   "Select a valid source package (.dsc)"
+msgstr  "اختر حزمة مصدر صالحة (.dsc)"
 
 msgid   "Select a valid upstream source directory for quilt format"
 msgstr  "اختر مجلد مصدر upstream صالحًا لصيغة quilt"
@@ -1542,6 +1595,9 @@ msgstr  "اختر الحزمة الثنائية"
 
 msgid   "Select the output directory"
 msgstr  "اختر مجلد الإخراج"
+
+msgid   "Select the source package (.dsc)"
+msgstr  "اختر حزمة المصدر (.dsc)"
 
 msgid   "Select the upstream source directory"
 msgstr  "اختر مجلد مصدر upstream"
@@ -1606,8 +1662,17 @@ msgstr  "المصدر && PPA"
 msgid   "Source format"
 msgstr  "صيغة المصدر"
 
+msgid   "Source package (.dsc)"
+msgstr  "حزمة المصدر (.dsc)"
+
 msgid   "Source package built successfully"
 msgstr  "تم بناء حزمة المصدر بنجاح"
+
+msgid   "Source package not found: {}"
+msgstr  "حزمة المصدر غير موجودة: {}"
+
+msgid   "Source tarball not found next to the .dsc file"
+msgstr  "الأرشيف المصدر غير موجود بجانب ملف .dsc"
 
 msgid   "SourceForge Project"
 msgstr  "خفظ المشروع الحالي"
@@ -1807,6 +1872,9 @@ msgstr  "المسار: {}"
 msgid   "Unexpected error while building source package"
 msgstr  "خطأ غير متوقع أثناء بناء حزمة المصدر"
 
+msgid   "Unexpected error while importing the source package"
+msgstr  "خطأ غير متوقع أثناء استيراد حزمة المصدر"
+
 msgid   "Unfortunately Debreate does not support unicode yet."
 msgstr  ""
 
@@ -1846,11 +1914,20 @@ msgstr  ""
 msgid   "Updating cache ..."
 msgstr  ""
 
+msgid   "Upload accepted"
+msgstr  "تم قبول الرفع"
+
 msgid   "Upload accepted for {}"
 msgstr  "تم قبول الرفع لـ {}"
 
+msgid   "Upload failed"
+msgstr  "فشل الرفع"
+
 msgid   "Upload failed for {}"
 msgstr  "فشل رفع {}"
+
+msgid   "Upload failed:"
+msgstr  "فشل الرفع:"
 
 msgid   "Upload to PPA"
 msgstr  "رفع إلى PPA"
@@ -1866,6 +1943,9 @@ msgstr  "جارٍ الرفع إلى {}..."
 
 msgid   "Uploading {} ({}) to {}..."
 msgstr  "رفع {} ({}) إلى {}..."
+
+msgid   "Uploading {} to {}..."
+msgstr  "جارٍ رفع {} إلى {}..."
 
 msgid   "Upstream source directory"
 msgstr  "مجلد مصدر upstream"
@@ -2005,6 +2085,9 @@ msgstr  ""
 msgid   "wxPython version: {}"
 msgstr  ""
 
+msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
+msgstr  "⚠ لم يتم العثور على ملف .changes بجانب .dsc؛ التوقيع والرفع يتطلبان وجوده"
+
 msgid   "✓ Artifacts signed"
 msgstr  "✓ تم توقيع الملفات"
 
@@ -2014,6 +2097,11 @@ msgstr  "✓ تم إنشاء مفتاح GPG"
 msgid   "✓ PPA created"
 msgstr  "✓ تم إنشاء PPA"
 
+msgid   "✓ Project created"
+msgstr  "✓ تم إنشاء المشروع"
+
+msgid   "✓ Uploaded to PPA"
+msgstr  "✓ تم الرفع إلى PPA"
+
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ تم بناء {} حزمة/حزم مصدرية"
-
