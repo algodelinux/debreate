@@ -817,8 +817,11 @@ class Page(ui.page.Page):
           continue
 
         if changes_file != self.__changes_file:
+          # Answer 'n' to debsign's "already signed, use the current
+          # signature?" prompt: the copy has different checksums, so the
+          # old signature would be invalid and dput would reject it
           returncode, output = _runWithProgress(progress,
-              ("debsign", "-k", fpr, changes_file))
+              ("debsign", "-k", fpr, changes_file), input_text="n\n")
 
           if output:
             log.append(output)
