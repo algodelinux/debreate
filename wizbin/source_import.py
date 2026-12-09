@@ -87,7 +87,7 @@ class Page(ui.page.Page):
     self.txt_info = wx.TextCtrl(self.pnl_info,
         style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2)
     self.txt_info.SetValue(GT("Select a source package (.dsc)"))
-    self.txt_info.SetMinSize(wx.Size(-1, 90))
+    self.txt_info.SetMinSize(wx.Size(-1, 150))
 
     # *** Import flow (fixed-height stepper) *** #
 
@@ -157,7 +157,7 @@ class Page(ui.page.Page):
 
     self.txt_log = wx.TextCtrl(self.pnl_flow,
         style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2|wx.HSCROLL)
-    self.txt_log.SetMinSize(wx.Size(-1, 120))
+    self.txt_log.SetMinSize(wx.Size(-1, 90))
 
     # *** Event Handling *** #
 
