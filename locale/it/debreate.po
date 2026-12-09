@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 12:30+0100
+        "PO-Revision-Date: 2026-12-09 13:30+0100
 "
         "Last-Translator: Jordan Irwin <antumdeluge@gmail.com>\n"
         "Language-Team: Italian <antumdeluge@gmail.com>\n"
@@ -1204,6 +1204,9 @@ msgstr  ""
 msgid   "One of the required fields is empty:"
 msgstr  ""
 
+msgid   "One signed .changes copy is generated per checked distribution"
+msgstr  "Viene generata una copia firmata del file .changes per ogni distribuzione selezionata"
+
 msgid   "Only Ubuntu series are uploaded to the PPA; Debian distributions are left in the output directory"
 msgstr  "Solo le serie Ubuntu vengono caricate sul PPA; le distribuzioni Debian restano nella directory di output"
 
@@ -1695,6 +1698,9 @@ msgstr  "Firma gli artefatti prima dell'invio"
 
 msgid   "Signed {}"
 msgstr  "{} firmato"
+
+msgid   "Signed {} ({})"
+msgstr  "Firmato {} ({})"
 
 msgid   "Signing artifacts"
 msgstr  "Firma degli artefatti"
