@@ -933,9 +933,14 @@ class Page(ui.page.Page):
 
           try:
             if from_deb and project_file:
-              # The project generated from the .deb already carries this
-              # distribution's version suffix
-              shutil.copyfile(project_file, project_created)
+              # The project generated from the .deb carries the ORIGINAL
+              # version: stamp this distribution's version on the copy
+              with open(project_file, "r", encoding="utf-8") as f:
+                project_text = f.read()
+
+              with open(project_created, "w", encoding="utf-8") as f:
+                f.write(_projectTextForVersion(project_text,
+                    source_dir[:-len("_source")].split("_", 1)[-1]))
 
             else:
               # Assemble the project from the wizard pages, with this
