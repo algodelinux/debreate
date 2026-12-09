@@ -2230,3 +2230,9 @@ msgstr  ""
 
 msgid   "Build source"
 msgstr  ""
+
+msgid   "Project created: {}"
+msgstr  ""
+
+msgid   "Could not create project {}: {}"
+msgstr  ""

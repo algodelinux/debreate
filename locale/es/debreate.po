@@ -2209,3 +2209,9 @@ msgstr  "Importa un paquete fuente Debian como proyecto de Debreate"
 
 msgid   "Build source"
 msgstr  "Construir fuente"
+
+msgid   "Project created: {}"
+msgstr  "Proyecto creado: {}"
+
+msgid   "Could not create project {}: {}"
+msgstr  "No se pudo crear el proyecto {}: {}"

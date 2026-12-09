@@ -16,6 +16,7 @@
 
 import os
 import re
+import shutil
 import subprocess
 import threading
 import time
@@ -36,6 +37,7 @@ from dbr.launchpad      import CreatePPA
 from dbr.launchpad      import GetGPGKeysURL
 from dbr.launchpad      import KEYSERVER
 from dbr.sourcebuild    import buildSourcePackage
+from libdebreate       import appinfo
 from libdebreate.ident  import btnid
 from libdebreate.ident  import inputid
 from libdebreate.ident  import pgid
@@ -172,6 +174,40 @@ def _runWithProgress(progress, args, input_text=None, cwd=None):
     pass
 
   return proc.returncode, output
+
+
+## Rewrites the 'Version' field of a Debreate project text.
+#
+#  Used when exporting a project copy for a target distribution: the
+#  version gets the distribution suffix ('~<dist>') used by the build.
+#
+#  @param project_text
+#    \b \e string : Full project file text.
+#  @param version
+#    \b \e string : New 'Version' value (already suffixed).
+#  @return
+#    \b \e string : Project text with the new version.
+def _projectTextForVersion(project_text, version):
+  head, sep, tail = project_text.partition("<<CTRL>>")
+
+  if not sep:
+    return project_text
+
+  ctrl, sep2, rest = tail.partition("<</CTRL>>")
+
+  if not sep2:
+    return project_text
+
+  new_lines = []
+
+  for LINE in ctrl.split("\n"):
+    if LINE.startswith("Version:"):
+      new_lines.append("Version: {}".format(version))
+
+    else:
+      new_lines.append(LINE)
+
+  return "{}<<CTRL>>{}<</CTRL>>{}".format(head, "\n".join(new_lines), rest)
 
 
 ## A circular step badge for the publish flow indicator.
@@ -841,12 +877,53 @@ class Page(ui.page.Page):
               output_dir, native=native, upstream_dir=upstream_dir, progress=progress,
               distribution=distribution, version_suffix=version_suffix)
 
+        # Create a project file per distribution, named after the source
+        # output directory ('pkgsync_3.22~noble_source' -> 'pkgsync_3.22~noble.dbp')
+        project_created = None
+
+        source_dir = os.path.basename(os.path.dirname(changes_file))
+
+        if source_dir.endswith("_source"):
+          project_created = os.path.join(GetProjectDir(),
+              "{}.dbp".format(source_dir[:-len("_source")]))
+
+          try:
+            if from_deb and project_file:
+              # The project generated from the .deb already carries this
+              # distribution's version suffix
+              shutil.copyfile(project_file, project_created)
+
+            else:
+              # Assemble the project from the wizard pages, with this
+              # distribution's version
+              project_data = []
+
+              for page in ui.app.getMainWindow().GetWizard().GetAllPages():
+                page_data = page.GetSaveData() if hasattr(page, "GetSaveData") else None
+
+                if page_data != None:
+                  project_data.append(page_data)
+
+              project_text = "[DEBREATE-{}]".format(appinfo.getVersionString())
+
+              if project_data:
+                project_text += "\n" + "\n".join(project_data)
+
+              with open(project_created, "w", encoding="utf-8") as f:
+                f.write(_projectTextForVersion(project_text,
+                    source_dir[:-len("_source")].split("_", 1)[-1]))
+
+          except OSError as e:
+            warnings.append(GT("Could not create project {}: {}").format(project_created, e))
+            project_created = None
+
         results.append({
           "distribution": distribution,
           "changes_file": changes_file,
           "lintian_output": lintian_output,
           "warnings": warnings,
           "project_file": project_file,
+          "project_created": project_created,
           })
 
     except RuntimeError as e:
@@ -874,6 +951,9 @@ class Page(ui.page.Page):
 
       if res["project_file"]:
         log.append(GT("Project file: {}").format(res["project_file"]))
+
+      if res["project_created"]:
+        log.append(GT("Project created: {}").format(res["project_created"]))
 
       log.append(GT("=== lintian ({}) ===").format(res["distribution"]))
       log.append(res["lintian_output"] or GT("(no output)"))
