@@ -225,7 +225,16 @@ class Wizard(wx.Panel):
 
     # Add to page menu
     page_menu = main_window.getMenu(menuid.PAGE)
+
+    # The source pages ('Build source' & 'Import source') get their own
+    # section, separated from the package pages
+    if page.Id in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
+      page_menu.AppendSeparator()
+
     page_menu.Append(wx.MenuItem(page_menu, page.GetId(), page.GetLabel(), kind=wx.ITEM_RADIO))
+
+    if page.Id in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
+      page_menu.AppendSeparator()
 
     # Bind menu event to ID
     main_window.Bind(wx.EVT_MENU, main_window.OnMenuChangePage, id=page.Id)
