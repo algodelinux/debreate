@@ -482,6 +482,9 @@ class Page(ui.page.Page):
     self.chc_gpgkey = wx.Choice(self.pnl_step_sign)
     self.__refreshGPGKeys()
 
+    txt_sign_note = wx.StaticText(self.pnl_step_sign,
+        label=GT("The .dsc and .changes files are signed with the selected key"))
+
     btn_gpgnew = AccentButton(self.pnl_step_sign, ID_BTN_GPGNEW, GT("Create GPG Key..."))
     btn_gpgnew.Bind(wx.EVT_BUTTON, self.OnCreateGPGKey)
 
@@ -568,14 +571,18 @@ class Page(ui.page.Page):
     lyt_step_build.AddStretchSpacer()
     self.pnl_step_build.SetSizer(lyt_step_build)
 
-    lyt_step_sign = BoxSizer(wx.HORIZONTAL)
-    lyt_step_sign.Add(txt_gpgkey, 0, wx.TOP|wx.LEFT, 6)
-    lyt_step_sign.AddSpacer(8)
-    lyt_step_sign.Add(self.chc_gpgkey, 1, wx.EXPAND|wx.TOP, 6)
-    lyt_step_sign.AddSpacer(8)
-    lyt_step_sign.Add(btn_gpgnew, 0, wx.TOP, 6)
-    lyt_step_sign.AddSpacer(8)
-    lyt_step_sign.Add(btn_sign, 0, wx.TOP|wx.RIGHT, 6)
+    lyt_sign_row = BoxSizer(wx.HORIZONTAL)
+    lyt_sign_row.Add(txt_gpgkey, 0, wx.TOP|wx.LEFT, 6)
+    lyt_sign_row.AddSpacer(8)
+    lyt_sign_row.Add(self.chc_gpgkey, 1, wx.EXPAND|wx.TOP, 6)
+    lyt_sign_row.AddSpacer(8)
+    lyt_sign_row.Add(btn_gpgnew, 0, wx.TOP, 6)
+    lyt_sign_row.AddSpacer(8)
+    lyt_sign_row.Add(btn_sign, 0, wx.TOP|wx.RIGHT, 6)
+
+    lyt_step_sign = BoxSizer(wx.VERTICAL)
+    lyt_step_sign.Add(lyt_sign_row, 0, wx.EXPAND)
+    lyt_step_sign.Add(txt_sign_note, 0, wx.LEFT|wx.TOP, 3)
     self.pnl_step_sign.SetSizer(lyt_step_sign)
 
     lyt_step_upload = BoxSizer(wx.HORIZONTAL)
