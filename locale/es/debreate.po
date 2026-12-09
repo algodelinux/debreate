@@ -2224,3 +2224,9 @@ msgstr  "Aquí se muestra la salida de la construcción"
 
 msgid   "Import source"
 msgstr  "Importar fuente"
+
+msgid   "Build the binary package for each distribution"
+msgstr  "Construir el paquete binario para cada distribución"
+
+msgid   "Could not build the binary package for {}: {}"
+msgstr  "No se pudo construir el paquete binario para {}: {}"

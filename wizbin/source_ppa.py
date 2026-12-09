@@ -37,6 +37,7 @@ from dbr.launchpad      import CreatePPA
 from dbr.launchpad      import GetGPGKeysURL
 from dbr.launchpad      import KEYSERVER
 from dbr.sourcebuild    import buildSourcePackage
+from dbr.sourceimport    import buildDebFromProject
 from libdebreate       import appinfo
 from libdebreate.ident  import btnid
 from libdebreate.ident  import inputid
@@ -532,6 +533,12 @@ class Page(ui.page.Page):
     self.pnl_step_build = wx.Panel(self.pnl_flow)
     btn_build = AccentButton(self.pnl_step_build, btnid.BUILD, GT("Build Source Package"))
 
+    # Optional: also build each distribution's binary package from the
+    # per-distribution project file
+    self.chk_build_binaries = wx.CheckBox(self.pnl_step_build,
+        label=GT("Build the binary package for each distribution"))
+    self.chk_build_binaries.SetValue(True)
+
     self.pnl_step_sign = wx.Panel(self.pnl_flow)
     txt_gpgkey = wx.StaticText(self.pnl_step_sign, label=GT("GPG key"))
     self.chc_gpgkey = wx.Choice(self.pnl_step_sign)
@@ -633,10 +640,14 @@ class Page(ui.page.Page):
     self.pnl_format.SetAutoLayout(True)
 
     # Step content panels
-    lyt_step_build = BoxSizer(wx.HORIZONTAL)
-    lyt_step_build.AddStretchSpacer()
-    lyt_step_build.Add(btn_build, 0)
-    lyt_step_build.AddStretchSpacer()
+    lyt_step_build = BoxSizer(wx.VERTICAL)
+    lyt_step_build.Add(self.chk_build_binaries, 0, wx.ALIGN_CENTER_HORIZONTAL|wx.TOP, 4)
+
+    lyt_step_build_btns = BoxSizer(wx.HORIZONTAL)
+    lyt_step_build_btns.AddStretchSpacer()
+    lyt_step_build_btns.Add(btn_build, 0)
+    lyt_step_build_btns.AddStretchSpacer()
+    lyt_step_build.Add(lyt_step_build_btns, 0, wx.EXPAND|wx.TOP, 4)
     self.pnl_step_build.SetSizer(lyt_step_build)
 
     lyt_sign_row = BoxSizer(wx.HORIZONTAL)
@@ -950,6 +961,19 @@ class Page(ui.page.Page):
             warnings.append(GT("Could not create project {}: {}").format(project_created, e))
             project_created = None
 
+        # Optionally build this distribution's binary package from the
+        # per-distribution project (its version is already suffixed, so no
+        # further distribution stamping is passed)
+        deb_file = None
+
+        if project_created and self.chk_build_binaries.GetValue():
+          try:
+            deb_file, deb_output = buildDebFromProject(project_created,
+                os.path.dirname(changes_file))
+
+          except RuntimeError as e:
+            warnings.append(GT("Could not build the binary package for {}: {}").format(distribution, e))
+
         results.append({
           "distribution": distribution,
           "changes_file": changes_file,
@@ -957,6 +981,7 @@ class Page(ui.page.Page):
           "warnings": warnings,
           "project_file": project_file,
           "project_created": project_created,
+          "deb_file": deb_file,
           })
 
     except RuntimeError as e:
@@ -984,6 +1009,9 @@ class Page(ui.page.Page):
 
       if res["project_created"]:
         log.append(GT("Project created: {}").format(res["project_created"]))
+
+      if res["deb_file"]:
+        log.append(GT("Deb package ({}): {}").format(res["distribution"], res["deb_file"]))
 
       elif res["project_file"]:
         log.append(GT("Project file: {}").format(res["project_file"]))

@@ -2245,3 +2245,9 @@ msgstr  ""
 
 msgid   "Import source"
 msgstr  ""
+
+msgid   "Build the binary package for each distribution"
+msgstr  ""
+
+msgid   "Could not build the binary package for {}: {}"
+msgstr  ""
