@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 15:00+0100
+        "PO-Revision-Date: 2026-12-09 16:30+0100
 "
         "Last-Translator: Karim Oulad Chalha <herr.linux88@gmail.com>\n"
         "Language-Team: Arabic <herr.linux88@gmail.com>\n"
@@ -437,6 +437,9 @@ msgstr  ""
 
 msgid   "Container of meta data of a menu entry"
 msgstr  ""
+
+msgid   "Continue"
+msgstr  "متابعة"
 
 msgid   "Continue?"
 msgstr  "الإستمرار؟"
@@ -1719,6 +1722,9 @@ msgstr  "جارٍ توقيع الملفات"
 msgid   "Signing failed (is the GPG passphrase prompt available?)"
 msgstr  "فشل التوقيع (هل نافذة إدخال عبارة مرور GPG متاحة؟)"
 
+msgid   "Skipped: no binary packages built"
+msgstr  "تم التخطي: لم تُبنَ أي حزم ثنائية"
+
 msgid   "Source"
 msgstr  "مصدر"
 
@@ -2159,6 +2165,9 @@ msgstr  "⚠ لم يتم العثور على ملف .changes بجانب .dsc؛ �
 
 msgid   "✓ Artifacts signed"
 msgstr  "✓ تم توقيع الملفات"
+
+msgid   "✓ Build skipped"
+msgstr  "✓ تم تخطي البناء"
 
 msgid   "✓ GPG key created"
 msgstr  "✓ تم إنشاء مفتاح GPG"

@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 15:00+0100
+        "PO-Revision-Date: 2026-12-09 16:30+0100
 "
         "Last-Translator: Zhmurkov Sergey <LL@li.org>\n"
         "Language-Team: Russian <LL@li.org>\n"
@@ -435,6 +435,9 @@ msgstr  ""
 
 msgid   "Container of meta data of a menu entry"
 msgstr  ""
+
+msgid   "Continue"
+msgstr  "Продолжить"
 
 msgid   "Continue?"
 msgstr  "Продолжить?"
@@ -1717,6 +1720,9 @@ msgstr  "Подписывание артефактов"
 msgid   "Signing failed (is the GPG passphrase prompt available?)"
 msgstr  "Не удалось подписать (доступен ли запрос парольной фразы GPG?)"
 
+msgid   "Skipped: no binary packages built"
+msgstr  "Пропущено: двоичные пакеты не собраны"
+
 msgid   "Source"
 msgstr  "Исходник"
 
@@ -2157,6 +2163,9 @@ msgstr  "⚠ Файл .changes не найден рядом с .dsc; для по
 
 msgid   "✓ Artifacts signed"
 msgstr  "✓ Артефакты подписаны"
+
+msgid   "✓ Build skipped"
+msgstr  "✓ Сборка пропущена"
 
 msgid   "✓ GPG key created"
 msgstr  "✓ Ключ GPG создан"
