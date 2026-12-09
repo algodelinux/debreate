@@ -698,7 +698,7 @@ class Page(ui.page.Page):
         # the series named in the 'Distribution' field of the .changes file
         for dist in distributions:
           try:
-            changes_file = copyChangesForDistribution(self.__changes_file, dist)
+            changes_file, series_dsc = copyChangesForDistribution(self.__changes_file, dist)
 
           except (IOError, OSError, RuntimeError) as e:
             failed = True
@@ -708,6 +708,22 @@ class Page(ui.page.Page):
             continue
 
           if changes_file != self.__changes_file:
+            # A copy targeting another series gets its own '~<series>' version,
+            # so the per-series .dsc must be signed as well
+            if series_dsc:
+              # Answer 'n' to debsign's "already signed, use the current
+              # signature?" prompt: the original signature is stale
+              returncode, output = _runWithProgress(progress,
+                  ("debsign", "-k", fpr, series_dsc), input_text="n\n")
+
+              if output:
+                log.append(output)
+
+              if returncode:
+                failed = True
+                log.append(GT("Failed to sign {}").format(os.path.basename(series_dsc)))
+                continue
+
             # Answer 'n' to debsign's "already signed, use the current
             # signature?" prompt: the copy has different checksums, so the
             # old signature would be invalid and dput would reject it

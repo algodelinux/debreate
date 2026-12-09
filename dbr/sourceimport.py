@@ -154,28 +154,102 @@ def readChangesDistribution(changes_path):
   return None
 
 
-## Writes a copy of a .changes file with 'Distribution' set to a target series.
+## Creates a per-series copy of the .dsc file and its source tarball,
+## versioned with a '~<series>' suffix.
+#
+#  Launchpad refuses the same source version in more than one series of the
+#  same PPA ("already accepted ... you cannot upload the same version within
+#  the same distribution"), so each target series needs its own version. The
+#  copy must be re-signed after being modified.
+#
+#  @param dsc_path
+#    Path to the original .dsc file.
+#  @param distribution
+#    Target distribution/series name.
+#  @return
+#    \b \e string : Path to the per-series .dsc copy.
+def copyDscForDistribution(dsc_path, distribution):
+  with open(dsc_path, "r", encoding="utf-8") as f:
+    lines = f.readlines()
+
+  dsc_dir = os.path.dirname(os.path.abspath(dsc_path))
+
+  fields = parseFields("".join(lines))
+  version = fields.get("Version")
+
+  if not version:
+    raise RuntimeError(GT("Missing 'Version' field in {}").format(os.path.basename(dsc_path)))
+
+  new_version = "{}~{}".format(version, distribution)
+
+  out = []
+
+  for LINE in lines:
+    if LINE.strip() and not LINE[0].isspace():
+      if LINE.startswith("Version:"):
+        LINE = "Version: {}\n".format(new_version)
+
+      out.append(LINE)
+      continue
+
+    PARTS = LINE.split()
+
+    if PARTS and PARTS[-1].endswith(TARBALL_SUFFIXES):
+      PARTS[-1] = PARTS[-1].replace(version, new_version)
+      LINE = " ".join(PARTS) + "\n"
+
+    out.append(LINE)
+
+  new_dsc_path = os.path.join(dsc_dir,
+      os.path.basename(dsc_path).replace(version, new_version))
+
+  with open(new_dsc_path, "w", encoding="utf-8") as f:
+    f.writelines(out)
+
+  # Copy the source tarball(s) under the new versioned names (same content)
+  for LINE in lines:
+    PARTS = LINE.split()
+
+    if PARTS and PARTS[-1].endswith(TARBALL_SUFFIXES):
+      tarball = os.path.join(dsc_dir, PARTS[-1])
+
+      if not os.path.isfile(tarball):
+        raise RuntimeError(GT("Source tarball listed in the .dsc not found: {}").format(PARTS[-1]))
+
+      shutil.copyfile(tarball,
+          os.path.join(dsc_dir, PARTS[-1].replace(version, new_version)))
+
+  return new_dsc_path
+
+
+## Writes a copy of a .changes file targeting a specific distribution/series.
 #
 #  Launchpad builds the series named in the 'Distribution' field of the
 #  .changes file, so uploading the same source to several series requires one
 #  re-signed .changes per series. The copy must be re-signed after being
 #  modified.
 #
-#  Binary package entries (.deb/.udeb/.ddeb) are REMOVED from the copy: PPAs
-#  only accept source uploads, and the .deb files may have been rebuilt by the
-#  'Build Deb Package' step (overwriting the originals and breaking their
-#  recorded checksums). The checksums of the remaining (source) files are
-#  verified; a RuntimeError is raised if any of them changed since the
-#  source package was imported.
+#  Binary package entries (.deb/.udeb/.ddeb) and the .buildinfo are REMOVED
+#  from the copy: PPAs only accept source uploads, and the .deb files may have
+#  been rebuilt by the 'Build Deb Package' step (overwriting the originals
+#  and breaking their recorded checksums). The checksums of the remaining
+#  (source) files are verified; a RuntimeError is raised if any of them changed
+#  since the source package was imported.
+#
+#  Launchpad also refuses the same source version in more than one series of
+#  the same PPA, so a copy targeting a DIFFERENT series than the original gets
+#  a '~<series>' version suffix (e.g. '3.21~noble'), along with per-series
+#  .dsc + source tarball copies referenced from the .changes copy.
 #
 #  @param changes_path
 #    Path to the original .changes file.
 #  @param distribution
 #    Target distribution/series name.
 #  @return
-#    \b \e string : Path to the per-series .changes copy, or the original
+#    \b \e tuple : (path to the per-series .changes copy - or the original
 #    path unchanged when it already targets the requested series and no
-#    binary entries had to be removed.
+#    binary entries had to be removed, path to the per-series .dsc copy, or
+#    None when the version was not rewritten).
 def copyChangesForDistribution(changes_path, distribution):
   with open(changes_path, "r", encoding="utf-8") as f:
     lines = f.readlines()
@@ -189,7 +263,37 @@ def copyChangesForDistribution(changes_path, distribution):
       "Checksums-Md5": "md5",
       }
 
-  current = None
+  fields = parseFields("".join(lines))
+  current = fields.get("Distribution")
+  version = fields.get("Version")
+
+  version_suffix = current != distribution
+
+  new_version = None
+  new_dsc_path = None
+
+  if version_suffix:
+    if not version:
+      raise RuntimeError(GT("Missing 'Version' field in the .changes file"))
+
+    new_version = "{}~{}".format(version, distribution)
+
+    # Locate the .dsc entry to create the per-series .dsc + tarball copies
+    dsc_name = None
+
+    for LINE in lines:
+      if LINE.strip() and LINE[0].isspace():
+        PARTS = LINE.split()
+
+        if PARTS and PARTS[-1].endswith(".dsc"):
+          dsc_name = PARTS[-1]
+          break
+
+    if not dsc_name:
+      raise RuntimeError(GT("No .dsc file listed in the .changes file"))
+
+    new_dsc_path = copyDscForDistribution(os.path.join(changes_dir, dsc_name), distribution)
+
   section = None
   stripped = False
 
@@ -202,8 +306,10 @@ def copyChangesForDistribution(changes_path, distribution):
       section = field if field in HASH_ALGO else None
 
       if LINE.startswith("Distribution:"):
-        current = LINE.split(":", 1)[1].strip()
         LINE = "Distribution: {}\n".format(distribution)
+
+      elif version_suffix and LINE.startswith("Version:"):
+        LINE = "Version: {}\n".format(new_version)
 
       out.append(LINE)
       continue
@@ -213,8 +319,19 @@ def copyChangesForDistribution(changes_path, distribution):
       # The last token of an entry line is always the file name
       name = PARTS[-1]
 
-      if name.endswith((".deb", ".udeb", ".ddeb")):
+      if name.endswith((".deb", ".udeb", ".ddeb", ".buildinfo")):
         stripped = True
+        continue
+
+      if version_suffix and name.endswith(".dsc"):
+        # Reference the per-series .dsc copy instead of the original
+        with open(new_dsc_path, "rb") as f_:
+          data = f_.read()
+
+        PARTS[0] = hashlib.new(HASH_ALGO[section], data).hexdigest()
+        PARTS[1] = str(len(data))
+        PARTS[-1] = os.path.basename(new_dsc_path)
+        out.append(" ".join(PARTS) + "\n")
         continue
 
       # Source files must still match the checksums recorded at import time
@@ -232,6 +349,11 @@ def copyChangesForDistribution(changes_path, distribution):
       if digest != PARTS[0]:
         raise RuntimeError(GT("Checksum mismatch for {}: the file changed since the source package was imported").format(name))
 
+      if version_suffix and name.endswith(TARBALL_SUFFIXES):
+        # Reference the per-series copy of the tarball (same content, new name)
+        PARTS[-1] = name.replace(version, new_version)
+        LINE = " ".join(PARTS) + "\n"
+
     out.append(LINE)
 
   lines = out
@@ -246,7 +368,7 @@ def copyChangesForDistribution(changes_path, distribution):
         break
 
   if current == distribution and not stripped:
-    return changes_path
+    return changes_path, None
 
   base = os.path.basename(changes_path)
 
@@ -259,7 +381,7 @@ def copyChangesForDistribution(changes_path, distribution):
   with open(new_path, "w", encoding="utf-8") as f:
     f.writelines(lines)
 
-  return new_path
+  return new_path, new_dsc_path
 
 
 ## Finds a binary package built from the source, using the .changes file.
