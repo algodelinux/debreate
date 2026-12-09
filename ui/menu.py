@@ -15,6 +15,7 @@ import dbr.theme
 
 from dbr.config        import ConfCode
 from dbr.config        import GetDefaultConfigValue
+from dbr.image         import GetBitmap
 from dbr.language      import GT
 from globals.bitmaps   import ICON_CLOCK
 from globals.bitmaps   import ICON_GLOBE
@@ -28,6 +29,28 @@ from startup           import tests
 
 
 logger = Logger(__name__)
+
+
+## Retrieves a bitmap from the app's bitmaps dir, scaled to menu icon
+#  size (16x16 pixels).
+#
+#  @param name
+#    Base filename of the image (without extension).
+#  @param cat
+#    Sub-directory to search for images (e.g. 'button').
+#  @param size
+#    Image size (denotes subfolder to search).
+#  @return
+#    \b \e wx.Bitmap : 16x16 bitmap for a menu item.
+def GetMenuIcon(name, cat=None, size=32):
+  bmp = GetBitmap(name, size, cat)
+
+  img = bmp.ConvertToImage()
+
+  if img.GetWidth() != 16 or img.GetHeight() != 16:
+    img = img.Scale(16, 16, wx.IMAGE_QUALITY_HIGH)
+
+  return wx.Bitmap(img)
 
 ## A menu bar that stores an ID along with a menu.
 class MenuBar(wx.MenuBar):
@@ -101,18 +124,19 @@ def createMenuBar(parent):
   # *** File Menu *** #
 
   mitems_file = [
-    (menuid.NEW, GT("New project"), GT("Start a new project"),),
-    (menuid.OPEN, GT("Open"), GT("Open a previously saved project"),),
-    (menuid.SAVE, GT("Save"), GT("Save current project"),),
-    (menuid.SAVEAS, GT("Save as"), GT("Save current project with a new filename"),),
+    (menuid.NEW, GT("New project"), GT("Start a new project"), GetMenuIcon("add", "button"),),
+    (menuid.OPEN, GT("Open"), GT("Open a previously saved project"), GetMenuIcon("folder-open"),),
+    (menuid.SAVE, GT("Save"), GT("Save current project"), GetMenuIcon("save", "button"),),
+    (menuid.SAVEAS, GT("Save as"), GT("Save current project with a new filename"), GetMenuIcon("rename", "button"),),
     None,
     (menuid.QBUILD, GT("Quick Build"), GT("Build a package from an existing build tree"), ICON_CLOCK,),
     None,
-    (menuid.EXIT, GT("Quit"), GT("Exit Debreate"),),
+    (menuid.EXIT, GT("Quit"), GT("Exit Debreate"), GetMenuIcon("exit", "button"),),
     ]
 
   if testing:
-    mitems_file.append((menuid.ALIEN, GT("Convert packages"), GT("Convert between package types")))
+    mitems_file.append((menuid.ALIEN, GT("Convert packages"),
+        GT("Convert between package types"), GetMenuIcon("refresh", "button")))
 
   # Adding all menus to menu bar
 
@@ -154,6 +178,7 @@ def createMenuBar(parent):
   # Project directory (.dbp files)
   parent.opt_projectdir = wx.MenuItem(parent.menu_opt, menuid.PROJECTDIR,
       GT("Set project directory"), GT("Choose where project files are stored"))
+  parent.opt_projectdir.SetBitmap(GetMenuIcon("folder-home"))
 
   parent.menu_opt.Append(parent.opt_projectdir)
 
@@ -206,6 +231,7 @@ def createMenuBar(parent):
 
   if paths.getExecutable("xdg-open"):
     mitm_logs_open = wx.MenuItem(parent.menu_opt, menuid.OPENLOGS, GT("Open logs directory"))
+    mitm_logs_open.SetBitmap(GetMenuIcon("folder"))
     parent.menu_opt.Append(mitm_logs_open)
 
     parent.Bind(wx.EVT_MENU, parent.OnLogDirOpen, id=menuid.OPENLOGS)
@@ -215,11 +241,14 @@ def createMenuBar(parent):
   menu_cache = wx.Menu()
 
   mitm_ccache = wx.MenuItem(menu_cache, menuid.CCACHE, GT("Clear local cache"))
+  mitm_ccache.SetBitmap(GetMenuIcon("clear", "button"))
   opt_distname_cache = wx.MenuItem(menu_cache, menuid.DIST, GT("Update dist names cache"),
       GT("Creates/Updates list of distribution names for changelog page"))
+  opt_distname_cache.SetBitmap(GetMenuIcon("refresh", "button"))
   if testing:
     cache_lint_tags = wx.MenuItem(menu_cache, menuid.LINTTAGS, GT("Cache lintian tags"),
         GT("Downloads list of available tags recognized by lintian"))
+    cache_lint_tags.SetBitmap(GetMenuIcon("zoom", "button"))
 
   menu_cache.Append(mitm_ccache)
   menu_cache.AppendSeparator()
@@ -234,7 +263,7 @@ def createMenuBar(parent):
   # ----- Version update
   mitm_update = wx.MenuItem(menu_help, menuid.UPDATE, GT("Check for update"),
       GT("Check if a new version is available for download"))
-  mitm_update.SetBitmap(ICON_LOGO)
+  mitm_update.SetBitmap(ICON_GLOBE)
 
   menu_help.Append(mitm_update)
   menu_help.AppendSeparator()
@@ -285,7 +314,9 @@ def createMenuBar(parent):
       parent.Bind(wx.EVT_MENU, parent.OpenPolicyManual, id=link_id)
 
   mitm_manual = wx.MenuItem(menu_help, wx.ID_HELP, "{}\tF1".format(GT("Manual")), GT("Open a usage document"))
+  mitm_manual.SetBitmap(GetMenuIcon("help", "button"))
   mitm_about = wx.MenuItem(menu_help, wx.ID_ABOUT, GT("About"), GT("About Debreate"))
+  mitm_about.SetBitmap(ICON_LOGO)
 
   menu_help.Append(-1, GT("Reference"), parent.menu_policy)
   menu_help.AppendSeparator()
