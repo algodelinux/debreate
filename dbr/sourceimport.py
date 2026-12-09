@@ -238,11 +238,15 @@ def findBinaryPackage(dsc_fields, dsc_path):
 #    Path to the .dbp project file.
 #  @param out_dir
 #    Directory where the .deb will be written.
+#  @param distribution
+#    Target distribution/series. When set, the changelog heading is stamped
+#    with it, the package version gets a '~<distribution>' suffix (except for
+#    'unstable') and one .deb is built per distribution called with.
 #  @return
 #    (deb_path, output) : path of the built .deb and the builder's output.
 #  @except RuntimeError
 #    The project could not be parsed or 'dpkg-deb' failed.
-def buildDebFromProject(dbp_path, out_dir):
+def buildDebFromProject(dbp_path, out_dir, distribution=None):
   with open(dbp_path, "r", encoding="utf-8") as f:
     text = f.read()
 
@@ -302,6 +306,20 @@ def buildDebFromProject(dbp_path, out_dir):
 
   version = fields.get("Version", "1.0")
   arch = fields.get("Architecture", "all")
+
+  # Stamp the target distribution: changelog heading & '~<distribution>'
+  # version suffix ('unstable' keeps the plain version, like the PPA rule)
+  if distribution:
+    if distribution == "unstable":
+      new_version = version
+
+    else:
+      new_version = "{}~{}".format(version, distribution)
+
+    for INDEX, LINE in enumerate(ctrl_lines):
+      if LINE.startswith("Version:"):
+        ctrl_lines[INDEX] = "Version: {}".format(new_version)
+        break
 
   ## *** Stage tree *** #
 
@@ -379,8 +397,17 @@ def buildDebFromProject(dbp_path, out_dir):
       if changelog_body.startswith(marker_start):
         changelog_body = changelog_body[len(marker_start):]
 
+      changelog_text = changelog_body.strip("\n")
+      heading = re.match(r"^(\S+)\s+\(([^)]+)\)\s+(\S+)\s*;\s*(.*)$",
+          changelog_text.split("\n", 1)[0])
+
+      if heading and distribution:
+        changelog_text = changelog_text.replace(heading.group(0),
+            "{} ({}) {}; {}".format(heading.group(1), new_version,
+            distribution, heading.group(4)), 1)
+
       with open(os.path.join(dir_doc, "changelog.Debian.gz"), "wb") as f:
-        f.write(gzip.compress(changelog_body.strip("\n").encode("utf-8") + b"\n"))
+        f.write(gzip.compress(changelog_text.encode("utf-8") + b"\n"))
 
     copyright_body = get_body("COPYRIGHT")
 
@@ -398,7 +425,8 @@ def buildDebFromProject(dbp_path, out_dir):
     ## *** Build *** #
 
     os.makedirs(out_dir, exist_ok=True)
-    deb_path = os.path.join(out_dir, "{}_{}_{}.deb".format(package, version, arch))
+    build_version = new_version if distribution else version
+    deb_path = os.path.join(out_dir, "{}_{}_{}.deb".format(package, build_version, arch))
 
     fakeroot = shutil.which("fakeroot")
     dpkg_deb = shutil.which("dpkg-deb") or "dpkg-deb"

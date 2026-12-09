@@ -25,6 +25,7 @@ import ui.page
 
 import dbr.theme
 
+from dbr.config           import GetDistributionList
 from dbr.config           import GetProjectDir
 from dbr.language         import GT
 from dbr.launchpad        import CreatePPA
@@ -45,6 +46,7 @@ from ui.layout            import BoxSizer
 from ui.panel             import BorderedPanel
 from ui.progress          import ProgressDialog
 from ui.progress          import TimedProgressDialog
+from wizbin.source_ppa    import DISTRIBUTIONS
 from wizbin.source_ppa    import GPGKeyDialog
 from wizbin.source_ppa    import NewPPADialog
 from wizbin.source_ppa    import StepBadge
@@ -113,6 +115,26 @@ class Page(ui.page.Page):
     btn_saveproj.Bind(wx.EVT_BUTTON, self.OnSaveProject)
 
     self.pnl_step_build = wx.Panel(self.pnl_flow)
+    txt_build_dists = wx.StaticText(self.pnl_step_build,
+        label=GT("Distributions (one package per distribution)"))
+
+    dist_choices = list(DISTRIBUTIONS)
+
+    for NAME in GetDistributionList():
+      if NAME not in dist_choices:
+        dist_choices.append(NAME)
+
+    self.lst_build_distributions = wx.CheckListBox(self.pnl_step_build, choices=dist_choices)
+    self.lst_build_distributions.SetMinSize(wx.Size(-1, 96))
+
+    detected = _detectDistribution()
+
+    if detected and detected not in dist_choices:
+      self.lst_build_distributions.Append(detected)
+
+    default_check = detected if detected in self.lst_build_distributions.GetStrings() else "unstable"
+    self.lst_build_distributions.Check(self.lst_build_distributions.FindString(default_check))
+
     btn_build = AccentButton(self.pnl_step_build, btnid.BUILD, GT("Build Deb Package"))
     btn_build.Bind(wx.EVT_BUTTON, self.OnBuildDeb)
 
@@ -202,8 +224,10 @@ class Page(ui.page.Page):
     self.pnl_step_project.SetSizer(lyt_step_project)
     self.pnl_step_project.SetAutoLayout(True)
 
-    lyt_step_build = BoxSizer(wx.HORIZONTAL)
-    lyt_step_build.Add(btn_build, 0)
+    lyt_step_build = BoxSizer(wx.VERTICAL)
+    lyt_step_build.Add(txt_build_dists, 0)
+    lyt_step_build.Add(self.lst_build_distributions, 0, wx.EXPAND|wx.TOP, 3)
+    lyt_step_build.Add(btn_build, 0, wx.TOP, 6)
 
     self.pnl_step_build.SetSizer(lyt_step_build)
     self.pnl_step_build.SetAutoLayout(True)
@@ -441,32 +465,58 @@ class Page(ui.page.Page):
     else:
       out_dir = os.path.dirname(os.path.abspath(self.__project_file))
 
+    distributions = list(self.lst_build_distributions.GetCheckedStrings())
+
+    if not distributions:
+      ShowErrorDialog(GT("Check at least one distribution"))
+      return
+
     progress = ProgressDialog(ui.app.getMainWindow(),
-        GT("Building deb package"), GT("Preparing"), maximum=1)
+        GT("Building deb packages"), GT("Preparing"), maximum=1)
 
-    try:
-      deb_path, output = buildDebFromProject(self.__project_file, out_dir)
+    log = []
+    failed = False
+    built = 0
 
-    except RuntimeError as e:
-      progress.Destroy()
-      ShowErrorDialog(GT("Package build failed"), str(e))
-      self.txt_log.AppendText("\n\n" + GT("=== Build failed ===\n{}\n").format(e))
-      return
+    for dist in distributions:
+      log.append(GT("Building for {}...").format(dist))
 
-    except Exception as e:
-      progress.Destroy()
-      ShowErrorDialog(GT("Unexpected error while building the deb package"), str(e))
-      return
+      try:
+        deb_path, output = buildDebFromProject(self.__project_file, out_dir,
+            distribution=dist)
+
+      except RuntimeError as e:
+        failed = True
+        log.append(GT("=== Build failed ===\n{}\n").format(e))
+        continue
+
+      except Exception as e:
+        progress.Destroy()
+        ShowErrorDialog(GT("Unexpected error while building the deb package"), str(e))
+        return
+
+      built += 1
+      self.__built_deb = deb_path
+      log.append(GT("Deb package ({}): {}").format(dist, deb_path))
+
+      if output:
+        log.append(output.strip())
 
     progress.Destroy()
 
-    self.__built_deb = deb_path
+    if failed and not built:
+      self.txt_step_result.SetLabel(GT("Build failed"))
+      ShowErrorDialog(GT("Package build failed"))
+      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      return
 
-    log = [GT("Deb package: {}").format(deb_path), GT("\u2713 Deb package built")]
-    self.txt_step_result.SetLabel(GT("\u2713 Deb package built"))
+    if failed:
+      self.txt_step_result.SetLabel(GT("\u26a0 Built with failures"))
 
-    if output:
-      log.append(output.strip())
+    else:
+      self.txt_step_result.SetLabel(GT("\u2713 {} deb package(s) built").format(built))
+
+    log.append(GT("\u2713 {} deb package(s) built").format(built))
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
     self.__setStep(3)
