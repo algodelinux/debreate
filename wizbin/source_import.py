@@ -33,6 +33,7 @@ from dbr.launchpad        import GetGPGKeysURL
 from dbr.launchpad        import KEYSERVER
 from dbr.sourceimport     import buildDebFromProject
 from dbr.sourceimport     import copyChangesForDistribution
+from dbr.sourceimport     import exportProjectForDistribution
 from dbr.sourceimport     import findChangesFile
 from dbr.sourceimport     import prepareProjectFromSource, sourceHasCopyright
 from dbr.sourceimport     import readChangesDistribution
@@ -244,6 +245,11 @@ class Page(ui.page.Page):
     txt_sign_dists_note = wx.StaticText(self.pnl_step_sign,
         label=GT("One signed .changes copy is generated per checked distribution"))
 
+    # Optional: a copy of the project file sealed per checked series
+    # ('<package>~<series>.dbp'), for series that need their own packaging
+    self.chk_export_project = wx.CheckBox(self.pnl_step_sign,
+        label=GT("Export a project copy per checked distribution"))
+
     detected = _detectDistribution()
 
     if detected in UBUNTU_SERIES:
@@ -329,6 +335,7 @@ class Page(ui.page.Page):
     lyt_step_sign.Add(txt_distributions, 0, wx.TOP, 6)
     lyt_step_sign.Add(self.lst_distributions, 0, wx.EXPAND|wx.TOP, 3)
     lyt_step_sign.Add(txt_sign_dists_note, 0, wx.LEFT|wx.TOP, 3)
+    lyt_step_sign.Add(self.chk_export_project, 0, wx.LEFT|wx.TOP, 3)
     lyt_step_sign.Add(btn_sign, 0, wx.TOP, 6)
 
     self.pnl_step_sign.SetSizer(lyt_step_sign)
@@ -680,6 +687,10 @@ class Page(ui.page.Page):
       ShowErrorDialog(GT("Check at least one distribution"))
       return
 
+    # Distribution of the source package: per-series copies keep the
+    # plain version when it already targets the checked series
+    original_distribution = readChangesDistribution(self.__changes_file)
+
     log = [GT("=== debsign ===")]
     failed = False
     self.__signed_changes = {}
@@ -764,6 +775,23 @@ class Page(ui.page.Page):
           log.append(GT("Signed {} ({})").format(
               os.path.basename(changes_file), dist))
           self.__signed_changes[dist] = changes_file
+
+          # Optional: export a project copy sealed for this series
+          if self.chk_export_project.GetValue():
+            if not self.__project_file or not os.path.isfile(self.__project_file):
+              log.append(GT("Could not export the project copy for {}").format(dist))
+
+            else:
+              try:
+                project_copy = exportProjectForDistribution(self.__project_file,
+                    dist, original_distribution)
+
+                log.append(GT("Exported project copy: {}").format(project_copy))
+
+              except (IOError, OSError, RuntimeError) as e:
+                log.append(GT("Could not export the project copy for {}").format(dist))
+                if str(e):
+                  log.append(str(e))
 
     finally:
       progress.Destroy()

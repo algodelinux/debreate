@@ -2163,3 +2163,23 @@ msgstr  "Seleccionar un fichero de copyright"
 
 msgid   "No copyright file found in the source package"
 msgstr  "No se encontró ningún fichero de copyright en el paquete fuente"
+
+msgid   "Export a project copy per checked distribution"
+msgstr  "Exportar una copia del proyecto por cada distribución marcada"
+
+
+msgid   "Exported project copy: {}"
+msgstr  "Copia del proyecto exportada: {}"
+
+
+msgid   "Could not export the project copy for {}"
+msgstr  "No se pudo exportar la copia del proyecto para {}"
+
+
+msgid   "Missing 'CTRL' section in the project file"
+msgstr  "Falta la sección 'CTRL' en el fichero de proyecto"
+
+
+msgid   "Missing 'Version' field in the project file"
+msgstr  "Falta el campo 'Version' en el fichero de proyecto"
+

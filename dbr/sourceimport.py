@@ -422,6 +422,78 @@ def copyChangesForDistribution(changes_path, distribution):
   return new_path, new_dsc_path
 
 
+## Exports a copy of a project file sealed for a target distribution.
+#
+#  The copy is named '<package>~<series>.dbp' and its 'Version' field
+#  gets the same '~<series>' suffix applied to the per-series .changes
+#  copies, so it can be reopened & rebuilt for that series alone.
+#
+#  @param dbp_path
+#    \b \e string : Path of the original project file.
+#  @param distribution
+#    \b \e string : Target distribution (Ubuntu series).
+#  @param original_distribution
+#    \b \e string : Distribution of the source package; when it matches
+#    the target the version is left untouched (like the .changes copies)
+#    and the original project path is returned.
+#  @return
+#    \b \e string : Path of the exported copy.
+#  @exception RuntimeError
+#    The project file is missing its 'CTRL' section or 'Version' field.
+def exportProjectForDistribution(dbp_path, distribution, original_distribution=None):
+  dbp_path = os.path.abspath(dbp_path)
+
+  with open(dbp_path, "r", encoding="utf-8") as f:
+    project_text = f.read()
+
+  head, sep, tail = project_text.partition("<<CTRL>>")
+
+  if not sep:
+    raise RuntimeError(GT("Missing 'CTRL' section in the project file"))
+
+  ctrl, sep, rest = tail.partition("<</CTRL>>")
+
+  if not sep:
+    raise RuntimeError(GT("Missing 'CTRL' section in the project file"))
+
+  version = None
+
+  for LINE in ctrl.split("\n"):
+    if LINE.startswith("Version:"):
+      version = LINE[len("Version:"):].strip()
+      break
+
+  if not version:
+    raise RuntimeError(GT("Missing 'Version' field in the project file"))
+
+  if original_distribution == distribution:
+    return dbp_path
+
+  new_version = "{}~{}".format(version, distribution)
+
+  # Rewrite only the 'Version' field line; other lines are kept verbatim
+  new_lines = []
+  replaced = False
+
+  for LINE in ctrl.split("\n"):
+    if not replaced and LINE.startswith("Version:"):
+      new_lines.append("Version: {}".format(new_version))
+      replaced = True
+
+    else:
+      new_lines.append(LINE)
+
+  package = os.path.basename(dbp_path)[:-len(".dbp")]
+
+  out_path = os.path.join(os.path.dirname(dbp_path),
+      "{}~{}.dbp".format(package, distribution))
+
+  with open(out_path, "w", encoding="utf-8") as f:
+    f.write("{}<<CTRL>>{}<</CTRL>>{}".format(head, "\n".join(new_lines), rest))
+
+  return out_path
+
+
 ## Finds a binary package built from the source, using the .changes file.
 #
 #  The .deb files listed in the .changes next to the .dsc are inspected; the

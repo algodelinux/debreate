@@ -2186,3 +2186,23 @@ msgstr  "اختر ملف حقوق نشر"
 
 msgid   "No copyright file found in the source package"
 msgstr  "لم يتم العثور على ملف حقوق النشر في الحزمة المصدر"
+
+msgid   "Export a project copy per checked distribution"
+msgstr  ""
+
+
+msgid   "Exported project copy: {}"
+msgstr  ""
+
+
+msgid   "Could not export the project copy for {}"
+msgstr  ""
+
+
+msgid   "Missing 'CTRL' section in the project file"
+msgstr  ""
+
+
+msgid   "Missing 'Version' field in the project file"
+msgstr  ""
+
