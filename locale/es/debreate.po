@@ -1,5 +1,5 @@
 msgid   ""
-msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-09 12:30+0100
+msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-09 13:30+0100
 Last-Translator: Esteban Manuel Navas Martin <esteban@algodelinux.com>\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 msgid   "\"Changes\" section is empty"
 msgstr  "La sección \"Cambios\" está vacía"
@@ -1183,6 +1183,9 @@ msgstr  "Descripciones/sinopsis de una línea"
 msgid   "One of the required fields is empty:"
 msgstr  "Uno de los campos obligatorios está vacío:"
 
+msgid   "One signed .changes copy is generated per checked distribution"
+msgstr  "Se genera una copia firmada del .changes por cada distribución marcada"
+
 msgid   "Only Ubuntu series are uploaded to the PPA; Debian distributions are left in the output directory"
 msgstr  "Solo las series Ubuntu se suben al PPA; las distribuciones Debian quedan en el directorio de salida"
 
@@ -1674,6 +1677,9 @@ msgstr  "Firma los artefactos antes de subirlos"
 
 msgid   "Signed {}"
 msgstr  "Firmado {}"
+
+msgid   "Signed {} ({})"
+msgstr  "Firmado {} ({})"
 
 msgid   "Signing artifacts"
 msgstr  "Firmando artefactos"
