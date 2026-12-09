@@ -64,6 +64,7 @@ def getPageDescription(page_id):
     pgid.MENU: GT("Desktop menu entries and application launchers."),
     pgid.BUILD: GT("Build the binary .deb package with the selected options."),
     pgid.SOURCE_PPA: GT("Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."),
+    pgid.SOURCE_IMPORT: GT("Import an existing Debian source package (.dsc) as a Debreate project, and optionally sign its artifacts and upload them to a PPA."),
     }
   return descriptions.get(page_id)
 
@@ -579,6 +580,7 @@ class Wizard(wx.Panel):
       "launchers",
       "build",
       "source_ppa",
+      "source_import",
       ]
 
     for M in mods:

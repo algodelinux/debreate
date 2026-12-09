@@ -1,0 +1,607 @@
+
+# ****************************************************** #
+# * Copyright © 2016-2023 - Jordan Irwin (AntumDeluge) * #
+# *                                                    * #
+# * This software is licensed under the MIT license.   * #
+# * See: LICENSE.txt for details.                      * #
+# ****************************************************** #
+
+## Import an existing Debian source package (.dsc) as a Debreate project
+## and optionally sign & upload it to a PPA.
+#
+#  Unlike the 'Source & PPA' page, no source package is built here: the
+#  artifacts are the ones already present next to the picked .dsc.
+#
+#  @module wizbin.source_import
+
+import os
+import threading
+
+import wx
+
+import ui.app
+import ui.page
+
+import dbr.theme
+
+from dbr.language         import GT
+from dbr.launchpad        import CreatePPA
+from dbr.launchpad        import GetGPGKeysURL
+from dbr.launchpad        import KEYSERVER
+from dbr.sourceimport     import findChangesFile
+from dbr.sourceimport     import prepareProjectFromSource
+from dbr.sourceimport     import readSourceInfo
+from libdebreate.ident    import btnid
+from libdebreate.ident    import pgid
+from ui.button            import AccentButton
+from ui.dialog            import ConfirmationDialog
+from ui.dialog            import ShowErrorDialog
+from ui.layout            import BoxSizer
+from ui.panel             import BorderedPanel
+from ui.progress          import ProgressDialog
+from ui.progress          import TimedProgressDialog
+from wizbin.source_ppa    import GPGKeyDialog
+from wizbin.source_ppa    import NewPPADialog
+from wizbin.source_ppa    import StepBadge
+from wizbin.source_ppa    import _listSecretKeys
+from wizbin.source_ppa    import _runWithProgress
+
+
+## Source package import page
+class Page(ui.page.Page):
+  ## Constructor
+  #
+  #  @param parent
+  #    Parent <b><i>wx.Window</i></b> instance
+  def __init__(self, parent):
+    super().__init__(parent, pgid.SOURCE_IMPORT)
+
+    # *** Import flow: create project -> sign artifacts -> upload to PPA *** #
+
+    self.__dsc_path = None
+    self.__changes_file = None
+    self.__signed = False
+    self.__step = 1
+
+    # *** Source package *** #
+
+    self.pnl_source = BorderedPanel(self)
+
+    txt_source = wx.StaticText(self.pnl_source, label=GT("Source package (.dsc)"))
+    self.file_dsc = wx.FilePickerCtrl(self.pnl_source, wx.ID_ANY, wx.EmptyString,
+        message=GT("Select the source package (.dsc)"), wildcard="*.dsc")
+
+    # *** Read-only package information *** #
+
+    self.pnl_info = BorderedPanel(self)
+
+    txt_info = wx.StaticText(self.pnl_info, label=GT("Package information"))
+    self.txt_info = wx.TextCtrl(self.pnl_info,
+        style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2)
+    self.txt_info.SetValue(GT("Select a source package (.dsc)"))
+    self.txt_info.SetMinSize(wx.Size(-1, 90))
+
+    # *** Import flow (fixed-height stepper) *** #
+
+    self.pnl_flow = BorderedPanel(self)
+
+    # Step indicator: a badge + a label per step
+    self.__step_marks = []
+    self.__step_labels = []
+
+    for step_no, step_label in ((1, GT("Create Project")), (2, GT("Sign Artifacts")),
+        (3, GT("Upload to PPA"))):
+      mark = StepBadge(self.pnl_flow, step_no)
+      self.__step_marks.append(mark)
+
+      lbl = wx.StaticText(self.pnl_flow, label=step_label)
+      self.__step_labels.append(lbl)
+
+    # Content of the active step: only one of these is shown at a time
+    self.pnl_step_project = wx.Panel(self.pnl_flow)
+    btn_project = AccentButton(self.pnl_step_project, btnid.BUILD, GT("Create Project"))
+
+    self.pnl_step_sign = wx.Panel(self.pnl_flow)
+    txt_gpgkey = wx.StaticText(self.pnl_step_sign, label=GT("GPG key"))
+    self.chc_gpgkey = wx.Choice(self.pnl_step_sign)
+    self.__refreshGPGKeys()
+
+    btn_gpgnew = AccentButton(self.pnl_step_sign, wx.ID_ANY, GT("Create GPG Key..."))
+    btn_gpgnew.Bind(wx.EVT_BUTTON, self.OnCreateGPGKey)
+
+    btn_sign = AccentButton(self.pnl_step_sign, wx.ID_ANY, GT("Sign Artifacts"))
+
+    self.pnl_step_upload = wx.Panel(self.pnl_flow)
+    txt_ppa = wx.StaticText(self.pnl_step_upload, label=GT("PPA target"))
+    self.txt_ppa = wx.TextCtrl(self.pnl_step_upload, value="ppa:algodelinux/ppa")
+    btn_ppanew = AccentButton(self.pnl_step_upload, wx.ID_ANY, GT("New PPA..."))
+    btn_ppanew.Bind(wx.EVT_BUTTON, self.OnNewPPA)
+    btn_upload = AccentButton(self.pnl_step_upload, wx.ID_ANY, GT("Upload to PPA"))
+
+    self.__step_font = self.__step_labels[0].GetFont()
+
+    # One-line result of the last completed step
+    self.txt_step_result = wx.StaticText(self.pnl_flow, label=wx.EmptyString)
+    self.txt_step_result.SetForegroundColour(
+        wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745")))
+
+    # *** Log output *** #
+
+    self.txt_log = wx.TextCtrl(self.pnl_flow,
+        style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2|wx.HSCROLL)
+    self.txt_log.SetMinSize(wx.Size(-1, 60))
+    self.txt_log.SetMaxSize(wx.Size(-1, 110))
+
+    # *** Event Handling *** #
+
+    self.file_dsc.Bind(wx.EVT_FILEPICKER_CHANGED, self.OnDscPicked)
+    btn_project.Bind(wx.EVT_BUTTON, self.OnCreateProject)
+    btn_sign.Bind(wx.EVT_BUTTON, self.OnSignArtifacts)
+    btn_upload.Bind(wx.EVT_BUTTON, self.OnUploadToPPA)
+
+    # *** Layout *** #
+
+    lyt_source = BoxSizer(wx.VERTICAL)
+    lyt_source.Add(txt_source, 0)
+    lyt_source.Add(self.file_dsc, 0, wx.EXPAND|wx.TOP, 3)
+
+    self.pnl_source.SetSizer(lyt_source)
+    self.pnl_source.SetAutoLayout(True)
+
+    lyt_info = BoxSizer(wx.VERTICAL)
+    lyt_info.Add(txt_info, 0)
+    lyt_info.Add(self.txt_info, 0, wx.EXPAND|wx.TOP, 3)
+
+    self.pnl_info.SetSizer(lyt_info)
+    self.pnl_info.SetAutoLayout(True)
+
+    lyt_steps = BoxSizer(wx.HORIZONTAL)
+
+    for i in range(len(self.__step_marks)):
+      if i:
+        lyt_steps.AddSpacer(12)
+
+      lyt_steps.Add(self.__step_marks[i], 0, wx.ALIGN_CENTER_VERTICAL)
+      lyt_steps.AddSpacer(6)
+      lyt_steps.Add(self.__step_labels[i], 0, wx.ALIGN_CENTER_VERTICAL)
+
+    lyt_steps.AddStretchSpacer()
+
+    lyt_step_project = BoxSizer(wx.HORIZONTAL)
+    lyt_step_project.Add(btn_project, 0)
+
+    self.pnl_step_project.SetSizer(lyt_step_project)
+    self.pnl_step_project.SetAutoLayout(True)
+
+    lyt_step_sign = BoxSizer(wx.HORIZONTAL)
+    lyt_step_sign.Add(txt_gpgkey, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
+    lyt_step_sign.Add(self.chc_gpgkey, 1, wx.EXPAND|wx.LEFT, 6)
+    lyt_step_sign.Add(btn_gpgnew, 0, wx.LEFT, 6)
+    lyt_step_sign.Add(btn_sign, 0, wx.LEFT|wx.RIGHT, 6)
+
+    self.pnl_step_sign.SetSizer(lyt_step_sign)
+    self.pnl_step_sign.SetAutoLayout(True)
+
+    lyt_step_upload = BoxSizer(wx.HORIZONTAL)
+    lyt_step_upload.Add(txt_ppa, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
+    lyt_step_upload.Add(self.txt_ppa, 1, wx.EXPAND|wx.LEFT, 6)
+    lyt_step_upload.Add(btn_ppanew, 0, wx.LEFT, 6)
+    lyt_step_upload.Add(btn_upload, 0, wx.LEFT|wx.RIGHT, 6)
+
+    self.pnl_step_upload.SetSizer(lyt_step_upload)
+    self.pnl_step_upload.SetAutoLayout(True)
+
+    lyt_flow = BoxSizer(wx.VERTICAL)
+    lyt_flow.Add(lyt_steps, 0, wx.EXPAND|wx.BOTTOM, 8)
+    lyt_flow.Add(self.pnl_step_project, 0, wx.EXPAND)
+    lyt_flow.Add(self.pnl_step_sign, 0, wx.EXPAND)
+    lyt_flow.Add(self.pnl_step_upload, 0, wx.EXPAND)
+    lyt_flow.Add(self.txt_step_result, 0, wx.TOP, 6)
+    lyt_flow.Add(self.txt_log, 1, wx.EXPAND|wx.TOP, 6)
+
+    self.pnl_flow.SetSizer(lyt_flow)
+    self.pnl_flow.SetAutoLayout(True)
+
+    lyt_main = BoxSizer(wx.VERTICAL)
+    lyt_main.Add(self.pnl_source, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
+    lyt_main.Add(self.pnl_info, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
+    lyt_main.Add(self.pnl_flow, 1, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP|wx.BOTTOM, 20)
+
+    self.SetAutoLayout(True)
+    self.SetSizer(lyt_main)
+    self.Layout()
+
+    self.__setStep(1)
+
+  ## @override ui.page.Page.init
+  def init(self):
+    return True
+
+  ## @override ui.page.Page.toString
+  def toString(self):
+    return None
+
+  ## @override ui.page.Page.Get
+  def Get(self):
+    return None
+
+  ## @override ui.page.Page.reset
+  def reset(self):
+    self.__dsc_path = None
+    self.__changes_file = None
+    self.__signed = False
+    self.txt_step_result.SetLabel(wx.EmptyString)
+    self.__setStep(1)
+
+  ## Sets the active step of the import flow (1: project, 2: sign, 3: upload)
+  def __setStep(self, step):
+    self.__step = step
+
+    clr_done = wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745"))
+    clr_active = wx.Colour(dbr.theme.ACCENT_COLOR)
+    if dbr.theme.isDarkSurfaces():
+      clr_pending = wx.Colour("#30363d")
+      clr_pending_fg = wx.Colour("#b6bac2")
+
+    else:
+      clr_pending = wx.Colour("#e4e5ec")
+      clr_pending_fg = wx.Colour("#8a8fa0")
+
+    for n, mark in enumerate(self.__step_marks, 1):
+      if n < step:
+        mark.SetState(clr_done, "\u2713", wx.WHITE)
+
+      elif n == step:
+        mark.SetState(clr_active, str(n), wx.WHITE)
+
+      else:
+        mark.SetState(clr_pending, str(n), clr_pending_fg)
+
+    for n, lbl in enumerate(self.__step_labels, 1):
+      lbl.SetFont(lbl.GetFont().MakeBold() if n == step else self.__step_font)
+      lbl.Refresh()
+
+    self.pnl_step_project.Show(step == 1)
+    self.pnl_step_sign.Show(step == 2)
+    self.pnl_step_upload.Show(step == 3)
+
+    self.pnl_flow.Layout()
+    self.Layout()
+
+  ## Fills the package information preview from the picked .dsc
+  def __UpdateInfo(self):
+    dsc_path = self.file_dsc.GetPath()
+
+    if not dsc_path or not os.path.isfile(dsc_path):
+      self.txt_info.SetValue(GT("Select a source package (.dsc)"))
+      return
+
+    try:
+      fields = readSourceInfo(dsc_path)
+
+    except RuntimeError as e:
+      self.txt_info.SetValue(GT("Could not read package information:\n\n{}").format(e))
+      return
+
+    changes_file = findChangesFile(fields, dsc_path)
+
+    lines = [
+        GT("Package: {}").format(fields.get("Source", GT("(unknown)"))),
+        GT("Version: {}").format(fields.get("Version", GT("(unknown)"))),
+        GT("Binary: {}").format(fields.get("Binary", GT("(unknown)"))),
+        "",
+        GT("Changes file: {}").format(os.path.basename(changes_file) if changes_file
+            else GT("(not found)")),
+        ]
+
+    self.txt_info.SetValue("\n".join(lines))
+
+  ## Called when a new .dsc is picked
+  def OnDscPicked(self, event=None): #@UnusedVariable
+    dsc_path = self.file_dsc.GetPath()
+
+    self.__dsc_path = dsc_path if dsc_path and os.path.isfile(dsc_path) else None
+    self.__changes_file = None
+    self.__signed = False
+
+    if self.__dsc_path:
+      try:
+        self.__changes_file = findChangesFile(readSourceInfo(self.__dsc_path),
+            self.__dsc_path)
+      except RuntimeError:
+        self.__changes_file = None
+
+    self.__UpdateInfo()
+
+    self.txt_step_result.SetLabel(wx.EmptyString)
+    self.__setStep(1)
+
+  ## Creates the .dbp project file from the picked source package
+  def OnCreateProject(self, event=None): #@UnusedVariable
+    if not self.__dsc_path:
+      ShowErrorDialog(GT("Select a valid source package (.dsc)"))
+      return
+
+    progress = ProgressDialog(ui.app.getMainWindow(),
+        GT("Importing project from source package"), GT("Preparing"), maximum=100)
+
+    try:
+      project_file, warnings = prepareProjectFromSource(self.__dsc_path, progress=progress)
+
+    except RuntimeError as e:
+      progress.Destroy()
+      ShowErrorDialog(str(e))
+      return
+
+    except Exception as e:
+      progress.Destroy()
+      ShowErrorDialog(GT("Unexpected error while importing the source package"), str(e))
+      return
+
+    progress.Destroy()
+
+    log = [GT("Project file: {}").format(project_file)]
+
+    for warning in warnings:
+      log.append("  \u26a0 {}".format(warning))
+
+    if not self.__changes_file:
+      log.append(GT("\u26a0 No .changes file found next to the .dsc; signing & uploading need one"))
+
+    log.append(GT("\u2713 Project created"))
+    self.txt_step_result.SetLabel(GT("\u2713 Project created"))
+
+    self.txt_log.SetValue("\n".join(log))
+    self.__setStep(2)
+
+  ## Repopulates the GPG key choice from the user's keyring
+  def __refreshGPGKeys(self):
+    self.chc_gpgkey.Clear()
+
+    for label, fpr in _listSecretKeys():
+      self.chc_gpgkey.Append(label, fpr)
+
+  ## Signs the .dsc & .changes of the imported source package
+  def OnSignArtifacts(self, event=None): #@UnusedVariable
+    if not self.__dsc_path or not os.path.isfile(self.__dsc_path):
+      ShowErrorDialog(GT("Select a valid source package (.dsc)"))
+      return
+
+    if not self.__changes_file or not os.path.isfile(self.__changes_file):
+      ShowErrorDialog(GT("No .changes file found next to the .dsc file"))
+      return
+
+    selection = self.chc_gpgkey.GetSelection()
+
+    if selection == wx.NOT_FOUND or not self.chc_gpgkey.GetClientData(selection):
+      ShowErrorDialog(GT("No GPG secret key found - create one with 'Create GPG Key...'"))
+      return
+
+    fpr = self.chc_gpgkey.GetClientData(self.chc_gpgkey.GetSelection())
+
+    log = [GT("=== debsign ===")]
+    failed = False
+
+    progress = ProgressDialog(ui.app.getMainWindow(), GT("Signing artifacts"),
+        GT("Waiting for the GPG passphrase prompt..."))
+
+    try:
+      for artifact in (self.__dsc_path, self.__changes_file):
+        returncode, output = _runWithProgress(progress,
+            ("debsign", "-k", fpr, artifact))
+
+        if returncode:
+          failed = True
+          log.append(GT("Failed to sign {}:").format(os.path.basename(artifact)))
+
+        else:
+          log.append(GT("Signed {}").format(os.path.basename(artifact)))
+
+        if output:
+          log.append(output)
+
+    finally:
+      progress.Destroy()
+
+    if failed:
+      log.append(GT("Signing failed (is the GPG passphrase prompt available?)"))
+      self.__signed = False
+
+    else:
+      log.append(GT("All artifacts signed"))
+      self.__signed = True
+      self.txt_step_result.SetLabel(GT("\u2713 Artifacts signed"))
+      self.__setStep(3)
+
+    self.txt_log.AppendText("\n\n" + "\n".join(log))
+
+  ## Opens the 'Create GPG Key' dialog & generates a new key
+  def OnCreateGPGKey(self, event=None): #@UnusedVariable
+    dialog = GPGKeyDialog(ui.app.getMainWindow())
+    confirmed = dialog.ShowModal() == wx.ID_OK
+    name, email, passphrase = dialog.GetValues()
+    dialog.Destroy()
+
+    if not confirmed:
+      return
+
+    uid = "{} <{}>".format(name, email)
+    known_keys = [fpr for _, fpr in _listSecretKeys()]
+
+    cmd = ["gpg", "--batch", "--yes", "--quick-generate-key", uid, "ed25519", "sign", "0"]
+
+    if passphrase:
+      cmd = ["gpg", "--batch", "--yes", "--pinentry-mode", "loopback",
+          "--passphrase-fd", "0", "--quick-generate-key", uid, "ed25519", "sign", "0"]
+
+    log = [GT("=== gpg ==="), GT("Creating a new GPG key for {}...").format(uid)]
+
+    progress = ProgressDialog(ui.app.getMainWindow(), GT("Creating GPG Key"),
+        GT("Generating key..."))
+
+    try:
+      returncode, output = _runWithProgress(progress, cmd, input_text=(passphrase or None))
+
+    finally:
+      progress.Destroy()
+
+    if returncode:
+      log.append(GT("Key creation failed:"))
+      if output:
+        log.append(output)
+      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      ShowErrorDialog(GT("Failed to create the GPG key"), details=output)
+      return
+
+    # Detect the new key as the one that was not in the keyring before
+    new_keys = [fpr for _, fpr in _listSecretKeys() if fpr not in known_keys]
+    fpr = new_keys[-1] if new_keys else None
+
+    if not fpr:
+      log.append(GT("Warning: could not detect the new key fingerprint"))
+      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      return
+
+    log.append(GT("Key created: {}").format(fpr))
+
+    # Publish the public key so Launchpad can find it
+    progress = ProgressDialog(ui.app.getMainWindow(), GT("Publishing Key"),
+        GT("Uploading public key to {}...").format(KEYSERVER))
+
+    try:
+      returncode, output = _runWithProgress(progress,
+          ("gpg", "--send-keys", "--keyserver", KEYSERVER, fpr))
+
+    finally:
+      progress.Destroy()
+
+    if returncode:
+      log.append(GT("Warning: could not upload the key to {}").format(KEYSERVER))
+      if output:
+        log.append(output)
+
+    else:
+      log.append(GT("Public key uploaded to {}").format(KEYSERVER))
+
+    self.__refreshGPGKeys()
+
+    # Preselect the new key
+    for i in range(self.chc_gpgkey.GetCount()):
+      if self.chc_gpgkey.GetClientData(i) == fpr:
+        self.chc_gpgkey.SetSelection(i)
+        break
+
+    self.txt_step_result.SetLabel(GT("\u2713 GPG key created"))
+    self.txt_log.AppendText("\n\n" + "\n".join(log))
+
+    # Copy the fingerprint & offer to open the Launchpad confirmation page
+    if wx.TheClipboard and wx.TheClipboard.Open():
+      wx.TheClipboard.SetData(wx.TextDataObject(fpr))
+      wx.TheClipboard.Close()
+
+    confirm = ConfirmationDialog(ui.app.getMainWindow(),
+        GT("Confirm the key on Launchpad"),
+        GT("The fingerprint was copied to the clipboard.\n"
+            "Launchpad requires you to confirm the key on your account before\n"
+            "a PPA accepts packages signed with it.\n\nOpen the Launchpad page now?"))
+
+    if confirm.Confirmed():
+      wx.LaunchDefaultBrowser(GetGPGKeysURL())
+
+    confirm.Destroy()
+
+  ## Opens the 'Create New PPA' dialog & creates the PPA via the Launchpad API
+  def OnNewPPA(self, event=None): #@UnusedVariable
+    dialog = NewPPADialog(ui.app.getMainWindow())
+    confirmed = dialog.ShowModal() == wx.ID_OK
+    name, display_name, description = dialog.GetValues()
+    dialog.Destroy()
+
+    if not confirmed:
+      return
+
+    log = [GT("=== Launchpad ==="), GT("Creating PPA '{}'...").format(name)]
+
+    progress = TimedProgressDialog(ui.app.getMainWindow(), GT("Creating PPA"),
+        GT("Contacting Launchpad (authorize debreate in the browser if asked)..."))
+    progress.Start()
+    wx.GetApp().Yield()
+
+    def worker():
+      try:
+        info = CreatePPA(name, display_name, description)
+        wx.CallAfter(self.__onPPACreated, progress, info, None)
+
+      except Exception as error:
+        wx.CallAfter(self.__onPPACreated, progress, None, str(error))
+
+    threading.Thread(target=worker, daemon=True).start()
+
+  ## Callback run on the main thread when the PPA creation finishes
+  def __onPPACreated(self, progress, info, error):
+    progress.Stop()
+
+    if error:
+      self.txt_log.AppendText("\n\n".join((
+          GT("=== Launchpad ==="), GT("PPA creation failed:"), error)))
+      ShowErrorDialog(GT("Could not create the PPA"), details=error)
+      return
+
+    self.txt_ppa.SetValue(info["address"])
+
+    self.txt_step_result.SetLabel(GT("\u2713 PPA created"))
+
+    self.txt_log.AppendText("\n\n".join((
+        GT("=== Launchpad ==="),
+        GT("PPA created: {}").format(info["address"]),
+        GT("URL: {}").format(info["url"]),
+        GT("(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"),
+        )))
+
+  ## Uploads the signed source package to the target PPA
+  def OnUploadToPPA(self, event=None): #@UnusedVariable
+    if not self.__changes_file or not os.path.isfile(self.__changes_file):
+      ShowErrorDialog(GT("Import a source package first"))
+      return
+
+    if not self.__signed:
+      ShowErrorDialog(GT("Sign the artifacts before uploading"))
+      return
+
+    ppa = self.txt_ppa.GetValue().strip()
+
+    if not ppa:
+      ShowErrorDialog(GT("Enter the PPA target (e.g. ppa:user/ppa)"))
+      return
+
+    log = [GT("=== dput ==="),
+        GT("Uploading {} to {}...").format(os.path.basename(self.__changes_file), ppa)]
+
+    progress = ProgressDialog(ui.app.getMainWindow(), GT("Uploading to PPA"),
+        GT("Uploading to {}...").format(ppa))
+
+    failed = False
+
+    try:
+      returncode, output = _runWithProgress(progress,
+          ("dput", ppa, self.__changes_file), input_text="y\n")
+
+      if output:
+        log.append(output)
+
+      if returncode:
+        failed = True
+        log.append(GT("Upload failed:"))
+      else:
+        log.append(GT("Upload accepted"))
+
+    finally:
+      progress.Destroy()
+
+    if failed:
+      self.txt_step_result.SetLabel(GT("Upload failed"))
+
+    else:
+      self.txt_step_result.SetLabel(GT("\u2713 Uploaded to PPA"))
+
+    self.txt_log.AppendText("\n\n" + "\n".join(log))

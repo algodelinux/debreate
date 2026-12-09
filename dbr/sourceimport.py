@@ -1,0 +1,348 @@
+
+# ****************************************************** #
+# * Copyright © 2016-2023 - Jordan Irwin (AntumDeluge) * #
+# *                                                    * #
+# * This software is licensed under the MIT license.   * #
+# * See: LICENSE.txt for details.                      * #
+# ****************************************************** #
+
+## Create a Debreate project file (.dbp) from a Debian source package.
+#
+#  @module dbr.sourceimport
+
+import os
+import shutil
+import subprocess
+import tarfile
+import tempfile
+
+from libdbr.logger     import Logger
+
+from dbr.language       import GT
+from dbr.debrebuild     import writeProjectFile
+from dbr.config         import GetProjectDir
+
+
+__logger = Logger(__name__)
+
+TARBALL_SUFFIXES = (".tar.xz", ".tar.gz", ".tar.bz2", ".tar.lzma")
+
+
+## Parses a paragraph of RFC-822 style fields (like 'dpkg-parsechangelog').
+#
+#  Values on continuation lines are joined with a newline.
+#
+#  @param text
+#    Text of a single control paragraph.
+#  @return
+#    \b \e dict : Field name -> value.
+def parseFields(text):
+  fields = {}
+  current = None
+  for LINE in text.split("\n"):
+    if not LINE.strip():
+      continue
+    if LINE[0] in (" ", "\t") and current:
+      fields[current] += "\n" + LINE.strip()
+    elif ":" in LINE:
+      current = LINE.split(":", 1)[0].strip()
+      fields[current] = LINE.split(":", 1)[1].strip()
+  return fields
+
+
+## Splits a control file into its paragraphs.
+#
+#  @param text
+#    Content of a control-like file.
+#  @return
+#    \b \e list : List of field dictionaries.
+def parseParagraphs(text):
+  paragraphs = []
+  for BLOCK in text.split("\n\n"):
+    if BLOCK.strip():
+      paragraphs.append(parseFields(BLOCK))
+  return paragraphs
+
+
+## Reads the control fields of a source package (.dsc) without extracting it.
+#
+#  @param dsc_path
+#    \b \e string : Path to the .dsc file.
+#  @return
+#    \b \e dict : Dsc fields (Source, Version, Binary, ...).
+def readSourceInfo(dsc_path):
+  if not os.path.isfile(dsc_path):
+    raise RuntimeError(GT("Source package not found: {}").format(dsc_path))
+
+  with open(dsc_path, "r", encoding="utf-8", errors="replace") as fin:
+    dsc_fields = parseFields(fin.read())
+
+  if "Source" not in dsc_fields:
+    raise RuntimeError(GT("Invalid source package: no 'Source' field"))
+
+  return dsc_fields
+
+
+## Finds the tarball referenced by a .dsc file.
+#
+#  @param dsc_fields
+#    Parsed .dsc fields.
+#  @param dsc_path
+#    Path of the .dsc file (the tarball is expected next to it).
+#  @return
+#    \b \e string : Absolute path of the source tarball.
+def findSourceTarball(dsc_fields, dsc_path):
+  dir_dsc = os.path.dirname(os.path.abspath(dsc_path))
+
+  for LINE in dsc_fields.get("Files", "").split("\n"):
+    for PART in LINE.strip().split():
+      if PART.endswith(TARBALL_SUFFIXES):
+        tarball = os.path.join(dir_dsc, PART)
+        if os.path.isfile(tarball):
+          return tarball
+
+  raise RuntimeError(GT("Source tarball not found next to the .dsc file"))
+
+
+## Finds the .changes file that belongs to a .dsc.
+#
+#  The .dsc does not reference the .changes file; a matching one is searched
+#  for in the same directory (e.g. 'pkgsync_3.21_amd64.changes' for source
+#  'pkgsync').
+#
+#  @param dsc_fields
+#    Parsed .dsc fields.
+#  @param dsc_path
+#    Path of the .dsc file.
+#  @return
+#    \b \e string : Path to the .changes file, or None if there is none.
+def findChangesFile(dsc_fields, dsc_path):
+  dir_dsc = os.path.dirname(os.path.abspath(dsc_path))
+  source_name = dsc_fields["Source"]
+
+  for ITEM in sorted(os.listdir(dir_dsc)):
+    if ITEM.endswith(".changes") and ITEM.startswith(source_name):
+      changes_path = os.path.join(dir_dsc, ITEM)
+
+      if os.path.isfile(changes_path):
+        return changes_path
+
+  return None
+
+
+## Finds a binary package built from the source, using the .changes file.
+#
+#  The .deb files listed in the .changes next to the .dsc are inspected; the
+#  first one that matches the source name is returned.
+#
+#  @param dsc_fields
+#    Parsed .dsc fields.
+#  @param dsc_path
+#    Path of the .dsc file.
+#  @return
+#    \b \e string : Path to a matching .deb, or None if there is none.
+def findBinaryPackage(dsc_fields, dsc_path):
+  dir_dsc = os.path.dirname(os.path.abspath(dsc_path))
+  source_name = dsc_fields["Source"]
+
+  # The .dsc does not reference the .changes; look for a matching one next
+  # to it (e.g. 'pkgsync_3.21_amd64.changes' for source 'pkgsync')
+  for ITEM in sorted(os.listdir(dir_dsc)):
+    if ITEM.endswith(".changes") and ITEM.startswith(source_name):
+      changes_path = os.path.join(dir_dsc, ITEM)
+
+      with open(changes_path, "r", encoding="utf-8", errors="replace") as fin:
+        changes_fields = parseFields(fin.read())
+
+      for CHANGES_LINE in changes_fields.get("Files", "").split("\n"):
+        for CHANGES_PART in CHANGES_LINE.strip().split():
+          if CHANGES_PART.endswith(".deb"):
+            deb_path = os.path.join(dir_dsc, CHANGES_PART)
+            if os.path.isfile(deb_path) and os.path.basename(deb_path).startswith(source_name):
+              return deb_path
+
+  return None
+
+
+## Creates a Debreate project file (.dbp) from a Debian source package.
+#
+#  The control fields, changelog, maintainer scripts and copyright of the
+#  source package are written to a project file that can be opened with
+#  File -> Open Project. The installed files list is taken from the matching
+#  binary package (.deb) if it is found next to the .changes file; otherwise
+#  the project is created with an empty file list.
+#
+#  @param dsc_path
+#    \b \e string : Path to the .dsc file.
+#  @param progress
+#    Progress dialog with an \c Update(percent, message) method, or \c None.
+#  @return
+#    \b \e tuple : (project_file, warnings)
+def prepareProjectFromSource(dsc_path, progress=None):
+  def UpdateProgress(percent, message):
+    if progress:
+      progress.Update(percent, message)
+
+  warnings = []
+  temp_dirs = []
+
+  dsc_path = os.path.abspath(dsc_path)
+
+  UpdateProgress(10, GT("Reading source package"))
+
+  dsc_fields = readSourceInfo(dsc_path)
+
+  source_name = dsc_fields["Source"]
+  version = dsc_fields.get("Version", "")
+
+  # *** Extract the source tarball *** #
+
+  UpdateProgress(25, GT("Extracting source tarball"))
+
+  tarball = findSourceTarball(dsc_fields, dsc_path)
+
+  src_dir = tempfile.mkdtemp(prefix="srcimport_")
+  temp_dirs.append(src_dir)
+
+  with tarfile.open(tarball, "r:*") as TAR:
+    for MEMBER in TAR.getmembers():
+      # Security check: do not extract absolute or parent-relative paths
+      if MEMBER.name.startswith("/") or ".." in MEMBER.name.split("/"):
+        continue
+      TAR.extract(MEMBER, src_dir)
+
+  # Locate the 'debian/' directory of the extracted tree
+  dir_debian = None
+
+  if os.path.isfile(os.path.join(src_dir, "debian", "control")):
+    dir_debian = os.path.join(src_dir, "debian")
+
+  else:
+    for ITEM in os.listdir(src_dir):
+      candidate = os.path.join(src_dir, ITEM, "debian", "control")
+      if os.path.isfile(candidate):
+        dir_debian = os.path.join(src_dir, ITEM, "debian")
+        break
+
+  if not dir_debian:
+    raise RuntimeError(GT("No 'debian' directory found in source tree"))
+
+  # *** Read the control file *** #
+
+  UpdateProgress(45, GT("Reading package information"))
+
+  with open(os.path.join(dir_debian, "control"), "r", encoding="utf-8", errors="replace") as fin:
+    paragraphs = parseParagraphs(fin.read())
+
+  src_stanza = {}
+  bin_stanza = {}
+
+  for P in paragraphs:
+    if "Source" in P:
+      src_stanza = P
+    elif "Package" in P and not bin_stanza:
+      bin_stanza = P
+
+  if not bin_stanza:
+    raise RuntimeError(GT("No binary package stanza found in the control file"))
+
+  package = bin_stanza["Package"]
+
+  ctrl_fields = {
+    "Package": package,
+    "Version": version,
+    "Architecture": bin_stanza.get("Architecture", "all"),
+  }
+
+  for FIELD in ("Section", "Priority"):
+    if FIELD in bin_stanza:
+      ctrl_fields[FIELD] = bin_stanza[FIELD]
+    elif FIELD in src_stanza:
+      ctrl_fields[FIELD] = src_stanza[FIELD]
+
+  for FIELD in ("Maintainer", "Homepage", "Depends", "Pre-Depends", "Recommends",
+      "Suggests", "Enhances", "Conflicts", "Replaces", "Provides", "Breaks"):
+    if FIELD in bin_stanza:
+      ctrl_fields[FIELD] = bin_stanza[FIELD]
+    elif FIELD == "Maintainer" and FIELD in src_stanza:
+      ctrl_fields[FIELD] = src_stanza[FIELD]
+
+  description = bin_stanza.get("Description", "")
+  if description:
+    ctrl_fields["Description"] = description
+
+  # *** Changelog *** #
+
+  shipped_changelog = None
+  changelog_path = os.path.join(dir_debian, "changelog")
+
+  if os.path.isfile(changelog_path):
+    with open(changelog_path, "r", encoding="utf-8", errors="replace") as fin:
+      shipped_changelog = fin.read().strip()
+
+  # *** Stage maintainer scripts & copyright for the project file *** #
+
+  UpdateProgress(60, GT("Creating project file"))
+
+  stage_dir = tempfile.mkdtemp(prefix="srcimport_")
+  temp_dirs.append(stage_dir)
+
+  dir_DEBIAN = os.path.join(stage_dir, "DEBIAN")
+  os.makedirs(dir_DEBIAN, exist_ok=True)
+
+  for SCRIPT in ("preinst", "postinst", "prerm", "postrm"):
+    script_path = os.path.join(dir_debian, SCRIPT)
+    if os.path.isfile(script_path):
+      shutil.copy2(script_path, os.path.join(dir_DEBIAN, SCRIPT))
+
+  cpright_src = os.path.join(dir_debian, "copyright")
+  cpright_dst = os.path.join(stage_dir, "usr", "share", "doc", package)
+
+  if os.path.isfile(cpright_src):
+    os.makedirs(cpright_dst, exist_ok=True)
+    shutil.copy2(cpright_src, os.path.join(cpright_dst, "copyright"))
+
+  # *** Installed files list (from the binary package if available) *** #
+
+  deb_path = findBinaryPackage(dsc_fields, dsc_path)
+
+  # The file list must outlive this function (the .dbp references the
+  # source files by absolute path), so it is staged in the projects
+  # directory instead of a temporary one
+  project_dir = GetProjectDir()
+
+  if not project_dir:
+    project_dir = os.path.dirname(dsc_path)
+
+  tree_dir = os.path.join(project_dir, "{}-{}-files".format(package, version))
+  shutil.rmtree(tree_dir, ignore_errors=True)
+  os.makedirs(tree_dir, exist_ok=True)
+
+  if deb_path:
+    result = subprocess.run(("dpkg-deb", "-R", deb_path, tree_dir),
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+    if result.returncode != 0:
+      warnings.append(GT("Could not unpack the binary package; the project file list was left empty"))
+      shutil.rmtree(tree_dir, ignore_errors=True)
+      os.makedirs(tree_dir, exist_ok=True)
+
+    else:
+      # 'DEBIAN/' is metadata, not an installed file; the maintainer
+      # scripts are stored in the SCRIPTS section instead
+      shutil.rmtree(os.path.join(tree_dir, "DEBIAN"), ignore_errors=True)
+
+  else:
+    warnings.append(GT("No binary package found; the project file list was left empty"))
+
+  # *** Write the project file *** #
+
+  try:
+    project_file = writeProjectFile(stage_dir, tree_dir, package, version,
+        ctrl_fields, shipped_changelog, None)
+
+  finally:
+    for D in temp_dirs:
+      shutil.rmtree(D, ignore_errors=True)
+
+  return project_file, warnings
