@@ -934,6 +934,14 @@ class Page(ui.page.Page):
       for dist in sorted(self.__signed_changes):
         changes_file = self.__signed_changes[dist]
 
+        # Modern dput versions skip an upload if a marker '.upload' file
+        # exists next to the .changes, even when the previous attempt was
+        # rejected by the archive. Remove it so retries are always uploaded
+        marker = changes_file + ".upload"
+
+        if os.path.isfile(marker):
+          os.remove(marker)
+
         log.append(GT("Uploading {} ({}) to {}...").format(
             os.path.basename(changes_file), dist, ppa))
 
