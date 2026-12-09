@@ -459,17 +459,6 @@ class Page(ui.page.Page):
     self.file_deb = wx.FilePickerCtrl(self.pnl_format, wx.ID_ANY, wx.EmptyString,
         message=GT("Select the binary package"), wildcard="*.deb")
 
-    # *** Read-only package information (from the binary .deb) *** #
-
-    self.pnl_debinfo = BorderedPanel(self)
-    self.pnl_debinfo.Show(False)
-
-    txt_debinfo = wx.StaticText(self.pnl_debinfo, label=GT("Package information"))
-    self.txt_debinfo = wx.TextCtrl(self.pnl_debinfo,
-        style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2)
-    self.txt_debinfo.SetValue(GT("Select a binary package (.deb)"))
-    self.txt_debinfo.SetMinSize(wx.Size(-1, 76))
-
     # *** Upstream directory (quilt) *** #
 
     self.txt_upstream = wx.StaticText(self.pnl_format, label=GT("Upstream source directory"))
@@ -643,13 +632,6 @@ class Page(ui.page.Page):
     self.pnl_format.SetSizer(lyt_format)
     self.pnl_format.SetAutoLayout(True)
 
-    lyt_debinfo = BoxSizer(wx.VERTICAL)
-    lyt_debinfo.Add(txt_debinfo, 0)
-    lyt_debinfo.Add(self.txt_debinfo, 0, wx.EXPAND|wx.TOP, 3)
-
-    self.pnl_debinfo.SetSizer(lyt_debinfo)
-    self.pnl_debinfo.SetAutoLayout(True)
-
     # Step content panels
     lyt_step_build = BoxSizer(wx.HORIZONTAL)
     lyt_step_build.AddStretchSpacer()
@@ -713,7 +695,6 @@ class Page(ui.page.Page):
     lyt_main = BoxSizer(wx.VERTICAL)
     lyt_main.Add(self.pnl_source, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 10)
     lyt_main.Add(self.pnl_format, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 10)
-    lyt_main.Add(self.pnl_debinfo, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 10)
     lyt_main.Add(self.pnl_flow, 1, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP|wx.BOTTOM, 10)
 
     self.SetAutoLayout(True)
@@ -782,22 +763,30 @@ class Page(ui.page.Page):
   def OnChangeFormat(self, event=None): #@UnusedVariable
     self.dir_upstream.Enable(self.rb_quilt.GetValue() and not self.rb_src_deb.GetValue())
 
-  ## Updates the read-only .deb information preview
+  ## Shows the information of the picked binary package (.deb) in the
+  #  log area
   def __UpdateDebInfo(self):
+    # Only replace the log in .deb mode (the picker is hidden otherwise)
+    if not self.rb_src_deb.GetValue():
+      return
+
     deb_path = self.file_deb.GetPath()
 
     if not deb_path or not os.path.isfile(deb_path):
-      self.txt_debinfo.SetValue(GT("Select a binary package (.deb)"))
+      self.txt_log.SetValue(GT("Select a binary package (.deb)"))
       return
 
     try:
       fields = readDebInfo(deb_path)
 
     except RuntimeError as e:
-      self.txt_debinfo.SetValue(GT("Could not read package information:\n\n{}").format(e))
+      self.txt_log.SetValue(GT("Could not read package information:\n\n{}").format(e))
       return
 
+    heading = "=== {} ===".format(GT("Package information"))
+
     lines = [
+        heading,
         GT("Package: {}").format(fields.get("Package", GT("(unknown)"))),
         GT("Version: {}").format(fields.get("Version", GT("(unknown)"))),
         GT("Architecture: {}").format(fields.get("Architecture", GT("(unknown)"))),
@@ -807,7 +796,7 @@ class Page(ui.page.Page):
         (fields.get("Description", GT("(none)")) or GT("(none)")),
         ]
 
-    self.txt_debinfo.SetValue("\n".join(lines))
+    self.txt_log.SetValue("\n".join(lines))
 
   ## Called when a new .deb is picked
   def OnDebPicked(self, event=None): #@UnusedVariable
@@ -821,10 +810,10 @@ class Page(ui.page.Page):
     for w in (self.rb_native, self.rb_quilt, self.txt_upstream, self.dir_upstream):
       w.Show(not from_deb)
 
-    # .deb mode: binary package picker & information preview
+    # .deb mode: binary package picker (its information is shown
+    # in the log area)
     self.txt_deb.Show(from_deb)
     self.file_deb.Show(from_deb)
-    self.pnl_debinfo.Show(from_deb)
     self.__UpdateDebInfo()
 
     self.pnl_format.Layout()
