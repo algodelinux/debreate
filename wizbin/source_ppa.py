@@ -79,6 +79,23 @@ UBUNTU_SERIES = ("devel", "resolute", "questing", "plucky", "oracular",
 DISTRIBUTIONS = DEBIAN_RELEASES + UBUNTU_SERIES
 
 
+## Display label for a distribution: Ubuntu series get a 'PPA' hint,
+##  since only they can be uploaded to a Launchpad PPA.
+def _distLabel(name):
+  if name in UBUNTU_SERIES:
+    return "{} (PPA)".format(name)
+
+  return name
+
+
+## Distribution name from a display label produced by '_distLabel'.
+def _distFromLabel(label):
+  if label.endswith(" (PPA)"):
+    return label[:-len(" (PPA)")]
+
+  return label
+
+
 ## Detects the running Ubuntu/Debian series codename.
 #
 #  @return
@@ -473,17 +490,21 @@ class Page(ui.page.Page):
       if NAME not in dist_choices:
         dist_choices.append(NAME)
 
-    self.lst_distributions = wx.CheckListBox(self.pnl_format, choices=dist_choices)
+    detected = _detectDistribution()
+    if detected and detected not in dist_choices:
+      dist_choices.append(detected)
+
+    # Ubuntu series are marked with a ' (PPA)' suffix: only they can be
+    # uploaded to a Launchpad PPA
+    self.lst_distributions = wx.CheckListBox(self.pnl_format,
+        choices=[_distLabel(NAME) for NAME in dist_choices])
     # Compact: 4 rows are enough (it scrolls)
     self.lst_distributions.SetMinSize(wx.Size(-1, 96))
 
     # Check the running series by default (fallback: unstable)
-    detected = _detectDistribution()
-    if detected and detected not in DISTRIBUTIONS:
-      self.lst_distributions.Append(detected)
-
-    default_check = detected if detected in self.lst_distributions.GetStrings() else "unstable"
-    self.lst_distributions.Check(self.lst_distributions.FindString(default_check))
+    default_check = detected if detected in dist_choices else "unstable"
+    self.lst_distributions.Check(
+        self.lst_distributions.FindString(_distLabel(default_check)))
 
     # Hint: PPAs only build Ubuntu series
     txt_dist_note = wx.StaticText(self.pnl_format,
@@ -828,10 +849,10 @@ class Page(ui.page.Page):
         dist_choices.append(NAME)
 
     # Preserve the current checks; drop names no longer listed
-    checked = [N for N in self.lst_distributions.GetCheckedStrings()
-        if N in dist_choices]
+    checked = [_distLabel(_distFromLabel(N)) for N in self.lst_distributions.GetCheckedStrings()
+        if _distFromLabel(N) in dist_choices]
 
-    self.lst_distributions.Set(dist_choices)
+    self.lst_distributions.Set([_distLabel(NAME) for NAME in dist_choices])
     self.lst_distributions.SetCheckedStrings(checked)
 
   def OnBuildSource(self, event=None): #@UnusedVariable
@@ -840,7 +861,7 @@ class Page(ui.page.Page):
     output_dir = self.dir_output.GetPath()
 
     # One source package is built per checked distribution
-    distributions = list(self.lst_distributions.GetCheckedStrings())
+    distributions = [_distFromLabel(N) for N in self.lst_distributions.GetCheckedStrings()]
 
     if not distributions:
       ShowErrorDialog(GT("Check at least one distribution"))
