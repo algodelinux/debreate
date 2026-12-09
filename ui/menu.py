@@ -49,6 +49,8 @@ PAPYRUS_ICONS = {
   "rename": "document-save-as",
   "save": "document-save",
   "zoom": "edit-find",
+  "globe": "web-browser",
+  "help-browser": "help-browser",
   }
 
 ## Retrieves a bitmap from the app's bitmaps dir, scaled to menu icon
@@ -63,9 +65,11 @@ PAPYRUS_ICONS = {
 #    Sub-directory to search for images (e.g. 'button').
 #  @param size
 #    Image size (denotes subfolder to search).
+#  @param fallback
+#    \b \e wx.Bitmap : Fallback bitmap if no SVG icon can be rendered.
 #  @return
 #    \b \e wx.Bitmap : 16x16 bitmap for a menu item.
-def GetMenuIcon(name, cat=None, size=32):
+def GetMenuIcon(name, cat=None, size=32, fallback=None):
   # Try a Papirus SVG icon first
   papirus = PAPYRUS_ICONS.get(name)
 
@@ -87,6 +91,9 @@ def GetMenuIcon(name, cat=None, size=32):
 
       except Exception:
         logger.debug("Failed to render SVG icon: {}".format(svg_path))
+
+  if fallback is not None:
+    return fallback
 
   bmp = GetBitmap(name, size, cat)
 
@@ -308,7 +315,7 @@ def createMenuBar(parent):
   # ----- Version update
   mitm_update = wx.MenuItem(menu_help, menuid.UPDATE, GT("Check for update"),
       GT("Check if a new version is available for download"))
-  mitm_update.SetBitmap(ICON_GLOBE)
+  mitm_update.SetBitmap(GetMenuIcon("globe", fallback=ICON_GLOBE))
 
   menu_help.Append(mitm_update)
   menu_help.AppendSeparator()
@@ -359,7 +366,7 @@ def createMenuBar(parent):
       parent.Bind(wx.EVT_MENU, parent.OpenPolicyManual, id=link_id)
 
   mitm_manual = wx.MenuItem(menu_help, wx.ID_HELP, "{}\tF1".format(GT("Manual")), GT("Open a usage document"))
-  mitm_manual.SetBitmap(GetMenuIcon("help", "button"))
+  mitm_manual.SetBitmap(GetMenuIcon("help-browser", fallback=GetMenuIcon("help", "button")))
   mitm_about = wx.MenuItem(menu_help, wx.ID_ABOUT, GT("About"), GT("About Debreate"))
   mitm_about.SetBitmap(ICON_LOGO)
 
