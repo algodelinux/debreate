@@ -293,6 +293,7 @@ class Page(ui.page.Page):
     self.pnl_info.SetAutoLayout(True)
 
     lyt_steps = BoxSizer(wx.HORIZONTAL)
+    lyt_steps.AddStretchSpacer()
 
     for i in range(len(self.__step_marks)):
       if i:
@@ -722,8 +723,11 @@ class Page(ui.page.Page):
     try:
       # The shared .dsc & the original .changes are signed once
       for artifact in (self.__dsc_path, self.__changes_file):
+        # NOTE: pass a basename + cwd: devscripts tools break on paths
+        # containing spaces
         returncode, output = _runWithProgress(progress,
-            ("debsign", "-k", fpr, artifact))
+            ("debsign", "-k", fpr, os.path.basename(artifact)),
+            cwd=os.path.dirname(artifact))
 
         if returncode:
           failed = True
@@ -768,7 +772,8 @@ class Page(ui.page.Page):
               # Answer 'n' to debsign's "already signed, use the current
               # signature?" prompt: the original signature is stale
               returncode, output = _runWithProgress(progress,
-                  ("debsign", "-k", fpr, series_dsc), input_text="n\n")
+                  ("debsign", "-k", fpr, os.path.basename(series_dsc)),
+                  input_text="n\n", cwd=os.path.dirname(series_dsc))
 
               if output:
                 log.append(output)
@@ -782,7 +787,8 @@ class Page(ui.page.Page):
             # signature?" prompt: the copy has different checksums, so the
             # old signature would be invalid and dput would reject it
             returncode, output = _runWithProgress(progress,
-                ("debsign", "-k", fpr, changes_file), input_text="n\n")
+                ("debsign", "-k", fpr, os.path.basename(changes_file)),
+                input_text="n\n", cwd=os.path.dirname(changes_file))
 
             if output:
               log.append(output)

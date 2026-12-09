@@ -106,7 +106,7 @@ class PageId(FieldId):
     self.MENU = self.NewId(GT("Menu"))
     self.BUILD = self.NewId(GT("Build (.deb)"))
     self.SOURCE_PPA = self.NewId(GT("Build source"))
-    self.SOURCE_IMPORT = self.NewId(GT("Import Source"))
+    self.SOURCE_IMPORT = self.NewId(GT("Import source"))
 
   ## Adds a predetermined ID to ID list & text label to label list.
   #

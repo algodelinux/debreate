@@ -2221,3 +2221,6 @@ msgstr  "Firmar"
 
 msgid   "The build output is shown here"
 msgstr  "Aquí se muestra la salida de la construcción"
+
+msgid   "Import source"
+msgstr  "Importar fuente"

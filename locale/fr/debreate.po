@@ -2243,3 +2243,6 @@ msgstr  ""
 
 msgid   "The build output is shown here"
 msgstr  ""
+
+msgid   "Import source"
+msgstr  ""
