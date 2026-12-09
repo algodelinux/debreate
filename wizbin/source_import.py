@@ -57,6 +57,76 @@ from wizbin.source_ppa    import _listSecretKeys
 from wizbin.source_ppa    import _runWithProgress
 
 
+## File picker that shows a translatable placeholder while no file is chosen.
+#
+#  wx.FilePickerCtrl renders an empty value as '(None)', which cannot be
+#  translated; this composite shows a real message instead.
+class _DscPicker(wx.Panel):
+  ## Constructor
+  def __init__(self, parent):
+    super().__init__(parent)
+
+    self.__handler = None
+    self.__path = None
+
+    self.txt_path = wx.TextCtrl(self, style=wx.TE_READONLY)
+    self.btn_browse = AccentButton(self, wx.ID_ANY, "...")
+
+    lyt = BoxSizer(wx.HORIZONTAL)
+    lyt.Add(self.txt_path, 1, wx.EXPAND|wx.ALIGN_CENTER_VERTICAL)
+    lyt.Add(self.btn_browse, 0, wx.LEFT, 6)
+
+    self.SetSizer(lyt)
+    self.SetAutoLayout(True)
+
+    self.__showPlaceholder()
+
+    self.btn_browse.Bind(wx.EVT_BUTTON, self.OnBrowse)
+
+  ## Stores the handler fired when a new file is picked
+  def Bind(self, event, handler):
+    self.__handler = handler
+
+  ## Current path, or an empty string when no file is selected
+  def GetPath(self):
+    return self.__path or ""
+
+  ## Updates the displayed path without firing the change handler
+  def SetPath(self, path):
+    self.__path = path
+
+    if path:
+      self.txt_path.SetValue(path)
+      self.txt_path.SetForegroundColour(
+          wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOWTEXT))
+
+    else:
+      self.__showPlaceholder()
+
+  ## Shows the translatable placeholder instead of '(None)'
+  def __showPlaceholder(self):
+    self.txt_path.SetValue(GT("Select a source package (.dsc)"))
+    self.txt_path.SetForegroundColour(wx.Colour(128, 128, 128))
+
+  ## Opens the file dialog & fires the change handler on success
+  def OnBrowse(self, event=None): #@UnusedVariable
+    dialog = wx.FileDialog(self, GT("Select the source package (.dsc)"),
+        wildcard="Source package (*.dsc)|*.dsc",
+        style=wx.FD_OPEN|wx.FD_FILE_MUST_EXIST)
+
+    if dialog.ShowModal() != wx.ID_OK:
+      dialog.Destroy()
+      return
+
+    path = dialog.GetPath()
+    dialog.Destroy()
+
+    self.SetPath(path)
+
+    if self.__handler:
+      self.__handler()
+
+
 ## Source package import page
 class Page(ui.page.Page):
   ## Constructor
@@ -81,8 +151,7 @@ class Page(ui.page.Page):
     self.pnl_source = BorderedPanel(self)
 
     txt_source = wx.StaticText(self.pnl_source, label=GT("Source package (.dsc)"))
-    self.file_dsc = wx.FilePickerCtrl(self.pnl_source, wx.ID_ANY, wx.EmptyString,
-        message=GT("Select the source package (.dsc)"), wildcard="*.dsc")
+    self.file_dsc = _DscPicker(self.pnl_source)
 
     # *** Read-only package information *** #
 
