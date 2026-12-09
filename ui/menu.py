@@ -8,6 +8,8 @@
 
 ## @module ui.menu
 
+import os
+
 import wx
 
 import dbr.config
@@ -20,6 +22,7 @@ from dbr.language      import GT
 from globals.bitmaps   import ICON_CLOCK
 from globals.bitmaps   import ICON_GLOBE
 from globals.bitmaps   import ICON_LOGO
+from globals.paths     import getBitmapsDir
 from libdbr            import config
 from libdbr            import paths
 from libdbr.logger     import Logger
@@ -31,8 +34,28 @@ from startup           import tests
 logger = Logger(__name__)
 
 
+## Maps menu icon names to Papirus action icons (SVG) in 'bitmaps/menu/16'.
+#
+#  Source: https://github.com/PapirusDevelopmentTeam/papirus-icon-theme
+#  License: GPLv3 (see bitmaps/menu/16/LICENSE-icons.txt)
+PAPYRUS_ICONS = {
+  "add": "list-add",
+  "clear": "edit-clear",
+  "exit": "window-close",
+  "folder-home": "go-home",
+  "folder-open": "folder-open",
+  "help": "help",
+  "refresh": "view-refresh",
+  "rename": "document-save-as",
+  "save": "document-save",
+  "zoom": "edit-find",
+  }
+
 ## Retrieves a bitmap from the app's bitmaps dir, scaled to menu icon
 #  size (16x16 pixels).
+#
+#  Attempts to use a Papirus SVG icon (rendered via wx.svg) first,
+#  falling back to the original PNG bitmaps.
 #
 #  @param name
 #    Base filename of the image (without extension).
@@ -43,6 +66,28 @@ logger = Logger(__name__)
 #  @return
 #    \b \e wx.Bitmap : 16x16 bitmap for a menu item.
 def GetMenuIcon(name, cat=None, size=32):
+  # Try a Papirus SVG icon first
+  papirus = PAPYRUS_ICONS.get(name)
+
+  if papirus:
+    svg_path = paths.join(getBitmapsDir(), "menu", "16", "{}.svg".format(papirus))
+
+    if os.path.isfile(svg_path):
+      try:
+        from wx.svg import SVGFile
+
+        svg = SVGFile.CreateFromFile(svg_path)
+        bmp = svg.ConvertToBitmap(16, 16)
+
+        if bmp.IsOk():
+          return bmp
+
+      except ImportError:
+        logger.debug("wx.svg not available, using PNG icon instead: {}".format(name))
+
+      except Exception:
+        logger.debug("Failed to render SVG icon: {}".format(svg_path))
+
   bmp = GetBitmap(name, size, cat)
 
   img = bmp.ConvertToImage()
@@ -70,7 +115,7 @@ class MenuBar(wx.MenuBar):
   ## Append a menu to the end of menu bar
   #
   #  @param menu
-  #    <b><i>wx.Menu</i></b> instance to be appended
+  #    <b><i>wx.Menu</i></b> instance to be appended to the menu bar
   #  @param title
   #    Label to be displayed in the menu bar
   #  @param menuId
@@ -94,7 +139,7 @@ class MenuBar(wx.MenuBar):
   #  @param index
   #    Position index to insert menu
   #  @param menu
-  #    <b><i>wx.Menu</i></b> instance to be inserted
+  #    <b><i>wx.Menu</i></b> instance to be inserted into the menu bar
   #  @param title
   #    Label to be displayed in the menu bar
   #  @param menuId
