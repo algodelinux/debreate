@@ -326,7 +326,7 @@ class Page(ui.page.Page):
     lyt_sign_row = BoxSizer(wx.HORIZONTAL)
     lyt_sign_row.Add(txt_gpgkey, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
     lyt_sign_row.Add(self.chc_gpgkey, 1, wx.EXPAND|wx.LEFT, 6)
-    lyt_sign_row.Add(btn_gpgnew, 0, wx.LEFT, 6)
+    lyt_sign_row.Add(btn_sign, 0, wx.LEFT, 6)
 
     lyt_step_sign = BoxSizer(wx.VERTICAL)
     lyt_step_sign.Add(lyt_sign_row, 0, wx.EXPAND)
@@ -335,7 +335,7 @@ class Page(ui.page.Page):
     lyt_step_sign.Add(self.lst_distributions, 0, wx.EXPAND|wx.TOP, 3)
     lyt_step_sign.Add(txt_sign_dists_note, 0, wx.LEFT|wx.TOP, 3)
     lyt_step_sign.Add(self.chk_export_project, 0, wx.LEFT|wx.TOP, 3)
-    lyt_step_sign.Add(btn_sign, 0, wx.TOP, 6)
+    lyt_step_sign.Add(btn_gpgnew, 0, wx.TOP, 6)
 
     self.pnl_step_sign.SetSizer(lyt_step_sign)
     self.pnl_step_sign.SetAutoLayout(True)

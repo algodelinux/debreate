@@ -686,9 +686,9 @@ class Page(ui.page.Page):
     lyt_sign_row.AddSpacer(8)
     lyt_sign_row.Add(self.chc_gpgkey, 1, wx.EXPAND|wx.TOP, 6)
     lyt_sign_row.AddSpacer(8)
-    lyt_sign_row.Add(btn_gpgnew, 0, wx.TOP, 6)
+    lyt_sign_row.Add(btn_sign, 0, wx.TOP, 6)
     lyt_sign_row.AddSpacer(8)
-    lyt_sign_row.Add(btn_sign, 0, wx.TOP|wx.RIGHT, 6)
+    lyt_sign_row.Add(btn_gpgnew, 0, wx.TOP|wx.RIGHT, 6)
 
     lyt_step_sign = BoxSizer(wx.VERTICAL)
     lyt_step_sign.Add(lyt_sign_row, 0, wx.EXPAND)
