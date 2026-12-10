@@ -137,7 +137,9 @@ def GetMenuIcon(name, cat=None, size=32, fallback=None):
 #
 #  Does nothing on non-GTK systems or if GTK is unavailable.
 def ShowMenuMnemonics():
-  if "__WXGTK__" not in wx.PlatformInfo:
+  # NOTE: wx.PlatformInfo entries look like ('wxGTK', 'gtk3', 'unicode'),
+  #       so test case-insensitively for 'gtk' instead of '__WXGTK__'.
+  if "gtk" not in "".join(wx.PlatformInfo).lower():
     return
 
   try:
@@ -164,7 +166,11 @@ def ShowMenuMnemonics():
     settings = gtk.gtk_settings_get_default()
 
     if settings:
+      # GNOME hides the underlined shortcuts until Alt is pressed
       glib.g_object_set(ctypes.c_void_p(settings), b"gtk-auto-mnemonics", 0, None)
+      # Make sure mnemonics are enabled at all
+      glib.g_object_set(ctypes.c_void_p(settings), b"gtk-enable-mnemonics", 1, None)
+      logger.debug("Menu mnemonics set to always visible")
 
   except Exception as e:
     logger.debug("Could not force menu mnemonics visibility: {}".format(e))
