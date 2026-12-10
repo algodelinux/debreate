@@ -1,6 +1,54 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-09 16:30+0100
 Last-Translator: Esteban Manuel Navas Martin <esteban@algodelinux.com>\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgid   "Changes file (.changes)"
+msgstr  "Fichero de cambios (.changes)"
+
+msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
+msgstr  "Elige una serie concreta de Ubuntu (p. ej. noble o jammy) en el fichero de cambios"
+
+msgid   "None of the built distributions can be uploaded to a PPA"
+msgstr  "Ninguna de las distribuciones construidas se puede subir a un PPA"
+
+msgid   "Pick the .changes of the source package to upload (the .dsc and tarballs are read from the same directory)"
+msgstr  "Elige el .changes del paquete fuente que quieres subir (el .dsc y los comprimidos se leen del mismo directorio)"
+
+msgid   "Select a changes file (.changes)"
+msgstr  "Selecciona un fichero de cambios (.changes)"
+
+msgid   "Select the changes file (.changes)"
+msgstr  "Selecciona el fichero de cambios (.changes)"
+
+msgid   "Signed {} (also signs the referenced .dsc & .buildinfo)"
+msgstr  "Firmado {} (también firma el .dsc y el .buildinfo referenciados)"
+
+msgid   "The .changes file is already signed"
+msgstr  "El fichero .changes ya está firmado"
+
+msgid   "The .changes file is not signed yet"
+msgstr  "El fichero .changes todavía no está firmado"
+
+msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
+msgstr  "El fichero .changes se firma con la clave seleccionada (debsign también firma el .dsc y el .buildinfo referenciados)"
+
+msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
+msgstr  "El paquete se sube con dput; un PPA solo acepta subidas firmadas con una clave GPG confirmada en la cuenta de Launchpad"
+
+msgid   "The picked .changes file is already signed; it can be uploaded directly"
+msgstr  "El fichero .changes elegido ya está firmado; se puede subir directamente"
+
+msgid   "The target series is not concrete enough"
+msgstr  "La serie de destino no es lo bastante concreta"
+
+msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
+msgstr  "Sube los artefactos de un paquete fuente existente a un PPA: elige su fichero .changes, fírmalo si hace falta y súbelo con dput."
+
+msgid   "Uploading {} to {}..."
+msgstr  "Subiendo {} a {}..."
+
+msgid   "Warning: missing files next to the .changes: {}"
+msgstr  "Aviso: faltan ficheros junto al .changes: {}"
+
 msgid   "\"Changes\" section is empty"
 msgstr  "La sección \"Cambios\" está vacía"
 
@@ -2207,6 +2255,9 @@ msgstr  "No se encontró dpkg-buildpackage"
 msgid   "dpkg-deb failed:\n\n{}"
 msgstr  "dpkg-deb falló:\n\n{}"
 
+msgid   "dput only accepts Ubuntu series, but the changes file targets: {}"
+msgstr  "dput solo acepta series de Ubuntu, pero el fichero de cambios apunta a: {}"
+
 msgid   "errors"
 msgstr  "errores"
 
@@ -2227,6 +2278,9 @@ msgstr  "lintian no disponible; omitido"
 
 msgid   "native"
 msgstr  "nativo"
+
+msgid   "none"
+msgstr  "ninguno"
 
 msgid   "project"
 msgstr  "proyecto"

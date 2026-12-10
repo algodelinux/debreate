@@ -22,6 +22,54 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "MIME-Version: 1.0\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
+msgid   "Changes file (.changes)"
+msgstr  ""
+
+msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
+msgstr  ""
+
+msgid   "None of the built distributions can be uploaded to a PPA"
+msgstr  ""
+
+msgid   "Pick the .changes of the source package to upload (the .dsc and tarballs are read from the same directory)"
+msgstr  ""
+
+msgid   "Select a changes file (.changes)"
+msgstr  ""
+
+msgid   "Select the changes file (.changes)"
+msgstr  ""
+
+msgid   "Signed {} (also signs the referenced .dsc & .buildinfo)"
+msgstr  ""
+
+msgid   "The .changes file is already signed"
+msgstr  ""
+
+msgid   "The .changes file is not signed yet"
+msgstr  ""
+
+msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
+msgstr  ""
+
+msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
+msgstr  ""
+
+msgid   "The picked .changes file is already signed; it can be uploaded directly"
+msgstr  ""
+
+msgid   "The target series is not concrete enough"
+msgstr  ""
+
+msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
+msgstr  ""
+
+msgid   "Uploading {} to {}..."
+msgstr  ""
+
+msgid   "Warning: missing files next to the .changes: {}"
+msgstr  ""
+
 msgid   "\"Changes\" section is empty"
 msgstr  ""
 
@@ -2228,6 +2276,9 @@ msgstr  "dpkg-buildpackage не найден"
 msgid   "dpkg-deb failed:\n\n{}"
 msgstr  "Ошибка dpkg-deb:\n\n{}"
 
+msgid   "dput only accepts Ubuntu series, but the changes file targets: {}"
+msgstr  ""
+
 msgid   "errors"
 msgstr  ""
 
@@ -2248,6 +2299,9 @@ msgstr  "lintian недоступен; пропущено"
 
 msgid   "native"
 msgstr  "native"
+
+msgid   "none"
+msgstr  ""
 
 msgid   "project"
 msgstr  "проект"
