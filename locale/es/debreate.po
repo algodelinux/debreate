@@ -2192,9 +2192,6 @@ msgstr  "Proyecto existente cargado: {}"
 msgid   "✓ Project loaded"
 msgstr  "✓ Proyecto cargado"
 
-msgid   "Build from deb"
-msgstr  "Construir desde deb"
-
 msgid   "Build a Debian source package from an existing binary package"
 msgstr  "Construye un paquete fuente Debian a partir de un paquete binario existente"
 

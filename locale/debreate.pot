@@ -2211,9 +2211,6 @@ msgstr  ""
 msgid   "✓ Project loaded"
 msgstr  ""
 
-msgid   "Build from deb"
-msgstr  ""
-
 msgid   "Build a Debian source package from an existing binary package"
 msgstr  ""
 
