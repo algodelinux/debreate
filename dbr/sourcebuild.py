@@ -47,6 +47,33 @@ override_dh_auto_test:
 """
 
 
+## Distribution codenames that may appear as a '~codename' suffix in package
+#  versions (e.g. debreate_1.4~noble_all.deb). Must match the distribution
+#  lists in wizbin/source_ppa.py.
+DISTRIBUTION_CODENAMES = (
+    "unstable", "trixie", "bookworm", "bullseye",
+    "devel", "ubuntu", "resolute", "questing", "plucky", "oracular",
+    "noble", "jammy", "focal", "bionic",
+    )
+
+
+## Strips a trailing '~codename' suffix from a package version.
+#
+#  When a package that already carries a '~codename' version suffix (e.g.
+#  '1.4~noble', from debreate_1.4~noble_all.deb) is used as the base to create
+#  a new package, the project file, source package and binary package must be
+#  derived from the BASE version ('1.4' in the example); the selected target
+#  distribution adds its own '~codename' suffix. A '~xxx' suffix that is not
+#  a known codename (e.g. '1.4~beta1') is left untouched.
+def stripVersionCodename(version):
+  base, sep, suffix = version.rpartition("~")
+
+  if sep and suffix.lower() in DISTRIBUTION_CODENAMES:
+    return base
+
+  return version
+
+
 ## Formats a valid Debian changelog from free-form text.
 #
 #  The Changelog page accepts free-form text (valid for a binary package's
@@ -250,7 +277,9 @@ def buildSourcePackage(output_dir, native=True, upstream_dir=None, progress=None
   package = fld_package.GetValue().strip()
   version = fld_version.GetValue().strip()
   package = "-".join(package.split())
-  version = "".join(version.split()) + version_suffix
+  # Strip a '~codename' suffix (e.g. from an imported debreate_1.4~noble);
+  # the target distribution adds its own suffix
+  version = stripVersionCodename("".join(version.split())) + version_suffix
 
   if not package or not version:
     raise RuntimeError(GT("Package name and version are required (Control page)"))

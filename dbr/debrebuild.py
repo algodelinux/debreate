@@ -33,6 +33,7 @@ from dbr.sourcebuild    import fileio_writeFile
 from dbr.sourcebuild    import formatChangelog
 from dbr.sourcebuild    import formatSourceControl
 from dbr.sourcebuild    import parseControl
+from dbr.sourcebuild    import stripVersionCodename
 
 __logger = Logger(__name__)
 
@@ -137,7 +138,10 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
       ctrl_fields = parseControl(f.read())
 
     package = ctrl_fields.get("Package", "").strip()
-    version = ctrl_fields.get("Version", "").strip() + version_suffix
+    # Strip a '~codename' suffix from the base binary (e.g. '1.4~noble' ->
+    # '1.4'); the target distribution adds its own suffix below.
+    version_base = stripVersionCodename(ctrl_fields.get("Version", "").strip())
+    version = version_base + version_suffix
 
     if not package or not version:
       raise RuntimeError(GT("Invalid control file: missing Package or Version"))
@@ -265,8 +269,12 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
 
     UpdateProgress(58, GT("Writing Debreate project file"))
 
+    # The .dbp carries the BASE version, without any '~codename' suffix
+    # (neither the one from the source binary nor the target series').
+    ctrl_project = dict(ctrl_fields)
+    ctrl_project["Version"] = version_base
     project_file = writeProjectFile(
-        unpack_dir, tree_dir, package, version, ctrl_fields, shipped, changelog_text)
+        unpack_dir, tree_dir, package, version_base, ctrl_project, shipped, changelog_text)
 
     return (tree_dir, package, version, ctrl_fields, project_file)
 
