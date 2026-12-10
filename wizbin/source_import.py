@@ -853,10 +853,8 @@ class Page(ui.page.Page):
       # The flow is complete: every step badge shows as done
       self.__setStep(3)
 
-      # The optional publish panel only accepts concrete Ubuntu series
-      self.__setPublishEnabled(any(
-          D in UBUNTU_SERIES and D not in PPA_GENERIC_SERIES
-          for D in self.__signed_changes))
+      # The publish controls are available once the artifacts are signed
+      self.__setPublishEnabled(True)
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
 

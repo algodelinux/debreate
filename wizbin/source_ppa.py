@@ -1168,8 +1168,8 @@ class Page(ui.page.Page):
       # The flow is complete: every step badge shows as done
       self.__setStep(3)
 
-      # The optional publish panel only accepts concrete Ubuntu series
-      self.__setPublishEnabled(self.__upload_available)
+      # The publish controls are available once the artifacts are signed
+      self.__setPublishEnabled(True)
 
       if not self.__upload_available:
         log.append(GT("(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"))
