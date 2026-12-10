@@ -460,7 +460,15 @@ class Wizard(wx.Panel):
     # Same left/right padding (10px) for every nav button; a small
     # spacer below keeps the vertical gap between buttons.
     lyt_nav.Add(btn, 0, wx.ALIGN_LEFT|wx.LEFT|wx.RIGHT, 10)
-    lyt_nav.AddSpacer(2)
+    lyt_nav.AddSpacer(4)
+
+    # Shrink the sidebar to the widest nav button plus 10px padding on
+    # each side, so the text keeps a 10px gap from the right edge too
+    nav_width = 0
+    for nav_btn in self.nav_buttons.values():
+      nav_width = max(nav_width, nav_btn.GetBestSize().GetWidth())
+
+    self.sidebar.SetMinSize(wx.Size(nav_width + 20, -1))
 
     if page.GetId() in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
       self.__addNavSeparator(lyt_nav)
