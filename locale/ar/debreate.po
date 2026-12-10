@@ -27,11 +27,18 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
 msgid   "\"Changes\" section is empty"
 msgstr  ""
 
+msgid   "  ⚠ Could not list the source directory: {}"
+msgstr  ""
+
 msgid   "(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"
 msgstr  "(لا يقبل PPA إلا التحميلات الموقّعة بمفتاح GPG مؤكَّد في حساب Launchpad)"
 
 msgid   "(Launchpad queues the build; check your PPA page or the notification email)"
 msgstr  "(يضع Launchpad البناء في قائمة الانتظار؛ راجع صفحة PPA أو بريد الإشعار)"
+
+msgid   "(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"
+msgstr  ""
+
 
 msgid   "(no output)"
 msgstr  "(لا مخرجات)"
@@ -207,6 +214,9 @@ msgstr  ""
 msgid   "Build"
 msgstr  "يناء"
 
+msgid   "Build"
+msgstr  ""
+
 msgid   "Build Complete"
 msgstr  ""
 
@@ -215,6 +225,9 @@ msgstr  "بناء حزمة Deb"
 
 msgid   "Build Source Package"
 msgstr  "بناء حزمة المصدر"
+
+msgid   "Build a Debian source package from an existing binary package"
+msgstr  ""
 
 msgid   "Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
 msgstr  "يبني حزمة مصدر Debian من المشروع الحالي أو من حزمة .deb ثنائية موجودة، مع إمكانية التوقيع والرفع إلى PPA. تم التحقق منه باستخدام lintian."
@@ -237,10 +250,16 @@ msgstr  ""
 msgid   "Build the binary .deb package with the selected options."
 msgstr  "يبني حزمة .deb الثنائية بالخيارات المحددة."
 
+msgid   "Build the binary package for each distribution"
+msgstr  ""
+
 msgid   "Building"
 msgstr  "بناء"
 
 msgid   "Building Tag List"
+msgstr  ""
+
+msgid   "Building deb package"
 msgstr  ""
 
 msgid   "Building deb packages"
@@ -251,6 +270,9 @@ msgstr  ""
 
 msgid   "Building for {}..."
 msgstr  "جارٍ البناء من أجل {}..."
+
+msgid   "Building for {}... ({}/{})"
+msgstr  ""
 
 msgid   "Building source packages"
 msgstr  "بناء الحزم المصدرية"
@@ -480,17 +502,30 @@ msgstr  "حقوق النشر"
 msgid   "Copyright and license text for the package."
 msgstr  "نص حقوق النشر والترخيص للحزمة."
 
+msgid   "Copyright file missing"
+msgstr  "ملف حقوق النشر مفقود"
+
 msgid   "Copyright © {} <copyright holder(s)> [<email>]"
 msgstr  ""
 
 msgid   "Could not build .deb package"
 msgstr  ""
 
+msgid   "Could not build the binary package for {}: {}"
+msgstr  ""
+
 msgid   "Could not compress changelog"
+msgstr  ""
+
+msgid   "Could not create project {}: {}"
 msgstr  ""
 
 msgid   "Could not create the PPA"
 msgstr  "تعذّر إنشاء PPA"
+
+
+msgid   "Could not export the project copy for {}"
+msgstr  ""
 
 msgid   "Could not free stage directory: {}"
 msgstr  ""
@@ -551,6 +586,9 @@ msgstr  "أنشئ ملف md5sums"
 
 msgid   "Create system menu launcher"
 msgstr  "إنشاءsystem menu launcher"
+
+msgid   "Created files:"
+msgstr  ""
 
 msgid   "Creates a checksum for all staged files within the package"
 msgstr  ""
@@ -774,13 +812,24 @@ msgstr  "تنفيدي لإطلاقه"
 msgid   "Executables from file list to be linked against"
 msgstr  ""
 
+
+msgid   "Existing project loaded: {}"
+msgstr  ""
+
 msgid   "Exit Debreate"
 msgstr  ""
 
 msgid   "Expand"
 msgstr  ""
 
+msgid   "Export a project copy per checked distribution"
+msgstr  ""
+
 msgid   "Export launcher to text file"
+msgstr  ""
+
+
+msgid   "Exported project copy: {}"
 msgstr  ""
 
 msgid   "Exporting {} field"
@@ -921,8 +970,14 @@ msgstr  "إستورد"
 msgid   "Import Cancelled"
 msgstr  ""
 
+msgid   "Import Source"
+msgstr  ""
+
 msgid   "Import Source Package"
 msgstr  "استيراد حزمة المصدر"
+
+msgid   "Import a Debian source package as a Debreate project"
+msgstr  ""
 
 msgid   "Import a source package first"
 msgstr  "استورد حزمة مصدر أولاً"
@@ -937,6 +992,9 @@ msgid   "Import information from Control page"
 msgstr  ""
 
 msgid   "Import launcher from file"
+msgstr  ""
+
+msgid   "Import source"
 msgstr  ""
 
 msgid   "Imported file {} of {}"
@@ -1107,6 +1165,20 @@ msgstr  ""
 msgid   "Miscellaneous fields not available above"
 msgstr  ""
 
+
+msgid   "Missing 'CTRL' section in the project file"
+msgstr  ""
+
+msgid   "Missing 'Version' field in the .changes file"
+msgstr  ""
+
+
+msgid   "Missing 'Version' field in the project file"
+msgstr  ""
+
+msgid   "Missing 'Version' field in {}"
+msgstr  ""
+
 msgid   "Missing Files"
 msgstr  "ملفات مفقودة"
 
@@ -1170,6 +1242,9 @@ msgstr  "لم يتم العثور على دليل 'debian' في شجرة الم�
 msgid   "No .changes file found next to the .dsc file"
 msgstr  "لم يتم العثور على ملف .changes بجانب .dsc"
 
+msgid   "No .dsc file listed in the .changes file"
+msgstr  ""
+
 msgid   "No GPG key found"
 msgstr  "لم يتم العثور على مفتاح GPG"
 
@@ -1181,6 +1256,9 @@ msgstr  "لم يتم العثور على حزمة ثنائية؛ بقيت قائ
 
 msgid   "No binary package stanza found in the control file"
 msgstr  "لم يتم العثور على تعريف حزمة ثنائية في ملف control"
+
+msgid   "No copyright file found in the source package"
+msgstr  "لم يتم العثور على ملف حقوق النشر في الحزمة المصدر"
 
 msgid   "No copyright provided; consider filling the Copyright page to silence lintian"
 msgstr  "لم تُقدَّم حقوق النشر؛ يُستحسن تعبئة صفحة Copyright لكتم تحذيرات lintian"
@@ -1386,6 +1464,9 @@ msgstr  "قبل الحذف"
 msgid   "Preparing"
 msgstr  "جارٍ التحضير"
 
+msgid   "Preparing binary package"
+msgstr  ""
+
 msgid   "Preparing build tree"
 msgstr  "تهيئ شجرة الإنشاء"
 
@@ -1431,6 +1512,13 @@ msgstr  ""
 msgid   "Progress"
 msgstr  "تقدم"
 
+
+msgid   "Project"
+msgstr  ""
+
+msgid   "Project created: {}"
+msgstr  ""
+
 msgid   "Project file already exists"
 msgstr  "ملف المشروع موجود مسبقًا"
 
@@ -1445,6 +1533,9 @@ msgstr  ""
 
 msgid   "Public key uploaded to {}"
 msgstr  "تم رفع المفتاح العام إلى {}"
+
+msgid   "Publish to PPA (optional - available after signing)"
+msgstr  ""
 
 msgid   "Publishing Key"
 msgstr  "جارٍ نشر المفتاح"
@@ -1469,6 +1560,9 @@ msgstr  "خروج؟"
 
 msgid   "Reading package information"
 msgstr  "جارٍ قراءة معلومات الحزمة"
+
+msgid   "Reading project file"
+msgstr  ""
 
 msgid   "Reading source package"
 msgstr  "قراءة حزمة المصدر"
@@ -1626,6 +1720,9 @@ msgstr  "انظر \"man 1 strip\""
 msgid   "Select a binary package (.deb)"
 msgstr  "اختر حزمة ثنائية (.deb)"
 
+msgid   "Select a copyright file"
+msgstr  "اختر ملف حقوق نشر"
+
 msgid   "Select a source package (.dsc)"
 msgstr  "اختر حزمة مصدر (.dsc)"
 
@@ -1689,6 +1786,9 @@ msgstr  ""
 msgid   "Show tooltips"
 msgstr  ""
 
+msgid   "Sign"
+msgstr  ""
+
 msgid   "Sign Artifacts"
 msgstr  "توقيع الملفات"
 
@@ -1716,6 +1816,9 @@ msgstr  "مصدر"
 msgid   "Source && PPA"
 msgstr  "المصدر && PPA"
 
+msgid   "Source directory: {}"
+msgstr  ""
+
 msgid   "Source format"
 msgstr  "صيغة المصدر"
 
@@ -1727,6 +1830,9 @@ msgstr  "تم بناء حزمة المصدر بنجاح"
 
 msgid   "Source package not found: {}"
 msgstr  "حزمة المصدر غير موجودة: {}"
+
+msgid   "Source tarball listed in the .dsc not found: {}"
+msgstr  ""
 
 msgid   "Source tarball not found next to the .dsc file"
 msgstr  "الأرشيف المصدر غير موجود بجانب ملف .dsc"
@@ -1830,6 +1936,9 @@ msgstr  "وحدة «launchpadlib» غير مثبتة.\nثبِّتها بالأم
 msgid   "The .dsc and .changes files are signed with the selected key"
 msgstr  "تُوقَّع ملفات .dsc و .changes بالمفتاح المحدد"
 
+msgid   "The build output is shown here"
+msgstr  ""
+
 msgid   "The cache file exists but may not have been updated"
 msgstr  ""
 
@@ -1862,6 +1971,12 @@ msgstr  "سجل تغييرات الحزمة. يُقبل نص حر؛ ويُولَ
 
 msgid   "The project file '{}' already exists.\n\nOverwrite it?"
 msgstr  "ملف المشروع '{}' موجود مسبقًا.\n\nهل تريد الكتابة فوقه؟"
+
+msgid   "The project file is missing - select a valid source package (.dsc)"
+msgstr  ""
+
+msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
+msgstr  "لا يتضمن الحزمة المصدر ملف حقوق نشر.\n\nهل تريد اختيار ملف لتضمينه في المشروع؟"
 
 msgid   "The theme has been changed. Debreate will restart to apply it."
 msgstr  "تم تغيير السمة. سيعاد تشغيل Debreate لتطبيقها."
@@ -2064,6 +2179,9 @@ msgstr  "هل تريد أن تذهب إلى موقع Debreate؟"
 msgid   "Writing Debreate project file"
 msgstr  "كتابة ملف مشروع Debreate"
 
+msgid   "Writing changelog & copyright"
+msgstr  ""
+
 msgid   "Writing debian directory"
 msgstr  "جارٍ كتابة مجلد debian"
 
@@ -2075,6 +2193,12 @@ msgstr  "جارٍ كتابة debian/copyright"
 
 msgid   "Writing debian/rules"
 msgstr  "جارٍ كتابة debian/rules"
+
+msgid   "Writing debian/{}"
+msgstr  ""
+
+msgid   "Writing maintainer scripts"
+msgstr  ""
 
 msgid   "Writing manual pages"
 msgstr  ""
@@ -2163,6 +2287,10 @@ msgstr  "✓ تم إنشاء PPA"
 msgid   "✓ Project created"
 msgstr  "✓ تم إنشاء المشروع"
 
+
+msgid   "✓ Project loaded"
+msgstr  ""
+
 msgid   "✓ Uploaded to PPA"
 msgstr  "✓ تم الرفع إلى PPA"
 
@@ -2171,85 +2299,3 @@ msgstr  "✓ تم بناء {} حزمة/حزم Deb"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ تم بناء {} حزمة/حزم مصدرية"
-
-msgid   "Copyright file missing"
-msgstr  "ملف حقوق النشر مفقود"
-
-msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
-msgstr  "لا يتضمن الحزمة المصدر ملف حقوق نشر.\n\nهل تريد اختيار ملف لتضمينه في المشروع؟"
-
-msgid   "Select a copyright file"
-msgstr  "اختر ملف حقوق نشر"
-
-msgid   "No copyright file found in the source package"
-msgstr  "لم يتم العثور على ملف حقوق النشر في الحزمة المصدر"
-
-msgid   "Export a project copy per checked distribution"
-msgstr  ""
-
-
-msgid   "Exported project copy: {}"
-msgstr  ""
-
-
-msgid   "Could not export the project copy for {}"
-msgstr  ""
-
-
-msgid   "Missing 'CTRL' section in the project file"
-msgstr  ""
-
-
-msgid   "Missing 'Version' field in the project file"
-msgstr  ""
-
-
-msgid   "Project"
-msgstr  ""
-
-
-msgid   "Existing project loaded: {}"
-msgstr  ""
-
-
-msgid   "✓ Project loaded"
-msgstr  ""
-
-msgid   "Build a Debian source package from an existing binary package"
-msgstr  ""
-
-msgid   "Import Source"
-msgstr  ""
-
-msgid   "Import a Debian source package as a Debreate project"
-msgstr  ""
-
-msgid   "Build"
-msgstr  ""
-
-msgid   "Project created: {}"
-msgstr  ""
-
-msgid   "Could not create project {}: {}"
-msgstr  ""
-
-msgid   "Sign"
-msgstr  ""
-
-msgid   "The build output is shown here"
-msgstr  ""
-
-msgid   "Import source"
-msgstr  ""
-
-msgid   "Build the binary package for each distribution"
-msgstr  ""
-
-msgid   "Could not build the binary package for {}: {}"
-msgstr  ""
-
-msgid   "Created files:"
-msgstr  ""
-
-msgid   "(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"
-msgstr  ""

@@ -12,7 +12,7 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 1.2\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2026-12-09 16:30\n"
+        "POT-Creation-Date: 2026-12-10 10:45\n"
         "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,11 +23,18 @@ msgstr  "Project-Id-Version: Debreate 1.2\n"
 msgid   "\"Changes\" section is empty"
 msgstr  ""
 
+msgid   "  ⚠ Could not list the source directory: {}"
+msgstr  ""
+
 msgid   "(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"
 msgstr  ""
 
 msgid   "(Launchpad queues the build; check your PPA page or the notification email)"
 msgstr  ""
+
+msgid   "(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"
+msgstr  ""
+
 
 msgid   "(no output)"
 msgstr  ""
@@ -203,6 +210,9 @@ msgstr  ""
 msgid   "Build"
 msgstr  ""
 
+msgid   "Build"
+msgstr  ""
+
 msgid   "Build Complete"
 msgstr  ""
 
@@ -210,6 +220,9 @@ msgid   "Build Deb Package"
 msgstr  ""
 
 msgid   "Build Source Package"
+msgstr  ""
+
+msgid   "Build a Debian source package from an existing binary package"
 msgstr  ""
 
 msgid   "Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
@@ -233,10 +246,16 @@ msgstr  ""
 msgid   "Build the binary .deb package with the selected options."
 msgstr  ""
 
+msgid   "Build the binary package for each distribution"
+msgstr  ""
+
 msgid   "Building"
 msgstr  ""
 
 msgid   "Building Tag List"
+msgstr  ""
+
+msgid   "Building deb package"
 msgstr  ""
 
 msgid   "Building deb packages"
@@ -246,6 +265,9 @@ msgid   "Building debs from Source"
 msgstr  ""
 
 msgid   "Building for {}..."
+msgstr  ""
+
+msgid   "Building for {}... ({}/{})"
 msgstr  ""
 
 msgid   "Building source packages"
@@ -476,16 +498,29 @@ msgstr  ""
 msgid   "Copyright and license text for the package."
 msgstr  ""
 
+msgid   "Copyright file missing"
+msgstr  ""
+
 msgid   "Copyright © {} <copyright holder(s)> [<email>]"
 msgstr  ""
 
 msgid   "Could not build .deb package"
 msgstr  ""
 
+msgid   "Could not build the binary package for {}: {}"
+msgstr  ""
+
 msgid   "Could not compress changelog"
 msgstr  ""
 
+msgid   "Could not create project {}: {}"
+msgstr  ""
+
 msgid   "Could not create the PPA"
+msgstr  ""
+
+
+msgid   "Could not export the project copy for {}"
 msgstr  ""
 
 msgid   "Could not free stage directory: {}"
@@ -546,6 +581,9 @@ msgid   "Create md5sums file"
 msgstr  ""
 
 msgid   "Create system menu launcher"
+msgstr  ""
+
+msgid   "Created files:"
 msgstr  ""
 
 msgid   "Creates a checksum for all staged files within the package"
@@ -770,13 +808,24 @@ msgstr  ""
 msgid   "Executables from file list to be linked against"
 msgstr  ""
 
+
+msgid   "Existing project loaded: {}"
+msgstr  ""
+
 msgid   "Exit Debreate"
 msgstr  ""
 
 msgid   "Expand"
 msgstr  ""
 
+msgid   "Export a project copy per checked distribution"
+msgstr  ""
+
 msgid   "Export launcher to text file"
+msgstr  ""
+
+
+msgid   "Exported project copy: {}"
 msgstr  ""
 
 msgid   "Exporting {} field"
@@ -917,7 +966,13 @@ msgstr  ""
 msgid   "Import Cancelled"
 msgstr  ""
 
+msgid   "Import Source"
+msgstr  ""
+
 msgid   "Import Source Package"
+msgstr  ""
+
+msgid   "Import a Debian source package as a Debreate project"
 msgstr  ""
 
 msgid   "Import a source package first"
@@ -933,6 +988,9 @@ msgid   "Import information from Control page"
 msgstr  ""
 
 msgid   "Import launcher from file"
+msgstr  ""
+
+msgid   "Import source"
 msgstr  ""
 
 msgid   "Imported file {} of {}"
@@ -1103,6 +1161,20 @@ msgstr  ""
 msgid   "Miscellaneous fields not available above"
 msgstr  ""
 
+
+msgid   "Missing 'CTRL' section in the project file"
+msgstr  ""
+
+msgid   "Missing 'Version' field in the .changes file"
+msgstr  ""
+
+
+msgid   "Missing 'Version' field in the project file"
+msgstr  ""
+
+msgid   "Missing 'Version' field in {}"
+msgstr  ""
+
 msgid   "Missing Files"
 msgstr  ""
 
@@ -1166,6 +1238,9 @@ msgstr  ""
 msgid   "No .changes file found next to the .dsc file"
 msgstr  ""
 
+msgid   "No .dsc file listed in the .changes file"
+msgstr  ""
+
 msgid   "No GPG key found"
 msgstr  ""
 
@@ -1176,6 +1251,9 @@ msgid   "No binary package found; the project file list was left empty"
 msgstr  ""
 
 msgid   "No binary package stanza found in the control file"
+msgstr  ""
+
+msgid   "No copyright file found in the source package"
 msgstr  ""
 
 msgid   "No copyright provided; consider filling the Copyright page to silence lintian"
@@ -1382,6 +1460,9 @@ msgstr  ""
 msgid   "Preparing"
 msgstr  ""
 
+msgid   "Preparing binary package"
+msgstr  ""
+
 msgid   "Preparing build tree"
 msgstr  ""
 
@@ -1427,6 +1508,13 @@ msgstr  ""
 msgid   "Progress"
 msgstr  ""
 
+
+msgid   "Project"
+msgstr  ""
+
+msgid   "Project created: {}"
+msgstr  ""
+
 msgid   "Project file already exists"
 msgstr  ""
 
@@ -1440,6 +1528,9 @@ msgid   "Provides"
 msgstr  ""
 
 msgid   "Public key uploaded to {}"
+msgstr  ""
+
+msgid   "Publish to PPA (optional - available after signing)"
 msgstr  ""
 
 msgid   "Publishing Key"
@@ -1464,6 +1555,9 @@ msgid   "Quit?"
 msgstr  ""
 
 msgid   "Reading package information"
+msgstr  ""
+
+msgid   "Reading project file"
 msgstr  ""
 
 msgid   "Reading source package"
@@ -1622,6 +1716,9 @@ msgstr  ""
 msgid   "Select a binary package (.deb)"
 msgstr  ""
 
+msgid   "Select a copyright file"
+msgstr  ""
+
 msgid   "Select a source package (.dsc)"
 msgstr  ""
 
@@ -1685,6 +1782,9 @@ msgstr  ""
 msgid   "Show tooltips"
 msgstr  ""
 
+msgid   "Sign"
+msgstr  ""
+
 msgid   "Sign Artifacts"
 msgstr  ""
 
@@ -1712,6 +1812,9 @@ msgstr  ""
 msgid   "Source && PPA"
 msgstr  ""
 
+msgid   "Source directory: {}"
+msgstr  ""
+
 msgid   "Source format"
 msgstr  ""
 
@@ -1722,6 +1825,9 @@ msgid   "Source package built successfully"
 msgstr  ""
 
 msgid   "Source package not found: {}"
+msgstr  ""
+
+msgid   "Source tarball listed in the .dsc not found: {}"
 msgstr  ""
 
 msgid   "Source tarball not found next to the .dsc file"
@@ -1826,6 +1932,9 @@ msgstr  ""
 msgid   "The .dsc and .changes files are signed with the selected key"
 msgstr  ""
 
+msgid   "The build output is shown here"
+msgstr  ""
+
 msgid   "The cache file exists but may not have been updated"
 msgstr  ""
 
@@ -1857,6 +1966,12 @@ msgid   "The package changelog. Free text is accepted; a valid Debian changelog 
 msgstr  ""
 
 msgid   "The project file '{}' already exists.\n\nOverwrite it?"
+msgstr  ""
+
+msgid   "The project file is missing - select a valid source package (.dsc)"
+msgstr  ""
+
+msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
 msgstr  ""
 
 msgid   "The theme has been changed. Debreate will restart to apply it."
@@ -2060,6 +2175,9 @@ msgstr  ""
 msgid   "Writing Debreate project file"
 msgstr  ""
 
+msgid   "Writing changelog & copyright"
+msgstr  ""
+
 msgid   "Writing debian directory"
 msgstr  ""
 
@@ -2070,6 +2188,12 @@ msgid   "Writing debian/copyright"
 msgstr  ""
 
 msgid   "Writing debian/rules"
+msgstr  ""
+
+msgid   "Writing debian/{}"
+msgstr  ""
+
+msgid   "Writing maintainer scripts"
 msgstr  ""
 
 msgid   "Writing manual pages"
@@ -2159,6 +2283,10 @@ msgstr  ""
 msgid   "✓ Project created"
 msgstr  ""
 
+
+msgid   "✓ Project loaded"
+msgstr  ""
+
 msgid   "✓ Uploaded to PPA"
 msgstr  ""
 
@@ -2166,86 +2294,4 @@ msgid   "✓ {} deb package(s) built"
 msgstr  ""
 
 msgid   "✓ {} source package(s) built"
-msgstr  ""
-
-msgid   "Copyright file missing"
-msgstr  ""
-
-msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
-msgstr  ""
-
-msgid   "Select a copyright file"
-msgstr  ""
-
-msgid   "No copyright file found in the source package"
-msgstr  ""
-
-msgid   "Export a project copy per checked distribution"
-msgstr  ""
-
-
-msgid   "Exported project copy: {}"
-msgstr  ""
-
-
-msgid   "Could not export the project copy for {}"
-msgstr  ""
-
-
-msgid   "Missing 'CTRL' section in the project file"
-msgstr  ""
-
-
-msgid   "Missing 'Version' field in the project file"
-msgstr  ""
-
-
-msgid   "Project"
-msgstr  ""
-
-
-msgid   "Existing project loaded: {}"
-msgstr  ""
-
-
-msgid   "✓ Project loaded"
-msgstr  ""
-
-msgid   "Build a Debian source package from an existing binary package"
-msgstr  ""
-
-msgid   "Import Source"
-msgstr  ""
-
-msgid   "Import a Debian source package as a Debreate project"
-msgstr  ""
-
-msgid   "Build"
-msgstr  ""
-
-msgid   "Project created: {}"
-msgstr  ""
-
-msgid   "Could not create project {}: {}"
-msgstr  ""
-
-msgid   "Sign"
-msgstr  ""
-
-msgid   "The build output is shown here"
-msgstr  ""
-
-msgid   "Import source"
-msgstr  ""
-
-msgid   "Build the binary package for each distribution"
-msgstr  ""
-
-msgid   "Could not build the binary package for {}: {}"
-msgstr  ""
-
-msgid   "Created files:"
-msgstr  ""
-
-msgid   "(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"
 msgstr  ""

@@ -560,7 +560,8 @@ class Page(ui.page.Page):
     if not sourceHasCopyright(self.__dsc_path):
       confirm = ConfirmationDialog(ui.app.getMainWindow(),
           GT("Copyright file missing"),
-          GT("The source package does not include a copyright file.\\n\\nWould you like to select one to include in the project?"))
+          GT("The source package does not include a copyright file.\n\n"
+            "Would you like to select one to include in the project?"))
 
       confirmed = confirm.Confirmed()
       confirm.Destroy()

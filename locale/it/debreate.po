@@ -25,11 +25,18 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
 msgid   "\"Changes\" section is empty"
 msgstr  "Sezione \"Modifiche\" è vuota"
 
+msgid   "  ⚠ Could not list the source directory: {}"
+msgstr  ""
+
 msgid   "(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"
 msgstr  "(Un PPA accetta solo gli invii firmati con una chiave GPG confermata sull'account Launchpad)"
 
 msgid   "(Launchpad queues the build; check your PPA page or the notification email)"
 msgstr  "(Launchpad accoda la compilazione; controlla la pagina del tuo PPA o l'e-mail di notifica)"
+
+msgid   "(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"
+msgstr  ""
+
 
 msgid   "(no output)"
 msgstr  "(nessun output)"
@@ -205,6 +212,9 @@ msgstr  ""
 msgid   "Build"
 msgstr  "Costruire"
 
+msgid   "Build"
+msgstr  ""
+
 msgid   "Build Complete"
 msgstr  ""
 
@@ -213,6 +223,9 @@ msgstr  "Crea pacchetto Deb"
 
 msgid   "Build Source Package"
 msgstr  "Compila il pacchetto sorgente"
+
+msgid   "Build a Debian source package from an existing binary package"
+msgstr  ""
 
 msgid   "Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
 msgstr  "Compila un pacchetto sorgente Debian, dal progetto corrente o da un pacchetto binario .deb esistente, con firma e invio opzionali a un PPA. Convalidato con lintian."
@@ -235,10 +248,16 @@ msgstr  "La preparazione di costruzione non è riuscita con un errore sconosciut
 msgid   "Build the binary .deb package with the selected options."
 msgstr  "Compila il pacchetto binario .deb con le opzioni selezionate."
 
+msgid   "Build the binary package for each distribution"
+msgstr  ""
+
 msgid   "Building"
 msgstr  "Costruzione del pacchetto"
 
 msgid   "Building Tag List"
+msgstr  ""
+
+msgid   "Building deb package"
 msgstr  ""
 
 msgid   "Building deb packages"
@@ -249,6 +268,9 @@ msgstr  ""
 
 msgid   "Building for {}..."
 msgstr  "Compilazione per {}..."
+
+msgid   "Building for {}... ({}/{})"
+msgstr  ""
 
 msgid   "Building source packages"
 msgstr  "Compilazione dei pacchetti sorgente"
@@ -478,17 +500,30 @@ msgstr  ""
 msgid   "Copyright and license text for the package."
 msgstr  "Testo di copyright e licenza per il pacchetto."
 
+msgid   "Copyright file missing"
+msgstr  "File di copyright mancante"
+
 msgid   "Copyright © {} <copyright holder(s)> [<email>]"
 msgstr  ""
 
 msgid   "Could not build .deb package"
 msgstr  ""
 
+msgid   "Could not build the binary package for {}: {}"
+msgstr  ""
+
 msgid   "Could not compress changelog"
+msgstr  ""
+
+msgid   "Could not create project {}: {}"
 msgstr  ""
 
 msgid   "Could not create the PPA"
 msgstr  "Impossibile creare il PPA"
+
+
+msgid   "Could not export the project copy for {}"
+msgstr  ""
 
 msgid   "Could not free stage directory: {}"
 msgstr  ""
@@ -549,6 +584,9 @@ msgstr  "Creare il file md5sums"
 
 msgid   "Create system menu launcher"
 msgstr  "Creare un lanciatore per il menu di sistema"
+
+msgid   "Created files:"
+msgstr  ""
 
 msgid   "Creates a checksum for all staged files within the package"
 msgstr  ""
@@ -772,13 +810,24 @@ msgstr  "L'eseguibile per essere lanciato"
 msgid   "Executables from file list to be linked against"
 msgstr  ""
 
+
+msgid   "Existing project loaded: {}"
+msgstr  ""
+
 msgid   "Exit Debreate"
 msgstr  ""
 
 msgid   "Expand"
 msgstr  ""
 
+msgid   "Export a project copy per checked distribution"
+msgstr  ""
+
 msgid   "Export launcher to text file"
+msgstr  ""
+
+
+msgid   "Exported project copy: {}"
 msgstr  ""
 
 msgid   "Exporting {} field"
@@ -919,8 +968,14 @@ msgstr  "Importare"
 msgid   "Import Cancelled"
 msgstr  ""
 
+msgid   "Import Source"
+msgstr  ""
+
 msgid   "Import Source Package"
 msgstr  "Importa pacchetto sorgente"
+
+msgid   "Import a Debian source package as a Debreate project"
+msgstr  ""
 
 msgid   "Import a source package first"
 msgstr  "Importa prima un pacchetto sorgente"
@@ -935,6 +990,9 @@ msgid   "Import information from Control page"
 msgstr  ""
 
 msgid   "Import launcher from file"
+msgstr  ""
+
+msgid   "Import source"
 msgstr  ""
 
 msgid   "Imported file {} of {}"
@@ -1105,6 +1163,20 @@ msgstr  ""
 msgid   "Miscellaneous fields not available above"
 msgstr  ""
 
+
+msgid   "Missing 'CTRL' section in the project file"
+msgstr  ""
+
+msgid   "Missing 'Version' field in the .changes file"
+msgstr  ""
+
+
+msgid   "Missing 'Version' field in the project file"
+msgstr  ""
+
+msgid   "Missing 'Version' field in {}"
+msgstr  ""
+
 msgid   "Missing Files"
 msgstr  "Assenti i File"
 
@@ -1168,6 +1240,9 @@ msgstr  "Nessuna directory 'debian' trovata nell'albero sorgente"
 msgid   "No .changes file found next to the .dsc file"
 msgstr  "Nessun file .changes trovato accanto al .dsc"
 
+msgid   "No .dsc file listed in the .changes file"
+msgstr  ""
+
 msgid   "No GPG key found"
 msgstr  "Nessuna chiave GPG trovata"
 
@@ -1179,6 +1254,9 @@ msgstr  "Nessun pacchetto binario trovato; l'elenco dei file del progetto resta 
 
 msgid   "No binary package stanza found in the control file"
 msgstr  "Nessuna stanza di pacchetto binario trovata nel file control"
+
+msgid   "No copyright file found in the source package"
+msgstr  "Nessun file di copyright trovato nel pacchetto sorgente"
 
 msgid   "No copyright provided; consider filling the Copyright page to silence lintian"
 msgstr  "Nessun copyright fornito; valuta di compilare la pagina Copyright per evitare avvisi di lintian"
@@ -1384,6 +1462,9 @@ msgstr  "Pre Disinstallar"
 msgid   "Preparing"
 msgstr  "Preparazione"
 
+msgid   "Preparing binary package"
+msgstr  ""
+
 msgid   "Preparing build tree"
 msgstr  "Preparazione directory temporanea"
 
@@ -1429,6 +1510,13 @@ msgstr  ""
 msgid   "Progress"
 msgstr  "Progresso"
 
+
+msgid   "Project"
+msgstr  ""
+
+msgid   "Project created: {}"
+msgstr  ""
+
 msgid   "Project file already exists"
 msgstr  "Il file di progetto esiste già"
 
@@ -1443,6 +1531,9 @@ msgstr  ""
 
 msgid   "Public key uploaded to {}"
 msgstr  "Chiave pubblica caricata su {}"
+
+msgid   "Publish to PPA (optional - available after signing)"
+msgstr  ""
 
 msgid   "Publishing Key"
 msgstr  "Pubblicazione della chiave"
@@ -1467,6 +1558,9 @@ msgstr  "Esci?"
 
 msgid   "Reading package information"
 msgstr  "Lettura delle informazioni del pacchetto"
+
+msgid   "Reading project file"
+msgstr  ""
 
 msgid   "Reading source package"
 msgstr  "Lettura del pacchetto sorgente"
@@ -1624,6 +1718,9 @@ msgstr  "Vedi \"man 1 strip\""
 msgid   "Select a binary package (.deb)"
 msgstr  "Seleziona un pacchetto binario (.deb)"
 
+msgid   "Select a copyright file"
+msgstr  "Seleziona un file di copyright"
+
 msgid   "Select a source package (.dsc)"
 msgstr  "Seleziona un pacchetto sorgente (.dsc)"
 
@@ -1687,6 +1784,9 @@ msgstr  ""
 msgid   "Show tooltips"
 msgstr  ""
 
+msgid   "Sign"
+msgstr  ""
+
 msgid   "Sign Artifacts"
 msgstr  "Firma gli artefatti"
 
@@ -1714,6 +1814,9 @@ msgstr  "Sorgente"
 msgid   "Source && PPA"
 msgstr  "Sorgente && PPA"
 
+msgid   "Source directory: {}"
+msgstr  ""
+
 msgid   "Source format"
 msgstr  "Formato sorgente"
 
@@ -1725,6 +1828,9 @@ msgstr  "Pacchetto sorgente compilato con successo"
 
 msgid   "Source package not found: {}"
 msgstr  "Pacchetto sorgente non trovato: {}"
+
+msgid   "Source tarball listed in the .dsc not found: {}"
+msgstr  ""
 
 msgid   "Source tarball not found next to the .dsc file"
 msgstr  "Archivio sorgente non trovato accanto al file .dsc"
@@ -1828,6 +1934,9 @@ msgstr  "Il modulo «launchpadlib» non è installato.\nInstallalo con: sudo apt
 msgid   "The .dsc and .changes files are signed with the selected key"
 msgstr  "I file .dsc e .changes vengono firmati con la chiave selezionata"
 
+msgid   "The build output is shown here"
+msgstr  ""
+
 msgid   "The cache file exists but may not have been updated"
 msgstr  ""
 
@@ -1860,6 +1969,12 @@ msgstr  "Il changelog del pacchetto. È accettato testo libero; un changelog Deb
 
 msgid   "The project file '{}' already exists.\n\nOverwrite it?"
 msgstr  "Il file di progetto '{}' esiste già.\n\nSostituirlo?"
+
+msgid   "The project file is missing - select a valid source package (.dsc)"
+msgstr  ""
+
+msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
+msgstr  "Il pacchetto sorgente non include un file di copyright.\n\nVuoi selezionarne uno per includerlo nel progetto?"
 
 msgid   "The theme has been changed. Debreate will restart to apply it."
 msgstr  "Il tema è stato modificato. Debreate si riavvierà per applicarlo."
@@ -2062,6 +2177,9 @@ msgstr  "Vuoi visitare al sitio web di Debreate?"
 msgid   "Writing Debreate project file"
 msgstr  "Scrittura del file di progetto di Debreate"
 
+msgid   "Writing changelog & copyright"
+msgstr  ""
+
 msgid   "Writing debian directory"
 msgstr  "Scrittura della directory debian"
 
@@ -2073,6 +2191,12 @@ msgstr  "Scrittura di debian/copyright"
 
 msgid   "Writing debian/rules"
 msgstr  "Scrittura di debian/rules"
+
+msgid   "Writing debian/{}"
+msgstr  ""
+
+msgid   "Writing maintainer scripts"
+msgstr  ""
 
 msgid   "Writing manual pages"
 msgstr  ""
@@ -2161,6 +2285,10 @@ msgstr  "✓ PPA creato"
 msgid   "✓ Project created"
 msgstr  "✓ Progetto creato"
 
+
+msgid   "✓ Project loaded"
+msgstr  ""
+
 msgid   "✓ Uploaded to PPA"
 msgstr  "✓ Caricato sul PPA"
 
@@ -2169,85 +2297,3 @@ msgstr  "✓ {} pacchetto/i Deb creato/i"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ {} pacchetto/i sorgente compilati"
-
-msgid   "Copyright file missing"
-msgstr  "File di copyright mancante"
-
-msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
-msgstr  "Il pacchetto sorgente non include un file di copyright.\n\nVuoi selezionarne uno per includerlo nel progetto?"
-
-msgid   "Select a copyright file"
-msgstr  "Seleziona un file di copyright"
-
-msgid   "No copyright file found in the source package"
-msgstr  "Nessun file di copyright trovato nel pacchetto sorgente"
-
-msgid   "Export a project copy per checked distribution"
-msgstr  ""
-
-
-msgid   "Exported project copy: {}"
-msgstr  ""
-
-
-msgid   "Could not export the project copy for {}"
-msgstr  ""
-
-
-msgid   "Missing 'CTRL' section in the project file"
-msgstr  ""
-
-
-msgid   "Missing 'Version' field in the project file"
-msgstr  ""
-
-
-msgid   "Project"
-msgstr  ""
-
-
-msgid   "Existing project loaded: {}"
-msgstr  ""
-
-
-msgid   "✓ Project loaded"
-msgstr  ""
-
-msgid   "Build a Debian source package from an existing binary package"
-msgstr  ""
-
-msgid   "Import Source"
-msgstr  ""
-
-msgid   "Import a Debian source package as a Debreate project"
-msgstr  ""
-
-msgid   "Build"
-msgstr  ""
-
-msgid   "Project created: {}"
-msgstr  ""
-
-msgid   "Could not create project {}: {}"
-msgstr  ""
-
-msgid   "Sign"
-msgstr  ""
-
-msgid   "The build output is shown here"
-msgstr  ""
-
-msgid   "Import source"
-msgstr  ""
-
-msgid   "Build the binary package for each distribution"
-msgstr  ""
-
-msgid   "Could not build the binary package for {}: {}"
-msgstr  ""
-
-msgid   "Created files:"
-msgstr  ""
-
-msgid   "(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"
-msgstr  ""
