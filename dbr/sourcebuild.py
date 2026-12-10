@@ -352,6 +352,23 @@ def buildSourcePackage(output_dir, native=True, upstream_dir=None, progress=None
       package, version, fld_maintainer.GetValue().strip(), fld_email.GetValue().strip(),
       distribution=distribution)
 
+  # dpkg-buildpackage takes the version from debian/changelog: seal the
+  # heading with the wizard's version and distribution even when the page
+  # text already starts with a valid heading of a previous version
+  cl_lines = changelog_text.split("\n")
+  cl_index = 0
+
+  while cl_index < len(cl_lines) and not cl_lines[cl_index].strip():
+    cl_index += 1
+
+  cl_head = cl_lines[cl_index].strip() if cl_index < len(cl_lines) else ""
+
+  if CHANGELOG_HEADING.match(cl_head) or CHANGELOG_HEADING_LOOSE.match(cl_head):
+    cl_urgency = re.search(r"urgency=(\S+)", cl_head)
+    cl_sealed = "{} ({}) {}; urgency={}".format(
+        package, version, distribution, cl_urgency.group(1) if cl_urgency else "medium")
+    changelog_text = "\n".join([cl_sealed] + cl_lines[cl_index + 1:]).lstrip("\n")
+
   # Scripts: {filename: content}
   scripts = ui.app.getPage(pgid.SCRIPTS).Get()
 

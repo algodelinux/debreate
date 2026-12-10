@@ -15,6 +15,7 @@
 #
 #  @module dbr.debrebuild
 
+import glob
 import gzip
 import os
 import re
@@ -27,6 +28,7 @@ from libdebreate       import appinfo
 from dbr.config         import GetProjectDir
 from dbr.language       import GT
 from dbr.sourcebuild    import CHANGELOG_HEADING
+from dbr.sourcebuild    import CHANGELOG_HEADING_LOOSE
 from dbr.sourcebuild    import DH_COMPAT
 from dbr.sourcebuild    import RULES_TEMPLATE
 from dbr.sourcebuild    import fileio_writeFile
@@ -165,13 +167,26 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
           package, version, maintainer, email, distribution=distribution)
 
     # dpkg-buildpackage takes the version from debian/changelog, so the
-    # heading must carry the target distribution's version (with suffix)
-    head_line = changelog_text.splitlines()[0] if changelog_text else ""
+    # heading must carry the target distribution's version (with suffix).
+    # The shipped changelog may begin with blank lines or carry a heading
+    # from a previous distribution, so locate the first non-blank line and
+    # always seal it with the target version and distribution.
+    lines = changelog_text.split("\n")
+    head_index = 0
 
-    if CHANGELOG_HEADING.match(head_line):
-      rest = head_line.split(";", 1)[1]  # urgency=...
-      changelog_text = "{} ({}) {};{}".format(package, version, distribution, rest) + \
-          changelog_text[len(head_line):]
+    while head_index < len(lines) and not lines[head_index].strip():
+      head_index += 1
+
+    head_line = lines[head_index].strip() if head_index < len(lines) else ""
+
+    if CHANGELOG_HEADING.match(head_line) or CHANGELOG_HEADING_LOOSE.match(head_line):
+      urgency = re.search(r"urgency=(\S+)", head_line)
+      sealed = "{} ({}) {}; urgency={}".format(
+          package, version, distribution, urgency.group(1) if urgency else "medium")
+      changelog_text = "\n".join([sealed] + lines[head_index + 1:]).lstrip("\n")
+
+    else:
+      __logger.warn("no recognizable changelog heading; using entry as-is")
 
     # *** Stage the source tree *** #
 
@@ -484,6 +499,15 @@ def rebuildSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
 
   pkg_dir = os.path.dirname(tree_dir)
   changes_file = os.path.join(pkg_dir, "{}_{}_source.changes".format(package, version))
+
+  if not os.path.isfile(changes_file):
+    # The sealed heading guarantees the expected name; fall back to any
+    # changes file that dpkg-buildpackage produced and warn about it
+    for candidate in sorted(glob.glob(os.path.join(pkg_dir, "*_source.changes"))):
+      changes_file = candidate
+      warnings.append(GT("Unexpected changes file: {}").format(os.path.basename(candidate)))
+      break
+
   lintian_output = ""
 
   cmd_lintian = __getExecutable("lintian")
