@@ -728,7 +728,7 @@ class Page(ui.page.Page):
     lyt_steps.AddStretchSpacer()
 
     lyt_flow = BoxSizer(wx.VERTICAL)
-    lyt_flow.Add(lyt_steps, 0, wx.EXPAND|wx.BOTTOM, 8)
+    lyt_flow.Add(lyt_steps, 0, wx.EXPAND|wx.TOP|wx.BOTTOM, 8)
     lyt_flow.Add(self.pnl_step_build, 0, wx.EXPAND)
     lyt_flow.Add(self.pnl_step_sign, 0, wx.EXPAND)
     lyt_flow.Add(self.pnl_step_upload, 0, wx.EXPAND)
