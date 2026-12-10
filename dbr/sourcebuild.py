@@ -18,6 +18,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 
 from libdbr.logger import Logger
 
@@ -72,6 +73,57 @@ def stripVersionCodename(version):
     return base
 
   return version
+
+
+## Runs an external command while keeping the progress dialog alive.
+#
+#  A blocking subprocess.run leaves the progress gauge frozen for the whole
+#  duration of the command; this runs the command via Popen and pulses the
+#  dialog (with event yielding) until it finishes.
+#
+#  @param progress
+#    \b \e string : Progress dialog with \c Pulse() (and optional \c Update()), or \c None.
+#  @param args
+#    \b \e list : Command + arguments.
+#  @param cwd
+#    \b \e string : Working directory for the command.
+#  @return
+#    \b \e tuple : (returncode, combined stdout+stderr text)
+def runWithProgress(progress, args, cwd=None):
+  proc = subprocess.Popen(args,
+      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=cwd)
+
+  app = None
+
+  if progress:
+    try:
+      import wx
+      app = wx.GetApp()
+
+    except Exception:
+      app = None
+
+    while proc.poll() is None:
+      try:
+        progress.Pulse()
+
+        if app:
+          app.Yield(True)
+
+      except Exception:
+        break
+
+      time.sleep(0.08)
+
+  output = b""
+
+  try:
+    output = proc.stdout.read() or b""
+
+  except OSError:
+    pass
+
+  return proc.returncode, output.decode("utf-8", "replace")
 
 
 ## Formats a valid Debian changelog from free-form text.
@@ -442,15 +494,10 @@ def buildSourcePackage(output_dir, native=True, upstream_dir=None, progress=None
 
   UpdateProgress(60, GT("Running dpkg-buildpackage"))
 
-  result = subprocess.run(
-      [cmd_dpkg_buildpackage, "-S", "-us", "-uc"],
-      cwd=tree_dir,
-      stdout=subprocess.PIPE,
-      stderr=subprocess.STDOUT,
-      )
-  build_output = result.stdout.decode("utf-8", "replace")
+  returncode, build_output = runWithProgress(progress,
+      [cmd_dpkg_buildpackage, "-S", "-us", "-uc"], cwd=tree_dir)
 
-  if result.returncode != 0:
+  if returncode != 0:
     raise RuntimeError(GT("dpkg-buildpackage failed:\n\n{}").format(build_output))
 
   UpdateProgress(85, GT("Running lintian"))

@@ -33,6 +33,7 @@ from dbr.sourcebuild    import fileio_writeFile
 from dbr.sourcebuild    import formatChangelog
 from dbr.sourcebuild    import formatSourceControl
 from dbr.sourcebuild    import parseControl
+from dbr.sourcebuild    import runWithProgress
 from dbr.sourcebuild    import stripVersionCodename
 
 __logger = Logger(__name__)
@@ -471,15 +472,10 @@ def rebuildSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
   if not cmd_dpkg_buildpackage:
     raise RuntimeError(GT("dpkg-buildpackage not found"))
 
-  result = subprocess.run(
-      [cmd_dpkg_buildpackage, "-S", "-us", "-uc"],
-      cwd=tree_dir,
-      stdout=subprocess.PIPE,
-      stderr=subprocess.STDOUT,
-      )
-  build_output = result.stdout.decode("utf-8", "replace")
+  returncode, build_output = runWithProgress(progress,
+      [cmd_dpkg_buildpackage, "-S", "-us", "-uc"], cwd=tree_dir)
 
-  if result.returncode != 0:
+  if returncode != 0:
     raise RuntimeError(GT("dpkg-buildpackage failed:\n\n{}").format(build_output))
 
   # *** Lintian (optional) *** #

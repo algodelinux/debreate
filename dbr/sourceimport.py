@@ -23,6 +23,7 @@ from libdbr.logger     import Logger
 
 from dbr.language       import GT
 from dbr.debrebuild     import writeProjectFile
+from dbr.sourcebuild    import runWithProgress
 from dbr.config         import GetProjectDir
 
 
@@ -575,7 +576,17 @@ def findBinaryPackage(dsc_fields, dsc_path):
 #    (deb_path, output) : path of the built .deb and the builder's output.
 #  @except RuntimeError
 #    The project could not be parsed or 'dpkg-deb' failed.
-def buildDebFromProject(dbp_path, out_dir, distribution=None):
+def buildDebFromProject(dbp_path, out_dir, distribution=None, progress=None):
+  def UpdateProgress(percent, message=None):
+    if progress:
+      try:
+        progress.Update(percent, message)
+
+      except Exception:
+        pass
+
+  UpdateProgress(5, GT("Reading project file"))
+
   with open(dbp_path, "r", encoding="utf-8") as f:
     text = f.read()
 
@@ -658,7 +669,9 @@ def buildDebFromProject(dbp_path, out_dir, distribution=None):
     dir_debian = os.path.join(stage_dir, "DEBIAN")
     os.makedirs(dir_debian)
 
-    ## *** Files section *** #
+    UpdateProgress(30, GT("Staging files"))
+
+  ## *** Files section *** #
 
     total_size = 0
     files_body = get_body("FILES")
@@ -687,7 +700,9 @@ def buildDebFromProject(dbp_path, out_dir, distribution=None):
           if executable:
             os.chmod(tgt, 0o755)
 
-    ## *** Scripts section *** #
+    UpdateProgress(50, GT("Writing maintainer scripts"))
+
+  ## *** Scripts section *** #
 
     scripts_body = get_body("SCRIPTS")
 
@@ -712,7 +727,9 @@ def buildDebFromProject(dbp_path, out_dir, distribution=None):
 
         os.chmod(s_path, 0o755)
 
-    ## *** Docs: changelog & copyright *** #
+    UpdateProgress(65, GT("Writing changelog & copyright"))
+
+  ## *** Docs: changelog & copyright *** #
 
     dir_doc = os.path.join(stage_dir, "usr", "share", "doc", package)
     os.makedirs(dir_doc, exist_ok=True)
@@ -744,7 +761,9 @@ def buildDebFromProject(dbp_path, out_dir, distribution=None):
       with open(os.path.join(dir_doc, "copyright"), "w", encoding="utf-8") as f:
         f.write(strip_first_line(copyright_body).strip("\n") + "\n")
 
-    ## *** DEBIAN/control *** #
+    UpdateProgress(80, GT("Preparing binary package"))
+
+  ## *** DEBIAN/control *** #
 
     ctrl_lines.insert(0, "Installed-Size: {}".format(max(total_size // 1024, 1)))
 
@@ -761,11 +780,14 @@ def buildDebFromProject(dbp_path, out_dir, distribution=None):
     dpkg_deb = shutil.which("dpkg-deb") or "dpkg-deb"
     cmd = ([fakeroot] if fakeroot else []) + [dpkg_deb, "-b", stage_dir, deb_path]
 
-    result = subprocess.run(cmd, capture_output=True, text=True)
-    output = (result.stdout or "") + (result.stderr or "")
+    UpdateProgress(90, GT("Building deb package"))
 
-    if result.returncode:
+    returncode, output = runWithProgress(progress, cmd)
+
+    if returncode:
       raise RuntimeError(output.strip() or "dpkg-deb failed with unknown error")
+
+    UpdateProgress(100, GT("Done"))
 
     return deb_path, output
 

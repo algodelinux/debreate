@@ -318,3 +318,33 @@ class TimedProgressDialog(ProgressDialog):
   def Stop(self):
     logger.debug("Stopping TimedProgressDialog timer ...")
     self.Timer.Stop()
+
+
+## Wraps a progress dialog to map per-package 0-100 progress onto a slice
+#  of a multi-package build (e.g. one package per distribution).
+#
+#  The inner build reports 0-100 for each package; this class scales that
+#  into the slice [(index/total), ((index+1)/total)] of the overall range,
+#  so the dialog advances smoothly across the whole batch.
+class ProgressSlice(object):
+  def __init__(self, progress, index, total):
+    self.progress = progress
+    self.index = index
+    self.total = max(1, total)
+
+  ## Scaled update: inner 0-100 -> overall 0-100 across the batch
+  def Update(self, percent, message=None):
+    percent = max(0, min(100, percent))
+    overall = int((self.index + percent / 100.0) / self.total * 100)
+
+    if message is None:
+      return self.progress.Update(overall)
+
+    return self.progress.Update(overall, message)
+
+  ## Forwarded so pulse loops during external commands keep working
+  def Pulse(self, message=None):
+    if message is None:
+      return self.progress.Pulse()
+
+    return self.progress.Pulse(message)

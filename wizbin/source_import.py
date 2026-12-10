@@ -46,6 +46,7 @@ from ui.dialog            import ShowErrorDialog
 from ui.layout            import BoxSizer
 from ui.panel             import BorderedPanel
 from ui.progress          import ProgressDialog
+from ui.progress          import ProgressSlice
 from ui.progress          import TimedProgressDialog
 from wizbin.source_ppa    import DISTRIBUTIONS
 from wizbin.source_ppa    import GPGKeyDialog
@@ -621,18 +622,25 @@ class Page(ui.page.Page):
       return
 
     progress = ProgressDialog(ui.app.getMainWindow(),
-        GT("Building deb packages"), GT("Preparing"), maximum=1)
+        GT("Building deb packages"), GT("Preparing"), maximum=100)
 
     log = []
     failed = False
     built = 0
+    total = len(distributions)
 
-    for dist in distributions:
+    for index, dist in enumerate(distributions):
+      progress.Update(int(index * 100 / total),
+          GT("Building for {}... ({}/{})").format(dist, index + 1, total))
+
+      # Map each package's 0-100 progress onto its slice of the whole batch
+      slice_progress = ProgressSlice(progress, index, total)
+
       log.append(GT("Building for {}...").format(dist))
 
       try:
         deb_path, output = buildDebFromProject(self.__project_file, out_dir,
-            distribution=dist)
+            distribution=dist, progress=slice_progress)
 
       except RuntimeError as e:
         failed = True

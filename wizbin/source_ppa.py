@@ -50,6 +50,7 @@ from ui.helper          import GetField
 from ui.layout          import BoxSizer
 from ui.panel           import BorderedPanel
 from ui.progress        import ProgressDialog
+from ui.progress        import ProgressSlice
 from ui.progress        import TimedProgressDialog
 from ui.style           import layout as lyt
 
@@ -926,8 +927,14 @@ class Page(ui.page.Page):
     results = []
 
     try:
-      for distribution in distributions:
-        progress.Update(0, GT("Building for {}...").format(distribution))
+      total = len(distributions)
+
+      for index, distribution in enumerate(distributions):
+        progress.Update(int(index * 100 / total),
+            GT("Building for {}... ({}/{})").format(distribution, index + 1, total))
+
+        # Map each package's 0-100 progress onto its slice of the whole batch
+        slice_progress = ProgressSlice(progress, index, total)
 
         # Each distribution gets its own source package, with the
         # codename appended to the Debian version ('~<dist>') so the
@@ -939,13 +946,13 @@ class Page(ui.page.Page):
         if from_deb:
           # Rebuild the source from the binary package
           changes_file, lintian_output, build_output, warnings, project_file = rebuildSourceFromDeb(
-              deb_path, output_dir, distribution=distribution, progress=progress,
+              deb_path, output_dir, distribution=distribution, progress=slice_progress,
               version_suffix=version_suffix)
 
         else:
           project_file = None
           changes_file, lintian_output, build_output, warnings = buildSourcePackage(
-              output_dir, native=native, upstream_dir=upstream_dir, progress=progress,
+              output_dir, native=native, upstream_dir=upstream_dir, progress=slice_progress,
               distribution=distribution, version_suffix=version_suffix)
 
         # Create a project file per distribution, named after the source
@@ -1001,7 +1008,7 @@ class Page(ui.page.Page):
         if project_created and self.chk_build_binaries.GetValue():
           try:
             deb_file, deb_output = buildDebFromProject(project_created,
-                os.path.dirname(changes_file))
+                os.path.dirname(changes_file), progress=slice_progress)
 
           except RuntimeError as e:
             warnings.append(GT("Could not build the binary package for {}: {}").format(distribution, e))
