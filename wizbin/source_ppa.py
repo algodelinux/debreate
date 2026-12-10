@@ -1048,16 +1048,6 @@ class Page(ui.page.Page):
       if res["deb_file"]:
         log.append(GT("Deb package ({}): {}").format(res["distribution"], res["deb_file"]))
 
-      res_dir = os.path.dirname(res["changes_file"])
-      log.append(GT("Source directory: {}").format(res_dir))
-
-      # Show the first level of the '_source' directory in the log
-      try:
-        log.extend("  {}".format(name) for name in _listDirLevel(res_dir))
-
-      except OSError as e:
-        log.append(GT("  \u26a0 Could not list the source directory: {}").format(e))
-
       log.append(GT("=== lintian ({}) ===").format(res["distribution"]))
       log.append(res["lintian_output"] or GT("(no output)"))
       log.append("")
@@ -1132,6 +1122,20 @@ class Page(ui.page.Page):
       log.append(GT("All artifacts signed"))
       self.__signed = True
       self.txt_step_result.SetLabel(GT("\u2713 Artifacts signed"))
+
+      # Show the first level of each '_source' directory AFTER signing:
+      # the per-series artifacts are complete by then
+      for changes_file, _dist in self.__last_artifacts:
+        res_dir = os.path.dirname(changes_file) if changes_file else None
+
+        if res_dir and os.path.isdir(res_dir):
+          log.append(GT("Source directory: {}").format(res_dir))
+
+          try:
+            log.extend("  {}".format(name) for name in _listDirLevel(res_dir))
+
+          except OSError as e:
+            log.append(GT("  \u26a0 Could not list the source directory: {}").format(e))
 
       if self.__upload_available:
         self.__setStep(3)
