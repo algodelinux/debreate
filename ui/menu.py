@@ -129,6 +129,47 @@ def GetMenuIcon(name, cat=None, size=32, fallback=None):
 
   return wx.Bitmap(img)
 
+## Forces GTK to always show menu bar mnemonics (the underlined letter).
+#
+#  Desktops like GNOME hide the underlines until the Alt key is held
+#  down (the 'gtk-auto-mnemonics' setting). This disables that behavior
+#  so shortcuts like Alt+F (File) are visible at all times.
+#
+#  Does nothing on non-GTK systems or if GTK is unavailable.
+def ShowMenuMnemonics():
+  if "__WXGTK__" not in wx.PlatformInfo:
+    return
+
+  try:
+    import ctypes
+
+    gtk = None
+
+    for lib_name in ("libgtk-3.so.0", "libgtk-3.so"):
+      try:
+        gtk = ctypes.CDLL(lib_name)
+        break
+
+      except OSError:
+        continue
+
+    if gtk is None:
+      logger.debug("GTK library not found, cannot show mnemonics")
+
+      return
+
+    glib = ctypes.CDLL("libgobject-2.0.so.0")
+
+    gtk.gtk_settings_get_default.restype = ctypes.c_void_p
+    settings = gtk.gtk_settings_get_default()
+
+    if settings:
+      glib.g_object_set(ctypes.c_void_p(settings), b"gtk-auto-mnemonics", 0, None)
+
+  except Exception as e:
+    logger.debug("Could not force menu mnemonics visibility: {}".format(e))
+
+
 ## A menu bar that stores an ID along with a menu.
 class MenuBar(wx.MenuBar):
   ## Constructor
@@ -188,6 +229,9 @@ class MenuBar(wx.MenuBar):
 #  @return
 #    New MenuBar instance
 def createMenuBar(parent):
+  # Show the underlined menu shortcuts without holding Alt (GNOME)
+  ShowMenuMnemonics()
+
   testing = tests.isActive("alpha") or logger.debugging()
 
   menubar = MenuBar(parent)
