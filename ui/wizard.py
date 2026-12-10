@@ -457,11 +457,10 @@ class Wizard(wx.Panel):
 
     # Not expanded: the button hugs its label & icon and stays left
     # aligned instead of centering the content over the sidebar width.
-    # A wider left border keeps the buttons away from the sidebar edge.
-    if len(self.nav_buttons) == 1:
-      lyt_nav.Add(btn, 0, wx.ALIGN_LEFT|wx.LEFT|wx.RIGHT, 12)
-    else:
-      lyt_nav.Add(btn, 0, wx.ALIGN_LEFT|wx.LEFT|wx.RIGHT|wx.TOP, 2)
+    # Same left/right padding (10px) for every nav button; a small
+    # spacer below keeps the vertical gap between buttons.
+    lyt_nav.Add(btn, 0, wx.ALIGN_LEFT|wx.LEFT|wx.RIGHT, 10)
+    lyt_nav.AddSpacer(2)
 
     if page.GetId() in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
       self.__addNavSeparator(lyt_nav)
