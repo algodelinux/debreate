@@ -190,20 +190,20 @@ def createMenuBar(parent):
   # *** File Menu *** #
 
   mitems_file = [
-    (menuid.NEW, GT("New project"), GT("Start a new project"), GetMenuIcon("add", "button"),),
-    (menuid.OPEN, GT("Open"), GT("Open a previously saved project"), GetMenuIcon("folder-open"),),
-    (menuid.SAVE, GT("Save"), GT("Save current project"), GetMenuIcon("save", "button"),),
-    (menuid.SAVEAS, GT("Save as"), GT("Save current project with a new filename"), GetMenuIcon("rename", "button"),),
+    (menuid.NEW, "{}\tCtrl+N".format(GT("New project")), GT("Start a new project"), GetMenuIcon("add", "button"),),
+    (menuid.OPEN, "{}\tCtrl+O".format(GT("Open")), GT("Open a previously saved project"), GetMenuIcon("folder-open"),),
+    (menuid.SAVE, "{}\tCtrl+S".format(GT("Save")), GT("Save current project"), GetMenuIcon("save", "button"),),
+    (menuid.SAVEAS, "{}\tCtrl+Shift+S".format(GT("Save as")), GT("Save current project with a new filename"), GetMenuIcon("rename", "button"),),
     None,
-    (menuid.QBUILD, GT("Quick Build"), GT("Build a package from an existing build tree"), ICON_CLOCK,),
+    (menuid.QBUILD, "{}\tF9".format(GT("Quick Build")), GT("Build a package from an existing build tree"), ICON_CLOCK,),
     None,
-    (menuid.DEBBUILD, GT("Build from deb"),
+    (menuid.DEBBUILD, "{}\tCtrl+B".format(GT("Build")),
         GT("Build a Debian source package from an existing binary package"), GetMenuIcon("save", "button"),),
     None,
-    (menuid.SRCIMPORT, GT("Import source"),
+    (menuid.SRCIMPORT, "{}\tCtrl+I".format(GT("Import source")),
         GT("Import a Debian source package as a Debreate project"), GetMenuIcon("folder-open"),),
     None,
-    (menuid.EXIT, GT("Quit"), GT("Exit Debreate"), GetMenuIcon("exit", "button"),),
+    (menuid.EXIT, "{}\tCtrl+Q".format(GT("Quit")), GT("Exit Debreate"), GetMenuIcon("exit", "button"),),
     ]
 
   if testing:

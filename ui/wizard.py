@@ -67,32 +67,86 @@ PAGE_ICONS = {
 
 ## Retrieves a 16x16 bitmap for a wizard page.
 #
-#  Renders the page's Papirus SVG icon; returns None if the icon
-#  cannot be loaded so the button falls back to text only.
-def GetPageIcon(page_id):
+#  Tries the page's Papirus icon in several formats: SVG (rendered with
+#  wx.svg), then PNG, then XPM (a plain-text format that wx supports
+#  natively, used as fallback when wx.svg is not available).
+#
+#  @param page_id
+#    ID of the page.
+#  @param colour
+#    \b \e wx.Colour to tint the icon to (recolors every opaque
+#    pixel); \b \e None keeps the icon's own colours.
+#  @return
+#    \b \e wx.Bitmap or \b \e None if no icon could be loaded
+#    (the button falls back to text only).
+def GetPageIcon(page_id, colour=None):
   icon_name = PAGE_ICONS.get(page_id)
 
   if not icon_name:
     return None
 
-  svg_path = paths.join(getBitmapsDir(), "menu", "16", "{}.svg".format(icon_name))
+  icons_dir = paths.join(getBitmapsDir(), "menu", "16")
 
-  if not os.path.isfile(svg_path):
+  bmp = None
+
+  # SVG rendered with wx.svg
+  svg_path = paths.join(icons_dir, "{}.svg".format(icon_name))
+
+  if os.path.isfile(svg_path):
+    try:
+      from wx.svg import SVGFile
+
+      svg = SVGFile.CreateFromFile(svg_path)
+      svg_bmp = svg.ConvertToBitmap(16, 16)
+
+      if svg_bmp.IsOk():
+        bmp = svg_bmp
+
+    except Exception as e:
+      _logger.debug("Failed to render page icon {}: {}".format(svg_path, e))
+
+  # PNG fallback
+  if not bmp:
+    png_path = paths.join(icons_dir, "{}.png".format(icon_name))
+
+    if os.path.isfile(png_path):
+      png_bmp = wx.Bitmap(png_path)
+
+      if png_bmp.IsOk():
+        img = png_bmp.ConvertToImage()
+
+        if img.GetWidth() != 16 or img.GetHeight() != 16:
+          img = img.Scale(16, 16, wx.IMAGE_QUALITY_HIGH)
+
+        bmp = wx.Bitmap(img)
+
+  # XPM fallback (plain text, always supported)
+  if not bmp:
+    xpm_path = paths.join(icons_dir, "{}.xpm".format(icon_name))
+
+    if os.path.isfile(xpm_path):
+      xpm_bmp = wx.Bitmap(xpm_path)
+
+      if xpm_bmp.IsOk():
+        bmp = xpm_bmp
+
+  if not bmp:
     return None
 
-  try:
-    from wx.svg import SVGFile
+  if colour:
+    img = bmp.ConvertToImage()
 
-    svg = SVGFile.CreateFromFile(svg_path)
-    bmp = svg.ConvertToBitmap(16, 16)
+    if not img.HasAlpha():
+      img.InitAlpha()
 
-    if bmp.IsOk():
-      return bmp
+    for y in range(img.GetHeight()):
+      for x in range(img.GetWidth()):
+        if img.GetAlpha(x, y):
+          img.SetRGB(x, y, colour.Red(), colour.Green(), colour.Blue())
 
-  except Exception as e:
-    _logger.debug("Failed to render page icon {}: {}".format(svg_path, e))
+    bmp = wx.Bitmap(img)
 
-  return None
+  return bmp
 
 
 ## Short descriptions displayed at the top of each wizard page (redesign).
@@ -295,7 +349,14 @@ class Wizard(wx.Panel):
 
     # The source pages ('Build' & 'Import source') are separated by a
     # single line, with one more below 'Import source'
-    page_menu.Append(wx.MenuItem(page_menu, page.GetId(), page.GetLabel(), kind=wx.ITEM_RADIO))
+    itm_page = wx.MenuItem(page_menu, page.GetId(), page.GetLabel(), kind=wx.ITEM_RADIO)
+
+    page_icon = GetPageIcon(page.GetId())
+
+    if page_icon:
+      itm_page.SetBitmap(page_icon)
+
+    page_menu.Append(itm_page)
 
     if page.Id in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
       page_menu.AppendSeparator()
@@ -381,8 +442,8 @@ class Wizard(wx.Panel):
   def AddNavButton(self, page):
     btn = wx.Button(self.sidebar, label=page.GetLabel(), style=wx.BORDER_NONE|wx.BU_EXACTFIT)
 
-    # Papirus page icon (16x16) to the left of the label
-    page_icon = GetPageIcon(page.GetId())
+    # Papirus page icon (16x16), tinted to the nav text colour
+    page_icon = GetPageIcon(page.GetId(), self.nav_fg)
 
     if page_icon:
       btn.SetBitmap(page_icon)

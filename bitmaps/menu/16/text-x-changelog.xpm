@@ -1,0 +1,23 @@
+/* XPM */
+static char * text-x-changelog_xpm[] = {
+"16 16 3 1"
+" 	c None"
+"l	c #E4E4E4"
+"m	c #888888"
+"   lllllllllll  "
+"   lllllllllll  "
+"   lllllllllll  "
+"   lllllllllll  "
+"   lmmmmmmmmll  "
+"   lllllllllll  "
+"   lmmmmmmmmll  "
+"   lllllllllll  "
+"   lmmmmmmmmll  "
+"   lllllllllll  "
+"   lmmmmmmmmll  "
+"   lllllllllll  "
+"   lmmmmmmmmll  "
+"   lllllllllll  "
+"   lllllllllll  "
+"   lllllllllll  "
+};
