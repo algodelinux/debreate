@@ -1,0 +1,23 @@
+/* XPM */
+static char * preferences-desktop-locale_xpm[] = {
+"16 16 3 1"
+"  	c None"
+"l	c #E4E4E4"
+"m	c #888888"
+"                "
+"                "
+"     llllll     "
+"   llllllllll   "
+"   llllllllll   "
+"  lllllmmmllll  "
+"  llllmlllmlll  "
+"  llllmmmmmlll  "
+"  llllmlllmlll  "
+"  llllmlllmlll  "
+"   llllllllll   "
+"   llllllllll   "
+"     llllll     "
+"     l          "
+"    l           "
+"                "
+};

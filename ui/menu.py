@@ -51,6 +51,8 @@ PAPYRUS_ICONS = {
   "zoom": "edit-find",
   "globe": "web-browser",
   "help-browser": "help-browser",
+  "theme": "preferences-desktop-color",
+  "language": "preferences-desktop-locale",
   }
 
 ## Retrieves a bitmap from the app's bitmaps dir, scaled to menu icon
@@ -105,6 +107,15 @@ def GetMenuIcon(name, cat=None, size=32, fallback=None):
           img = img.Scale(16, 16, wx.IMAGE_QUALITY_HIGH)
 
         return wx.Bitmap(img)
+
+    # XPM fallback (plain text, always supported)
+    xpm_path = paths.join(getBitmapsDir(), "menu", "16", "{}.xpm".format(papirus))
+
+    if os.path.isfile(xpm_path):
+      xpm_bmp = wx.Bitmap(xpm_path)
+
+      if xpm_bmp.IsOk():
+        return xpm_bmp
 
   if fallback is not None:
     return fallback
@@ -183,9 +194,9 @@ def createMenuBar(parent):
 
   menu_file = wx.Menu()
 
-  menubar.Append(menu_file, GT("File"), menuid.FILE)
+  menubar.Append(menu_file, "&{}".format(GT("File")), menuid.FILE)
   # This menu is filled from ui.wizard.Wizard.SetPages
-  menubar.Append(wx.Menu(), GT("Page"), menuid.PAGE)
+  menubar.Append(wx.Menu(), "&{}".format(GT("Page")), menuid.PAGE)
 
   # *** File Menu *** #
 
@@ -266,7 +277,8 @@ def createMenuBar(parent):
     palette_item.Check(palette_name == current_palette)
     parent.Bind(wx.EVT_MENU, parent.OnChangePalette, id=palette_item.GetId())
 
-  parent.menu_opt.AppendSubMenu(menu_palette, GT("Theme"))
+  itm_theme = parent.menu_opt.AppendSubMenu(menu_palette, GT("Theme"))
+  itm_theme.SetBitmap(GetMenuIcon("theme"))
 
   # *** Language selector *** #
 
@@ -297,7 +309,8 @@ def createMenuBar(parent):
     item_lang.Check(current_language == l_code)
     parent.Bind(wx.EVT_MENU, parent.OnChangeLanguage, id=item_lang.GetId())
 
-  parent.menu_opt.AppendSubMenu(menu_language, GT("Language"))
+  itm_language = parent.menu_opt.AppendSubMenu(menu_language, GT("Language"))
+  itm_language.SetBitmap(GetMenuIcon("language"))
 
   # *** Option Menu: open logs directory *** #
 
@@ -327,7 +340,8 @@ def createMenuBar(parent):
   menu_cache.Append(opt_distname_cache)
   if testing:
     menu_cache.Append(cache_lint_tags)
-  parent.menu_opt.AppendSubMenu(menu_cache, GT("Cache"))
+  itm_cache = parent.menu_opt.AppendSubMenu(menu_cache, GT("Cache"))
+  itm_cache.SetBitmap(GetMenuIcon("clear"))
 
   # ----- Help Menu
   menu_help = wx.Menu()
@@ -396,8 +410,8 @@ def createMenuBar(parent):
   menu_help.Append(mitm_about)
 
   if parent.menu_opt.GetMenuItemCount():
-    menubar.Append(parent.menu_opt, GT("Options"), menuid.OPTIONS)
-  menubar.Append(menu_help, GT("Help"), menuid.HELP)
+    menubar.Append(parent.menu_opt, "&{}".format(GT("Options")), menuid.OPTIONS)
+  menubar.Append(menu_help, "&{}".format(GT("Help")), menuid.HELP)
 
   # catching menu events
 
