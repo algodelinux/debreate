@@ -616,7 +616,7 @@ class Page(ui.page.Page):
     self.file_deb.Bind(wx.EVT_FILEPICKER_CHANGED, self.OnDebPicked)
     btn_build.Bind(wx.EVT_BUTTON, self.OnBuildSource)
     btn_sign.Bind(wx.EVT_BUTTON, self.OnSignArtifacts)
-    btn_upload.Bind(wx.EVT_BUTTON, self.OnUploadToPPA)
+    self.btn_upload.Bind(wx.EVT_BUTTON, self.OnUploadToPPA)
 
     # *** Layout *** #
 
