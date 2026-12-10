@@ -173,8 +173,8 @@ class Page(ui.page.Page):
     self.__step_marks = []
     self.__step_labels = []
 
-    for step_no, step_label in ((1, GT("Project")), (2, GT("Build Deb Package")),
-        (3, GT("Sign")), (4, GT("Upload to PPA"))):
+    for step_no, step_label in ((1, GT("Build Deb Package")),
+        (2, GT("Sign")), (3, GT("Upload to PPA"))):
       mark = StepBadge(self.pnl_flow, step_no)
       self.__step_marks.append(mark)
 
@@ -182,9 +182,6 @@ class Page(ui.page.Page):
       self.__step_labels.append(lbl)
 
     # Content of the active step: only one of these is shown at a time
-    self.pnl_step_project = wx.Panel(self.pnl_flow)
-    btn_project = AccentButton(self.pnl_step_project, btnid.BUILD, GT("Create Project"))
-
     self.pnl_step_build = wx.Panel(self.pnl_flow)
     txt_build_dists = wx.StaticText(self.pnl_step_build,
         label=GT("Distributions (one package per distribution)"))
@@ -271,7 +268,6 @@ class Page(ui.page.Page):
     # *** Event Handling *** #
 
     self.file_dsc.Bind(wx.EVT_FILEPICKER_CHANGED, self.OnDscPicked)
-    btn_project.Bind(wx.EVT_BUTTON, self.OnCreateProject)
     btn_sign.Bind(wx.EVT_BUTTON, self.OnSignArtifacts)
     btn_upload.Bind(wx.EVT_BUTTON, self.OnUploadToPPA)
 
@@ -306,12 +302,6 @@ class Page(ui.page.Page):
       lyt_steps.Add(self.__step_labels[i], 0, wx.ALIGN_CENTER_VERTICAL)
 
     lyt_steps.AddStretchSpacer()
-
-    lyt_step_project = BoxSizer(wx.HORIZONTAL)
-    lyt_step_project.Add(btn_project, 0)
-
-    self.pnl_step_project.SetSizer(lyt_step_project)
-    self.pnl_step_project.SetAutoLayout(True)
 
     lyt_step_build_buttons = BoxSizer(wx.HORIZONTAL)
     lyt_step_build_buttons.Add(btn_build, 0)
@@ -356,7 +346,6 @@ class Page(ui.page.Page):
 
     lyt_flow = BoxSizer(wx.VERTICAL)
     lyt_flow.Add(lyt_steps, 0, wx.EXPAND|wx.BOTTOM, 8)
-    lyt_flow.Add(self.pnl_step_project, 0, wx.EXPAND)
     lyt_flow.Add(self.pnl_step_build, 0, wx.EXPAND)
     lyt_flow.Add(self.pnl_step_sign, 0, wx.EXPAND)
     lyt_flow.Add(self.pnl_step_upload, 0, wx.EXPAND)
@@ -400,7 +389,7 @@ class Page(ui.page.Page):
     self.txt_step_result.SetLabel(wx.EmptyString)
     self.__setStep(1)
 
-  ## Sets the active step of the import flow (1: create, 2: build, 3: sign, 4: upload)
+  ## Sets the active step of the import flow (1: build, 2: sign, 3: upload)
   def __setStep(self, step):
     self.__step = step
 
@@ -428,10 +417,9 @@ class Page(ui.page.Page):
       lbl.SetFont(lbl.GetFont().MakeBold() if n == step else self.__step_font)
       lbl.Refresh()
 
-    self.pnl_step_project.Show(step == 1)
-    self.pnl_step_build.Show(step == 2)
-    self.pnl_step_sign.Show(step == 3)
-    self.pnl_step_upload.Show(step == 4)
+    self.pnl_step_build.Show(step == 1)
+    self.pnl_step_sign.Show(step == 2)
+    self.pnl_step_upload.Show(step == 3)
 
     self.pnl_flow.Layout()
     self.Layout()
@@ -505,14 +493,18 @@ class Page(ui.page.Page):
     if self.__project_file:
       self.txt_step_result.SetLabel(GT("\u2713 Project loaded"))
       self.txt_log.SetValue(GT("Existing project loaded: {}").format(self.__project_file))
-      self.__setStep(2)
-
-    else:
-      self.txt_step_result.SetLabel(wx.EmptyString)
       self.__setStep(1)
 
-  ## Creates the .dbp project file from the picked source package
-  def OnCreateProject(self, event=None): #@UnusedVariable
+    else:
+      # The project is created automatically when the source package is
+      # picked; the former 'Create Project' button/step was removed
+      self.__createProject()
+
+  ## Creates the .dbp project file from the picked source package.
+  #
+  #  Called automatically when a new .dsc is picked and no project exists
+  #  yet for that source.
+  def __createProject(self):
     if not self.__dsc_path:
       ShowErrorDialog(GT("Select a valid source package (.dsc)"))
       return
@@ -596,12 +588,12 @@ class Page(ui.page.Page):
     self.txt_step_result.SetLabel(GT("\u2713 Project created"))
 
     self.txt_log.SetValue("\n".join(log))
-    self.__setStep(2)
+    self.__setStep(1)
 
   ## Skips the binary build & moves on to the Sign Artifacts step
   def OnContinueBuild(self, event=None): #@UnusedVariable
     if not self.__project_file or not os.path.isfile(self.__project_file):
-      ShowErrorDialog(GT("Create a project first"))
+      ShowErrorDialog(GT("The project file is missing - select a valid source package (.dsc)"))
       return
 
     self.__built_deb = None
@@ -609,12 +601,12 @@ class Page(ui.page.Page):
     log = [GT("Skipped: no binary packages built")]
     self.txt_step_result.SetLabel(GT("\u2713 Build skipped"))
     self.txt_log.AppendText("\n\n" + "\n".join(log))
-    self.__setStep(3)
+    self.__setStep(2)
 
   ## Builds a binary .deb package from the created project file
   def OnBuildDeb(self, event=None): #@UnusedVariable
     if not self.__project_file or not os.path.isfile(self.__project_file):
-      ShowErrorDialog(GT("Create a project first"))
+      ShowErrorDialog(GT("The project file is missing - select a valid source package (.dsc)"))
       return
 
     if self.__dsc_path:
@@ -676,7 +668,7 @@ class Page(ui.page.Page):
     log.append(GT("\u2713 {} deb package(s) built").format(built))
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
-    self.__setStep(3)
+    self.__setStep(2)
 
   ## Repopulates the GPG key choice from the user's keyring
   def __refreshGPGKeys(self):
@@ -831,7 +823,7 @@ class Page(ui.page.Page):
       log.append(GT("All artifacts signed"))
       self.__signed = True
       self.txt_step_result.SetLabel(GT("\u2713 Artifacts signed"))
-      self.__setStep(4)
+      self.__setStep(3)
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
 
