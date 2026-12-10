@@ -59,6 +59,21 @@ class AccentButton(Button):
     self.SetBackgroundColour(
         wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745")))
 
+  ## Enables/disables the button, greying it out visually while disabled
+  #  (a plain Enable() keeps the accent background, which looks active)
+  def SetAccentEnabled(self, enabled=True):
+    import dbr.theme
+    self.Enable(enabled)
+
+    if enabled:
+      self.SetBackgroundColour(
+          wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745")))
+      self.SetForegroundColour(wx.WHITE)
+
+    else:
+      self.SetBackgroundColour(wx.Colour("#e4e5ec"))
+      self.SetForegroundColour(wx.Colour("#8a8fa0"))
+
 
 ## The same as wx.BitmapButton but defaults to style=wx.NO_BORDER
 class CustomButton(wx.BitmapButton, CommandField):

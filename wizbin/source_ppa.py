@@ -812,8 +812,8 @@ class Page(ui.page.Page):
   def __setPublishEnabled(self, enabled):
     self.txt_publish.Enable(enabled)
     self.txt_ppa.Enable(enabled)
-    self.btn_ppanew.Enable(enabled)
-    self.btn_upload.Enable(enabled)
+    self.btn_ppanew.SetAccentEnabled(enabled)
+    self.btn_upload.SetAccentEnabled(enabled)
 
   ## Enables/disables the upstream directory picker for the selected format
   def OnChangeFormat(self, event=None): #@UnusedVariable
