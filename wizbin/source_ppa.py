@@ -93,28 +93,22 @@ def _distLabel(name):
   return name
 
 
-## Recursively lists the contents of a directory (e.g. a '<pkg>_<version>_source'
-#  directory) for the build log: directories first with a trailing '/',
-#  files after, indented two spaces per level.
+## Lists the first level of a directory (e.g. a '<pkg>_<version>_source'
+#  directory) for the build log: directories with a trailing '/'.
 #
 #  @param root
 #    \b \e string : Directory to list.
-#  @param prefix
-#    \b \e string : Indentation of the current level.
 #  @return
 #    \b \e list : One entry per line.
-def _listDirTree(root, prefix=""):
+def _listDirLevel(root):
   entries = []
 
   for name in sorted(os.listdir(root)):
-    path = os.path.join(root, name)
-
-    if os.path.isdir(path):
-      entries.append("{}{}/".format(prefix, name))
-      entries.extend(_listDirTree(path, "{}  ".format(prefix)))
+    if os.path.isdir(os.path.join(root, name)):
+      entries.append("{}/".format(name))
 
     else:
-      entries.append("{}{}".format(prefix, name))
+      entries.append(name)
 
   return entries
 
@@ -1057,9 +1051,9 @@ class Page(ui.page.Page):
       res_dir = os.path.dirname(res["changes_file"])
       log.append(GT("Source directory: {}").format(res_dir))
 
-      # Show the full contents of the '_source' directory in the log
+      # Show the first level of the '_source' directory in the log
       try:
-        log.extend(_listDirTree(res_dir, "  "))
+        log.extend("  {}".format(name) for name in _listDirLevel(res_dir))
 
       except OSError as e:
         log.append(GT("  \u26a0 Could not list the source directory: {}").format(e))
