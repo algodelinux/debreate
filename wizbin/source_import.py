@@ -52,6 +52,7 @@ from wizbin.source_ppa    import DISTRIBUTIONS
 from wizbin.source_ppa    import GPGKeyDialog
 from wizbin.source_ppa    import NewPPADialog
 from wizbin.source_ppa    import StepBadge
+from wizbin.source_ppa    import PPA_GENERIC_SERIES
 from wizbin.source_ppa    import UBUNTU_SERIES
 from wizbin.source_ppa    import _detectDistribution
 from wizbin.source_ppa    import _listSecretKeys
@@ -175,7 +176,7 @@ class Page(ui.page.Page):
     self.__step_labels = []
 
     for step_no, step_label in ((1, GT("Build Deb Package")),
-        (2, GT("Sign")), (3, GT("Upload to PPA"))):
+        (2, GT("Sign")),):
       mark = StepBadge(self.pnl_flow, step_no)
       self.__step_marks.append(mark)
 
@@ -223,12 +224,18 @@ class Page(ui.page.Page):
 
     btn_sign = AccentButton(self.pnl_step_sign, wx.ID_ANY, GT("Sign"))
 
+    # *** Optional 'Publish to PPA' (not a flow step) *** #
+    # The panel is always visible but stays disabled until the artifacts
+    # of the current build are signed & a concrete Ubuntu series exists.
     self.pnl_step_upload = wx.Panel(self.pnl_flow)
+    self.txt_publish = wx.StaticText(self.pnl_step_upload,
+        label=GT("Publish to PPA (optional - available after signing)"))
     txt_ppa = wx.StaticText(self.pnl_step_upload, label=GT("PPA target"))
     self.txt_ppa = wx.TextCtrl(self.pnl_step_upload, value="ppa:algodelinux/ppa")
-    btn_ppanew = AccentButton(self.pnl_step_upload, wx.ID_ANY, GT("New PPA..."))
-    btn_ppanew.Bind(wx.EVT_BUTTON, self.OnNewPPA)
-    btn_upload = AccentButton(self.pnl_step_upload, wx.ID_ANY, GT("Upload to PPA"))
+    self.btn_ppanew = AccentButton(self.pnl_step_upload, wx.ID_ANY, GT("New PPA..."))
+    self.btn_ppanew.Bind(wx.EVT_BUTTON, self.OnNewPPA)
+    self.btn_upload = AccentButton(self.pnl_step_upload, wx.ID_ANY, GT("Upload to PPA"))
+    self.__setPublishEnabled(False)
 
     # Target series: Launchpad builds the series named in the 'Distribution'
     # field of the .changes file, so one signed .changes copy is generated &
@@ -270,7 +277,7 @@ class Page(ui.page.Page):
 
     self.file_dsc.Bind(wx.EVT_FILEPICKER_CHANGED, self.OnDscPicked)
     btn_sign.Bind(wx.EVT_BUTTON, self.OnSignArtifacts)
-    btn_upload.Bind(wx.EVT_BUTTON, self.OnUploadToPPA)
+    self.btn_upload.Bind(wx.EVT_BUTTON, self.OnUploadToPPA)
 
     # *** Layout *** #
 
@@ -336,10 +343,11 @@ class Page(ui.page.Page):
     lyt_ppa_row = BoxSizer(wx.HORIZONTAL)
     lyt_ppa_row.Add(txt_ppa, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
     lyt_ppa_row.Add(self.txt_ppa, 1, wx.EXPAND|wx.LEFT, 6)
-    lyt_ppa_row.Add(btn_ppanew, 0, wx.LEFT, 6)
-    lyt_ppa_row.Add(btn_upload, 0, wx.LEFT|wx.RIGHT, 6)
+    lyt_ppa_row.Add(self.btn_ppanew, 0, wx.LEFT, 6)
+    lyt_ppa_row.Add(self.btn_upload, 0, wx.LEFT|wx.RIGHT, 6)
 
     lyt_step_upload = BoxSizer(wx.VERTICAL)
+    lyt_step_upload.Add(self.txt_publish, 0, wx.LEFT|wx.TOP, 6)
     lyt_step_upload.Add(lyt_ppa_row, 0, wx.EXPAND)
 
     self.pnl_step_upload.SetSizer(lyt_step_upload)
@@ -388,9 +396,12 @@ class Page(ui.page.Page):
     self.__signed = False
     self.__signed_changes = {}
     self.txt_step_result.SetLabel(wx.EmptyString)
+    self.__setPublishEnabled(False)
     self.__setStep(1)
 
-  ## Sets the active step of the import flow (1: build, 2: sign, 3: upload)
+  ## Sets the active step of the import flow (1: build, 2: sign;
+  #  any step > 2 marks every badge as done)
+  def __setStep(self, step):
   def __setStep(self, step):
     self.__step = step
 
@@ -420,10 +431,17 @@ class Page(ui.page.Page):
 
     self.pnl_step_build.Show(step == 1)
     self.pnl_step_sign.Show(step == 2)
-    self.pnl_step_upload.Show(step == 3)
+    self.pnl_step_upload.Show()
 
     self.pnl_flow.Layout()
     self.Layout()
+
+  ## Enables/disables the optional 'Publish to PPA' controls
+  def __setPublishEnabled(self, enabled):
+    self.txt_publish.Enable(enabled)
+    self.txt_ppa.Enable(enabled)
+    self.btn_ppanew.Enable(enabled)
+    self.btn_upload.Enable(enabled)
 
   ## Fills the package information preview from the picked .dsc
   def __UpdateInfo(self):
@@ -463,6 +481,7 @@ class Page(ui.page.Page):
     self.__built_deb = None
     self.__signed = False
     self.__signed_changes = {}
+    self.__setPublishEnabled(False)
 
     if self.__dsc_path:
       try:
@@ -831,7 +850,14 @@ class Page(ui.page.Page):
       log.append(GT("All artifacts signed"))
       self.__signed = True
       self.txt_step_result.SetLabel(GT("\u2713 Artifacts signed"))
+
+      # The flow is complete: every step badge shows as done
       self.__setStep(3)
+
+      # The optional publish panel only accepts concrete Ubuntu series
+      self.__setPublishEnabled(any(
+          D in UBUNTU_SERIES and D not in PPA_GENERIC_SERIES
+          for D in self.__signed_changes))
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
 

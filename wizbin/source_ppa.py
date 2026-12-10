@@ -547,8 +547,7 @@ class Page(ui.page.Page):
     self.__step_marks = []
     self.__step_labels = []
 
-    for step_no, step_label in ((1, GT("Build Source Package")), (2, GT("Sign")),
-        (3, GT("Upload to PPA"))):
+    for step_no, step_label in ((1, GT("Build Source Package")), (2, GT("Sign")),):
       mark = StepBadge(self.pnl_flow, step_no)
       self.__step_marks.append(mark)
 
@@ -578,12 +577,18 @@ class Page(ui.page.Page):
 
     btn_sign = AccentButton(self.pnl_step_sign, ID_BTN_SIGN, GT("Sign"))
 
+    # *** Optional 'Publish to PPA' (not a flow step) *** #
+    # The panel is always visible but stays disabled until the artifacts
+    # of the current build are signed & a concrete Ubuntu series exists.
     self.pnl_step_upload = wx.Panel(self.pnl_flow)
+    self.txt_publish = wx.StaticText(self.pnl_step_upload,
+        label=GT("Publish to PPA (optional - available after signing)"))
     txt_ppa = wx.StaticText(self.pnl_step_upload, label=GT("PPA target"))
     self.txt_ppa = wx.TextCtrl(self.pnl_step_upload, value="ppa:algodelinux/ppa")
-    btn_ppanew = AccentButton(self.pnl_step_upload, ID_BTN_PPANEW, GT("New PPA..."))
-    btn_ppanew.Bind(wx.EVT_BUTTON, self.OnNewPPA)
-    btn_upload = AccentButton(self.pnl_step_upload, ID_BTN_UPLOAD, GT("Upload to PPA"))
+    self.btn_ppanew = AccentButton(self.pnl_step_upload, ID_BTN_PPANEW, GT("New PPA..."))
+    self.btn_ppanew.Bind(wx.EVT_BUTTON, self.OnNewPPA)
+    self.btn_upload = AccentButton(self.pnl_step_upload, ID_BTN_UPLOAD, GT("Upload to PPA"))
+    self.__setPublishEnabled(False)
 
     self.__step_font = self.__step_labels[0].GetFont()
 
@@ -690,21 +695,25 @@ class Page(ui.page.Page):
     lyt_step_sign.Add(txt_sign_note, 0, wx.LEFT|wx.TOP, 3)
     self.pnl_step_sign.SetSizer(lyt_step_sign)
 
-    lyt_step_upload = BoxSizer(wx.HORIZONTAL)
-    lyt_step_upload.Add(txt_ppa, 0, wx.TOP|wx.LEFT, 6)
-    lyt_step_upload.AddSpacer(8)
-    lyt_step_upload.Add(self.txt_ppa, 1, wx.EXPAND|wx.TOP, 6)
-    lyt_step_upload.AddSpacer(8)
-    lyt_step_upload.Add(btn_ppanew, 0, wx.TOP, 6)
-    lyt_step_upload.AddSpacer(8)
-    lyt_step_upload.Add(btn_upload, 0, wx.TOP|wx.RIGHT, 6)
+    lyt_ppa_row = BoxSizer(wx.HORIZONTAL)
+    lyt_ppa_row.Add(txt_ppa, 0, wx.ALIGN_CENTER_VERTICAL|wx.TOP, 6)
+    lyt_ppa_row.AddSpacer(8)
+    lyt_ppa_row.Add(self.txt_ppa, 1, wx.EXPAND|wx.TOP, 6)
+    lyt_ppa_row.AddSpacer(8)
+    lyt_ppa_row.Add(self.btn_ppanew, 0, wx.TOP, 6)
+    lyt_ppa_row.AddSpacer(8)
+    lyt_ppa_row.Add(self.btn_upload, 0, wx.TOP|wx.RIGHT, 6)
+
+    lyt_step_upload = BoxSizer(wx.VERTICAL)
+    lyt_step_upload.Add(self.txt_publish, 0, wx.LEFT|wx.TOP, 6)
+    lyt_step_upload.Add(lyt_ppa_row, 0, wx.EXPAND)
     self.pnl_step_upload.SetSizer(lyt_step_upload)
 
     # Step indicator row
     lyt_steps = BoxSizer(wx.HORIZONTAL)
     lyt_steps.AddStretchSpacer()
 
-    for i in range(3):
+    for i in range(len(self.__step_marks)):
       if i:
         arrow = wx.StaticText(self.pnl_flow, label="\u2192")
         arrow.SetForegroundColour(wx.Colour("#8a8fa0"))
@@ -760,9 +769,12 @@ class Page(ui.page.Page):
     self.__signed = False
     self.__upload_available = False
     self.txt_step_result.SetLabel(wx.EmptyString)
+    self.__setPublishEnabled(False)
     self.__setStep(1)
 
-  ## Sets the active step of the publish flow (1: build, 2: sign, 3: upload)
+  ## Sets the active step of the publish flow (1: build, 2: sign;
+  #  any step > 2 marks every badge as done)
+  def __setStep(self, step):
   def __setStep(self, step):
     self.__step = step
 
@@ -792,10 +804,17 @@ class Page(ui.page.Page):
 
     self.pnl_step_build.Show(step == 1)
     self.pnl_step_sign.Show(step == 2)
-    self.pnl_step_upload.Show(step == 3 and self.__upload_available)
+    self.pnl_step_upload.Show()
 
     self.pnl_flow.Layout()
     self.Layout()
+
+  ## Enables/disables the optional 'Publish to PPA' controls
+  def __setPublishEnabled(self, enabled):
+    self.txt_publish.Enable(enabled)
+    self.txt_ppa.Enable(enabled)
+    self.btn_ppanew.Enable(enabled)
+    self.btn_upload.Enable(enabled)
 
   ## Enables/disables the upstream directory picker for the selected format
   def OnChangeFormat(self, event=None): #@UnusedVariable
@@ -1069,6 +1088,9 @@ class Page(ui.page.Page):
         d in UBUNTU_SERIES and d not in PPA_GENERIC_SERIES
         for _, d in self.__last_artifacts)
 
+    # Fresh artifacts: the optional publish panel waits for a new signature
+    self.__setPublishEnabled(False)
+
     # Advance the publish flow to the signing step
     self.txt_step_result.SetLabel(
         GT("\u2713 {} source package(s) built").format(len(results)))
@@ -1144,10 +1166,13 @@ class Page(ui.page.Page):
           except OSError as e:
             log.append(GT("  \u26a0 Could not list the source directory: {}").format(e))
 
-      if self.__upload_available:
-        self.__setStep(3)
+      # The flow is complete: every step badge shows as done
+      self.__setStep(3)
 
-      else:
+      # The optional publish panel only accepts concrete Ubuntu series
+      self.__setPublishEnabled(self.__upload_available)
+
+      if not self.__upload_available:
         log.append(GT("(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"))
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
