@@ -23,22 +23,50 @@ sys.path.insert(0, _DIR_APP)
 sys.path.insert(0, os.path.join(_DIR_APP, "lib"))
 
 try:
-  import wx  # noqa: F401  (the pure-logic import chain only needs it present)
+  import wx  # noqa: F401
+  _WX_STUB = not hasattr(wx, "__file__")
 
 except ImportError:
-  # Minimal stub so the import logic can be tested without wxPython
-  class _Dummy:
-    def __init__(self, *args, **kwargs): pass
-    def __getattr__(self, name): return _Dummy()
-    def __call__(self, *args, **kwargs): return _Dummy()
+  _WX_STUB = True
 
-  _wx = types.ModuleType("wx")
-  _wx.__version__ = "4.0.7"
-  _wx.MAJOR_VERSION = 4
-  _wx.MINOR_VERSION = 0
-  _wx.RELEASE_VERSION = 7
-  _wx.__getattr__ = lambda name: (_Dummy if not name.startswith("__") else None)
-  sys.modules["wx"] = _wx
+if _WX_STUB:
+  # Idempotent stub: safe even if another test module already created it
+  if "wx" not in sys.modules:
+    class _Dummy:
+      def __init__(self, *args, **kwargs): pass
+      def __getattr__(self, name): return _Dummy()
+      def __call__(self, *args, **kwargs): return _Dummy()
+
+    _wx = types.ModuleType("wx")
+    _wx.__version__ = "4.0.7"
+    _wx.MAJOR_VERSION = 4
+    _wx.MINOR_VERSION = 0
+    _wx.RELEASE_VERSION = 7
+    _wx.__getattr__ = lambda name: (_Dummy if not name.startswith("__") else None)
+    sys.modules["wx"] = _wx
+
+  def _submodule(name, **attrs):
+    if name in sys.modules:
+      return sys.modules[name]
+    mod = types.ModuleType(name)
+    mod.__getattr__ = lambda attr: (_Dummy if not attr.startswith("__") else None)
+    for key, value in attrs.items():
+      setattr(mod, key, value)
+    sys.modules[name] = mod
+    return mod
+
+  _submodule("wx.lib")
+  _submodule("wx.adv")
+  _submodule("wx.richtext")
+  _submodule("wx.svg")
+  _submodule("wx.html2")
+  _submodule("wx.lib.scrolledpanel",
+      ScrolledPanel=_Dummy, SetupScrolling=lambda *a, **k: None)
+  _submodule("wx.lib.newevent",
+      NewCommandEvent=lambda *a, **k: (0, _Dummy), NewEvent=lambda *a, **k: (0, _Dummy))
+  _submodule("wx.lib.mixins")
+  _submodule("wx.lib.mixins.listctrl",
+      ListCtrlAutoWidthMixin=_Dummy)
 
 from dbr.sourceimport import (parseFields, parseParagraphs, readSourceInfo,
     findSourceTarball, findChangesFile, sourceHasCopyright,
@@ -400,6 +428,18 @@ class TestPrepareProjectFromSource(BaseCase):
         with_debian=False)
     with self.assertRaises(RuntimeError):
       prepareProjectFromSource(os.path.join(d, "mypkg_1.0~noble.dsc"))
+
+
+def init():
+  """Entry point for build.py's own test harness (libdbr.unittest.runTest).
+
+  Runs the unittest suite and returns 0 on success, 1 on failure.
+  """
+  loader = unittest.TestLoader()
+  suite = loader.loadTestsFromModule(sys.modules[__name__])
+  runner = unittest.TextTestRunner(verbosity=1)
+  result = runner.run(suite)
+  return 0 if result.wasSuccessful() else 1
 
 
 if __name__ == "__main__":

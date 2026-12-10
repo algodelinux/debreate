@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Test cases for the 'Upload to PPA' page (wizbin.source_upload).
+
+Covers the pure logic of the page: _parseControlFields (the .changes
+preview parser) and the Ubuntu/Debian series invariants shared with the
+Build page.
+"""
+
+import os
+import sys
+import tempfile
+import types
+import unittest
+
+_DIR_TESTS = os.path.dirname(os.path.realpath(__file__))
+_DIR_APP = os.path.dirname(_DIR_TESTS)
+sys.path.insert(0, _DIR_APP)
+sys.path.insert(0, os.path.join(_DIR_APP, "lib"))
+
+try:
+  import wx  # noqa: F401
+  _WX_STUB = not hasattr(wx, "__file__")
+
+except ImportError:
+  _WX_STUB = True
+
+if _WX_STUB:
+  # Idempotent stub: safe even if another test module already created it
+  if "wx" not in sys.modules:
+    class _Dummy:
+      def __init__(self, *args, **kwargs): pass
+      def __getattr__(self, name): return _Dummy()
+      def __call__(self, *args, **kwargs): return _Dummy()
+
+    _wx = types.ModuleType("wx")
+    _wx.__version__ = "4.0.7"
+    _wx.MAJOR_VERSION = 4
+    _wx.MINOR_VERSION = 0
+    _wx.RELEASE_VERSION = 7
+    _wx.__getattr__ = lambda name: (_Dummy if not name.startswith("__") else None)
+    sys.modules["wx"] = _wx
+
+  def _submodule(name, **attrs):
+    if name in sys.modules:
+      return sys.modules[name]
+    mod = types.ModuleType(name)
+    mod.__getattr__ = lambda attr: (_Dummy if not attr.startswith("__") else None)
+    for key, value in attrs.items():
+      setattr(mod, key, value)
+    sys.modules[name] = mod
+    return mod
+
+  _submodule("wx.lib")
+  _submodule("wx.adv")
+  _submodule("wx.richtext")
+  _submodule("wx.svg")
+  _submodule("wx.html2")
+  _submodule("wx.lib.scrolledpanel",
+      ScrolledPanel=_Dummy, SetupScrolling=lambda *a, **k: None)
+  _submodule("wx.lib.newevent",
+      NewCommandEvent=lambda *a, **k: (0, _Dummy), NewEvent=lambda *a, **k: (0, _Dummy))
+  _submodule("wx.lib.mixins")
+  _submodule("wx.lib.mixins.listctrl",
+      ListCtrlAutoWidthMixin=_Dummy)
+
+from dbr.sourcebuild import DISTRIBUTION_CODENAMES
+from wizbin.source_ppa import DEBIAN_RELEASES, PPA_GENERIC_SERIES, UBUNTU_SERIES
+from wizbin.source_upload import _parseControlFields
+
+CHANGES = """Format: 1.8
+Source: toypkg
+Binary: toypkg
+Architecture: source
+Version: 1.0~noble
+Distribution: noble
+Maintainer: Test User <test@example.com>
+Changes:
+ toypkg (1.0~noble) noble; urgency=medium
+ .
+   * Initial release.
+Files:
+ 12345 300 devel toypkg_1.0~noble.tar.xz
+Checksums-Sha256:
+ abcdef 300 toypkg_1.0~noble.tar.xz
+
+-----BEGIN PGP SIGNATURE-----
+
+fake signature block
+"""
+
+
+def write_changes(tmp, text=CHANGES):
+  path = os.path.join(tmp, "toypkg_1.0~noble_source.changes")
+  with open(path, "w") as f:
+    f.write(text)
+  return path
+
+
+class ParseControlFields(unittest.TestCase):
+  def setUp(self):
+    self._tmp = tempfile.mkdtemp(prefix="sourceupload_test_")
+
+  def test_basic_fields(self):
+    fields = _parseControlFields(write_changes(self._tmp))
+    self.assertEqual(fields["Source"], "toypkg")
+    self.assertEqual(fields["Version"], "1.0~noble")
+    self.assertEqual(fields["Distribution"], "noble")
+    self.assertEqual(fields["Architecture"], "source")
+
+  def test_files_become_list(self):
+    fields = _parseControlFields(write_changes(self._tmp))
+    self.assertIsInstance(fields["Files"], list)
+    self.assertEqual(len(fields["Files"]), 1)
+    self.assertTrue(fields["Files"][0].endswith("toypkg_1.0~noble.tar.xz"))
+
+  def test_stops_at_first_blank_line(self):
+    # The signature block after the first paragraph is ignored
+    fields = _parseControlFields(write_changes(self._tmp))
+    self.assertNotIn("-----BEGIN PGP SIGNATURE-----", str(fields))
+    self.assertNotIn("fake signature block", str(fields))
+
+  def test_multiple_continuations(self):
+    text = ("Files:\n aaa 1 devel a.tar.xz\n bbb 2 devel b.tar.xz\n"
+        "Checksums-Sha256:\n ccc 1 a.tar.xz\n ddd 2 b.tar.xz\n")
+    fields = _parseControlFields(write_changes(self._tmp, text))
+    self.assertEqual(len(fields["Files"]), 2)
+    self.assertEqual(len(fields["Checksums-Sha256"]), 2)
+
+  def test_value_with_inline_continuation(self):
+    # A field whose value starts on the header line, then continues
+    text = "Changes: first line\n continued change\n"
+    fields = _parseControlFields(write_changes(self._tmp, text))
+    self.assertIsInstance(fields["Changes"], list)
+    self.assertEqual(fields["Changes"][0], "first line")
+    self.assertEqual(fields["Changes"][1], "continued change")
+
+  def test_missing_file_returns_empty(self):
+    self.assertEqual(_parseControlFields(os.path.join(self._tmp, "no.changes")), {})
+
+  def test_multi_paragraph_dsc(self):
+    text = ("Format: 3.0 (native)\nSource: toypkg\nVersion: 1.0\n\n"
+        "Files:\n aaa 1 devel toypkg.tar.xz\n")
+    fields = _parseControlFields(write_changes(self._tmp, text))
+    self.assertEqual(fields["Source"], "toypkg")
+    self.assertNotIn("Files", fields)
+
+
+class SeriesInvariants(unittest.TestCase):
+  def test_generic_series_are_ubuntu(self):
+    for series in PPA_GENERIC_SERIES:
+      self.assertIn(series, UBUNTU_SERIES)
+
+  def test_ubuntu_series_are_strippable_codenames(self):
+    # A version sealed '~<series>' must be stripped back to its base when
+    # the package is reused as a build base
+    for series in UBUNTU_SERIES:
+      self.assertIn(series, DISTRIBUTION_CODENAMES, series)
+
+  def test_debian_releases_are_strippable_codenames(self):
+    for series in DEBIAN_RELEASES:
+      self.assertIn(series, DISTRIBUTION_CODENAMES, series)
+
+  def test_generic_series_distinct(self):
+    self.assertNotIn("unstable", UBUNTU_SERIES)
+    for series in ("noble", "jammy"):
+      self.assertNotIn(series, PPA_GENERIC_SERIES)
+
+
+def init():
+  """Entry point for build.py's own test harness (libdbr.unittest.runTest).
+
+  Runs the unittest suite and returns 0 on success, 1 on failure.
+  """
+  loader = unittest.TestLoader()
+  suite = loader.loadTestsFromModule(sys.modules[__name__])
+  runner = unittest.TextTestRunner(verbosity=1)
+  result = runner.run(suite)
+  return 0 if result.wasSuccessful() else 1
+
+
+if __name__ == "__main__":
+  unittest.main(verbosity=2)
