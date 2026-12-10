@@ -63,6 +63,7 @@ PAGE_ICONS = {
   pgid.MENU: "application-x-desktop",
   pgid.SOURCE_PPA: "package-x-generic",
   pgid.SOURCE_IMPORT: "document-import",
+  pgid.SOURCE_UPLOAD: "web-browser",
   }
 
 ## Retrieves a 16x16 bitmap for a wizard page.
@@ -166,6 +167,7 @@ def getPageDescription(page_id):
     pgid.MENU: GT("Desktop menu entries and application launchers."),
     pgid.SOURCE_PPA: GT("Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."),
     pgid.SOURCE_IMPORT: GT("Import an existing Debian source package (.dsc) as a Debreate project, and optionally sign its artifacts and upload them to a PPA."),
+    pgid.SOURCE_UPLOAD: GT("Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."),
     }
   return descriptions.get(page_id)
 
@@ -739,6 +741,8 @@ class Wizard(wx.Panel):
       "launchers",
       "source_ppa",
       "source_import",
+      ]      "source_import",
+      "source_upload",
       ]
 
     for M in mods:
