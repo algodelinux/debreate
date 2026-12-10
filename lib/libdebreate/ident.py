@@ -95,7 +95,7 @@ class PageId(FieldId):
 
     self.Labels = {}
 
-    self.GREETING = self.NewId(GT("Information"))
+    self.GREETING = self.NewId(GT("Welcome"))
     self.CONTROL = self.NewId(GT("Control"))
     self.DEPENDS = self.NewId(GT("Depends"))
     self.FILES = self.NewId(GT("Files"))

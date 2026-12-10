@@ -83,7 +83,6 @@ from ui.layout            import BoxSizer
 from ui.menu              import createMenuBar
 from ui.progress          import ProgressDialog
 from ui.quickbuild        import QuickBuild
-from ui.startpage         import Page as PageInit
 from ui.wizard            import Wizard
 
 
@@ -220,7 +219,6 @@ class MainWindow(wx.Frame):
 
   ## Sets the pages in the `ui.wizard.Wizard` instance.
   def InitWizard(self):
-    self.Wizard.AddPage(PageInit(self.Wizard))
     self.Wizard.SetModeBin(0)
 
   ## @todo Doxygen

@@ -708,14 +708,13 @@ class Wizard(wx.Panel):
     # Remove from page menu
     ui.app.getMainWindow().getMenu(menuid.PAGE).Remove(pageId).Destroy()
 
-  ## Resets all but greeting page.
+  ## Resets the wizard, removing all pages.
   #
   #  @return
   #    Value of `ui.wizard.Wizard.Initialize`.
   def Reset(self):
     for PAGE in reversed(self.Pages):
-      if PAGE.Id != pgid.GREETING:
-        self.RemovePage(PAGE.Id)
+      self.RemovePage(PAGE.Id)
 
     return self.Initialize()
 
@@ -734,6 +733,7 @@ class Wizard(wx.Panel):
     self.Reset()
 
     mods = [
+      "greeting",
       "control",
       "depends",
       "files",
