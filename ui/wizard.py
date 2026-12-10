@@ -10,6 +10,7 @@
 #
 #  @module ui.wizard
 
+import os
 import traceback
 
 import wx
@@ -22,10 +23,12 @@ import dbr.theme
 from dbr.event         import ChangePageEvent
 from dbr.language      import GT
 from globals           import tooltips
+from globals.paths     import getBitmapsDir
 from globals.system    import mimport
 from globals.tooltips  import TT_wiz_next
 from globals.tooltips  import TT_wiz_prev
 from input.markdown    import MarkdownDialog
+from libdbr            import paths
 from libdbr.logger     import Logger
 from libdebreate.ident import btnid
 from libdebreate.ident import chkid
@@ -46,6 +49,51 @@ from ui.panel          import ScrolledPanel
 
 
 _logger = Logger(__name__)
+
+## Papirus icons (SVG in 'bitmaps/menu/16') shown next to each page's
+## navigation button.
+PAGE_ICONS = {
+  pgid.GREETING: "dialog-information",
+  pgid.CONTROL: "document-properties",
+  pgid.DEPENDS: "insert-link",
+  pgid.FILES: "folder",
+  pgid.SCRIPTS: "application-x-executable",
+  pgid.CHANGELOG: "text-x-changelog",
+  pgid.COPYRIGHT: "text-x-copying",
+  pgid.MENU: "application-x-desktop",
+  pgid.SOURCE_PPA: "package-x-generic",
+  pgid.SOURCE_IMPORT: "document-import",
+  }
+
+## Retrieves a 16x16 bitmap for a wizard page.
+#
+#  Renders the page's Papirus SVG icon; returns None if the icon
+#  cannot be loaded so the button falls back to text only.
+def GetPageIcon(page_id):
+  icon_name = PAGE_ICONS.get(page_id)
+
+  if not icon_name:
+    return None
+
+  svg_path = paths.join(getBitmapsDir(), "menu", "16", "{}.svg".format(icon_name))
+
+  if not os.path.isfile(svg_path):
+    return None
+
+  try:
+    from wx.svg import SVGFile
+
+    svg = SVGFile.CreateFromFile(svg_path)
+    bmp = svg.ConvertToBitmap(16, 16)
+
+    if bmp.IsOk():
+      return bmp
+
+  except Exception as e:
+    _logger.debug("Failed to render page icon {}: {}".format(svg_path, e))
+
+  return None
+
 
 ## Short descriptions displayed at the top of each wizard page (redesign).
 #
@@ -245,12 +293,8 @@ class Wizard(wx.Panel):
     # Add to page menu
     page_menu = main_window.getMenu(menuid.PAGE)
 
-    # The source pages ('Build' & 'Import source') get their own
-    # section in the page menu: one separator above 'Build' and
-    # one below 'Import source' (a single line between them)
-    if page.Id == pgid.SOURCE_PPA:
-      page_menu.AppendSeparator()
-
+    # The source pages ('Build' & 'Import source') are separated by a
+    # single line, with one more below 'Import source'
     page_menu.Append(wx.MenuItem(page_menu, page.GetId(), page.GetLabel(), kind=wx.ITEM_RADIO))
 
     if page.Id in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
@@ -336,15 +380,17 @@ class Wizard(wx.Panel):
   #    `ui.page.Page` instance
   def AddNavButton(self, page):
     btn = wx.Button(self.sidebar, label=page.GetLabel(), style=wx.BORDER_NONE|wx.BU_EXACTFIT)
+
+    # Papirus page icon (16x16) to the left of the label
+    page_icon = GetPageIcon(page.GetId())
+
+    if page_icon:
+      btn.SetBitmap(page_icon)
+
     btn.Bind(wx.EVT_BUTTON, lambda event, p=page: self.OnNavButton(p))
     self.nav_buttons[page.GetId()] = btn
 
     lyt_nav = self.sidebar.GetSizer()
-
-    # One separator above 'Build' & one below 'Import source'
-    # (a single line between them)
-    if page.GetId() == pgid.SOURCE_PPA:
-      self.__addNavSeparator(lyt_nav)
 
     if len(self.nav_buttons) == 1:
       lyt_nav.Add(btn, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 6)
