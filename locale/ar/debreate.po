@@ -207,9 +207,6 @@ msgstr  ""
 msgid   "Build"
 msgstr  "يناء"
 
-msgid   "Build (.deb)"
-msgstr  "بناء (.deb)"
-
 msgid   "Build Complete"
 msgstr  ""
 
@@ -2230,7 +2227,7 @@ msgstr  ""
 msgid   "Import a Debian source package as a Debreate project"
 msgstr  ""
 
-msgid   "Build source"
+msgid   "Build"
 msgstr  ""
 
 msgid   "Project created: {}"

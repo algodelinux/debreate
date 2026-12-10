@@ -62,7 +62,6 @@ def getPageDescription(page_id):
     pgid.CHANGELOG: GT("The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."),
     pgid.COPYRIGHT: GT("Copyright and license text for the package."),
     pgid.MENU: GT("Desktop menu entries and application launchers."),
-    pgid.BUILD: GT("Build the binary .deb package with the selected options."),
     pgid.SOURCE_PPA: GT("Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."),
     pgid.SOURCE_IMPORT: GT("Import an existing Debian source package (.dsc) as a Debreate project, and optionally sign its artifacts and upload them to a PPA."),
     }
@@ -246,8 +245,8 @@ class Wizard(wx.Panel):
     # Add to page menu
     page_menu = main_window.getMenu(menuid.PAGE)
 
-    # The source pages ('Build source' & 'Import source') get their own
-    # section in the page menu: one separator above 'Build source' and
+    # The source pages ('Build' & 'Import source') get their own
+    # section in the page menu: one separator above 'Build' and
     # one below 'Import source' (a single line between them)
     if page.Id == pgid.SOURCE_PPA:
       page_menu.AppendSeparator()
@@ -342,7 +341,7 @@ class Wizard(wx.Panel):
 
     lyt_nav = self.sidebar.GetSizer()
 
-    # One separator above 'Build source' & one below 'Import source'
+    # One separator above 'Build' & one below 'Import source'
     # (a single line between them)
     if page.GetId() == pgid.SOURCE_PPA:
       self.__addNavSeparator(lyt_nav)
@@ -621,7 +620,6 @@ class Wizard(wx.Panel):
       "changelog",
       "copyright",
       "launchers",
-      "build",
       "source_ppa",
       "source_import",
       ]

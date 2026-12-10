@@ -206,9 +206,6 @@ msgstr  "Navigue à travers le répertoire cible d'installation "
 msgid   "Build"
 msgstr  "Constuction"
 
-msgid   "Build (.deb)"
-msgstr  "Construire (.deb)"
-
 msgid   "Build Complete"
 msgstr  "Construction terminée"
 
@@ -2229,7 +2226,7 @@ msgstr  ""
 msgid   "Import a Debian source package as a Debreate project"
 msgstr  ""
 
-msgid   "Build source"
+msgid   "Build"
 msgstr  ""
 
 msgid   "Project created: {}"

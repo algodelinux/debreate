@@ -184,9 +184,6 @@ msgstr  "Navegar por el directorio de destino"
 msgid   "Build"
 msgstr  "Empaquetar"
 
-msgid   "Build (.deb)"
-msgstr  "Construir (.deb)"
-
 msgid   "Build Complete"
 msgstr  "Empaquetar Completada"
 
@@ -2207,8 +2204,8 @@ msgstr  "Importar fuente"
 msgid   "Import a Debian source package as a Debreate project"
 msgstr  "Importa un paquete fuente Debian como proyecto de Debreate"
 
-msgid   "Build source"
-msgstr  "Construir fuente"
+msgid   "Build"
+msgstr  "Construir"
 
 msgid   "Project created: {}"
 msgstr  "Proyecto creado: {}"
