@@ -277,8 +277,11 @@ def createMenuBar(parent):
     palette_item.Check(palette_name == current_palette)
     parent.Bind(wx.EVT_MENU, parent.OnChangePalette, id=palette_item.GetId())
 
-  itm_theme = parent.menu_opt.AppendSubMenu(menu_palette, GT("Theme"))
+  # NOTE: The bitmap must be set before the item is appended, otherwise
+  #       GTK may not show it on the submenu title.
+  itm_theme = wx.MenuItem(parent.menu_opt, wx.ID_ANY, GT("Theme"), subMenu=menu_palette)
   itm_theme.SetBitmap(GetMenuIcon("theme"))
+  parent.menu_opt.Append(itm_theme)
 
   # *** Language selector *** #
 
@@ -309,8 +312,9 @@ def createMenuBar(parent):
     item_lang.Check(current_language == l_code)
     parent.Bind(wx.EVT_MENU, parent.OnChangeLanguage, id=item_lang.GetId())
 
-  itm_language = parent.menu_opt.AppendSubMenu(menu_language, GT("Language"))
+  itm_language = wx.MenuItem(parent.menu_opt, wx.ID_ANY, GT("Language"), subMenu=menu_language)
   itm_language.SetBitmap(GetMenuIcon("language"))
+  parent.menu_opt.Append(itm_language)
 
   # *** Option Menu: open logs directory *** #
 
@@ -340,8 +344,9 @@ def createMenuBar(parent):
   menu_cache.Append(opt_distname_cache)
   if testing:
     menu_cache.Append(cache_lint_tags)
-  itm_cache = parent.menu_opt.AppendSubMenu(menu_cache, GT("Cache"))
+  itm_cache = wx.MenuItem(parent.menu_opt, wx.ID_ANY, GT("Cache"), subMenu=menu_cache)
   itm_cache.SetBitmap(GetMenuIcon("clear"))
+  parent.menu_opt.Append(itm_cache)
 
   # ----- Help Menu
   menu_help = wx.Menu()
