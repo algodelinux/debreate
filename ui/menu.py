@@ -136,7 +136,7 @@ def GetMenuIcon(name, cat=None, size=32, fallback=None):
 #  so shortcuts like Alt+F (File) are visible at all times.
 #
 #  Does nothing on non-GTK systems or if GTK is unavailable.
-def ShowMenuMnemonics():
+def ShowMenuMnemonics(parent=None):
   # NOTE: wx.PlatformInfo entries look like ('wxGTK', 'gtk3', 'unicode'),
   #       so test case-insensitively for 'gtk' instead of '__WXGTK__'.
   if "gtk" not in "".join(wx.PlatformInfo).lower():
@@ -197,6 +197,43 @@ def ShowMenuMnemonics():
 
   except Exception as e:
     logger.debug("Could not force menu mnemonics visibility: {}".format(e))
+
+  # NOTE: GtkWindow caches the 'gtk-auto-mnemonics' value when the
+  #       window is created (which happens before this function is
+  #       called) and does not update its 'mnemonics-visible' state
+  #       when the setting changes afterwards. The existing window
+  #       must be forced to show the mnemonics explicitly.
+  if parent is None:
+    return
+
+  try:
+    import ctypes
+
+    handle = parent.GetHandle()
+
+    if not handle:
+      logger.debug("menu mnemonics: window not realized yet")
+
+      return
+
+    gtk_lib = None
+
+    for lib_name in ("libgtk-3.so.0", "libgtk-3.so"):
+      try:
+        gtk_lib = ctypes.CDLL(lib_name)
+        break
+
+      except OSError:
+        continue
+
+    if gtk_lib is None:
+      return
+
+    gtk_lib.gtk_window_set_mnemonics_visible(ctypes.c_void_p(handle), 1)
+    logger.debug("menu mnemonics: window forced to show mnemonics")
+
+  except Exception as e:
+    logger.debug("Could not force window mnemonics: {}".format(e))
 
 
 ## A menu bar that stores an ID along with a menu.
@@ -259,7 +296,7 @@ class MenuBar(wx.MenuBar):
 #    New MenuBar instance
 def createMenuBar(parent):
   # Show the underlined menu shortcuts without holding Alt (GNOME)
-  ShowMenuMnemonics()
+  ShowMenuMnemonics(parent)
 
   testing = tests.isActive("alpha") or logger.debugging()
 
