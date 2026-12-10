@@ -2249,3 +2249,9 @@ msgstr  ""
 
 msgid   "Could not build the binary package for {}: {}"
 msgstr  ""
+
+msgid   "Created files:"
+msgstr  ""
+
+msgid   "(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"
+msgstr  ""

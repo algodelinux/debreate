@@ -2230,3 +2230,9 @@ msgstr  "Construir el paquete binario para cada distribución"
 
 msgid   "Could not build the binary package for {}: {}"
 msgstr  "No se pudo construir el paquete binario para {}: {}"
+
+msgid   "Created files:"
+msgstr  "Ficheros creados:"
+
+msgid   "(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"
+msgstr  "(No se construyó ninguna serie concreta de Ubuntu; los artefactos no se pueden subir a un PPA)"

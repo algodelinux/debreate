@@ -79,6 +79,10 @@ UBUNTU_SERIES = ("devel", "ubuntu", "resolute", "questing", "plucky",
     "oracular", "noble", "jammy", "focal", "bionic")
 DISTRIBUTIONS = DEBIAN_RELEASES + UBUNTU_SERIES
 
+## Ubuntu 'series' that are NOT concrete PPA upload targets: 'ubuntu' is
+##  generic and 'devel' is not a series accepted by Launchpad.
+PPA_GENERIC_SERIES = ("ubuntu", "devel")
+
 
 ## Display label for a distribution: Ubuntu series get a 'PPA' hint,
 ##  since only they can be uploaded to a Launchpad PPA.
@@ -514,6 +518,7 @@ class Page(ui.page.Page):
     self.__last_artifacts = []
     self.__signed = False
     self.__step = 1
+    self.__upload_available = False
 
     self.pnl_flow = BorderedPanel(self)
 
@@ -732,6 +737,7 @@ class Page(ui.page.Page):
     self.txt_log.SetValue(GT("The build output is shown here"))
     self.__last_artifacts = []
     self.__signed = False
+    self.__upload_available = False
     self.txt_step_result.SetLabel(wx.EmptyString)
     self.__setStep(1)
 
@@ -765,7 +771,7 @@ class Page(ui.page.Page):
 
     self.pnl_step_build.Show(step == 1)
     self.pnl_step_sign.Show(step == 2)
-    self.pnl_step_upload.Show(step == 3)
+    self.pnl_step_upload.Show(step == 3 and self.__upload_available)
 
     self.pnl_flow.Layout()
     self.Layout()
@@ -906,8 +912,9 @@ class Page(ui.page.Page):
         # Each distribution gets its own source package, with the
         # codename appended to the Debian version ('~<dist>') so the
         # artifact names don't collide. 'unstable' keeps the plain
-        # version, following Debian convention.
-        version_suffix = "" if distribution == "unstable" else "~{}".format(distribution)
+        # version, following Debian convention; 'ubuntu' is generic and
+        # keeps the plain version too
+        version_suffix = "" if distribution in ("unstable", "ubuntu") else "~{}".format(distribution)
 
         if from_deb:
           # Rebuild the source from the binary package
@@ -1018,6 +1025,13 @@ class Page(ui.page.Page):
       if res["deb_file"]:
         log.append(GT("Deb package ({}): {}").format(res["distribution"], res["deb_file"]))
 
+      res_dir = os.path.dirname(res["changes_file"])
+      log.append(GT("Created files:"))
+
+      for fname in sorted(os.listdir(res_dir)):
+        if os.path.isfile(os.path.join(res_dir, fname)):
+          log.append("  {}".format(fname))
+
       elif res["project_file"]:
         log.append(GT("Project file: {}").format(res["project_file"]))
 
@@ -1028,6 +1042,12 @@ class Page(ui.page.Page):
     # Remember the artifacts for the sign & upload actions
     self.__last_artifacts = [(r["changes_file"], r["distribution"]) for r in results]
     self.__signed = False
+
+    # 'Upload to PPA' is only possible with a concrete Ubuntu series
+    # (generic 'ubuntu'/'devel' and Debian distributions cannot be uploaded)
+    self.__upload_available = any(
+        d in UBUNTU_SERIES and d not in PPA_GENERIC_SERIES
+        for _, d in self.__last_artifacts)
 
     # Advance the publish flow to the signing step
     self.txt_step_result.SetLabel(
@@ -1089,7 +1109,12 @@ class Page(ui.page.Page):
       log.append(GT("All artifacts signed"))
       self.__signed = True
       self.txt_step_result.SetLabel(GT("\u2713 Artifacts signed"))
-      self.__setStep(3)
+
+      if self.__upload_available:
+        self.__setStep(3)
+
+      else:
+        log.append(GT("(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"))
 
     self.txt_log.AppendText("\n\n" + "\n".join(log))
 
@@ -1274,7 +1299,8 @@ class Page(ui.page.Page):
 
     # PPAs only build Ubuntu series; Debian distributions are left in the
     # output directory for the user's own repository.
-    uploadable = [a for a in self.__last_artifacts if a[1] in UBUNTU_SERIES]
+    uploadable = [a for a in self.__last_artifacts
+        if a[1] in UBUNTU_SERIES and a[1] not in PPA_GENERIC_SERIES]
     skipped = [a for a in self.__last_artifacts if a[1] not in UBUNTU_SERIES]
 
     if not uploadable:
