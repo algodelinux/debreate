@@ -127,7 +127,12 @@ class MainWindow(wx.Frame):
     self.SetIcon(Icon(LOGO))
 
     # *** Status Bar *** #
-    self.SetStatusBar(wx.StatusBar(self, style=wx.STB_SIZEGRIP))
+    self.statusbar = wx.StatusBar(self, style=wx.STB_SIZEGRIP)
+    self.SetStatusBar(self.statusbar)
+    # 3 fields: current project (left), current page (center), version (right)
+    self.statusbar.SetFieldsCount(3)
+    self.statusbar.SetStatusWidths((-1, 220, 170))
+    self.SetStatusField(2, "Debreate {}".format(appinfo.getVersionString()))
 
     # *** Menus *** #
     createMenuBar(self)
@@ -138,6 +143,8 @@ class MainWindow(wx.Frame):
 
     self.LoadedProject = None
     self.ProjectDirty = False
+
+    self.UpdateProjectStatus()
 
     # *** Event Handling *** #
 
@@ -574,6 +581,8 @@ class MainWindow(wx.Frame):
     else:
       self.LoadedProject = None
 
+    self.UpdateProjectStatus()
+
   ## @todo Doxygen
   def OnProjectSave(self, event=None):
     event_id = event.GetId()
@@ -625,6 +634,7 @@ class MainWindow(wx.Frame):
         self.LoadedProject = "{}/{}.dbp".format(os.path.split(dia.GetPath())[0], filename)
 
         SaveIt(self.LoadedProject)
+        self.UpdateProjectStatus()
 
     if event_id == wx.ID_SAVE:
       # Define what to do if save is pressed
@@ -633,6 +643,7 @@ class MainWindow(wx.Frame):
         OnSaveAs()
       else:
         SaveIt(self.LoadedProject)
+        self.UpdateProjectStatus()
     else:
       # If save as is press, show the save dialog
       OnSaveAs()
@@ -794,6 +805,11 @@ class MainWindow(wx.Frame):
     menu_page = self.getMenu(menuid.PAGE)
     menu_page.FindItemById(ID)
 
+    # Update the current page field of the status bar
+    page = self.Wizard.GetCurrentPage()
+    if page:
+      self.SetStatusField(1, page.GetLabel())
+
   ## Deletes cache directory located at ~/.local/share/debreate/cache
   def OnClearCache(self, event=None):
     dir_cache = globals.paths.getCacheDir()
@@ -907,7 +923,27 @@ class MainWindow(wx.Frame):
     # Reset the saved project field so we know that a project file doesn't exists
     self.LoadedProject = None
 
+    self.UpdateProjectStatus()
+
     return True
+
+  ## Sets the text of one of the status bar fields.
+  #
+  #  @param index
+  #    <b><i>Integer</i></b> field index.
+  #  @param text
+  #    <b><i>String</i></b> text to display.
+  def SetStatusField(self, index, text):
+    self.GetStatusBar().SetStatusText(text, index)
+
+  ## Updates the current project field of the status bar.
+  def UpdateProjectStatus(self):
+    if self.LoadedProject:
+      project_status = "{}: {}".format(GT("Project"), self.LoadedProject)
+    else:
+      project_status = GT("New project")
+
+    self.SetStatusField(0, project_status)
 
   ## @todo Doxygen
   def SetSavedStatus(self, status):
