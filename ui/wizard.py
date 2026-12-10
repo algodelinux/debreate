@@ -741,7 +741,6 @@ class Wizard(wx.Panel):
       "launchers",
       "source_ppa",
       "source_import",
-      ]      "source_import",
       "source_upload",
       ]
 
