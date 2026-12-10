@@ -125,7 +125,9 @@ def findChangesFile(dsc_fields, dsc_path):
   source_name = dsc_fields["Source"]
 
   for ITEM in sorted(os.listdir(dir_dsc)):
-    if ITEM.endswith(".changes") and ITEM.startswith(source_name):
+    # Require the '_' separator: a source named 'pkgsync' must not match
+    # the '.changes' of a different source like 'pkgsync-extra'
+    if ITEM.endswith(".changes") and ITEM.startswith(source_name + "_"):
       changes_path = os.path.join(dir_dsc, ITEM)
 
       if os.path.isfile(changes_path):
@@ -543,7 +545,7 @@ def findBinaryPackage(dsc_fields, dsc_path):
   # The .dsc does not reference the .changes; look for a matching one next
   # to it (e.g. 'pkgsync_3.21_amd64.changes' for source 'pkgsync')
   for ITEM in sorted(os.listdir(dir_dsc)):
-    if ITEM.endswith(".changes") and ITEM.startswith(source_name):
+    if ITEM.endswith(".changes") and ITEM.startswith(source_name + "_"):
       changes_path = os.path.join(dir_dsc, ITEM)
 
       with open(changes_path, "r", encoding="utf-8", errors="replace") as fin:
@@ -553,7 +555,7 @@ def findBinaryPackage(dsc_fields, dsc_path):
         for CHANGES_PART in CHANGES_LINE.strip().split():
           if CHANGES_PART.endswith(".deb"):
             deb_path = os.path.join(dir_dsc, CHANGES_PART)
-            if os.path.isfile(deb_path) and os.path.basename(deb_path).startswith(source_name):
+            if os.path.isfile(deb_path) and os.path.basename(deb_path).startswith(source_name + "_"):
               return deb_path
 
   return None
