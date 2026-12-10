@@ -75,8 +75,8 @@ PPA_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9+-]{1,62}$")
 #  Debian builds are signed and left in the output directory for
 #  upload to other repositories.
 DEBIAN_RELEASES = ("unstable", "trixie", "bookworm", "bullseye")
-UBUNTU_SERIES = ("devel", "resolute", "questing", "plucky", "oracular",
-    "noble", "jammy", "focal", "bionic")
+UBUNTU_SERIES = ("devel", "ubuntu", "resolute", "questing", "plucky",
+    "oracular", "noble", "jammy", "focal", "bionic")
 DISTRIBUTIONS = DEBIAN_RELEASES + UBUNTU_SERIES
 
 
