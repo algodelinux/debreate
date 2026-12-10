@@ -349,7 +349,9 @@ class Wizard(wx.Panel):
 
     # The source pages ('Build' & 'Import source') are separated by a
     # single line, with one more below 'Import source'
-    itm_page = wx.MenuItem(page_menu, page.GetId(), page.GetLabel(), kind=wx.ITEM_RADIO)
+    # NOTE: normal items, not radio: GTK ignores item bitmaps on
+    # radio items, so the icons would not be displayed
+    itm_page = wx.MenuItem(page_menu, page.GetId(), page.GetLabel())
 
     page_icon = GetPageIcon(page.GetId())
 
@@ -453,10 +455,12 @@ class Wizard(wx.Panel):
 
     lyt_nav = self.sidebar.GetSizer()
 
+    # Not expanded: the button hugs its label & icon and stays left
+    # aligned instead of centering the content over the sidebar width
     if len(self.nav_buttons) == 1:
-      lyt_nav.Add(btn, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 6)
+      lyt_nav.Add(btn, 0, wx.ALIGN_LEFT|wx.LEFT|wx.RIGHT, 6)
     else:
-      lyt_nav.Add(btn, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 2)
+      lyt_nav.Add(btn, 0, wx.ALIGN_LEFT|wx.LEFT|wx.RIGHT|wx.TOP, 2)
 
     if page.GetId() in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
       self.__addNavSeparator(lyt_nav)
@@ -469,7 +473,6 @@ class Wizard(wx.Panel):
   ## Handles a click on a sidebar navigation button
   def OnNavButton(self, page):
     self.ShowPage(page.GetId())
-    ui.app.getMainWindow().getMenu(menuid.PAGE).Check(page.GetId(), True)
 
   ## Restyles the navigation buttons: accent pill for the active page
   def StyleNavButtons(self):
@@ -505,7 +508,6 @@ class Wizard(wx.Panel):
     page_id = self.Pages[index].GetId()
     # Show the indexed page
     self.ShowPage(page_id)
-    ui.app.getMainWindow().getMenu(menuid.PAGE).Check(page_id, True)
 
   ## Deletes all pages from the wizard
   def ClearPages(self):

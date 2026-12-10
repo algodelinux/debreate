@@ -791,9 +791,10 @@ class MainWindow(wx.Frame):
     ID = self.Wizard.GetCurrentPageId()
     logger.debug(GT("Event: EVT_CHANGE_PAGE, Page ID: {}").format(ID))
 
+    # NOTE: page menu items are normal items with icons (GTK ignores
+    # bitmaps on radio items), so there is no check state to update
     menu_page = self.getMenu(menuid.PAGE)
-    if not menu_page.IsChecked(ID):
-      menu_page.Check(ID, True)
+    menu_page.FindItemById(ID)
 
   ## Deletes cache directory located at ~/.local/share/debreate/cache
   def OnClearCache(self, event=None):
