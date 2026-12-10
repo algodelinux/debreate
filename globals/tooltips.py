@@ -222,7 +222,6 @@ TT_pages = {
   pgid.CHANGELOG: TT_changelog,
   pgid.COPYRIGHT: TT_copyright,
   pgid.MENU: TT_menu,
-  pgid.BUILD: TT_build,
 }
 
 
