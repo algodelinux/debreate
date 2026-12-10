@@ -15,7 +15,7 @@ from libdbr import paths
 from libdbr import strings
 
 
-__version = (1, 4)
+__version = (1, 5)
 __version_dev = 0
 __dbr_standard = (1, 0)
 
