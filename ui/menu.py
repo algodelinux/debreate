@@ -142,6 +142,29 @@ def ShowMenuMnemonics():
   if "gtk" not in "".join(wx.PlatformInfo).lower():
     return
 
+  # Preferred method: PyGObject (python3-gi), which is normally available
+  # on GTK-based desktops and handles the property types properly.
+  try:
+    import gi
+
+    gi.require_version("Gtk", "3.0")
+
+    from gi.repository import Gtk
+
+    settings = Gtk.Settings.get_default()
+
+    if settings:
+      settings.set_property("gtk-auto-mnemonics", False)
+      settings.set_property("gtk-enable-mnemonics", True)
+      logger.debug("menu mnemonics: gtk-auto-mnemonics is now {}".format(
+          settings.get_property("gtk-auto-mnemonics")))
+
+      return
+
+  except Exception as e:
+    logger.debug("PyGObject not available ({}), trying ctypes".format(e))
+
+  # Fallback method: raw ctypes calls into GTK/GLib.
   try:
     import ctypes
 
@@ -170,7 +193,7 @@ def ShowMenuMnemonics():
       glib.g_object_set(ctypes.c_void_p(settings), b"gtk-auto-mnemonics", 0, None)
       # Make sure mnemonics are enabled at all
       glib.g_object_set(ctypes.c_void_p(settings), b"gtk-enable-mnemonics", 1, None)
-      logger.debug("Menu mnemonics set to always visible")
+      logger.debug("Menu mnemonics set to always visible (ctypes)")
 
   except Exception as e:
     logger.debug("Could not force menu mnemonics visibility: {}".format(e))
