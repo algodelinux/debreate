@@ -1022,6 +1022,9 @@ class Page(ui.page.Page):
       if res["project_created"]:
         log.append(GT("Project created: {}").format(res["project_created"]))
 
+      elif res["project_file"]:
+        log.append(GT("Project file: {}").format(res["project_file"]))
+
       if res["deb_file"]:
         log.append(GT("Deb package ({}): {}").format(res["distribution"], res["deb_file"]))
 
@@ -1031,9 +1034,6 @@ class Page(ui.page.Page):
       for fname in sorted(os.listdir(res_dir)):
         if os.path.isfile(os.path.join(res_dir, fname)):
           log.append("  {}".format(fname))
-
-      elif res["project_file"]:
-        log.append(GT("Project file: {}").format(res["project_file"]))
 
       log.append(GT("=== lintian ({}) ===").format(res["distribution"]))
       log.append(res["lintian_output"] or GT("(no output)"))
