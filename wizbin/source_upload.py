@@ -331,7 +331,15 @@ class Page(ui.page.Page):
     self.chc_gpgkey.Clear()
 
     for label, fpr in _listSecretKeys():
-      self.chc_gpgkey.Append(label, fpr)
+      self.chc_gpgkey.Append("{} ({})".format(label, fpr[-8:]), fpr)
+
+    if self.chc_gpgkey.GetCount():
+      self.chc_gpgkey.SetSelection(0)
+
+    else:
+      # Placeholder so the control is never empty & cryptic
+      self.chc_gpgkey.Append(GT("No GPG key found"), None)
+      self.chc_gpgkey.SetSelection(0)
 
   ## Called when a changes file is picked
   def OnChangesPicked(self, event=None): #@UnusedVariable
@@ -592,7 +600,8 @@ class Page(ui.page.Page):
           os.path.basename(self.__changes_file), ppa))
 
       returncode, output = _runWithProgress(progress,
-          ("dput", ppa, self.__changes_file), input_text="y\n")
+          ("dput", ppa, os.path.basename(self.__changes_file)),
+          input_text="y\n", cwd=os.path.dirname(self.__changes_file))
 
       if output:
         log.append(output)
