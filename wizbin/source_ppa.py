@@ -775,7 +775,6 @@ class Page(ui.page.Page):
   ## Sets the active step of the publish flow (1: build, 2: sign;
   #  any step > 2 marks every badge as done)
   def __setStep(self, step):
-  def __setStep(self, step):
     self.__step = step
 
     clr_done = wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745"))
