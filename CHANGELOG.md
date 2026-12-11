@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7] - 2026-12-11
+
+### Added
+
+- New 'Welcome' page for first-time users, with quick links to the manual,
+  the changelog and the first steps of packaging.
+- New 'Summary' page at the end of the binary wizard: overview of the
+  package data with per-section completion marks and a visible Quick
+  Build button.
+- Status bar with three fields: build status, staged files count and
+  current distribution.
+- `python3-wxgtk-webview4.0` declared in Recommends, used to render the
+  manual.
+
+### Fixed
+
+- Latent crash in the system info page on systems without `lsb_release`
+  data.
+
+### Changed
+
+- i18n: template and catalogs updated with the new strings.
+
+
 ## [1.3] - 2026-12-09
 
 ### Added

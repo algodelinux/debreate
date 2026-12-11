@@ -1,3 +1,15 @@
+1.7
+- New: 'Welcome' page greets first-time users with quick links to the
+  manual, the changelog and the first steps of packaging
+- New: 'Summary' page at the end of the binary wizard: overview of the
+  package data with per-section completion marks (checkmark/warning)
+  and a visible Quick Build button
+- New: status bar with three fields (build status, staged files count,
+  current distribution)
+- New: webview engine declared in Recommends for the manual page
+- Changed: i18n templates and catalogs updated with the new strings
+- Fixed: latent sysinfo crash on systems without lsb_release data
+
 1.4
 - New: wizard page icons (Papirus) in the navigation sidebar and the
   Page menu, tinted to the active palette, with plain-text XPM fallbacks
