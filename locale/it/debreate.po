@@ -2392,3 +2392,5 @@ msgstr  "Salva il tuo lavoro come progetto Debreate (.dbp) con File → Salva pr
 
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
 msgstr  "Premi F1 o scegli Aiuto → Manuale in qualsiasi momento per aprire il manuale utente."
+msgid   "Publish"
+msgstr  "Pubblica"

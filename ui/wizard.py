@@ -228,8 +228,8 @@ class Wizard(wx.Panel):
 
     # Navigation buttons, keyed by page ID (populated in AddPage)
     self.nav_buttons = {}
-    # Separator lines around the source pages' nav buttons
-    self.nav_separators = []
+    # Group header labels in the sidebar (replaced the separator lines)
+    self.nav_headers = []
 
     # Left navigation sidebar (fixed width from the mockup)
     self.sidebar = wx.Panel(self)
@@ -291,23 +291,29 @@ class Wizard(wx.Panel):
     self.SetAutoLayout(True)
     self.Layout()
 
-  ## Adds a palette-adapted separator line to the sidebar navigation.
+  ## Adds a group header label to the sidebar navigation.
   #
-  #  A 1-pixel line whose colour is a blend of the sidebar background
-  #  & foreground colours, so it fits the active palette (light/dark).
-  def __addNavSeparator(self, lyt_nav):
+  #  The header names the pages that follow it, replacing the old
+  #  1-pixel separator lines: the grouping is stated, not implied.
+  #  Uppercase & small so it reads as a section label, with a muted
+  #  blend of the sidebar palette so it fits light/dark themes.
+  def __addNavHeader(self, lyt_nav, label):
+    txt = wx.StaticText(self.sidebar, label=label.upper())
+    fnt = txt.GetFont()
+    fnt.SetPointSize(max(fnt.GetPointSize() - 2, 8))
+    txt.SetFont(fnt)
+
     bg = self.sidebar_bg
     fg = self.nav_fg
-    sep_colour = wx.Colour(
-        (bg.Red() + fg.Red()) // 2,
-        (bg.Green() + fg.Green()) // 2,
-        (bg.Blue() + fg.Blue()) // 2,
-        )
+    txt.SetForegroundColour(wx.Colour(
+        (bg.Red()*2 + fg.Red()) // 3,
+        (bg.Green()*2 + fg.Green()) // 3,
+        (bg.Blue()*2 + fg.Blue()) // 3,
+        ))
 
-    sep = wx.Panel(self.sidebar, size=wx.Size(-1, 1))
-    sep.SetBackgroundColour(sep_colour)
-    self.nav_separators.append(sep)
-    lyt_nav.Add(sep, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 4)
+    self.nav_headers.append(txt)
+    lyt_nav.Add(txt, 0, wx.EXPAND|wx.LEFT, 18)
+    lyt_nav.AddSpacer(8)
 
   ## Add a new page to the wizard
   #
@@ -459,6 +465,15 @@ class Wizard(wx.Panel):
 
     lyt_nav = self.sidebar.GetSizer()
 
+    # Group headers: added before the first button of each group so
+    # the vertical order matches the order the pages are added in
+    if page.GetId() == pgid.GREETING:
+      self.__addNavHeader(lyt_nav, GT("Project"))
+    elif page.GetId() == pgid.CONTROL:
+      self.__addNavHeader(lyt_nav, GT("Package"))
+    elif page.GetId() == pgid.SOURCE_PPA:
+      self.__addNavHeader(lyt_nav, GT("Publish"))
+
     # Not expanded: the button hugs its label & icon and stays left
     # aligned instead of centering the content over the sidebar width.
     # Same left/right padding (16px) for every nav button; a small
@@ -466,16 +481,15 @@ class Wizard(wx.Panel):
     lyt_nav.Add(btn, 0, wx.ALIGN_LEFT|wx.LEFT|wx.RIGHT, 16)
     lyt_nav.AddSpacer(4)
 
-    # Shrink the sidebar to the widest nav button plus 16px padding on
-    # each side, so the text keeps a 16px gap from the right edge too
+    # Shrink the sidebar to the widest nav button or group header plus
+    # 16px padding on each side, so no label is clipped
     nav_width = 0
     for nav_btn in self.nav_buttons.values():
       nav_width = max(nav_width, nav_btn.GetBestSize().GetWidth())
+    for nav_hdr in self.nav_headers:
+      nav_width = max(nav_width, nav_hdr.GetBestSize().GetWidth())
 
     self.sidebar.SetMinSize(wx.Size(nav_width + 32, -1))
-
-    if page.GetId() in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
-      self.__addNavSeparator(lyt_nav)
 
     self.StyleNavButtons()
     self.sidebar.Layout()
@@ -532,9 +546,9 @@ class Wizard(wx.Panel):
       btn.Destroy()
     self.nav_buttons = {}
 
-    for sep in self.nav_separators:
-      sep.Destroy()
-    self.nav_separators = []
+    for hdr in self.nav_headers:
+      hdr.Destroy()
+    self.nav_headers = []
     self.sidebar.Layout()
 
     # Re-enable the buttons if they have been disabled

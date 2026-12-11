@@ -2393,3 +2393,5 @@ msgstr  "Enregistrez votre travail comme projet Debreate (.dbp) via Fichier → 
 
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
 msgstr  "Appuyez sur F1 ou choisissez Aide → Manuel à tout moment pour ouvrir le manuel d'utilisation."
+msgid   "Publish"
+msgstr  "Publier"

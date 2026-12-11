@@ -2394,3 +2394,5 @@ msgstr  "احفظ عملك كمشروع Debreate (.dbp) عبر ملف ← حفظ
 
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
 msgstr  "اضغط F1 أو اختر مساعدة ← الدليل في أي وقت لفتح دليل المستخدم."
+msgid   "Publish"
+msgstr  "النشر"

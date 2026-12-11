@@ -2391,3 +2391,5 @@ msgstr  ""
 
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
 msgstr  ""
+msgid   "Publish"
+msgstr  ""
