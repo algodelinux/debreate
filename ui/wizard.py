@@ -295,8 +295,10 @@ class Wizard(wx.Panel):
   #
   #  The header names the pages that follow it, replacing the old
   #  1-pixel separator lines: the grouping is stated, not implied.
-  #  Uppercase & small so it reads as a section label, with a muted
-  #  blend of the sidebar palette so it fits light/dark themes.
+  #  Small & bold uppercase text plus a thin accent bar to its left:
+  #  the single accent touch of the header. The text itself stays in
+  #  a muted blend of the sidebar palette, so the ACTIVE page pill
+  #  keeps the strongest accent in the sidebar. Fits light/dark.
   def __addNavHeader(self, lyt_nav, label):
     # Breathing room before a new group: extra spacing above each
     # section header makes the groups read as separate blocks. The
@@ -304,18 +306,33 @@ class Wizard(wx.Panel):
     if self.nav_headers:
       lyt_nav.AddSpacer(16)
 
+    bar = wx.Panel(self.sidebar, size=wx.Size(3, 12))
+    bar.SetBackgroundColour(self.nav_accent)
+    self.nav_headers.append(bar)
+
     txt = wx.StaticText(self.sidebar, label=label.upper())
     fnt = txt.GetFont()
     fnt.SetPointSize(max(fnt.GetPointSize() - 2, 8))
     fnt.SetWeight(wx.FONTWEIGHT_BOLD)
     txt.SetFont(fnt)
 
-    # Accent colour from the active palette so the section names
-    # stand out from the page buttons (adapts to light/dark themes)
-    txt.SetForegroundColour(self.nav_accent)
-
+    bg = self.sidebar_bg
+    fg = self.nav_fg
+    txt.SetForegroundColour(wx.Colour(
+        (bg.Red()*2 + fg.Red()) // 3,
+        (bg.Green()*2 + fg.Green()) // 3,
+        (bg.Blue()*2 + fg.Blue()) // 3,
+        ))
     self.nav_headers.append(txt)
-    lyt_nav.Add(txt, 0, wx.EXPAND|wx.LEFT, 18)
+
+    # Bar and text share one row; the bar starts at the same left
+    # margin (16px) as the page buttons below, so everything aligns
+    lyt_header = BoxSizer(wx.HORIZONTAL)
+    lyt_header.Add(bar, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 16)
+    lyt_header.AddSpacer(6)
+    lyt_header.Add(txt, 0, wx.ALIGN_CENTER_VERTICAL)
+
+    lyt_nav.Add(lyt_header, 0, wx.EXPAND)
     lyt_nav.AddSpacer(8)
 
   ## Add a new page to the wizard
