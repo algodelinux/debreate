@@ -196,33 +196,51 @@ class Page(ui.page.Page):
   ## Refreshes the package summary from the wizard pages
   #
   #  Shows the data collected on the other pages with a completion mark
-  #  ('✓' ready, '⚠' missing/optional-not-set).
+  #  ('✓' ready, '⚠' missing/optional-not-set). Each section is guarded
+  #  so a single failure cannot blank the whole summary.
   def UpdateSummary(self):
     lines = []
+    errors = []
 
     def mark(ok):
       return "✓" if ok else "⚠"
 
-    try:
-      pg_control = ui.app.getPage(pgid.CONTROL)
-      package = GetField(pg_control, inputid.PACKAGE).GetValue().strip()
-      version = GetField(pg_control, inputid.VERSION).GetValue().strip()
-      arch = GetField(pg_control, inputid.ARCH).GetStringSelection()
-      maintainer = "{} <{}>".format(
-          GetField(pg_control, inputid.MAINTAINER).GetValue().strip(),
-          GetField(pg_control, inputid.EMAIL).GetValue().strip())
+    def safe(label, func):
+      try:
+        lines.extend(func())
+      except Exception as e:
+        errors.append("{}: {}".format(label, e))
+        logger.warning("summary section '{}' failed: {}".format(label, e))
 
-      for label, value in ((GT("Package"), package), (GT("Version"), version),
-          (GT("Architecture"), arch), (GT("Maintainer"), maintainer)):
-        lines.append("{} {}: {}".format(
+    def section_control():
+      out = []
+      pg_control = ui.app.getPage(pgid.CONTROL)
+
+      values = (
+        (GT("Package"), GetField(pg_control, inputid.PACKAGE).GetValue().strip()),
+        (GT("Version"), GetField(pg_control, inputid.VERSION).GetValue().strip()),
+        (GT("Architecture"), GetField(pg_control, inputid.ARCH).GetStringSelection()),
+        (GT("Maintainer"), "{} <{}>".format(
+            GetField(pg_control, inputid.MAINTAINER).GetValue().strip(),
+            GetField(pg_control, inputid.EMAIL).GetValue().strip())),
+        )
+
+      for label, value in values:
+        out.append("{} {}: {}".format(
             mark(bool(value.strip(" <>"))), label, value or GT("Not set")))
 
+      return out
+
+    def section_files():
       file_count = ui.app.getPage(pgid.FILES).GetFileCount()
 
       if file_count:
-        lines.append("✓ {}: {}".format(GT("Files"), GT("{} file(s)").format(file_count)))
-      else:
-        lines.append("⚠ {}: {}".format(GT("Files"), GT("No files staged")))
+        return ["✓ {}: {}".format(GT("Files"), GT("{} file(s)").format(file_count))]
+
+      return ["⚠ {}: {}".format(GT("Files"), GT("No files staged"))]
+
+    def section_pages():
+      out = []
 
       for pid, label in ((pgid.SCRIPTS, GT("Scripts")),
           (pgid.CHANGELOG, GT("Changelog")), (pgid.COPYRIGHT, GT("Copyright")),
@@ -231,23 +249,39 @@ class Page(ui.page.Page):
           ok = ui.app.getPage(pid).IsOkay()
         except Exception:
           ok = False
-        lines.append("{} {}: {}".format(mark(ok), label,
+        out.append("{} {}: {}".format(mark(ok), label,
             GT("Set") if ok else GT("Not set")))
 
-    except Exception as e:
-      logger.debug("could not update summary: {}".format(e))
+      return out
+
+    safe(GT("Package"), section_control)
+    safe(GT("Files"), section_files)
+    safe(GT("Pages"), section_pages)
+
+    if errors:
+      lines.append("")
+      lines.append(GT("Could not read some sections:"))
+      for e in errors:
+        lines.append("⚠ {}".format(e))
 
     self.txt_summary.SetValue("\n".join(lines))
 
   ## Refreshes the summary every time the page is shown
   def OnShow(self, event=None):
+    shown = True
+
     if event:
       event.Skip()
 
-      if not event.GetShown():
-        return
+      # wx.ShowEvent exposes IsShown() in wxPython 4 (Phoenix);
+      # guard so an API difference cannot break page switching
+      if hasattr(event, "IsShown"):
+        shown = event.IsShown()
+      elif hasattr(event, "GetShown"):
+        shown = event.GetShown()
 
-    self.UpdateSummary()
+    if shown:
+      self.UpdateSummary()
 
   ## Method that builds the actual Debian package
   #
