@@ -87,8 +87,10 @@ class TourDriver:
     try:
       if self.dialog_open:
         # Destruye el diálogo de la parada anterior sin guardar nada.
-        # Destroy() (no Close()) evita que el handler de cancelar
-        # dispare EndModal sobre un diálogo no modal.
+        # Antes se anula OnCancel: al destruir, GTK emite una señal de
+        # respuesta "delete" que wx enruta al botón Cancelar, y su
+        # EndModal aserciona sobre un diálogo no modal.
+        self.dialog_open.OnCancel = lambda event=None: None
         try:
           self.dialog_open.Destroy()
         except Exception:
