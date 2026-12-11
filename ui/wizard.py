@@ -295,10 +295,14 @@ class Wizard(wx.Panel):
   #
   #  The header names the pages that follow it, replacing the old
   #  1-pixel separator lines: the grouping is stated, not implied.
-  #  Small & bold uppercase text plus a thin accent bar to its left:
-  #  the single accent touch of the header. The text itself stays in
-  #  a muted blend of the sidebar palette, so the ACTIVE page pill
-  #  keeps the strongest accent in the sidebar. Fits light/dark.
+  #  The header sits inside a borderless rounded rectangle (a
+  #  "chip") painted in a muted shade of the sidebar palette:
+  #  darker than the sidebar on light themes, a subtle lifted tone
+  #  on dark ones, so it blends with every theme. Inside the chip,
+  #  small & bold uppercase text with a thin accent bar to its
+  #  left: the single accent touch of the header. The text stays
+  #  in a muted blend so the ACTIVE page pill keeps the strongest
+  #  accent in the sidebar.
   def __addNavHeader(self, lyt_nav, label):
     # Breathing room before a new group: extra spacing above each
     # section header makes the groups read as separate blocks. The
@@ -306,33 +310,67 @@ class Wizard(wx.Panel):
     if self.nav_headers:
       lyt_nav.AddSpacer(16)
 
-    bar = wx.Panel(self.sidebar, size=wx.Size(3, 12))
-    bar.SetBackgroundColour(self.nav_accent)
-    self.nav_headers.append(bar)
+    bg = self.sidebar_bg
+    fg = self.nav_fg
 
-    txt = wx.StaticText(self.sidebar, label=label.upper())
+    # Chip background: a soft blend of the sidebar palette. On the
+    # light theme this is a darker tone; on the dark theme the blend
+    # leans toward the (light) foreground, giving a barely lighter
+    # panel that stays legible over the already dark sidebar.
+    chip_bg = wx.Colour(
+        (bg.Red()*4 + fg.Red()) // 5,
+        (bg.Green()*4 + fg.Green()) // 5,
+        (bg.Blue()*4 + fg.Blue()) // 5,
+        )
+
+    # The chip is a borderless panel that paints its own rounded
+    # rectangle: no native border is used, so the look is identical
+    # on every platform. The panel background matches the sidebar
+    # so the corners outside the rounded rect blend away.
+    chip = wx.Panel(self.sidebar, style=wx.BORDER_NONE)
+    chip.SetBackgroundColour(bg)
+    self.nav_headers.append(chip)
+
+    def paint_chip(event):
+      dc = wx.PaintDC(chip)
+      w, h = chip.GetClientSize()
+      dc.SetPen(wx.TRANSPARENT_PEN)
+      dc.SetBrush(wx.Brush(chip_bg))
+      dc.DrawRoundedRectangle(0, 0, w, h, 6)
+
+    chip.Bind(wx.EVT_PAINT, paint_chip)
+
+    # Accent bar + uppercase text live INSIDE the chip; destroying
+    # the chip destroys them, so only the chip is tracked.
+    bar = wx.Panel(chip, size=wx.Size(3, 12))
+    bar.SetBackgroundColour(self.nav_accent)
+
+    txt = wx.StaticText(chip, label=label.upper())
     fnt = txt.GetFont()
     fnt.SetPointSize(max(fnt.GetPointSize() - 2, 8))
     fnt.SetWeight(wx.FONTWEIGHT_BOLD)
     txt.SetFont(fnt)
-
-    bg = self.sidebar_bg
-    fg = self.nav_fg
     txt.SetForegroundColour(wx.Colour(
         (bg.Red()*2 + fg.Red()) // 3,
         (bg.Green()*2 + fg.Green()) // 3,
         (bg.Blue()*2 + fg.Blue()) // 3,
         ))
-    self.nav_headers.append(txt)
 
-    # Bar and text share one row; the bar starts at the same left
-    # margin (16px) as the page buttons below, so everything aligns
+    # Bar and text share one row with inner padding; the chip is
+    # indented at the same left margin (16px) as the page buttons
+    # below, so everything aligns.
     lyt_header = BoxSizer(wx.HORIZONTAL)
-    lyt_header.Add(bar, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 16)
+    lyt_header.Add(bar, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 8)
     lyt_header.AddSpacer(6)
-    lyt_header.Add(txt, 0, wx.ALIGN_CENTER_VERTICAL)
+    lyt_header.Add(txt, 0, wx.ALIGN_CENTER_VERTICAL|wx.RIGHT, 8)
 
-    lyt_nav.Add(lyt_header, 0, wx.EXPAND)
+    lyt_chip = BoxSizer(wx.VERTICAL)
+    lyt_chip.AddSpacer(3)
+    lyt_chip.Add(lyt_header, 0, wx.EXPAND)
+    lyt_chip.AddSpacer(3)
+    chip.SetSizer(lyt_chip)
+
+    lyt_nav.Add(chip, 0, wx.LEFT, 16)
     lyt_nav.AddSpacer(8)
 
   ## Add a new page to the wizard
