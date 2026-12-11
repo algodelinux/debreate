@@ -302,20 +302,17 @@ class Wizard(wx.Panel):
     # section header makes the groups read as separate blocks. The
     # first group sits right below the arrows, so it gets none.
     if self.nav_headers:
-      lyt_nav.AddSpacer(12)
+      lyt_nav.AddSpacer(16)
 
     txt = wx.StaticText(self.sidebar, label=label.upper())
     fnt = txt.GetFont()
     fnt.SetPointSize(max(fnt.GetPointSize() - 2, 8))
+    fnt.SetWeight(wx.FONTWEIGHT_BOLD)
     txt.SetFont(fnt)
 
-    bg = self.sidebar_bg
-    fg = self.nav_fg
-    txt.SetForegroundColour(wx.Colour(
-        (bg.Red()*2 + fg.Red()) // 3,
-        (bg.Green()*2 + fg.Green()) // 3,
-        (bg.Blue()*2 + fg.Blue()) // 3,
-        ))
+    # Accent colour from the active palette so the section names
+    # stand out from the page buttons (adapts to light/dark themes)
+    txt.SetForegroundColour(self.nav_accent)
 
     self.nav_headers.append(txt)
     lyt_nav.Add(txt, 0, wx.EXPAND|wx.LEFT, 18)
