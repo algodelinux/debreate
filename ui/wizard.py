@@ -298,6 +298,12 @@ class Wizard(wx.Panel):
   #  Uppercase & small so it reads as a section label, with a muted
   #  blend of the sidebar palette so it fits light/dark themes.
   def __addNavHeader(self, lyt_nav, label):
+    # Breathing room before a new group: extra spacing above each
+    # section header makes the groups read as separate blocks. The
+    # first group sits right below the arrows, so it gets none.
+    if self.nav_headers:
+      lyt_nav.AddSpacer(12)
+
     txt = wx.StaticText(self.sidebar, label=label.upper())
     fnt = txt.GetFont()
     fnt.SetPointSize(max(fnt.GetPointSize() - 2, 8))
