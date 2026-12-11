@@ -223,6 +223,8 @@ class Wizard(wx.Panel):
     self.nav_fg = wx.Colour(
       dbr.theme.NAV_FG_DARK if dark else dbr.theme.NAV_FG_LIGHT)
     self.nav_accent = wx.Colour(dbr.theme.ACCENT_COLOR)
+    self.desc_fg = wx.Colour(
+      dbr.theme.DESC_FG_DARK if dark else dbr.theme.DESC_FG_LIGHT)
     self.content_bg = wx.Colour(
       dbr.theme.CONTENT_BG_DARK if dark else dbr.theme.CONTENT_BG_LIGHT)
 
@@ -296,13 +298,11 @@ class Wizard(wx.Panel):
   #  The header names the pages that follow it, replacing the old
   #  1-pixel separator lines: the grouping is stated, not implied.
   #  The header sits inside a borderless rounded rectangle (a
-  #  "chip") painted in a muted shade of the sidebar palette:
-  #  darker than the sidebar on light themes, a subtle lifted tone
-  #  on dark ones, so it blends with every theme. Inside the chip,
-  #  small & bold uppercase text with a thin accent bar to its
-  #  left: the single accent touch of the header. The text stays
-  #  in a muted blend so the ACTIVE page pill keeps the strongest
-  #  accent in the sidebar.
+  #  "chip") painted in a light tint of the theme color over the
+  #  sidebar background, so the group carries the palette hue with
+  #  clear contrast. Inside the chip, small & bold uppercase text
+  #  in the theme's descriptor color with a thin accent bar to its
+  #  left. The ACTIVE page pill still keeps the strongest accent.
   def __addNavHeader(self, lyt_nav, label):
     # Breathing room before a new group: extra spacing above each
     # section header makes the groups read as separate blocks. The
@@ -313,14 +313,14 @@ class Wizard(wx.Panel):
     bg = self.sidebar_bg
     fg = self.nav_fg
 
-    # Chip background: a soft blend of the sidebar palette. On the
-    # light theme this is a darker tone; on the dark theme the blend
-    # leans toward the (light) foreground, giving a barely lighter
-    # panel that stays legible over the already dark sidebar.
+    # Chip background: a light tint of the THEME color (accent)
+    # over the sidebar background, so the group header carries the
+    # palette hue (blue, indigo, mint, vibrant) instead of a gray
+    # wash, and keeps clear contrast against the sidebar.
     chip_bg = wx.Colour(
-        (bg.Red()*4 + fg.Red()) // 5,
-        (bg.Green()*4 + fg.Green()) // 5,
-        (bg.Blue()*4 + fg.Blue()) // 5,
+        (bg.Red()*17 + self.nav_accent.Red()*3) // 20,
+        (bg.Green()*17 + self.nav_accent.Green()*3) // 20,
+        (bg.Blue()*17 + self.nav_accent.Blue()*3) // 20,
         )
 
     # The chip is a borderless panel that paints its own rounded
@@ -350,11 +350,9 @@ class Wizard(wx.Panel):
     fnt.SetPointSize(max(fnt.GetPointSize() - 2, 8))
     fnt.SetWeight(wx.FONTWEIGHT_BOLD)
     txt.SetFont(fnt)
-    txt.SetForegroundColour(wx.Colour(
-        (bg.Red()*2 + fg.Red()) // 3,
-        (bg.Green()*2 + fg.Green()) // 3,
-        (bg.Blue()*2 + fg.Blue()) // 3,
-        ))
+    # Header text in the theme's own descriptor color: strong
+    # contrast over the tinted chip, colored (not gray).
+    txt.SetForegroundColour(self.desc_fg)
 
     # Bar and text share one row with inner padding; the chip is
     # indented at the same left margin (16px) as the page buttons
