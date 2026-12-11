@@ -9,6 +9,8 @@
   course documentation
 - New: light and dark themes with a redesigned sidebar grouped in three
   sections (Project, Package, Publish)
+- New: application logo redesigned (modern version of the classic blue
+  disc with two red lobes)
 - New: redesigned 'Welcome' page and new 'Summary' page
 - New: status bar with three fields (project, page, version)
 - Changed: i18n catalogs updated (es, fr, it, ru, ar)

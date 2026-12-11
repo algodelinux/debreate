@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   course documentation.
 - New light and dark themes with a redesigned sidebar grouped in three
   sections: Project, Package and Publish.
+- New application logo: a modern redesign of the classic blue disc with
+  two red lobes (SVG master and generator included under bitmaps/icon).
 
 ### Changed
 
