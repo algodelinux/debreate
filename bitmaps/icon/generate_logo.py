@@ -9,7 +9,7 @@ Copyright (c) 2026 Esteban Manuel Navas Martin <esteban@algodelinux.com>
 Design derived from the original Debreate artwork by Jordan Irwin
 (AntumDeluge). Licensed under the MIT license, see LICENSE.txt.
 """
-#!/usr/bin/env python
+#!/usr/bin/env python3
 import zlib, struct, math
 
 SS = 4  # supersampling
@@ -23,7 +23,6 @@ def render(size, detail=True):
 
     def blend(x, y, r, g, b, a):
         if a <= 0: return
-
         i = y * S + x
         ca = buf[i][3]
         na = a + ca * (1 - a)
@@ -130,8 +129,8 @@ def write_png(path, raw, size):
         return c + struct.pack('>I', zlib.crc32(typ + data) & 0xffffffff)
     png = b'\x89PNG\r\n\x1a\n'
     png += chunk(b'IHDR', struct.pack('>IIBBBBB', size, size, 8, 6, 0, 0, 0))
-    png += chunk("IDAT", zlib.compress(raw, 9))
-    png += chunk(bytes(b'IEND'), b'')
+    png += chunk(b'IDAT', zlib.compress(raw, 9))
+    png += chunk(b'IEND', b'')
     open(path, 'wb').write(png)
 
 import os
