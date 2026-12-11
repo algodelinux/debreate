@@ -280,11 +280,11 @@ class MainWindow(wx.Frame):
       "hugo.posnic@gmail.com"
     )
 
-    # This release (1.0): redesign of the interface, themes and i18n
+    # Maintenance & redesign of the 2.0 release
     about.AddJobs(
-      "Esteban M. Navas Martín",
+      "Esteban Manuel Navas Martín",
       (
-        "{} (1.0)".format(GT("Developer")),
+        "{} (2.0)".format(GT("Developer")),
         "{} (es)".format(GT("Translation")),
       ),
       "esteban@algodelinux.com"

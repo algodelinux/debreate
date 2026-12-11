@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0] - 2026-12-11
+
+### Added
+
+- 'Source & PPA' page: build a source package from the current project,
+  sign it and upload it to a Launchpad PPA in three guided steps
+  (Build, Sign, Upload).
+- 'Import Source Package': turn an existing Debian source package
+  (.dsc/.changes) back into a Debreate project.
+- Documentation tour mode: 'debreate --tour <file>' visits each stop of a
+  JSON tour, takes a screenshot of every page and writes a manifest for the
+  course documentation.
+- New light and dark themes with a redesigned sidebar grouped in three
+  sections: Project, Package and Publish.
+
+### Changed
+
+- Redesigned 'Welcome' and new 'Summary' pages.
+- Status bar with three fields (project, page, version).
+- i18n catalogs updated (es, fr, it, ru, ar).
+- Project maintenance and credits updated (2.0).
+
 ## [1.7] - 2026-12-11
 
 ### Added

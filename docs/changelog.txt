@@ -1,3 +1,19 @@
+2.0
+- New: 'Source & PPA' page builds a source package from the current
+  project, signs it and uploads it to a Launchpad PPA in three guided
+  steps (Build, Sign, Upload)
+- New: 'Import Source Package' turns an existing Debian source package
+  (.dsc/.changes) back into a Debreate project
+- New: documentation tour mode ('debreate --tour <file>') takes a
+  screenshot of every stop of a JSON tour and writes a manifest for the
+  course documentation
+- New: light and dark themes with a redesigned sidebar grouped in three
+  sections (Project, Package, Publish)
+- New: redesigned 'Welcome' page and new 'Summary' page
+- New: status bar with three fields (project, page, version)
+- Changed: i18n catalogs updated (es, fr, it, ru, ar)
+- Changed: project maintenance and credits updated (2.0)
+
 1.7
 - New: 'Welcome' page greets first-time users with quick links to the
   manual, the changelog and the first steps of packaging

@@ -15,7 +15,7 @@ from libdbr import paths
 from libdbr import strings
 
 
-__version = (1, 7)
+__version = (2, 0)
 __version_dev = 0
 __dbr_standard = (1, 0)
 
@@ -53,14 +53,14 @@ def getDBRStandard():
 
 __cache = {
   "name": "Debreate",
-  "home": "https://debreate.github.io/",
+  "home": "https://github.com/algodelinux/debreate",
   "projects": (
-    "https://github.com/debreate/debreate",
+    "https://github.com/algodelinux/debreate",
     "https://gitlab.com/AntumDeluge/debreate",
     "https://sourceforge.net/projects/debreate"
   ),
-  "author": "Jordan Irwin",
-  "email": "antumdeluge@gmail.com"
+  "author": "Esteban Manuel Navas Martín",
+  "email": "esteban@algodelinux.com"
 }
 
 ## Checks if app is running portably.
