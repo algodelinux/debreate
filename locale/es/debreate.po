@@ -1,6 +1,5 @@
 msgid   ""
-msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-09 16:30+0100
-Last-Translator: Esteban Manuel Navas Martin <esteban@algodelinux.com>\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-11 00:30+0100\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 msgid   "Changes file (.changes)"
 msgstr  "Fichero de cambios (.changes)"
 
@@ -235,9 +234,6 @@ msgstr  "Navegar"
 
 msgid   "Browse for target installation directory"
 msgstr  "Navegar por el directorio de destino"
-
-msgid   "Build"
-msgstr  "Empaquetar"
 
 msgid   "Build"
 msgstr  "Construir"
@@ -2330,3 +2326,48 @@ msgstr  "✓ {} paquete(s) Deb construido(s)"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ {} paquete(s) fuente construidos"
+
+msgid   "Not set"
+msgstr  "Sin asignar"
+
+msgid   "Set"
+msgstr  "Asignado"
+
+msgid   "No files staged"
+msgstr  "No hay ficheros preparados"
+
+msgid   "{} file(s)"
+msgstr  "{} fichero(s)"
+
+msgid   "Package summary"
+msgstr  "Resumen del paquete"
+
+msgid   "Summary"
+msgstr  "Resumen"
+
+msgid   "Summary of the package data and build of the binary .deb."
+msgstr  "Resumen de los datos del paquete y construcción del binario .deb."
+
+msgid   "View Manual"
+msgstr  "Ver manual"
+
+msgid   "Welcome"
+msgstr  "Bienvenida"
+
+msgid   "Debreate builds Debian binary packages (.deb) and source packages using a simple wizard."
+msgstr  "Debreate construye paquetes binarios de Debian (.deb) y paquetes fuente mediante un asistente sencillo."
+
+msgid   "Fill in the pages listed in the side menu to describe your package."
+msgstr  "Rellena las páginas del menú lateral para describir tu paquete."
+
+msgid   "The Summary page shows which data are complete before building."
+msgstr  "La página Resumen muestra qué datos están completos antes de construir."
+
+msgid   "Use File → Quick Build (F9) to build the binary package, or the Build page to build a source package."
+msgstr  "Usa Archivo → Construyo Rápido (F9) para empaquetar el binario, o la página Empaquetar para construir un paquete fuente."
+
+msgid   "Save your work as a Debreate project (.dbp) with File → Save Project (Ctrl+S) and reopen it later."
+msgstr  "Guarda tu trabajo como proyecto de Debreate (.dbp) con Archivo → Guardar proyecto (Ctrl+S) y vuelve a abrirlo más tarde."
+
+msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
+msgstr  "Pulsa F1 o elige Ayuda → Manual en cualquier momento para abrir el manual de usuario."

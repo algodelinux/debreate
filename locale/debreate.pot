@@ -12,7 +12,7 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 1.2\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2026-12-10 22:10"
+        "POT-Creation-Date: 2026-12-11 00:30"
         "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -253,9 +253,6 @@ msgid   "Browse"
 msgstr  ""
 
 msgid   "Browse for target installation directory"
-msgstr  ""
-
-msgid   "Build"
 msgstr  ""
 
 msgid   "Build"
@@ -2348,4 +2345,49 @@ msgid   "✓ {} deb package(s) built"
 msgstr  ""
 
 msgid   "✓ {} source package(s) built"
+msgstr  ""
+
+msgid   "Not set"
+msgstr  ""
+
+msgid   "Set"
+msgstr  ""
+
+msgid   "No files staged"
+msgstr  ""
+
+msgid   "{} file(s)"
+msgstr  ""
+
+msgid   "Package summary"
+msgstr  ""
+
+msgid   "Summary"
+msgstr  ""
+
+msgid   "Summary of the package data and build of the binary .deb."
+msgstr  ""
+
+msgid   "View Manual"
+msgstr  ""
+
+msgid   "Welcome"
+msgstr  ""
+
+msgid   "Debreate builds Debian binary packages (.deb) and source packages using a simple wizard."
+msgstr  ""
+
+msgid   "Fill in the pages listed in the side menu to describe your package."
+msgstr  ""
+
+msgid   "The Summary page shows which data are complete before building."
+msgstr  ""
+
+msgid   "Use File → Quick Build (F9) to build the binary package, or the Build page to build a source package."
+msgstr  ""
+
+msgid   "Save your work as a Debreate project (.dbp) with File → Save Project (Ctrl+S) and reopen it later."
+msgstr  ""
+
+msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
 msgstr  ""

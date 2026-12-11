@@ -14,8 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 16:30+0100
-"
+        "PO-Revision-Date: 2026-12-11 00:30+0100"
         "Last-Translator: Philippe Dalet <philippe.dalet@ac-toulouse.fr>\n"
         "Language-Team: French <philippe.dalet@ac-toulouse.fr>\n"
         "Language: fr\n"
@@ -259,10 +258,7 @@ msgid   "Browse for target installation directory"
 msgstr  "Navigue à travers le répertoire cible d'installation "
 
 msgid   "Build"
-msgstr  "Constuction"
-
-msgid   "Build"
-msgstr  ""
+msgstr  "Construction"
 
 msgid   "Build Complete"
 msgstr  "Construction terminée"
@@ -2352,3 +2348,48 @@ msgstr  "✓ {} paquet(s) Deb construit(s)"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ {} paquet(s) source construit(s)"
+
+msgid   "Not set"
+msgstr  "Non défini"
+
+msgid   "Set"
+msgstr  "Défini"
+
+msgid   "No files staged"
+msgstr  "Aucun fichier préparé"
+
+msgid   "{} file(s)"
+msgstr  "{} fichier(s)"
+
+msgid   "Package summary"
+msgstr  "Résumé du paquet"
+
+msgid   "Summary"
+msgstr  "Résumé"
+
+msgid   "Summary of the package data and build of the binary .deb."
+msgstr  "Résumé des données du paquet et construction du binaire .deb."
+
+msgid   "View Manual"
+msgstr  "Voir le manuel"
+
+msgid   "Welcome"
+msgstr  "Bienvenue"
+
+msgid   "Debreate builds Debian binary packages (.deb) and source packages using a simple wizard."
+msgstr  "Debreate construit des paquets binaires Debian (.deb) et des paquets source à l'aide d'un assistant simple."
+
+msgid   "Fill in the pages listed in the side menu to describe your package."
+msgstr  "Remplissez les pages listées dans le menu latéral pour décrire votre paquet."
+
+msgid   "The Summary page shows which data are complete before building."
+msgstr  "La page Résumé indique quelles données sont complètes avant la construction."
+
+msgid   "Use File → Quick Build (F9) to build the binary package, or the Build page to build a source package."
+msgstr  "Utilisez Fichier → Construction rapide (F9) pour construire le paquet binaire, ou la page Construire pour un paquet source."
+
+msgid   "Save your work as a Debreate project (.dbp) with File → Save Project (Ctrl+S) and reopen it later."
+msgstr  "Enregistrez votre travail comme projet Debreate (.dbp) via Fichier → Enregistrer le projet (Ctrl+S) et rouvrez-le plus tard."
+
+msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
+msgstr  "Appuyez sur F1 ou choisissez Aide → Manuel à tout moment pour ouvrir le manuel d'utilisation."
