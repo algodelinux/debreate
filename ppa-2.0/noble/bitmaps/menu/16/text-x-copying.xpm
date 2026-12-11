@@ -1,0 +1,23 @@
+/* XPM */
+static char * text-x-copying_xpm[] = {
+"16 16 3 1"
+" 	c None"
+"l	c #E4E4E4"
+"k	c #3F3F3F"
+"  lllllllllllll "
+"  lllllllllllll "
+"  lllllllllllll "
+"  llllllkllllll "
+"  lllkkkkkkklll "
+"  llkkkkkkkkkll "
+"  llkklllllkkll "
+"  llkklllllkkll "
+"  lkkkllllllkkl "
+"  llkklllllkkll "
+"  llkklllllkkll "
+"  llkkkkkkkkkll "
+"  lllkkkkkkklll "
+"  llllllkllllll "
+"  lllllllllllll "
+"  lllllllllllll "
+};

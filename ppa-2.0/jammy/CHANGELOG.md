@@ -1,0 +1,224 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [2.0] - 2026-12-11
+
+### Added
+
+- 'Source & PPA' page: build a source package from the current project,
+  sign it and upload it to a Launchpad PPA in three guided steps
+  (Build, Sign, Upload).
+- 'Import Source Package': turn an existing Debian source package
+  (.dsc/.changes) back into a Debreate project.
+- Documentation tour mode: 'debreate --tour <file>' visits each stop of a
+  JSON tour, takes a screenshot of every page and writes a manifest for the
+  course documentation.
+- New light and dark themes with a redesigned sidebar grouped in three
+  sections: Project, Package and Publish.
+- New application logo: a modern redesign of the classic blue disc with
+  two red lobes (SVG master and generator included under bitmaps/icon).
+
+### Changed
+
+- Redesigned 'Welcome' and new 'Summary' pages.
+- Status bar with three fields (project, page, version).
+- i18n catalogs updated (es, fr, it, ru, ar).
+- Project maintenance and credits updated (2.0).
+
+## [1.7] - 2026-12-11
+
+### Added
+
+- New 'Welcome' page for first-time users, with quick links to the manual,
+  the changelog and the first steps of packaging.
+- New 'Summary' page at the end of the binary wizard: overview of the
+  package data with per-section completion marks and a visible Quick
+  Build button.
+- Status bar with three fields: build status, staged files count and
+  current distribution.
+- `python3-wxgtk-webview4.0` declared in Recommends, used to render the
+  manual.
+
+### Fixed
+
+- Latent crash in the system info page on systems without `lsb_release`
+  data.
+
+### Changed
+
+- i18n: template and catalogs updated with the new strings.
+
+
+## [1.3] - 2026-12-09
+
+### Added
+
+- New 'Import Source Package' wizard page: import a Debian source package
+  (`.dsc` + tarball + `.changes`) into a Debreate project (`.dbp`),
+  reusable from `File -> Open Project`.
+- Multi-distribution binary build from the imported project: one `.deb`
+  per selected distribution, versioned `~codename` (`unstable`
+  unsuffixed).
+- Sign & upload to a PPA from the page: per-series `.changes` copies with
+  their own `~series` versions, plus per-series `.dsc` and source tarball
+  copies (Launchpad refuses the same source version in more than one
+  series of the same PPA).
+- Missing `debian/copyright` detection on import: a selected copyright
+  file is stored in the project and shipped in the rebuilt debs.
+
+### Fixed
+
+- Launchpad 'Mismatch in binaryfulness' rejection of source-only uploads:
+  `Architecture` is set to `source` when binaries are stripped from the
+  per-series copies.
+- dput 'No Files field in upload control file' rejection: rewritten
+  Files/Checksums entries keep their continuation space.
+- Stale dput `.upload` markers are removed before uploading, so retries
+  after a Launchpad rejection are never skipped.
+
+### Changed
+
+- i18n: template and all catalogs updated for the new page; obsolete
+  'Save Project' strings removed.
+
+## [1.2.2] - 2026-12-09
+
+### Added
+
+- Changelog page: the Distribution field is now editable; custom
+  distribution names are remembered in `debreate.conf` (`dist_list` key)
+  and included in the distributions list of Source & PPA.
+- Startup: a complete default `debreate.conf` is written on the first run.
+- `GetOSDistNames()` merges a static list of Debian/Ubuntu distribution
+  names when the dist names cache is unavailable, instead of returning
+  only the locally detected names.
+
+### Fixed
+
+- Config parsers no longer reject keys with empty values
+  (e.g. `dist_list = `), which logged a false warning on every start.
+  (`lib/libdbr/config.py`)
+
+
+## [1.2.1] - 2026-12-04
+
+### Added
+
+- Source & PPA wizard: one source package per selected distribution
+  (Ubuntu series: devel, noble, jammy, focal, bionic; Debian releases:
+  unstable, trixie, bookworm, bullseye), with the version sealed per
+  distribution (`1.2.1~noble`, ...). Signing signs every build; upload
+  sends only Ubuntu series via dput, leaving Debian artifacts in the
+  output directory.
+
+### Fixed
+
+- i18n: template regenerated from a fresh extraction of the code
+  (664 entries); fixed double-escaped msgids that never matched;
+  Spanish at 100% coverage.
+
+## [1.2] - 2026-12-04
+
+### Added
+
+- Publish wizard: building a source package from a binary now also writes
+  a reusable Debreate project file (`<package>.dbp`), so the package can
+  be reopened and rebuilt later with File -> Open Project.
+- New configurable projects directory for the generated project files,
+  selectable from **Options → Set project directory** (`projectdir` key
+  in `debreate.conf`, default `~/Debreate projects`, created on first
+  use). (`dbr/config.py`, `ui/menu.py`, `ui/main.py`,
+  `lib/libdebreate/ident.py`)
+
+### Fixed
+
+- i18n: fixed three catalog msgids with double-escaped newlines that
+  would never have matched at runtime; completed their translations in
+  all languages. Added the new strings of this release to the template
+  and all catalogs (es, fr, it, ru, ar).
+
+## [1.1] - 2026-12-03
+
+### Added
+
+
+- Publish wizard (**Build → Source & PPA**): the Sign step can now create a
+  new GPG key (ed25519 by default) when none is found, upload it to
+  keyserver.ubuntu.com automatically, and open the Launchpad key confirmation
+  page so the user can register the fingerprint in their account.
+  (`wizbin/source_ppa.py`)
+- Publish wizard: the Upload step can now create a new PPA on Launchpad
+  (name, display name, description) through the Launchpad REST API via
+  launchpadlib, with the OAuth token cached locally for later runs.
+  (`wizbin/source_ppa.py`, `lib/libdebreate/launchpad.py`)
+- i18n: regenerated the translation template and all catalogs
+  (es, fr, it, ru, ar); obsolete and duplicate entries removed.
+
+### Changed
+
+- debian/control: added `Recommends: gnupg, dput, devscripts,
+  python3-launchpadlib` so the publish workflow is fully functional
+  out of the box on a standard desktop install.
+
+## [1.0] - 2026-12-03
+
+### Fixed
+
+- Files page: elements now resize when the page is narrowed. Both columns of
+  the page's `wx.FlexGridSizer` are growable (1:2 ratio) and the directory
+  tree and file list have explicit minimum sizes so they can shrink. Removes
+  the obsolete wx 2.8 workaround. (`wizbin/files.py`)
+- Progress dialogs no longer resize outside of display boundaries: the target
+  width computed in `UpdateSize` is capped to the display client area
+  (using `wx.Display`, works on Wayland and multi-monitor setups).
+  (`ui/progress.py`)
+- Detailed progress dialog now sizes correctly on construction: cached best
+  size is invalidated before calling `Fit()`, and the task counter label is
+  appended to the sizer as a fallback when the message widget cannot be
+  found. (`ui/progress.py`)
+- Fixed a startup crash (`IndexError`) when the user configuration file
+  contains a malformed `size` or `position` value (fewer than two integers).
+  Values are now validated and fall back to the defaults (`800,640` and
+  `0,0`). (`dbr/config.py`)
+- Removed obsolete bug entries from BUGS.txt: gray highlighting of
+  "Other" text area in Menu/Launcher (wx 3.0 only) and Gtk-CRITICAL
+  on changelog entries (GTK 2 era). Both verified as not reproducible
+  with wx 4.2.1 / GTK 3.
+
+### Added
+
+- UI theming with light/dark modes and a blue accent color injected via
+  GTK CSS (rounded buttons, accented default buttons and selections,
+  explicit dark and light palettes for text areas, tree, notebook tabs,
+  menus and labels). Selectable at runtime from the new
+  **Options → Theme** menu ("Follow system", "Light", "Dark") and
+  persisted in the user configuration. Applied at startup; runtime
+  changes show a restart notice since GTK 3 cannot fully restyle open
+  windows. (`dbr/theme.py`, `ui/menu.py`, `ui/main.py`, `dbr/config.py`,
+  `init.py`, `lib/libdebreate/ident.py`)
+- Directory tree now highlights executable files (red) and symbolic links
+  (link color), based on the executable bit, when tree branches are
+  populated. This replaces the obsolete MIME-based classification of the
+  legacy custom tree and resolves the `application/x-sharedlib` reporting
+  issue at its root. (`ui/tree.py`)
+- Redesigned wizard layout with a left navigation sidebar: one flat
+  button per page, the active page highlighted as an accent pill, the
+  Previous/Next arrows moved to the top of the sidebar, and
+  theme-aware sidebar/content backgrounds. (`ui/wizard.py`,
+  `dbr/theme.py`)
+
+### Changed
+
+- Scripts page: the script selectors (checkbox + radio button per
+  script) are now laid out in a 2×2 grid instead of a single wide row,
+  keeping the Auto-Link Executables panel visible next to the script
+  text area, and fixing the overlap of the dynamically shown
+  "Make this script" checkbox with the selected script's radio button.
+  (`wizbin/scripts.py`)
+- BUGS.txt updated to remove fixed entries.

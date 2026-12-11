@@ -1,0 +1,10 @@
+debreate (2.0) unstable; urgency=medium
+
+  * Version 2.0: Source & PPA page (Build/Sign/Upload) and Import
+    Source Package.
+  * Documentation tour mode (debreate --tour).
+  * Light/dark themes, grouped sidebar, Welcome and Summary pages,
+    status bar, i18n updates (es, fr, it, ru, ar).
+  * New modern 2.0 logo; credits and project maintenance updated.
+
+ -- Esteban M. Navas Martin <algodelinux@gmail.com>  Fri, 11 Dec 2026 12:00:00 +0100

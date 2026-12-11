@@ -1,0 +1,41 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Format: 1.8
+Date: Fri, 11 Dec 2026 12:00:00 +0100
+Source: debreate
+Built-For-Profiles: noudeb
+Architecture: source
+Version: 2.0~jammy
+Distribution: jammy
+Urgency: medium
+Maintainer: Jordan Irwin <antumdeluge@gmail.com>
+Changed-By: Esteban Manuel Navas Martin <esteban@algodelinux.com>
+Changes:
+ debreate (2.0~jammy) jammy; urgency=medium
+ .
+   * Source & PPA page (Build/Sign/Upload) and Import Source Package.
+   * Documentation tour mode (debreate --tour).
+   * Light/dark themes, grouped sidebar, Welcome and Summary pages,
+     status bar, i18n updates (es, fr, it, ru, ar).
+   * New modern 2.0 logo; credits and project maintenance updated.
+Checksums-Sha1:
+ c0aca062bcd5def91a5fcd2e430a74a474e25d3c 868 debreate_2.0~jammy.dsc
+ a57f4474419d28b80c3657dd67b7d0a6dbf0207d 831900 debreate_2.0~jammy.tar.xz
+ 38778234a32280bda05fcbcc64fd8144afde4b9e 8485 debreate_2.0~jammy_source.buildinfo
+Checksums-Sha256:
+ 25b7b824dd2ad03950e23c523340aba191408978e35f7a28eb254d500d93ad55 868 debreate_2.0~jammy.dsc
+ f4b66644c4e114422511a939b0c1db2e380bc68259e48ca5c859dc3342a95cd1 831900 debreate_2.0~jammy.tar.xz
+ 854f6af6889fab98c6877a834ff43d913069f4af7d6acb24bf772337f893ad79 8485 debreate_2.0~jammy_source.buildinfo
+Files:
+ 62cb023fc9f326d5b78f03c85c02fb08 868 devel optional debreate_2.0~jammy.dsc
+ c4e2f40015ed619c9e6b63a7018497ba 831900 devel optional debreate_2.0~jammy.tar.xz
+ 68f0f952c6d98aa105c176a2760fe820 8485 devel optional debreate_2.0~jammy_source.buildinfo
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQR4ZRiOpQpASsxtOTAvb02TF74cagUCaxu64wAKCRAvb02TF74c
+amRqAP9BX5Af9JkYo9zYbNB9s/NGMzwhPc2UHVGYpdduI81ejQD9HksTGr7zODzZ
+VBnB/wwu+hq5wcALnUFZuhajHZsBkgI=
+=4X5i
+-----END PGP SIGNATURE-----

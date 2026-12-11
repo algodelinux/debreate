@@ -1,0 +1,41 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Format: 1.8
+Date: Fri, 11 Dec 2026 12:00:00 +0100
+Source: debreate
+Built-For-Profiles: noudeb
+Architecture: source
+Version: 2.0~noble
+Distribution: noble
+Urgency: medium
+Maintainer: Jordan Irwin <antumdeluge@gmail.com>
+Changed-By: Esteban Manuel Navas Martin <esteban@algodelinux.com>
+Changes:
+ debreate (2.0~noble) noble; urgency=medium
+ .
+   * Source & PPA page (Build/Sign/Upload) and Import Source Package.
+   * Documentation tour mode (debreate --tour).
+   * Light/dark themes, grouped sidebar, Welcome and Summary pages,
+     status bar, i18n updates (es, fr, it, ru, ar).
+   * New modern 2.0 logo; credits and project maintenance updated.
+Checksums-Sha1:
+ d1739696761d48b5bf22caa837bea0d21d45d667 868 debreate_2.0~noble.dsc
+ 45e42fe90c55f2ced898bef86593ce852d3c2366 831884 debreate_2.0~noble.tar.xz
+ 214f2ae17c7c1ab565b7ae204f1efb3631f0d432 8485 debreate_2.0~noble_source.buildinfo
+Checksums-Sha256:
+ 1034ac5a920bc4f3a54454b0de933bce1fa94892e0cd5d54705f9d8812841e28 868 debreate_2.0~noble.dsc
+ 13d45a1e52454da09ef79e8bb0831b3efe0da468e48cc2dfd6fc5df123fc149e 831884 debreate_2.0~noble.tar.xz
+ 3ff895a191b3388a327eb6426055d10ef5f11ba16940a87f36c1bd2f4f34755c 8485 debreate_2.0~noble_source.buildinfo
+Files:
+ 2ea0fb27aa23ee0a5b392191a122ab38 868 devel optional debreate_2.0~noble.dsc
+ a03bfb399dee5ff55cafd16721ffb440 831884 devel optional debreate_2.0~noble.tar.xz
+ 9eda230184734566c7a2d79def958993 8485 devel optional debreate_2.0~noble_source.buildinfo
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQR4ZRiOpQpASsxtOTAvb02TF74cagUCaxu67QAKCRAvb02TF74c
+aiboAPsGmxuwH6kC8Yy6OeeuqFWAXXTr3UXzAjjULETFYbKdlwEAv30xFBMXQgq7
+w3r2NucvomUuTlleGTIoueDnmymDOQk=
+=+Bj9
+-----END PGP SIGNATURE-----

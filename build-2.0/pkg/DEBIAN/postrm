@@ -1,0 +1,15 @@
+#!/bin/sh
+# postrm for debreate
+
+set -e
+
+case "$1" in
+  remove)
+    find /usr/share/debreate -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
+    ;;
+  purge)
+    rm -rf /usr/share/debreate
+    ;;
+esac
+
+exit 0

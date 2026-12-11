@@ -1,0 +1,13 @@
+#!/bin/sh
+# postinst for debreate
+
+set -e
+
+case "$1" in
+  configure)
+    # compile python bytecode (official postinst uses 'debreate -c compile')
+    python3 -m compileall -q /usr/share/debreate || true
+    ;;
+esac
+
+exit 0

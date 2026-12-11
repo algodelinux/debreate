@@ -1,0 +1,13 @@
+Icons in this directory are from the Papirus Icon Theme.
+
+  Source: https://github.com/PapirusDevelopmentTeam/papirus-icon-theme
+  Copyright (c) Papirus Development Team
+  License: GNU GPL v3 (https://www.gnu.org/licenses/gpl-3.0.html)
+
+They are used as menu icons in Debreate and are rendered at 16x16
+pixels via the 'wx.svg' module. The fill color was made explicit
+(#444444) so that no CSS color-scheme support is required.
+
+Debreate itself is licensed under the MIT license (see LICENSE.txt
+in the repository root). These SVG files remain under the GPLv3 as
+required by the Papirus Icon Theme license.
