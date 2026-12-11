@@ -59,11 +59,16 @@ from ui.style           import layout as lyt
 
 logger = Logger(__name__)
 
-## Summary page: package overview & binary build
+## Distribution targets for the local source build on the Summary page.
+#  'unstable' keeps the plain version; a codename target appends the
+#  '~codename' suffix, same convention as the Source & PPA page.
+DIST_CHOICES = ("unstable", "noble", "jammy", "trixie", "bookworm")
+
+## Summary page: package overview & build
 ##
-#  The wizard's closing page for binary packages: it shows a summary of the
-#  package data collected on the other pages (with completion marks) and the
-#  button that builds the .deb.
+#  The wizard's closing page: it shows a summary of the package data
+#  collected on the other pages (with completion marks) and builds the
+#  selected targets, a binary (.deb) package and/or a source package.
 class Page(ui.page.Page):
   ## Constructor
   #
@@ -72,9 +77,27 @@ class Page(ui.page.Page):
   def __init__(self, parent):
     super().__init__(parent, pgid.SUMMARY)
 
-    # ----- Extra Options
+    # ----- Build targets (both can be checked at once)
+
+    self.chk_build_deb = CheckBox(self, chkid.BUILD_DEB, GT("Binary package (.deb)"), name="BUILD_DEB")
+    self.chk_build_deb.SetValue(True)
+    self.chk_build_src = CheckBox(self, chkid.BUILD_SRC, GT("Source package"), name="BUILD_SRC")
+
+    # Distribution target for the source build
+    self.pnl_source = BorderedPanel(self)
+    lbl_dist = wx.StaticText(self.pnl_source, label=GT("Distribution"))
+    self.sel_dist = wx.Choice(self.pnl_source, inputid.DIST, choices=list(DIST_CHOICES))
+    self.sel_dist.SetSelection(0)
+
+    lyt_source = BoxSizer(wx.HORIZONTAL)
+    lyt_source.Add(lbl_dist, 0, wx.LEFT|wx.ALIGN_CENTER_VERTICAL, 5)
+    lyt_source.Add(self.sel_dist, 0, wx.LEFT, 5)
+    self.pnl_source.SetSizer(lyt_source)
+
+    # ----- Extra Options (binary package)
 
     pnl_options = BorderedPanel(self)
+    self.pnl_options = pnl_options
 
     self.chk_md5 = CheckBoxCFG(pnl_options, chkid.MD5, GT("Create md5sums file"), name="MD5",
         defaultValue=True, cfgKey="md5sums", cfgSect="build")
@@ -85,7 +108,7 @@ class Page(ui.page.Page):
     # Option to strip binaries
     self.chk_strip = CheckBoxCFG(pnl_options, chkid.STRIP, GT("Strip binaries"), name="strip»",
         defaultValue=True, commands="strip", cfgKey="strip", cfgSect="build")
-    self.chk_strip.col = 0
+    self.chk_strip.col = 1
 
     self.chk_permiss = CheckBoxCFG(pnl_options, chkid.PERMISS, GT("Standardize file permissions"),
         name="permiss", defaultValue=True, cfgKey="standard_permissions", cfgSect="build")
@@ -100,13 +123,13 @@ class Page(ui.page.Page):
     self.chk_lint = CheckBoxCFG(pnl_options, chkid.LINT, GT("Check package for errors with lintian"),
         name="LINTIAN", defaultValue=True, commands="lintian", cfgKey="lintian", cfgSect="build")
     self.chk_lint.tt_name = "lintian»"
-    self.chk_lint.col = 0
+    self.chk_lint.col = 1
 
     # Installs the deb on the system
     self.chk_install = CheckBox(pnl_options, chkid.INSTALL, GT("Install package after build"),
         name="INSTALL", commands=globals.execute.getDebInstallerList())
     self.chk_install.tt_name = "install»"
-    self.chk_install.col = 0
+    self.chk_install.col = 1
 
     # *** Lintian Overrides *** #
 
@@ -136,6 +159,9 @@ class Page(ui.page.Page):
     btn_build.Bind(wx.EVT_BUTTON, self.OnBuild)
 
     self.Bind(wx.EVT_SHOW, self.OnShow)
+
+    self.chk_build_deb.Bind(wx.EVT_CHECKBOX, self.OnToggleBuildDeb)
+    self.chk_build_src.Bind(wx.EVT_CHECKBOX, self.OnToggleBuildSrc)
 
     # *** Layout *** #
 
@@ -172,7 +198,18 @@ class Page(ui.page.Page):
         lyt.ALGN_L|wx.LEFT, 5)
     lyt_main.Add(self.txt_summary, 0, wx.EXPAND|wx.LEFT|wx.RIGHT, 5)
     lyt_main.AddSpacer(5)
-    lyt_main.Add(wx.StaticText(self, label=GT("Extra Options")), 0,
+    lyt_main.Add(wx.StaticText(self, label=GT("Build")), 0,
+        lyt.ALGN_L|wx.LEFT, 5)
+
+    lyt_build = BoxSizer(wx.HORIZONTAL)
+    lyt_build.Add(self.chk_build_deb, 0, wx.LEFT, 5)
+    lyt_build.AddSpacer(15)
+    lyt_build.Add(self.chk_build_src, 0, wx.LEFT, 5)
+    lyt_main.Add(lyt_build, 0, wx.LEFT, 5)
+
+    lyt_main.Add(self.pnl_source, 0, wx.LEFT|wx.RIGHT|wx.EXPAND, 5)
+    lyt_main.AddSpacer(5)
+    lyt_main.Add(wx.StaticText(self, label=GT("Extra Options (binary)")), 0,
         lyt.ALGN_L|wx.LEFT, 5)
     lyt_main.Add(pnl_options, 0, wx.LEFT, 5)
     lyt_main.AddSpacer(5)
@@ -188,6 +225,10 @@ class Page(ui.page.Page):
     self.SetAutoLayout(True)
     self.SetSizer(lyt_main)
     self.Layout()
+
+    # Apply the initial enable state of the build target options
+    self.OnToggleBuildDeb()
+    self.OnToggleBuildSrc()
 
   ## @override ui.page.Page.init
   def init(self):
@@ -282,6 +323,14 @@ class Page(ui.page.Page):
 
     if shown:
       self.UpdateSummary()
+
+  ## Enables or disables the binary-only options
+  def OnToggleBuildDeb(self, event=None):
+    self.pnl_options.Enable(self.chk_build_deb.GetValue())
+
+  ## Enables or disables the source-only options
+  def OnToggleBuildSrc(self, event=None):
+    self.pnl_source.Enable(self.chk_build_src.GetValue())
 
   ## Method that builds the actual Debian package
   #
@@ -909,6 +958,57 @@ class Page(ui.page.Page):
   def toString(self):
     return self.GetSaveData()
 
+  ## Runs the local source package build flow (no signing, no upload)
+  #
+  #  Delegates to dbr.sourcebuild.buildSourcePackage, the same engine
+  #  used by the Source & PPA page, with the selected distribution.
+  def OnBuildSource(self):
+    from dbr.sourcebuild import buildSourcePackage
+
+    distribution = self.sel_dist.GetStringSelection() or "unstable"
+
+    # Same convention as the Source & PPA page: 'unstable' keeps the
+    # plain version, a codename gets '~codename' appended
+    version_suffix = "" if distribution in ("unstable", "ubuntu") else "~{}".format(distribution)
+
+    dia = wx.DirDialog(self, GT("Select output directory"), os.getcwd())
+    if not dia.ShowModal() == wx.ID_OK:
+      dia.Destroy()
+      return
+
+    output_dir = dia.GetPath()
+    dia.Destroy()
+
+    wx.GetApp().Yield()
+    progress = ProgressDialog(ui.app.getMainWindow(), GT("Building source package"),
+        GT("Preparing"), maximum=100, style=PD_DEFAULT_STYLE)
+
+    try:
+      changes_file, lintian_output, build_output, warnings = buildSourcePackage(
+          output_dir, native=True, distribution=distribution,
+          version_suffix=version_suffix, progress=progress)
+
+      progress.Destroy()
+
+      if changes_file:
+        self.dsp_log.write(GT("=== Source build completed: {} ===\n").format(
+            os.path.basename(changes_file)))
+
+      if lintian_output:
+        self.dsp_log.write(GT("=== lintian (source) ===\n"))
+        self.dsp_log.write("{}\n".format(lintian_output))
+
+      for W in warnings:
+        self.dsp_log.write("{}\n".format(W))
+
+      DetailedMessageDialog(ui.app.getMainWindow(), GT("Success"), ICON_INFORMATION,
+          text=GT("Source package created successfully:\n{}").format(changes_file)).ShowModal()
+
+    except Exception as e:
+      progress.Destroy()
+      logger.error("source build failed: {}".format(e))
+      ShowErrorDialog(GT("Source package build failed"), "{}".format(e))
+
   ## Installs the built .deb package onto the system
   #
   #  Uses the system's package installer:
@@ -961,7 +1061,26 @@ class Page(ui.page.Page):
       return
 
   ## @todo Doxygen
+  #
+  #  Builds every checked target: binary (.deb) and/or source package.
+  #  Both can be checked; the binary build runs first.
   def OnBuild(self, event=None):
+    build_deb = self.chk_build_deb.GetValue()
+    build_src = self.chk_build_src.GetValue()
+
+    if not build_deb and not build_src:
+      ShowErrorDialog(GT("Select at least one package type to build"),
+          title=GT("Cannot Continue"))
+      return
+
+    if build_deb:
+      self.OnBuildDeb()
+
+    if build_src:
+      self.OnBuildSource()
+
+  ## Runs the binary package (.deb) build flow
+  def OnBuildDeb(self):
     # Build preparation
     ret_code, build_prep = self.BuildPrep()
 

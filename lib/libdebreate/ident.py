@@ -247,6 +247,8 @@ class ChkId(FieldId):
     self.CAT = self.NewId()
     self.DELETE = self.AddStaticId(wx.ID_DELETE)
     self.EDIT = self.AddStaticId(wx.ID_EDIT)
+    self.BUILD_DEB = self.NewId()
+    self.BUILD_SRC = self.NewId()
     self.ENABLE = self.NewId()
     self.FNAME = self.NewId()
     self.INSTALL = self.NewId()
