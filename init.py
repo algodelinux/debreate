@@ -226,7 +226,10 @@ def main():
   ChangeWorkingDirectory(working_dir)
 
   Debreate.Show(True)
-  if first_run:
+  if command_line.options.tour:
+    from dbr.tour import TourDriver
+    wx.CallAfter(TourDriver(Debreate, command_line.options.tour).Run)
+  elif first_run:
     firstrun.launch()
 
   # Wait for window to be constructed (prevents being marked as dirty project after initialization)

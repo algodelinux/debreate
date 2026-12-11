@@ -1,0 +1,80 @@
+{
+  "salida": "imagenes",
+  "pausa": 1.2,
+  "paradas": [
+    {
+      "id": "bienvenida",
+      "titulo": "Pantalla de bienvenida",
+      "ancla": "",
+      "pagina": "GREETING"
+    },
+    {
+      "id": "pagina-control",
+      "titulo": "Pagina Control",
+      "ancla": "",
+      "pagina": "CONTROL"
+    },
+    {
+      "id": "pagina-depends",
+      "titulo": "Pagina Depends",
+      "ancla": "",
+      "pagina": "DEPENDS"
+    },
+    {
+      "id": "pagina-files",
+      "titulo": "Pagina Files",
+      "ancla": "",
+      "pagina": "FILES"
+    },
+    {
+      "id": "pagina-scripts",
+      "titulo": "Pagina Scripts",
+      "ancla": "",
+      "pagina": "SCRIPTS"
+    },
+    {
+      "id": "pagina-changelog",
+      "titulo": "Pagina Changelog",
+      "ancla": "",
+      "pagina": "CHANGELOG"
+    },
+    {
+      "id": "pagina-copyright",
+      "titulo": "Pagina Copyright",
+      "ancla": "",
+      "pagina": "COPYRIGHT"
+    },
+    {
+      "id": "pagina-menu",
+      "titulo": "Pagina Menu/Launchers",
+      "ancla": "",
+      "pagina": "MENU"
+    },
+    {
+      "id": "pagina-source-ppa",
+      "titulo": "Pagina Build / Source and PPA",
+      "ancla": "",
+      "pagina": "SOURCE_PPA"
+    },
+    {
+      "id": "dialogo-gpg",
+      "titulo": "Dialogo de creacion de clave GPG",
+      "ancla": "",
+      "pagina": "SOURCE_PPA",
+      "dialogo": "gpg-key"
+    },
+    {
+      "id": "dialogo-ppa",
+      "titulo": "Dialogo de creacion de un nuevo PPA",
+      "ancla": "",
+      "pagina": "SOURCE_PPA",
+      "dialogo": "new-ppa"
+    },
+    {
+      "id": "pagina-import",
+      "titulo": "Pagina Import Source Package",
+      "ancla": "",
+      "pagina": "SOURCE_IMPORT"
+    }
+  ]
+}

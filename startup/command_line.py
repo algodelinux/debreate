@@ -70,6 +70,8 @@ def init(exe):
       help=sgr("Run supplied tests during execution for debugging. Can be a comma-separate list."
           + "\n" + "\n".join(tests_help)))
           # ~ + "\n  <bold>update-fail</bold>\n  <bold>alpha</bold>"))
+  parser.add_argument("--tour", metavar="<file>", default=None,
+      help="Run the documentation tour mode. Visits each stop defined in <file>, takes a screenshot of every one, writes a manifiesto.yaml and exits.")
   parser.add_argument("project", nargs="?", default=None, help="Project file to load.")
   options = parser.parse_args()
 
