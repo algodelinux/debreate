@@ -19,6 +19,10 @@ import sys
 __msys_list = ("msys", "mingw32", "mingw64", "clang32", "clang64", "clangarm64", "ucrt64")
 
 __core_name = sys.platform
+# NOTE: must be initialized here; a non-Windows system without a readable
+# '/etc/lsb-release' (or without a 'DISTRIB_ID' entry) would otherwise
+# leave '__os_name' unassigned
+__os_name = ""
 if __core_name == "win32":
   __os_name = __core_name
   __msys = (os.getenv("MSYSTEM") or "").lower()
