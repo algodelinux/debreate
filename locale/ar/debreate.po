@@ -14,8 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 16:30+0100
-"
+        "PO-Revision-Date: 2026-12-11 00:30+0100"
         "Last-Translator: Karim Oulad Chalha <herr.linux88@gmail.com>\n"
         "Language-Team: Arabic <herr.linux88@gmail.com>\n"
         "Language: ar\n"
@@ -260,10 +259,7 @@ msgid   "Browse for target installation directory"
 msgstr  ""
 
 msgid   "Build"
-msgstr  "يناء"
-
-msgid   "Build"
-msgstr  ""
+msgstr  "بناء"
 
 msgid   "Build Complete"
 msgstr  ""
@@ -2353,3 +2349,48 @@ msgstr  "✓ تم بناء {} حزمة/حزم Deb"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ تم بناء {} حزمة/حزم مصدرية"
+
+msgid   "Not set"
+msgstr  "غير محدد"
+
+msgid   "Set"
+msgstr  "محدد"
+
+msgid   "No files staged"
+msgstr  "لا توجد ملفات مُعدّة"
+
+msgid   "{} file(s)"
+msgstr  "{} ملف/ملفات"
+
+msgid   "Package summary"
+msgstr  "ملخص الحزمة"
+
+msgid   "Summary"
+msgstr  "ملخص"
+
+msgid   "Summary of the package data and build of the binary .deb."
+msgstr  "ملخص بيانات الحزمة وبناء الحزمة الثنائية .deb."
+
+msgid   "View Manual"
+msgstr  "عرض الدليل"
+
+msgid   "Welcome"
+msgstr  "ترحيب"
+
+msgid   "Debreate builds Debian binary packages (.deb) and source packages using a simple wizard."
+msgstr  "ينشئ Debreate حزم Debian الثنائية (.deb) وحزم المصادر باستخدام معالج بسيط."
+
+msgid   "Fill in the pages listed in the side menu to describe your package."
+msgstr  "املأ الصفحات المذكورة في القائمة الجانبية لوصف حزمتك."
+
+msgid   "The Summary page shows which data are complete before building."
+msgstr  "تُظهر صفحة الملخص البيانات المكتملة قبل البناء."
+
+msgid   "Use File → Quick Build (F9) to build the binary package, or the Build page to build a source package."
+msgstr  "استخدم ملف ← البناء السريع (F9) لبناء الحزمة الثنائية، أو صفحة البناء لبناء حزمة مصدرية."
+
+msgid   "Save your work as a Debreate project (.dbp) with File → Save Project (Ctrl+S) and reopen it later."
+msgstr  "احفظ عملك كمشروع Debreate (.dbp) عبر ملف ← حفظ المشروع (Ctrl+S) وأعد فتحه لاحقًا."
+
+msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
+msgstr  "اضغط F1 أو اختر مساعدة ← الدليل في أي وقت لفتح دليل المستخدم."

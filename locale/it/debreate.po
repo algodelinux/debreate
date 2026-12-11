@@ -14,8 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 16:30+0100
-"
+        "PO-Revision-Date: 2026-12-11 00:30+0100"
         "Last-Translator: Jordan Irwin <antumdeluge@gmail.com>\n"
         "Language-Team: Italian <antumdeluge@gmail.com>\n"
         "Language: it\n"
@@ -259,9 +258,6 @@ msgstr  ""
 
 msgid   "Build"
 msgstr  "Costruire"
-
-msgid   "Build"
-msgstr  ""
 
 msgid   "Build Complete"
 msgstr  ""
@@ -2351,3 +2347,48 @@ msgstr  "✓ {} pacchetto/i Deb creato/i"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ {} pacchetto/i sorgente compilati"
+
+msgid   "Not set"
+msgstr  "Non impostato"
+
+msgid   "Set"
+msgstr  "Impostato"
+
+msgid   "No files staged"
+msgstr  "Nessun file preparato"
+
+msgid   "{} file(s)"
+msgstr  "{} file"
+
+msgid   "Package summary"
+msgstr  "Riepilogo del pacchetto"
+
+msgid   "Summary"
+msgstr  "Riepilogo"
+
+msgid   "Summary of the package data and build of the binary .deb."
+msgstr  "Riepilogo dei dati del pacchetto e costruzione del binario .deb."
+
+msgid   "View Manual"
+msgstr  "Vedi manuale"
+
+msgid   "Welcome"
+msgstr  "Benvenuto"
+
+msgid   "Debreate builds Debian binary packages (.deb) and source packages using a simple wizard."
+msgstr  "Debreate crea pacchetti binari Debian (.deb) e pacchetti sorgente tramite una semplice procedura guidata."
+
+msgid   "Fill in the pages listed in the side menu to describe your package."
+msgstr  "Compila le pagine elencate nel menu laterale per descrivere il pacchetto."
+
+msgid   "The Summary page shows which data are complete before building."
+msgstr  "La pagina Riepilogo mostra quali dati sono completi prima della costruzione."
+
+msgid   "Use File → Quick Build (F9) to build the binary package, or the Build page to build a source package."
+msgstr  "Usa File → Costruzione rapida (F9) per costruire il pacchetto binario, oppure la pagina Costruisci per un pacchetto sorgente."
+
+msgid   "Save your work as a Debreate project (.dbp) with File → Save Project (Ctrl+S) and reopen it later."
+msgstr  "Salva il tuo lavoro come progetto Debreate (.dbp) con File → Salva progetto (Ctrl+S) e riaprilo in seguito."
+
+msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
+msgstr  "Premi F1 o scegli Aiuto → Manuale in qualsiasi momento per aprire il manuale utente."

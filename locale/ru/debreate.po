@@ -14,8 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-09 16:30+0100
-"
+        "PO-Revision-Date: 2026-12-11 00:30+0100"
         "Last-Translator: Zhmurkov Sergey <LL@li.org>\n"
         "Language-Team: Russian <LL@li.org>\n"
         "Language: ru\n"
@@ -259,9 +258,6 @@ msgstr  ""
 
 msgid   "Build"
 msgstr  "Построение"
-
-msgid   "Build"
-msgstr  ""
 
 msgid   "Build Complete"
 msgstr  ""
@@ -2351,3 +2347,48 @@ msgstr  "✓ Собрано пакетов Deb: {}"
 
 msgid   "✓ {} source package(s) built"
 msgstr  "✓ собрано пакетов исходного кода: {}"
+
+msgid   "Not set"
+msgstr  "Не задано"
+
+msgid   "Set"
+msgstr  "Задано"
+
+msgid   "No files staged"
+msgstr  "Файлы не подготовлены"
+
+msgid   "{} file(s)"
+msgstr  "{} файл(ов)"
+
+msgid   "Package summary"
+msgstr  "Сводка пакета"
+
+msgid   "Summary"
+msgstr  "Сводка"
+
+msgid   "Summary of the package data and build of the binary .deb."
+msgstr  "Сводка данных пакета и сборка двоичного пакета .deb."
+
+msgid   "View Manual"
+msgstr  "Просмотреть руководство"
+
+msgid   "Welcome"
+msgstr  "Добро пожаловать"
+
+msgid   "Debreate builds Debian binary packages (.deb) and source packages using a simple wizard."
+msgstr  "Debreate собирает двоичные пакеты Debian (.deb) и пакеты исходного кода с помощью простого мастера."
+
+msgid   "Fill in the pages listed in the side menu to describe your package."
+msgstr  "Заполните страницы, перечисленные в боковом меню, чтобы описать свой пакет."
+
+msgid   "The Summary page shows which data are complete before building."
+msgstr  "Страница «Сводка» показывает, какие данные заполнены перед сборкой."
+
+msgid   "Use File → Quick Build (F9) to build the binary package, or the Build page to build a source package."
+msgstr  "Используйте «Файл → Быстрая сборка» (F9) для сборки двоичного пакета или страницу «Сборка» для пакета исходного кода."
+
+msgid   "Save your work as a Debreate project (.dbp) with File → Save Project (Ctrl+S) and reopen it later."
+msgstr  "Сохраните работу как проект Debreate (.dbp) через «Файл → Сохранить проект» (Ctrl+S) и откройте его позже."
+
+msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
+msgstr  "Нажмите F1 или выберите «Справка → Руководство» в любой момент, чтобы открыть руководство пользователя."
