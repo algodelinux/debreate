@@ -77,7 +77,7 @@ class Page(ui.page.Page):
   def __init__(self, parent):
     super().__init__(parent, pgid.SUMMARY)
 
-    # ----- Build targets (both can be checked at once)
+    # ----- Build target (exclusive: binary OR source package)
 
     self.chk_build_deb = CheckBox(self, chkid.BUILD_DEB, GT("Binary package (.deb)"), name="BUILD_DEB")
     self.chk_build_deb.SetValue(True)
@@ -326,28 +326,45 @@ class Page(ui.page.Page):
     if shown:
       self.UpdateSummary()
 
-  ## Shows/hides the binary-only options
+  ## Shows the options of the selected build target
   #
-  #  The options are displayed only when the binary target is checked,
-  #  so binary and source options never mix on screen.
+  #  The two targets are mutually exclusive: checking one unchecks the
+  #  other, and one of them is always selected. Only the options of the
+  #  selected target are visible.
+  def __UpdateBuildSections(self):
+    enabled_deb = self.chk_build_deb.GetValue()
+    enabled_src = self.chk_build_src.GetValue()
+
+    self.pnl_options.Enable(enabled_deb)
+    self.lbl_options.Show(enabled_deb)
+    self.pnl_options.Show(enabled_deb)
+
+    self.pnl_source.Enable(enabled_src)
+    self.pnl_source.Show(enabled_src)
+
+    self.Layout()
+
+  ## Toggles the binary target; unchecks the source target
   def OnToggleBuildDeb(self, event=None):
-    enabled = self.chk_build_deb.GetValue()
+    if not self.chk_build_deb.GetValue():
+      # Unchecking the selected target switches to the other one
+      self.chk_build_src.SetValue(True)
 
-    self.pnl_options.Enable(enabled)
-    self.lbl_options.Show(enabled)
-    self.pnl_options.Show(enabled)
-    self.Layout()
+    else:
+      self.chk_build_src.SetValue(False)
 
-  ## Shows/hides the source-only options
-  #
-  #  The options are displayed only when the source target is checked,
-  #  so binary and source options never mix on screen.
+    self.__UpdateBuildSections()
+
+  ## Toggles the source target; unchecks the binary target
   def OnToggleBuildSrc(self, event=None):
-    enabled = self.chk_build_src.GetValue()
+    if not self.chk_build_src.GetValue():
+      # Unchecking the selected target switches to the other one
+      self.chk_build_deb.SetValue(True)
 
-    self.pnl_source.Enable(enabled)
-    self.pnl_source.Show(enabled)
-    self.Layout()
+    else:
+      self.chk_build_deb.SetValue(False)
+
+    self.__UpdateBuildSections()
 
   ## Method that builds the actual Debian package
   #
@@ -1079,8 +1096,8 @@ class Page(ui.page.Page):
 
   ## @todo Doxygen
   #
-  #  Builds every checked target: binary (.deb) and/or source package.
-  #  Both can be checked; the binary build runs first.
+  #  Builds the selected target: binary (.deb) or source package.
+  #  The two targets are mutually exclusive; one is always selected.
   def OnBuild(self, event=None):
     build_deb = self.chk_build_deb.GetValue()
     build_src = self.chk_build_src.GetValue()
