@@ -117,13 +117,13 @@ class Page(ui.page.Page):
     # Deletes the temporary build tree
     self.chk_rmstage = CheckBoxCFG(pnl_options, chkid.DELETE, GT("Delete staged directory"),
         name="RMSTAGE", defaultValue=True, cfgKey="delete_stage", cfgSect="build")
-    self.chk_rmstage.col = 0
+    self.chk_rmstage.col = 1
 
     # Checks the output .deb for errors
     self.chk_lint = CheckBoxCFG(pnl_options, chkid.LINT, GT("Check package for errors with lintian"),
         name="LINTIAN", defaultValue=True, commands="lintian", cfgKey="lintian", cfgSect="build")
     self.chk_lint.tt_name = "lintian»"
-    self.chk_lint.col = 1
+    self.chk_lint.col = 0
 
     # Installs the deb on the system
     self.chk_install = CheckBox(pnl_options, chkid.INSTALL, GT("Install package after build"),
