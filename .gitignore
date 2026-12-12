@@ -43,3 +43,5 @@ __pycache__/
 *.pyc
 locale/*/LC_MESSAGES/
 autosoftwareupdate_1.2_source/
+construye-deb-2.0.sh
+sube-ppa-2.0.sh
