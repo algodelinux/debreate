@@ -12,34 +12,108 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 2.0\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2026-12-11 00:30"
-        "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+        "POT-Creation-Date: 2026-12-12 12:00\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
         "Language: \n"
         "MIME-Version: 1.0\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
+msgid   "Build a Debian source package, from an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
+msgstr  "Construye un paquete fuente Debian a partir de un binario .deb existente y, opcionalmente, lo firma y lo sube a un PPA. Validado con lintian."
+
+msgid   "Binary package (.deb)"
+msgstr  "Paquete binario (.deb)"
+
+msgid   "Building source package"
+msgstr  "Construyendo paquete fuente"
+
+msgid   "=== Source build completed: {} ===\n"
+msgstr  "=== Construcción del fuente completada: {} ===\n"
+
+msgid   "=== lintian (source) ===\n"
+msgstr  "=== lintian (fuente) ===\n"
+
+msgid   "=== Project file created: {} ===\n"
+msgstr  "=== Fichero de proyecto creado: {} ===\n"
+
+msgid   "Build source"
+msgstr  "Construir fuente"
+
 msgid   "Changes file (.changes)"
 msgstr  ""
 
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
 msgstr  ""
 
+msgid   "Help information for page \"{}\""
+msgstr  "Información de ayuda para la página \"{}\""
+
+msgid   "Extra Options (binary)"
+msgstr  "Opciones extra (binario)"
+
+msgid   "Could not read some sections:"
+msgstr  "No se pudieron leer algunas secciones:"
+
+msgid   "Importing file: {}"
+msgstr  "Importando archivo: {}"
+
+msgid   "File does not exist: {}"
+msgstr  "El archivo no existe: {}"
+
 msgid   "None of the built distributions can be uploaded to a PPA"
 msgstr  ""
+
+msgid   "Page {} does not override inherited method Get"
+msgstr  "La página {} no sobrescribe el método heredado Get"
+
+msgid   "Page {} does not override inherited method ImportFromFile"
+msgstr  "La página {} no sobrescribe el método heredado ImportFromFile"
+
+msgid   "Page {} does not override inherited method InitPage"
+msgstr  "La página {} no sobrescribe el método heredado InitPage"
+
+msgid   "Page {} does not override inherited method IsOkay"
+msgstr  "La página {} no sobrescribe el método heredado IsOkay"
+
+msgid   "Pages"
+msgstr  "Páginas"
 
 msgid   "Pick the .changes of the source package to upload (the .dsc and tarballs are read from the same directory)"
 msgstr  ""
 
+msgid   "Project file"
+msgstr  "Fichero de proyecto"
+
 msgid   "Select a changes file (.changes)"
 msgstr  ""
+
+msgid   "Select output directory"
+msgstr  "Selecciona el directorio de salida"
+
+msgid   "Select at least one package type to build"
+msgstr  "Selecciona al menos un tipo de paquete para construir"
+
+msgid   "Select a changes file (.changes) first"
+msgstr  "Selecciona primero un fichero de cambios (.changes)"
 
 msgid   "Select the changes file (.changes)"
 msgstr  ""
 
 msgid   "Signed {} (also signs the referenced .dsc & .buildinfo)"
 msgstr  ""
+
+msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
+msgstr  "Resumen de los datos del paquete y construcción final. Elige un destino, un paquete binario .deb o un paquete fuente; solo se muestran las opciones del destino seleccionado."
+
+msgid   "Source package"
+msgstr  "Paquete fuente"
+
+msgid   "Source package created successfully:\n{}"
+msgstr  "Paquete fuente creado correctamente:\n{}"
+
+msgid   "Source package build failed"
+msgstr  "Falló la construcción del paquete fuente"
 
 msgid   "The .changes file is already signed"
 msgstr  ""
@@ -58,6 +132,9 @@ msgstr  ""
 
 msgid   "The target series is not concrete enough"
 msgstr  ""
+
+msgid   "Unexpected changes file: {}"
+msgstr  "Fichero de cambios inesperado: {}"
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
 msgstr  ""
