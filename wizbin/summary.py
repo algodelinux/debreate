@@ -1001,6 +1001,73 @@ class Page(ui.page.Page):
   def toString(self):
     return self.GetSaveData()
 
+  ## Writes a project file (.dbp) for the selected distribution
+  #
+  #  The project is saved next to the source package, with the version
+  #  sealed for the target distribution ('~<distribution>'), so building
+  #  for different distributions produces different project files.
+  #
+  #  @param output_dir
+  #    \b \e string : Directory of the source build output.
+  #  @param distribution
+  #    \b \e string : Selected distribution target.
+  #  @return
+  #    \b \e string/None : Path of the written project file, or None.
+  def __WriteProjectForDistribution(self, output_dir, distribution):
+    from dbr.sourcebuild import stripVersionCodename
+    from libdebreate import appinfo
+
+    # Gather the wizard's project data (same sections as 'Save Project')
+    data = []
+    for page in ui.app.getMainWindow().Wizard.GetAllPages():
+      p_data = page.GetSaveData() if hasattr(page, "GetSaveData") else None
+      if p_data != None:
+        data.append(p_data)
+
+    # Same convention as the build: 'unstable'/'ubuntu' keep the plain
+    # version, a codename target appends '~<distribution>'
+    version_suffix = "" if distribution in ("unstable", "ubuntu") else "~{}".format(distribution)
+
+    package = None
+    version = None
+
+    # Seal the 'Version' field inside the CTRL section
+    for INDEX, SECTION in enumerate(data):
+      if not SECTION.startswith("<<CTRL>>"):
+        continue
+
+      ctrl_lines = SECTION.split("\n")
+      new_lines = []
+      replaced = False
+
+      for LINE in ctrl_lines:
+        if not replaced and LINE.startswith("Version:"):
+          version = stripVersionCodename(
+              "".join(LINE[len("Version:"):].strip().split())) + version_suffix
+          new_lines.append("Version: {}".format(version))
+          replaced = True
+
+        else:
+          if LINE.startswith("Package:"):
+            package = LINE[len("Package:"):].strip()
+
+          new_lines.append(LINE)
+
+      if replaced:
+        data[INDEX] = "\n".join(new_lines)
+
+      break
+
+    if not package or not version:
+      logger.warning("could not write the project file: missing package/version in the CTRL section")
+      return None
+
+    project_file = paths.join(output_dir, "{}_{}.dbp".format(package, version))
+    fileio.writeFile(project_file, "[DEBREATE-{}]\n{}".format(
+        appinfo.getVersionString(), "\n".join(data)))
+
+    return project_file
+
   ## Runs the local source package build flow (no signing, no upload)
   #
   #  Delegates to dbr.sourcebuild.buildSourcePackage, the same engine
@@ -1044,8 +1111,20 @@ class Page(ui.page.Page):
       for W in warnings:
         self.dsp_log.write("{}\n".format(W))
 
+      project_file = None
+      try:
+        project_file = self.__WriteProjectForDistribution(output_dir, distribution)
+      except Exception as e:
+        logger.warning("could not write the project file: {}".format(e))
+
+      success_text = GT("Source package created successfully:\n{}").format(changes_file)
+
+      if project_file:
+        self.dsp_log.write(GT("=== Project file created: {} ===\n").format(project_file))
+        success_text = "{}\n\n{}: {}".format(success_text, GT("Project file"), project_file)
+
       DetailedMessageDialog(ui.app.getMainWindow(), GT("Success"), ICON_INFORMATION,
-          text=GT("Source package created successfully:\n{}").format(changes_file)).ShowModal()
+          text=success_text).ShowModal()
 
     except Exception as e:
       progress.Destroy()
