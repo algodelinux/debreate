@@ -36,6 +36,7 @@ from dbr.sourcebuild    import formatChangelog
 from dbr.sourcebuild    import formatSourceControl
 from dbr.sourcebuild    import parseControl
 from dbr.sourcebuild    import runWithProgress
+from dbr.sourcebuild    import getVersionRevision
 from dbr.sourcebuild    import stripVersionCodename
 
 __logger = Logger(__name__)
@@ -143,8 +144,19 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
     package = ctrl_fields.get("Package", "").strip()
     # Strip a '~codename' suffix from the base binary (e.g. '1.4~noble' ->
     # '1.4'); the target distribution adds its own suffix below.
-    version_base = stripVersionCodename(ctrl_fields.get("Version", "").strip())
-    version = version_base + version_suffix
+    version_original = ctrl_fields.get("Version", "").strip()
+    version_base = stripVersionCodename(version_original)
+
+    # A source package rebuilt from a binary gets a rebuild revision
+    # appended after the distribution suffix: '3.22' -> '3.22~noble1',
+    # '3.22~noble1' -> '3.22~noble2'. Without the bump Launchpad rejects
+    # a re-upload of an already published version.
+    version_rev = getVersionRevision(version_original) + 1
+
+    if version_suffix:
+      version = "{}{}{}".format(version_base, version_suffix, version_rev)
+    else:
+      version = version_base
 
     if not package or not version:
       raise RuntimeError(GT("Invalid control file: missing Package or Version"))

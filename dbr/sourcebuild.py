@@ -75,6 +75,26 @@ def stripVersionCodename(version):
   return version
 
 
+## Extracts a rebuild revision from a version with a '~codename<rev>' suffix.
+#
+#  A trailing digit run after a '~codename' suffix is the rebuild revision
+#  ('3.22~noble1' -> 1, '3.22~noble' -> 0). Any other version ('3.22',
+#  '1.4~beta1') has no revision yet (0).
+def getVersionRevision(version):
+  base, sep, suffix = version.rpartition("~")
+
+  if sep:
+    revision = re.search(r"^([a-z]+?)(\d*)$", suffix, flags=re.IGNORECASE)
+
+    if revision and revision.group(1).lower() in DISTRIBUTION_CODENAMES:
+      if revision.group(2):
+        return int(revision.group(2))
+
+      return 0
+
+  return 0
+
+
 ## Runs an external command while keeping the progress dialog alive.
 #
 #  A blocking subprocess.run leaves the progress gauge frozen for the whole
