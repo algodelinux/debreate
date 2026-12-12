@@ -595,11 +595,12 @@ class Page(ui.page.Page):
     lyt_format_right.Add(self.dir_output, 0, wx.EXPAND|wx.TOP, 3)
     lyt_format_right.Add(txt_dist_note, 0, wx.TOP, 3)
 
-    # Two columns sharing the panel width (like the reference mockup)
+    # Two columns sharing the panel width: binary package & output
+    # settings on the left, distributions checklist on the right
     lyt_format_cols = BoxSizer(wx.HORIZONTAL)
-    lyt_format_cols.Add(lyt_format_left, 0, wx.EXPAND)
-    lyt_format_cols.AddSpacer(16)
     lyt_format_cols.Add(lyt_format_right, 1, wx.EXPAND)
+    lyt_format_cols.AddSpacer(16)
+    lyt_format_cols.Add(lyt_format_left, 0, wx.EXPAND)
 
     self.pnl_format.SetSizer(lyt_format_cols)
     self.pnl_format.SetAutoLayout(True)
