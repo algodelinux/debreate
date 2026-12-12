@@ -145,6 +145,8 @@ class Page(ui.page.Page):
     self.txt_summary = wx.TextCtrl(self, style=wx.TE_MULTILINE|wx.TE_READONLY)
     self.txt_summary.SetMinSize(wx.Size(-1, 150))
 
+    self.lbl_options = wx.StaticText(self, label=GT("Extra Options (binary)"))
+
     btn_build = AccentButton(self, btnid.BUILD, GT("Build"))
 
     # Display log
@@ -207,11 +209,11 @@ class Page(ui.page.Page):
     lyt_build.Add(self.chk_build_src, 0, wx.LEFT, 5)
     lyt_main.Add(lyt_build, 0, wx.LEFT, 5)
 
-    lyt_main.Add(self.pnl_source, 0, wx.LEFT|wx.RIGHT|wx.EXPAND, 5)
-    lyt_main.AddSpacer(5)
-    lyt_main.Add(wx.StaticText(self, label=GT("Extra Options (binary)")), 0,
+    lyt_main.Add(self.lbl_options, 0,
         lyt.ALGN_L|wx.LEFT, 5)
-    lyt_main.Add(pnl_options, 0, wx.LEFT, 5)
+    lyt_main.Add(pnl_options, 0, wx.LEFT|wx.RIGHT|wx.EXPAND, 5)
+    lyt_main.AddSpacer(5)
+    lyt_main.Add(self.pnl_source, 0, wx.LEFT|wx.RIGHT|wx.EXPAND, 5)
     lyt_main.AddSpacer(5)
 
     if tests.isActive("alpha"):
@@ -324,13 +326,28 @@ class Page(ui.page.Page):
     if shown:
       self.UpdateSummary()
 
-  ## Enables or disables the binary-only options
+  ## Shows/hides the binary-only options
+  #
+  #  The options are displayed only when the binary target is checked,
+  #  so binary and source options never mix on screen.
   def OnToggleBuildDeb(self, event=None):
-    self.pnl_options.Enable(self.chk_build_deb.GetValue())
+    enabled = self.chk_build_deb.GetValue()
 
-  ## Enables or disables the source-only options
+    self.pnl_options.Enable(enabled)
+    self.lbl_options.Show(enabled)
+    self.pnl_options.Show(enabled)
+    self.Layout()
+
+  ## Shows/hides the source-only options
+  #
+  #  The options are displayed only when the source target is checked,
+  #  so binary and source options never mix on screen.
   def OnToggleBuildSrc(self, event=None):
-    self.pnl_source.Enable(self.chk_build_src.GetValue())
+    enabled = self.chk_build_src.GetValue()
+
+    self.pnl_source.Enable(enabled)
+    self.pnl_source.Show(enabled)
+    self.Layout()
 
   ## Method that builds the actual Debian package
   #
