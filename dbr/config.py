@@ -241,6 +241,43 @@ def SetProjectDir(path):
   return True
 
 
+## Default PPA target used by the 'Publish to PPA' pages.
+DEFAULT_PPA_TARGET = "ppa:algodelinux/ppa"
+
+
+## Retrieves the last PPA target used in the 'Publish to PPA' pages.
+#
+#  @return
+#    \b \e string : Stored PPA target or the default one.
+def GetPPATarget():
+  cfg_user = libdbr.config.get("user")
+
+  if not cfg_user:
+    return DEFAULT_PPA_TARGET
+
+  return cfg_user.getValue("ppa_target", DEFAULT_PPA_TARGET)
+
+
+## Stores a new PPA target in the user configuration.
+#
+#  @param target
+#    \b \e string : New PPA target (e.g. 'ppa:user/ppa').
+#  @return
+#    \b \e boolean : True if the target was stored.
+def SetPPATarget(target):
+  cfg_user = libdbr.config.get("user")
+
+  if not cfg_user:
+    __logger.error("cannot set PPA target, user config not initialized")
+
+    return False
+
+  cfg_user.setValue("ppa_target", target)
+  cfg_user.save()
+
+  return True
+
+
 ## @todo Doxygen
 def SetDefaultConfigKey(key, value):
   # ~ __logger.deprecated(SetDefaultConfigKey, alt=libdbr.config)

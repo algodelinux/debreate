@@ -63,6 +63,7 @@ if _WX_STUB:
   _submodule("wx.lib.mixins.listctrl",
       ListCtrlAutoWidthMixin=_Dummy)
 
+from dbr.config import DEFAULT_PPA_TARGET
 from dbr.sourcebuild import DISTRIBUTION_CODENAMES
 from wizbin.source_ppa import DEBIAN_RELEASES, PPA_GENERIC_SERIES, UBUNTU_SERIES
 from wizbin.source_upload import _parseControlFields
@@ -159,6 +160,11 @@ class ParseControlFields(unittest.TestCase):
     fields = _parseControlFields(write_changes(self._tmp, text))
     self.assertEqual(fields["Source"], "toypkg")
     self.assertNotIn("Files", fields)
+
+
+class PPAConfig(unittest.TestCase):
+  def test_default_ppa_target_format(self):
+    self.assertRegex(DEFAULT_PPA_TARGET, r"^ppa:[a-z0-9][a-z0-9-]+/[a-z0-9][a-z0-9+-]*$")
 
 
 class SeriesInvariants(unittest.TestCase):

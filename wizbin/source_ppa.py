@@ -28,6 +28,8 @@ import ui.page
 
 from dbr.config        import GetDistributionList
 from dbr.config        import GetProjectDir
+from dbr.config        import GetPPATarget
+from dbr.config        import SetPPATarget
 from dbr.language       import GT
 import dbr.theme
 
@@ -550,7 +552,7 @@ class Page(ui.page.Page):
     self.txt_publish = wx.StaticText(self.pnl_step_upload,
         label=GT("Publish to PPA (optional - available after signing)"))
     txt_ppa = wx.StaticText(self.pnl_step_upload, label=GT("PPA target"))
-    self.txt_ppa = wx.TextCtrl(self.pnl_step_upload, value="ppa:algodelinux/ppa")
+    self.txt_ppa = wx.TextCtrl(self.pnl_step_upload, value=GetPPATarget())
     self.btn_ppanew = AccentButton(self.pnl_step_upload, ID_BTN_PPANEW, GT("New PPA..."))
     self.btn_ppanew.Bind(wx.EVT_BUTTON, self.OnNewPPA)
     self.btn_upload = AccentButton(self.pnl_step_upload, ID_BTN_UPLOAD, GT("Upload to PPA"))
@@ -1187,6 +1189,7 @@ class Page(ui.page.Page):
       return
 
     self.txt_ppa.SetValue(info["address"])
+    SetPPATarget(info["address"])
 
     self.txt_step_result.SetLabel(GT("\u2713 PPA created"))
 
@@ -1212,6 +1215,9 @@ class Page(ui.page.Page):
     if not ppa:
       ShowErrorDialog(GT("Enter the PPA target (e.g. ppa:user/ppa)"))
       return
+
+    # Remember the target for the other pages and the next sessions
+    SetPPATarget(ppa)
 
     # PPAs only build Ubuntu series; Debian distributions are left in the
     # output directory for the user's own repository.

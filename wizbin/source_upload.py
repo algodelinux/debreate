@@ -23,6 +23,8 @@ import ui.page
 
 import dbr.theme
 
+from dbr.config          import GetPPATarget
+from dbr.config          import SetPPATarget
 from dbr.language         import GT
 from dbr.launchpad        import CreatePPA
 from dbr.launchpad        import GetGPGKeysURL
@@ -242,7 +244,7 @@ class Page(ui.page.Page):
     self.pnl_publish = BorderedPanel(self)
 
     txt_ppa = wx.StaticText(self.pnl_publish, label=GT("PPA target"))
-    self.txt_ppa = wx.TextCtrl(self.pnl_publish)
+    self.txt_ppa = wx.TextCtrl(self.pnl_publish, value=GetPPATarget())
 
     self.btn_ppanew = AccentButton(self.pnl_publish, wx.ID_ANY, GT("New PPA..."))
     self.btn_upload = AccentButton(self.pnl_publish, wx.ID_ANY, GT("Upload to PPA"))
@@ -561,6 +563,7 @@ class Page(ui.page.Page):
       return
 
     self.txt_ppa.SetValue(info["address"])
+    SetPPATarget(info["address"])
 
     self.txt_log.AppendText("\n\n".join((
         GT("=== Launchpad ==="),
@@ -584,6 +587,9 @@ class Page(ui.page.Page):
     if not ppa:
       ShowErrorDialog(GT("Enter the PPA target (e.g. ppa:user/ppa)"))
       return
+
+    # Remember the target for the other pages and the next sessions
+    SetPPATarget(ppa)
 
     distribution = _parseControlFields(self.__changes_file).get("Distribution", "")
 

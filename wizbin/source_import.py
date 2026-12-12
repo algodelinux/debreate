@@ -26,6 +26,8 @@ import ui.page
 import dbr.theme
 
 from dbr.config           import GetDistributionList
+from dbr.config           import GetPPATarget
+from dbr.config           import SetPPATarget
 from dbr.language         import GT
 from dbr.launchpad        import CreatePPA
 from dbr.launchpad        import GetGPGKeysURL
@@ -231,7 +233,7 @@ class Page(ui.page.Page):
     self.txt_publish = wx.StaticText(self.pnl_step_upload,
         label=GT("Publish to PPA (optional - available after signing)"))
     txt_ppa = wx.StaticText(self.pnl_step_upload, label=GT("PPA target"))
-    self.txt_ppa = wx.TextCtrl(self.pnl_step_upload, value="ppa:algodelinux/ppa")
+    self.txt_ppa = wx.TextCtrl(self.pnl_step_upload, value=GetPPATarget())
     self.btn_ppanew = AccentButton(self.pnl_step_upload, wx.ID_ANY, GT("New PPA..."))
     self.btn_ppanew.Bind(wx.EVT_BUTTON, self.OnNewPPA)
     self.btn_upload = AccentButton(self.pnl_step_upload, wx.ID_ANY, GT("Upload to PPA"))
@@ -992,6 +994,7 @@ class Page(ui.page.Page):
       return
 
     self.txt_ppa.SetValue(info["address"])
+    SetPPATarget(info["address"])
 
     self.txt_step_result.SetLabel(GT("\u2713 PPA created"))
 
@@ -1017,6 +1020,9 @@ class Page(ui.page.Page):
     if not ppa:
       ShowErrorDialog(GT("Enter the PPA target (e.g. ppa:user/ppa)"))
       return
+
+    # Remember the target for the other pages and the next sessions
+    SetPPATarget(ppa)
 
     if not self.__signed_changes:
       ShowErrorDialog(GT("Sign the artifacts before uploading"))
