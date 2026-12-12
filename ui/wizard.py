@@ -166,7 +166,7 @@ def getPageDescription(page_id):
     pgid.CHANGELOG: GT("The package changelog. Free text is accepted; a valid Debian changelog is generated when building a source package."),
     pgid.COPYRIGHT: GT("Copyright and license text for the package."),
     pgid.MENU: GT("Desktop menu entries and application launchers."),
-    pgid.SUMMARY: GT("Summary of the package data and build of the binary .deb."),
+    pgid.SUMMARY: GT("Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."),
     pgid.SOURCE_PPA: GT("Build a Debian source package, from an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."),
     pgid.SOURCE_IMPORT: GT("Import an existing Debian source package (.dsc) as a Debreate project, and optionally sign its artifacts and upload them to a PPA."),
     pgid.SOURCE_UPLOAD: GT("Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."),
