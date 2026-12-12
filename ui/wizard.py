@@ -167,7 +167,7 @@ def getPageDescription(page_id):
     pgid.COPYRIGHT: GT("Copyright and license text for the package."),
     pgid.MENU: GT("Desktop menu entries and application launchers."),
     pgid.SUMMARY: GT("Summary of the package data and build of the binary .deb."),
-    pgid.SOURCE_PPA: GT("Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."),
+    pgid.SOURCE_PPA: GT("Build a Debian source package, from an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."),
     pgid.SOURCE_IMPORT: GT("Import an existing Debian source package (.dsc) as a Debreate project, and optionally sign its artifacts and upload them to a PPA."),
     pgid.SOURCE_UPLOAD: GT("Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."),
     }
