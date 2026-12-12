@@ -36,17 +36,13 @@ from dbr.debrebuild     import rebuildSourceFromDeb
 from dbr.launchpad      import CreatePPA
 from dbr.launchpad      import GetGPGKeysURL
 from dbr.launchpad      import KEYSERVER
-from dbr.sourcebuild    import buildSourcePackage
 from dbr.sourceimport    import buildDebFromProject
-from libdebreate       import appinfo
 from libdebreate.ident  import btnid
-from libdebreate.ident  import inputid
 from libdebreate.ident  import pgid
 from ui.button          import AccentButton
 from ui.dialog          import BaseDialog
 from ui.dialog          import ConfirmationDialog
 from ui.dialog          import ShowErrorDialog
-from ui.helper          import GetField
 from ui.layout          import BoxSizer
 from ui.panel           import BorderedPanel
 from ui.progress        import ProgressDialog
@@ -55,11 +51,6 @@ from ui.progress        import TimedProgressDialog
 from ui.style           import layout as lyt
 
 
-## IDs for the source packaging options
-ID_FMT_NATIVE = wx.NewId()
-ID_FMT_QUILT = wx.NewId()
-ID_SRC_PROJECT = wx.NewId()
-ID_SRC_DEB = wx.NewId()
 ID_BTN_SIGN = wx.NewId()
 ID_BTN_UPLOAD = wx.NewId()
 ID_BTN_GPGNEW = wx.NewId()
@@ -456,40 +447,15 @@ class Page(ui.page.Page):
   def __init__(self, parent):
     super().__init__(parent, pgid.SOURCE_PPA)
 
-    # *** Package source *** #
-
-    self.pnl_source = BorderedPanel(self)
-
-    txt_source = wx.StaticText(self.pnl_source, label=GT("Package source"))
-
-    self.rb_src_project = wx.RadioButton(self.pnl_source, ID_SRC_PROJECT, GT("From current project"),
-        name=GT("project"), style=wx.RB_GROUP)
-    self.rb_src_deb = wx.RadioButton(self.pnl_source, ID_SRC_DEB, GT("From binary package (.deb)"),
-        name=GT("binary"))
-
-    # *** Source format (project mode only) *** #
+    # *** Source options (the page always rebuilds from a binary package) *** #
 
     self.pnl_format = BorderedPanel(self)
 
-    txt_format = wx.StaticText(self.pnl_format, label=GT("Source format"))
-    self.rb_native = wx.RadioButton(self.pnl_format, ID_FMT_NATIVE, GT("Native (3.0) — recommended for scripts & data"),
-        name=GT("native"), style=wx.RB_GROUP)
-    self.rb_quilt = wx.RadioButton(self.pnl_format, ID_FMT_QUILT, GT("Quilt (3.0) — for existing upstream sources"),
-        name=GT("quilt"))
-
-    self.rb_native.SetValue(True)
-
-    # *** Binary package (.deb mode only) *** #
+    # *** Binary package *** #
 
     self.txt_deb = wx.StaticText(self.pnl_format, label=GT("Binary package"))
     self.file_deb = wx.FilePickerCtrl(self.pnl_format, wx.ID_ANY, wx.EmptyString,
         message=GT("Select the binary package"), wildcard="*.deb")
-
-    # *** Upstream directory (quilt) *** #
-
-    self.txt_upstream = wx.StaticText(self.pnl_format, label=GT("Upstream source directory"))
-    self.dir_upstream = wx.DirPickerCtrl(self.pnl_format, wx.ID_ANY, os.getcwd(),
-        message=GT("Select the upstream source directory"))
 
     # *** Distributions (changelog target series) *** #
 
@@ -609,33 +575,12 @@ class Page(ui.page.Page):
 
     # *** Event Handling *** #
 
-    self.rb_native.Bind(wx.EVT_RADIOBUTTON, self.OnChangeFormat)
-    self.rb_quilt.Bind(wx.EVT_RADIOBUTTON, self.OnChangeFormat)
-    self.rb_src_project.Bind(wx.EVT_RADIOBUTTON, self.OnChangeSource)
-    self.rb_src_deb.Bind(wx.EVT_RADIOBUTTON, self.OnChangeSource)
     self.file_deb.Bind(wx.EVT_FILEPICKER_CHANGED, self.OnDebPicked)
     btn_build.Bind(wx.EVT_BUTTON, self.OnBuildSource)
     btn_sign.Bind(wx.EVT_BUTTON, self.OnSignArtifacts)
     self.btn_upload.Bind(wx.EVT_BUTTON, self.OnUploadToPPA)
 
     # *** Layout *** #
-
-    lyt_source_opts = BoxSizer(wx.VERTICAL)
-    lyt_source_opts.Add(self.rb_src_project, 0)
-    lyt_source_opts.Add(self.rb_src_deb, 0, wx.TOP, 6)
-
-    lyt_source = BoxSizer(wx.HORIZONTAL)
-    lyt_source.Add(txt_source, 0, wx.TOP, 3)
-    lyt_source.AddSpacer(10)
-    lyt_source.Add(lyt_source_opts, 1, wx.EXPAND)
-
-    self.pnl_source.SetSizer(lyt_source)
-    self.pnl_source.SetAutoLayout(True)
-
-    # Source format: single row (native | quilt)
-    lyt_format_row = BoxSizer(wx.HORIZONTAL)
-    lyt_format_row.Add(self.rb_native, 0)
-    lyt_format_row.Add(self.rb_quilt, 0, wx.LEFT, 16)
 
     # Left column: distributions checklist
     lyt_format_left = BoxSizer(wx.VERTICAL)
@@ -646,8 +591,6 @@ class Page(ui.page.Page):
     lyt_format_right = BoxSizer(wx.VERTICAL)
     lyt_format_right.Add(self.txt_deb, 0)
     lyt_format_right.Add(self.file_deb, 0, wx.EXPAND|wx.TOP, 3)
-    lyt_format_right.Add(self.txt_upstream, 0, wx.TOP, 10)
-    lyt_format_right.Add(self.dir_upstream, 0, wx.EXPAND|wx.TOP, 3)
     lyt_format_right.Add(txt_output, 0, wx.TOP, 10)
     lyt_format_right.Add(self.dir_output, 0, wx.EXPAND|wx.TOP, 3)
     lyt_format_right.Add(txt_dist_note, 0, wx.TOP, 3)
@@ -658,16 +601,7 @@ class Page(ui.page.Page):
     lyt_format_cols.AddSpacer(16)
     lyt_format_cols.Add(lyt_format_right, 1, wx.EXPAND)
 
-    lyt_format_opts = BoxSizer(wx.VERTICAL)
-    lyt_format_opts.Add(lyt_format_row, 0, wx.EXPAND)
-    lyt_format_opts.Add(lyt_format_cols, 1, wx.EXPAND|wx.TOP, 10)
-
-    lyt_format = BoxSizer(wx.HORIZONTAL)
-    lyt_format.Add(txt_format, 0, wx.TOP, 3)
-    lyt_format.AddSpacer(10)
-    lyt_format.Add(lyt_format_opts, 1, wx.EXPAND)
-
-    self.pnl_format.SetSizer(lyt_format)
+    self.pnl_format.SetSizer(lyt_format_cols)
     self.pnl_format.SetAutoLayout(True)
 
     # Step content panels
@@ -739,7 +673,6 @@ class Page(ui.page.Page):
     self.pnl_flow.SetAutoLayout(True)
 
     lyt_main = BoxSizer(wx.VERTICAL)
-    lyt_main.Add(self.pnl_source, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 10)
     lyt_main.Add(self.pnl_format, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 10)
     lyt_main.Add(self.pnl_flow, 1, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP|wx.BOTTOM, 10)
 
@@ -747,8 +680,7 @@ class Page(ui.page.Page):
     self.SetSizer(lyt_main)
     self.Layout()
 
-    self.OnChangeSource()
-    self.OnChangeFormat()
+    self.__UpdateDebInfo()
 
   ## @override ui.page.Page.init
   def init(self):
@@ -815,16 +747,9 @@ class Page(ui.page.Page):
     self.btn_ppanew.SetAccentEnabled(enabled)
     self.btn_upload.SetAccentEnabled(enabled)
 
-  ## Enables/disables the upstream directory picker for the selected format
-  def OnChangeFormat(self, event=None): #@UnusedVariable
-    self.dir_upstream.Enable(self.rb_quilt.GetValue() and not self.rb_src_deb.GetValue())
-
   ## Shows the information of the picked binary package (.deb) in the
   #  log area
   def __UpdateDebInfo(self):
-    # Only replace the log in .deb mode (the picker is hidden otherwise)
-    if not self.rb_src_deb.GetValue():
-      return
 
     deb_path = self.file_deb.GetPath()
 
@@ -858,29 +783,6 @@ class Page(ui.page.Page):
   def OnDebPicked(self, event=None): #@UnusedVariable
     self.__UpdateDebInfo()
 
-  ## Shows the options that apply to the selected package source
-  def OnChangeSource(self, event=None): #@UnusedVariable
-    from_deb = self.rb_src_deb.GetValue()
-
-    # Project mode: source format & upstream directory
-    for w in (self.rb_native, self.rb_quilt, self.txt_upstream, self.dir_upstream):
-      w.Show(not from_deb)
-
-    # .deb mode: binary package picker (its information is shown
-    # in the log area)
-    self.txt_deb.Show(from_deb)
-    self.file_deb.Show(from_deb)
-    self.__UpdateDebInfo()
-
-    self.pnl_format.Layout()
-    self.Layout()
-
-    # Changing the package source invalidates any previous build
-    self.txt_step_result.SetLabel(wx.EmptyString)
-    self.__setStep(1)
-
-    self.OnChangeFormat()
-
   ## Builds the source package
   ## Repopulates the distribution list, preserving checked items.
   #
@@ -901,8 +803,6 @@ class Page(ui.page.Page):
     self.lst_distributions.SetCheckedStrings(checked)
 
   def OnBuildSource(self, event=None): #@UnusedVariable
-    native = self.rb_native.GetValue()
-    upstream_dir = self.dir_upstream.GetPath()
     output_dir = self.dir_output.GetPath()
 
     # One source package is built per checked distribution
@@ -912,31 +812,15 @@ class Page(ui.page.Page):
       ShowErrorDialog(GT("Check at least one distribution"))
       return
 
-    from_deb = self.rb_src_deb.GetValue()
-
-    deb_path = self.file_deb.GetPath() if from_deb else None
+    deb_path = self.file_deb.GetPath()
 
     if not os.path.isdir(output_dir):
       ShowErrorDialog(GT("Select a valid output directory"))
       return
 
-    if from_deb:
-      if not deb_path or not os.path.isfile(deb_path):
-        ShowErrorDialog(GT("Select a valid binary package (.deb)"))
-        return
-
-    else:
-      if not native and not os.path.isdir(upstream_dir):
-        ShowErrorDialog(GT("Select a valid upstream source directory for quilt format"))
-        return
-
-      # Minimum required fields on the Control page
-      pg_control = ui.app.getPage(pgid.CONTROL)
-      for input_id in (inputid.PACKAGE, inputid.VERSION, inputid.MAINTAINER, inputid.EMAIL):
-        field = GetField(pg_control, input_id)
-        if not field or not field.GetValue().strip():
-          ShowErrorDialog(GT("Required field is empty on the Control page: {}").format(field.GetName().title() if field else input_id))
-          return
+    if not deb_path or not os.path.isfile(deb_path):
+      ShowErrorDialog(GT("Select a valid binary package (.deb)"))
+      return
 
     progress = ProgressDialog(ui.app.getMainWindow(),
         GT("Building source packages"), GT("Preparing"), maximum=100)
@@ -961,17 +845,10 @@ class Page(ui.page.Page):
         # keeps the plain version too
         version_suffix = "" if distribution in ("unstable", "ubuntu") else "~{}".format(distribution)
 
-        if from_deb:
-          # Rebuild the source from the binary package
-          changes_file, lintian_output, build_output, warnings, project_file = rebuildSourceFromDeb(
-              deb_path, output_dir, distribution=distribution, progress=slice_progress,
-              version_suffix=version_suffix)
-
-        else:
-          project_file = None
-          changes_file, lintian_output, build_output, warnings = buildSourcePackage(
-              output_dir, native=native, upstream_dir=upstream_dir, progress=slice_progress,
-              distribution=distribution, version_suffix=version_suffix)
+        # Rebuild the source from the binary package
+        changes_file, lintian_output, build_output, warnings, project_file = rebuildSourceFromDeb(
+            deb_path, output_dir, distribution=distribution, progress=slice_progress,
+            version_suffix=version_suffix)
 
         # Create a project file per distribution, named after the source
         # output directory ('pkgsync_3.22~noble_source' -> 'pkgsync_3.22~noble.dbp')
@@ -984,31 +861,11 @@ class Page(ui.page.Page):
               "{}.dbp".format(source_dir[:-len("_source")]))
 
           try:
-            if from_deb and project_file:
+            if project_file:
               # The project generated from the .deb carries the ORIGINAL
               # version: stamp this distribution's version on the copy
               with open(project_file, "r", encoding="utf-8") as f:
                 project_text = f.read()
-
-              with open(project_created, "w", encoding="utf-8") as f:
-                f.write(_projectTextForVersion(project_text,
-                    source_dir[:-len("_source")].split("_", 1)[-1]))
-
-            else:
-              # Assemble the project from the wizard pages, with this
-              # distribution's version
-              project_data = []
-
-              for page in ui.app.getMainWindow().GetWizard().GetAllPages():
-                page_data = page.GetSaveData() if hasattr(page, "GetSaveData") else None
-
-                if page_data != None:
-                  project_data.append(page_data)
-
-              project_text = "[DEBREATE-{}]".format(appinfo.getVersionString())
-
-              if project_data:
-                project_text += "\n" + "\n".join(project_data)
 
               with open(project_created, "w", encoding="utf-8") as f:
                 f.write(_projectTextForVersion(project_text,
