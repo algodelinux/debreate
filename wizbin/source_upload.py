@@ -57,10 +57,27 @@ def _parseControlFields(path):
   except OSError:
     return fields
 
+  preamble = False
+
   for line in lines:
     if not line.strip():
+      if preamble:
+        # End of the PGP clearsigned preamble: the fields follow it
+        preamble = False
+        continue
+
       # The first paragraph holds the metadata; stop there
       break
+
+    if preamble:
+      # PGP preamble header lines such as 'Hash:'
+      continue
+
+    if line.startswith("-----BEGIN PGP SIGNED MESSAGE-----"):
+      # Signed .changes files start with a clearsigned preamble whose
+      # blank separator line must not end the metadata paragraph
+      preamble = True
+      continue
 
     if line.startswith(" ") and current:
       values = fields.get(current)

@@ -134,6 +134,22 @@ class ParseControlFields(unittest.TestCase):
     self.assertEqual(fields["Changes"][0], "first line")
     self.assertEqual(fields["Changes"][1], "continued change")
 
+  def test_signed_changes_preamble(self):
+    # debsign writes a clearsigned preamble; its blank separator line
+    # must not end the metadata paragraph
+    text = ("-----BEGIN PGP SIGNED MESSAGE-----\nHash: SHA512\n\n"
+        "Format: 1.8\nSource: toypkg\nVersion: 1.0~noble\n"
+        "Distribution: noble\nFiles:\n"
+        " 123 300 devel toypkg_1.0~noble.tar.xz\n\n"
+        "-----BEGIN PGP SIGNATURE-----\njunk\n")
+    fields = _parseControlFields(write_changes(self._tmp, text))
+    self.assertEqual(fields["Source"], "toypkg")
+    self.assertEqual(fields["Version"], "1.0~noble")
+    self.assertEqual(fields["Distribution"], "noble")
+    self.assertIsInstance(fields["Files"], list)
+    self.assertNotIn("Hash", fields)
+    self.assertNotIn("-----BEGIN PGP SIGNATURE-----", str(fields))
+
   def test_missing_file_returns_empty(self):
     self.assertEqual(_parseControlFields(os.path.join(self._tmp, "no.changes")), {})
 
