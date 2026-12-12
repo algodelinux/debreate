@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-12
+
+### Added
+
+- The 'Summary' page can build a source package as well: the binary and
+  source targets are mutually exclusive and each one shows only its own
+  options.
+- Every source build on the 'Summary' page also writes a Debreate
+  project file (.dbp) with the version sealed for the target
+  distribution.
+- The last PPA target is remembered in the user configuration and shared
+  by the three 'Publish' pages.
+
+### Changed
+
+- 'Build source' always builds from an existing binary package.
+- All distribution selectors offer the same distribution set.
+- i18n catalogs updated (es fully translated; ar/fr/it/ru pending).
+
+### Fixed
+
+- The 'Summary' page no longer stays blank (wxPython 4 IsShown).
+- The 'Upload to PPA' page reads the package information of signed
+  .changes files.
+- Rebuilding a source package from a binary auto-increments the version
+  revision for the target distribution.
+
+
 ## [2.0] - 2026-12-11
 
 ### Added

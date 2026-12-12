@@ -1,3 +1,22 @@
+2.0.1
+- New: the 'Summary' page can build a source package as well (the
+  binary and source targets are mutually exclusive and each one shows
+  only its own options)
+- New: every source build on the 'Summary' page also writes a Debreate
+  project file (.dbp) with the version sealed for the target
+  distribution
+- New: the last PPA target is remembered in the user configuration and
+  shared by the three 'Publish' pages
+- Changed: 'Build source' always builds from an existing binary package
+- Changed: all distribution selectors offer the same distribution set
+- Changed: i18n catalogs updated (es fully translated; ar/fr/it/ru
+  pending)
+- Fixed: the 'Summary' page no longer stays blank (wxPython 4 IsShown)
+- Fixed: the 'Upload to PPA' page reads the package information of
+  signed .changes files
+- Fixed: rebuilding a source package from a binary auto-increments the
+  version revision for the target distribution
+
 2.0
 - New: 'Source & PPA' page builds a source package from the current
   project, signs it and uploads it to a Launchpad PPA in three guided
