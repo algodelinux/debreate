@@ -105,7 +105,7 @@ class PageId(FieldId):
     self.COPYRIGHT = self.NewId(GT("Copyright"))
     self.MENU = self.NewId(GT("Menu"))
     self.SUMMARY = self.NewId(GT("Summary"))
-    self.SOURCE_PPA = self.NewId(GT("Build"))
+    self.SOURCE_PPA = self.NewId(GT("Build source"))
     self.SOURCE_IMPORT = self.NewId(GT("Import source"))
     self.SOURCE_UPLOAD = self.NewId(GT("Upload to PPA"))
 
