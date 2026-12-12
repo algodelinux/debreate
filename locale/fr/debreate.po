@@ -22,26 +22,26 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
         "X-Generator: Poedit 1.8.7.1\n"
-msgid   "Build a Debian source package, from an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
-msgstr  "Construye un paquete fuente Debian a partir de un binario .deb existente y, opcionalmente, lo firma y lo sube a un PPA. Validado con lintian."
-
-msgid   "Binary package (.deb)"
-msgstr  "Paquete binario (.deb)"
-
-msgid   "Building source package"
-msgstr  "Construyendo paquete fuente"
+msgid   "=== Project file created: {} ===\n"
+msgstr  ""
 
 msgid   "=== Source build completed: {} ===\n"
-msgstr  "=== Construcción del fuente completada: {} ===\n"
+msgstr  ""
 
 msgid   "=== lintian (source) ===\n"
-msgstr  "=== lintian (fuente) ===\n"
+msgstr  ""
 
-msgid   "=== Project file created: {} ===\n"
-msgstr  "=== Fichero de proyecto creado: {} ===\n"
+msgid   "Binary package (.deb)"
+msgstr  ""
+
+msgid   "Build a Debian source package, from an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
+msgstr  ""
 
 msgid   "Build source"
-msgstr  "Construir fuente"
+msgstr  ""
+
+msgid   "Building source package"
+msgstr  ""
 
 msgid   "Changes file (.changes)"
 msgstr  ""
@@ -49,56 +49,56 @@ msgstr  ""
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
 msgstr  ""
 
-msgid   "Help information for page \"{}\""
-msgstr  "Información de ayuda para la página \"{}\""
+msgid   "Could not read some sections:"
+msgstr  ""
 
 msgid   "Extra Options (binary)"
-msgstr  "Opciones extra (binario)"
-
-msgid   "Could not read some sections:"
-msgstr  "No se pudieron leer algunas secciones:"
-
-msgid   "Importing file: {}"
-msgstr  "Importando archivo: {}"
+msgstr  ""
 
 msgid   "File does not exist: {}"
-msgstr  "El archivo no existe: {}"
+msgstr  ""
+
+msgid   "Help information for page \"{}\""
+msgstr  ""
+
+msgid   "Importing file: {}"
+msgstr  ""
 
 msgid   "None of the built distributions can be uploaded to a PPA"
 msgstr  ""
 
 msgid   "Page {} does not override inherited method Get"
-msgstr  "La página {} no sobrescribe el método heredado Get"
+msgstr  ""
 
 msgid   "Page {} does not override inherited method ImportFromFile"
-msgstr  "La página {} no sobrescribe el método heredado ImportFromFile"
+msgstr  ""
 
 msgid   "Page {} does not override inherited method InitPage"
-msgstr  "La página {} no sobrescribe el método heredado InitPage"
+msgstr  ""
 
 msgid   "Page {} does not override inherited method IsOkay"
-msgstr  "La página {} no sobrescribe el método heredado IsOkay"
+msgstr  ""
 
 msgid   "Pages"
-msgstr  "Páginas"
+msgstr  ""
 
 msgid   "Pick the .changes of the source package to upload (the .dsc and tarballs are read from the same directory)"
 msgstr  ""
 
 msgid   "Project file"
-msgstr  "Fichero de proyecto"
+msgstr  ""
 
 msgid   "Select a changes file (.changes)"
 msgstr  ""
 
-msgid   "Select output directory"
-msgstr  "Selecciona el directorio de salida"
+msgid   "Select a changes file (.changes) first"
+msgstr  ""
 
 msgid   "Select at least one package type to build"
-msgstr  "Selecciona al menos un tipo de paquete para construir"
+msgstr  ""
 
-msgid   "Select a changes file (.changes) first"
-msgstr  "Selecciona primero un fichero de cambios (.changes)"
+msgid   "Select output directory"
+msgstr  ""
 
 msgid   "Select the changes file (.changes)"
 msgstr  ""
@@ -106,17 +106,17 @@ msgstr  ""
 msgid   "Signed {} (also signs the referenced .dsc & .buildinfo)"
 msgstr  ""
 
-msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
-msgstr  "Resumen de los datos del paquete y construcción final. Elige un destino, un paquete binario .deb o un paquete fuente; solo se muestran las opciones del destino seleccionado."
-
 msgid   "Source package"
-msgstr  "Paquete fuente"
-
-msgid   "Source package created successfully:\n{}"
-msgstr  "Paquete fuente creado correctamente:\n{}"
+msgstr  ""
 
 msgid   "Source package build failed"
-msgstr  "Falló la construcción del paquete fuente"
+msgstr  ""
+
+msgid   "Source package created successfully:\n{}"
+msgstr  ""
+
+msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
+msgstr  ""
 
 msgid   "The .changes file is already signed"
 msgstr  ""
@@ -137,7 +137,7 @@ msgid   "The target series is not concrete enough"
 msgstr  ""
 
 msgid   "Unexpected changes file: {}"
-msgstr  "Fichero de cambios inesperado: {}"
+msgstr  ""
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
 msgstr  ""
@@ -2471,5 +2471,7 @@ msgstr  "Enregistrez votre travail comme projet Debreate (.dbp) via Fichier → 
 
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
 msgstr  "Appuyez sur F1 ou choisissez Aide → Manuel à tout moment pour ouvrir le manuel d'utilisation."
+
 msgid   "Publish"
 msgstr  "Publier"
+
