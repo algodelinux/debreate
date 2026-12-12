@@ -38,6 +38,7 @@ from dbr.sourcebuild    import parseControl
 from dbr.sourcebuild    import runWithProgress
 from dbr.sourcebuild    import getVersionRevision
 from dbr.sourcebuild    import stripVersionCodename
+from dbr.sourcebuild    import stripVersionRevision
 
 __logger = Logger(__name__)
 
@@ -145,7 +146,9 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
     # Strip a '~codename' suffix from the base binary (e.g. '1.4~noble' ->
     # '1.4'); the target distribution adds its own suffix below.
     version_original = ctrl_fields.get("Version", "").strip()
-    version_base = stripVersionCodename(version_original)
+    # Strip any '~codename<revision>' suffix first ('3.22~noble1' ->
+    # '3.22'), then a plain '~codename' ('1.4~noble' -> '1.4')
+    version_base = stripVersionCodename(stripVersionRevision(version_original))
 
     # A source package rebuilt from a binary gets a rebuild revision
     # appended after the distribution suffix: '3.22' -> '3.22~noble1',

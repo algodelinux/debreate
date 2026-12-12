@@ -95,6 +95,23 @@ def getVersionRevision(version):
   return 0
 
 
+## Strips a '~codename<revision>' suffix from a package version.
+#
+#  Both '3.22~noble' and '3.22~noble1' reduce to the base '3.22'. A '~xxx'
+#  suffix that is not a known codename plus digits (e.g. '1.4~beta1') is
+#  left untouched.
+def stripVersionRevision(version):
+  base, sep, suffix = version.rpartition("~")
+
+  if sep:
+    stripped = re.search(r"^([a-z]+?)(\d*)$", suffix, flags=re.IGNORECASE)
+
+    if stripped and stripped.group(1).lower() in DISTRIBUTION_CODENAMES:
+      return base
+
+  return version
+
+
 ## Runs an external command while keeping the progress dialog alive.
 #
 #  A blocking subprocess.run leaves the progress gauge frozen for the whole
