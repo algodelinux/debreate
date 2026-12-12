@@ -21,6 +21,7 @@ import globals.paths
 import libdbr.bin
 import ui.page
 
+from dbr.config         import GetDistributionList
 from dbr.functions      import fileUnstripped
 from dbr.language       import GT
 from dbr.md5            import WriteMD5
@@ -55,14 +56,17 @@ from ui.progress        import PD_DEFAULT_STYLE
 from ui.progress        import ProgressDialog
 from ui.progress        import TimedProgressDialog
 from ui.style           import layout as lyt
+from wizbin.source_ppa  import DISTRIBUTIONS
 
 
 logger = Logger(__name__)
 
 ## Distribution targets for the local source build on the Summary page.
-#  'unstable' keeps the plain version; a codename target appends the
-#  '~codename' suffix, same convention as the Source & PPA page.
-DIST_CHOICES = ("unstable", "noble", "jammy", "trixie", "bookworm")
+#  The SAME set as the other distribution selectors (Build source /
+#  Import source); user-defined distribution names are appended at
+#  runtime when the choice is created. 'unstable' keeps the plain
+#  version; a codename target appends the '~codename' suffix.
+DIST_CHOICES = DISTRIBUTIONS
 
 ## Summary page: package overview & build
 ##
@@ -86,8 +90,13 @@ class Page(ui.page.Page):
     # Distribution target for the source build
     self.pnl_source = BorderedPanel(self)
     lbl_dist = wx.StaticText(self.pnl_source, label=GT("Distribution"))
-    self.sel_dist = wx.Choice(self.pnl_source, inputid.DIST, choices=list(DIST_CHOICES))
-    self.sel_dist.SetSelection(0)
+    dist_choices = list(DIST_CHOICES)
+    for NAME in GetDistributionList():
+      if NAME not in dist_choices:
+        dist_choices.append(NAME)
+
+    self.sel_dist = wx.Choice(self.pnl_source, inputid.DIST, choices=dist_choices)
+    self.sel_dist.SetStringSelection("unstable")
 
     lyt_source = BoxSizer(wx.HORIZONTAL)
     lyt_source.Add(lbl_dist, 0, wx.LEFT|wx.ALIGN_CENTER_VERTICAL, 5)
