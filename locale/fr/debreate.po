@@ -23,193 +23,193 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Content-Transfer-Encoding: 8bit\n"
         "X-Generator: Poedit 1.8.7.1\n"
 msgid   "=== Generating .changes: {} / {} ==="
-msgstr  ""
+msgstr  "=== Génération du .changes : {} / {} ==="
 
 msgid   "=== Project file created: {} ===\n"
-msgstr  ""
+msgstr  "=== Fichier projet créé : {} ===\n"
 
 msgid   "=== Source build completed: {} ===\n"
-msgstr  ""
+msgstr  "=== Construction source terminée : {} ===\n"
 
 msgid   "=== dch ==="
-msgstr  ""
+msgstr  "=== dch ==="
 
 msgid   "=== dpkg-buildpackage ==="
-msgstr  ""
+msgstr  "=== dpkg-buildpackage ==="
 
 msgid   "=== lintian (source) ===\n"
-msgstr  ""
+msgstr  "=== lintian (source) ===\n"
 
 msgid   "Adding the changelog entry (dch)..."
-msgstr  ""
+msgstr  "Ajout de l'entrée du changelog (dch)..."
 
 msgid   "Adds the changelog entry (dch), builds the source package and signs it, ready to upload"
-msgstr  ""
+msgstr  "Ajoute l'entrée du changelog (dch), construit le paquet source et le signe, prêt à être envoyé"
 
 msgid   "Binary package (.deb)"
-msgstr  ""
+msgstr  "Paquet binaire (.deb)"
 
 msgid   "Build a Debian source package, from an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
-msgstr  ""
+msgstr  "Construit un paquet source Debian à partir d'un .deb binaire existant, avec signature et envoi facultatifs vers un PPA. Validé avec lintian."
 
 msgid   "Build source"
-msgstr  ""
+msgstr  "Construire la source"
 
 msgid   "Building source package"
-msgstr  ""
+msgstr  "Construction du paquet source"
 
 msgid   "Building the source package..."
-msgstr  ""
+msgstr  "Construction du paquet source..."
 
 msgid   "Changelog message"
-msgstr  ""
+msgstr  "Message du changelog"
 
 msgid   "Changes file (.changes)"
-msgstr  ""
+msgstr  "Fichier changes (.changes)"
 
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
-msgstr  ""
+msgstr  "Choisissez une série Ubuntu concrète (p. ex. noble ou jammy) dans le fichier changes"
 
 msgid   "Could not find the generated .changes file"
-msgstr  ""
+msgstr  "Impossible de trouver le fichier .changes généré"
 
 msgid   "Could not read some sections:"
-msgstr  ""
+msgstr  "Impossible de lire certaines sections :"
 
 msgid   "Enter the target version"
-msgstr  ""
+msgstr  "Saisissez la version cible"
 
 msgid   "Expected: {}"
-msgstr  ""
+msgstr  "Attendu : {}"
 
 msgid   "Extra Options (binary)"
-msgstr  ""
+msgstr  "Options supplémentaires (binaire)"
 
 msgid   "File does not exist: {}"
-msgstr  ""
+msgstr  "Le fichier n'existe pas : {}"
 
 msgid   "Generate"
-msgstr  ""
+msgstr  "Générer"
 
 msgid   "Generate .changes from a source directory"
-msgstr  ""
+msgstr  "Générer un .changes depuis un répertoire source"
 
 msgid   "Generate .changes..."
-msgstr  ""
+msgstr  "Générer le .changes..."
 
 msgid   "Generate Changes File"
-msgstr  ""
+msgstr  "Générer le fichier changes"
 
 msgid   "Help information for page \"{}\""
-msgstr  ""
+msgstr  "Aide pour la page \"{}\""
 
 msgid   "Importing file: {}"
-msgstr  ""
+msgstr  "Import du fichier : {}"
 
 msgid   "New release"
-msgstr  ""
+msgstr  "Nouvelle version"
 
 msgid   "None of the built distributions can be uploaded to a PPA"
-msgstr  ""
+msgstr  "Aucune des distributions construites ne peut être envoyée à un PPA"
 
 msgid   "Page {} does not override inherited method Get"
-msgstr  ""
+msgstr  "La page {} ne redéfinit pas la méthode héritée Get"
 
 msgid   "Page {} does not override inherited method ImportFromFile"
-msgstr  ""
+msgstr  "La page {} ne redéfinit pas la méthode héritée ImportFromFile"
 
 msgid   "Page {} does not override inherited method InitPage"
-msgstr  ""
+msgstr  "La page {} ne redéfinit pas la méthode héritée InitPage"
 
 msgid   "Page {} does not override inherited method IsOkay"
-msgstr  ""
+msgstr  "La page {} ne redéfinit pas la méthode héritée IsOkay"
 
 msgid   "Pages"
-msgstr  ""
+msgstr  "Pages"
 
 msgid   "Pick the .changes of the source package to upload (the .dsc and tarballs are read from the same directory)"
-msgstr  ""
+msgstr  "Choisissez le .changes du paquet source à envoyer (le .dsc et les archives sont lus dans le même répertoire)"
 
 msgid   "Project file"
-msgstr  ""
+msgstr  "Fichier projet"
 
 msgid   "Select a changes file (.changes)"
-msgstr  ""
+msgstr  "Sélectionnez un fichier changes (.changes)"
 
 msgid   "Select a changes file (.changes) first"
-msgstr  ""
+msgstr  "Sélectionnez d'abord un fichier changes (.changes)"
 
 msgid   "Select a valid source directory (it must contain debian/control and debian/changelog)"
-msgstr  ""
+msgstr  "Sélectionnez un répertoire source valide (il doit contenir debian/control et debian/changelog)"
 
 msgid   "Select at least one package type to build"
-msgstr  ""
+msgstr  "Sélectionnez au moins un type de paquet à construire"
 
 msgid   "Select output directory"
-msgstr  ""
+msgstr  "Sélectionner le répertoire de sortie"
 
 msgid   "Select the changes file (.changes)"
-msgstr  ""
+msgstr  "Sélectionnez le fichier changes (.changes)"
 
 msgid   "Select the source directory"
-msgstr  ""
+msgstr  "Sélectionnez le répertoire source"
 
 msgid   "Signed {} (also signs the referenced .dsc & .buildinfo)"
-msgstr  ""
+msgstr  "{} signé (signe aussi le .dsc et le .buildinfo référencés)"
 
 msgid   "Source package"
-msgstr  ""
+msgstr  "Paquet source"
 
 msgid   "Source package build failed"
-msgstr  ""
+msgstr  "Échec de la construction du paquet source"
 
 msgid   "Source package created successfully:\n{}"
-msgstr  ""
+msgstr  "Paquet source créé avec succès :\n{}"
 
 msgid   "Source package generated: {}"
-msgstr  ""
+msgstr  "Paquet source généré : {}"
 
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
-msgstr  ""
+msgstr  "Résumé des données du paquet et construction finale. Choisissez une cible, un .deb binaire ou un paquet source ; seules les options de la cible choisie sont affichées."
 
 msgid   "The .changes file is already signed"
-msgstr  ""
+msgstr  "Le fichier .changes est déjà signé"
 
 msgid   "The .changes file is not signed yet"
-msgstr  ""
+msgstr  "Le fichier .changes n'est pas encore signé"
 
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
-msgstr  ""
+msgstr  "Le fichier .changes est signé avec la clé sélectionnée (debsign signe aussi le .dsc et le .buildinfo référencés)"
 
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
-msgstr  ""
+msgstr  "Le paquet est envoyé avec dput ; un PPA n'accepte que les envois signés avec une clé GPG confirmée sur le compte Launchpad"
 
 msgid   "The picked .changes file is already signed; it can be uploaded directly"
-msgstr  ""
+msgstr  "Le fichier .changes choisi est déjà signé ; il peut être envoyé directement"
 
 msgid   "The target series is not concrete enough"
-msgstr  ""
+msgstr  "La série cible n'est pas assez concrète"
 
 msgid   "Unexpected changes file: {}"
-msgstr  ""
+msgstr  "Fichier changes inattendu : {}"
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
-msgstr  ""
+msgstr  "Envoie les artefacts d'un paquet source existant vers un PPA : choisissez son fichier .changes, signez-le si nécessaire et envoyez-le avec dput."
 
 msgid   "Uploading {} to {}..."
-msgstr  ""
+msgstr  "Envoi de {} vers {}..."
 
 msgid   "Warning: missing files next to the .changes: {}"
-msgstr  ""
+msgstr  "Attention : fichiers manquants à côté du .changes : {}"
 
 msgid   "Working"
-msgstr  ""
+msgstr  "Travail en cours"
 
 msgid   "\"Changes\" section is empty"
 msgstr  "La section \"Changements\" est vide"
 
 msgid   "  ⚠ Could not list the source directory: {}"
-msgstr  ""
+msgstr  "  ⚠ Impossible de lister le répertoire source : {}"
 
 msgid   "(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"
 msgstr  "(Un PPA n'accepte que les envois signés avec une clé GPG confirmée sur le compte Launchpad)"
@@ -218,7 +218,7 @@ msgid   "(Launchpad queues the build; check your PPA page or the notification em
 msgstr  "(Launchpad met la construction en file d'attente ; consultez la page de votre PPA ou l'e-mail de notification)"
 
 msgid   "(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"
-msgstr  ""
+msgstr  "(Aucune série Ubuntu concrète n'a été construite ; les artefacts ne peuvent pas être envoyés à un PPA)"
 
 
 msgid   "(no output)"
@@ -273,7 +273,7 @@ msgid   "A package builder for Debian based systems"
 msgstr  "Constructeur de paquet pour les systèmes basés sur Debian"
 
 msgid   "APP:"
-msgstr  ""
+msgstr  "APP :"
 
 msgid   "About"
 msgstr  "Au Sujet de"
@@ -288,7 +288,7 @@ msgid   "Add as alternative to selected dependency packages in list"
 msgstr  "Ajoute comme alternative des paquets sélectionnés dans la liste "
 
 msgid   "Add custom"
-msgstr  ""
+msgstr  "Ajouter personnalisé"
 
 msgid   "Add dependency package to list"
 msgstr  "Ajoute des paquets dépendants à la liste"
@@ -300,28 +300,28 @@ msgid   "Add selected file/folder to list"
 msgstr  "Ajoute fichier/dossier sélectionné à la liste"
 
 msgid   "Add to project"
-msgstr  ""
+msgstr  "Ajouter au projet"
 
 msgid   "Adding Files"
-msgstr  ""
+msgstr  "Ajout de fichiers"
 
 msgid   "Adding Lintian override: {}"
-msgstr  ""
+msgstr  "Ajout d'une exclusion lintian : {}"
 
 msgid   "Adding custom tags"
-msgstr  ""
+msgstr  "Ajout de balises personnalisées"
 
 msgid   "Adding file {}"
-msgstr  ""
+msgstr  "Ajout du fichier {}"
 
 msgid   "All artifacts signed"
 msgstr  "Tous les artefacts sont signés"
 
 msgid   "An error has occurred"
-msgstr  ""
+msgstr  "Une erreur s'est produite"
 
 msgid   "An error occurred attempting to contact remote website"
-msgstr  ""
+msgstr  "Une erreur s'est produite en tentant de contacter le site distant"
 
 msgid   "An error occurred during installation"
 msgstr  "Une erreur s'est produite durant l'installation"
@@ -330,7 +330,7 @@ msgid   "An error occurred when trying to delete the build tree"
 msgstr  "Une erreur s'est produite lors de l'essai de destruction de l'arbre de construction"
 
 msgid   "An error occurred when trying to update the distribution names cache"
-msgstr  ""
+msgstr  "Une erreur s'est produite lors de la mise à jour du cache des noms de distribution"
 
 msgid   "An unhandled error occurred"
 msgstr  "Une erreur inconnue s'est produite"
@@ -366,10 +366,10 @@ msgid   "Auto-Link Help"
 msgstr  "Aide Auto-Link"
 
 msgid   "Available Distribution Names"
-msgstr  ""
+msgstr  "Noms de distribution disponibles"
 
 msgid   "Available Templates"
-msgstr  ""
+msgstr  "Modèles disponibles"
 
 msgid   "Binary package"
 msgstr  "Paquet binaire"
@@ -381,7 +381,7 @@ msgid   "Binary: {}"
 msgstr  "Binaire : {}"
 
 msgid   "Blue text = directory"
-msgstr  ""
+msgstr  "Texte bleu = répertoire"
 
 msgid   "Breaks"
 msgstr  "Rompe"
@@ -405,7 +405,7 @@ msgid   "Build Source Package"
 msgstr  "Construire le paquet source"
 
 msgid   "Build a Debian source package from an existing binary package"
-msgstr  ""
+msgstr  "Construire un paquet source Debian à partir d'un paquet binaire existant"
 
 msgid   "Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
 msgstr  "Construit un paquet source Debian, à partir du projet en cours ou d'un paquet binaire .deb existant, avec signature et envoi facultatifs vers un PPA. Validé avec lintian."
@@ -429,34 +429,34 @@ msgid   "Build the binary .deb package with the selected options."
 msgstr  "Construit le paquet binaire .deb avec les options sélectionnées."
 
 msgid   "Build the binary package for each distribution"
-msgstr  ""
+msgstr  "Construire le paquet binaire pour chaque distribution"
 
 msgid   "Building"
 msgstr  "En train de Construire"
 
 msgid   "Building Tag List"
-msgstr  ""
+msgstr  "Construction de la liste des balises"
 
 msgid   "Building deb package"
-msgstr  ""
+msgstr  "Construction du paquet deb"
 
 msgid   "Building deb packages"
 msgstr  "Construction des paquets Deb"
 
 msgid   "Building debs from Source"
-msgstr  ""
+msgstr  "Construction des debs depuis la source"
 
 msgid   "Building for {}..."
 msgstr  "Construction pour {}..."
 
 msgid   "Building for {}... ({}/{})"
-msgstr  ""
+msgstr  "Construction pour {}... ({}/{})"
 
 msgid   "Building source packages"
 msgstr  "Construction des paquets source"
 
 msgid   "Button Base Image Designer"
-msgstr  ""
+msgstr  "Concepteur d'image de base de bouton"
 
 msgid   "Cache"
 msgstr  "Cache"
@@ -468,10 +468,10 @@ msgid   "Caching Lintian tags"
 msgstr  "Mise en cache des balises lintian"
 
 msgid   "Caching manual files"
-msgstr  ""
+msgstr  "Mise en cache des fichiers du manuel"
 
 msgid   "Can't change log window font"
-msgstr  ""
+msgstr  "Impossible de changer la police de la fenêtre de journal"
 
 msgid   "Cancel"
 msgstr  "Annuler"
@@ -486,7 +486,7 @@ msgid   "Cannot install package"
 msgstr  "Ne peut installer paquet"
 
 msgid   "Cannot move \"{}\" to trash, no write access"
-msgstr  ""
+msgstr  "Impossible de mettre \"{}\" à la corbeille, pas de droit d'écriture"
 
 msgid   "Cannot run \"fakeroot dpkg\""
 msgstr  "Ne peut lancer \"fakeroot dpkg\""
@@ -564,7 +564,7 @@ msgid   "Clear"
 msgstr  "Effacer"
 
 msgid   "Clear Lintian overrides list?"
-msgstr  ""
+msgstr  "Vider la liste des exclusions lintian ?"
 
 msgid   "Clear all dependencies?"
 msgstr  "Effacer toutes les dépendances ?"
@@ -573,7 +573,7 @@ msgid   "Clear all files?"
 msgstr  "Effacer tous les fichiers ?"
 
 msgid   "Clear cache"
-msgstr  ""
+msgstr  "Vider le cache"
 
 msgid   "Clear categories?"
 msgstr  "Efface les catégories"
@@ -585,19 +585,19 @@ msgid   "Clear file list"
 msgstr  "Efface la liste de fichiers"
 
 msgid   "Clear local cache"
-msgstr  ""
+msgstr  "Vider le cache local"
 
 msgid   "Clear the list of dependency packages"
 msgstr  "Efface la liste des paquets dépendants"
 
 msgid   "Close dialog"
-msgstr  ""
+msgstr  "Fermer la boîte de dialogue"
 
 msgid   "Code Contributor"
 msgstr  "Contributeur de code"
 
 msgid   "Collapse"
-msgstr  ""
+msgstr  "Replier"
 
 msgid   "Collecting package information"
 msgstr  "Collecte des informations du paquet"
@@ -630,7 +630,7 @@ msgid   "Contacting Launchpad (authorize debreate in the browser if asked)..."
 msgstr  "Contact de Launchpad (autorisez debreate dans le navigateur si demandé)..."
 
 msgid   "Contacting remote sites"
-msgstr  ""
+msgstr  "Contact des sites distants"
 
 msgid   "Container of meta data of a menu entry"
 msgstr  "Le conteneur de métadonnées d'une entrée de menu"
@@ -651,25 +651,25 @@ msgid   "Control files"
 msgstr  "Fichiers control"
 
 msgid   "Convert between package types"
-msgstr  ""
+msgstr  "Convertir entre types de paquets"
 
 msgid   "Convert packages"
-msgstr  ""
+msgstr  "Convertir des paquets"
 
 msgid   "Converting string argument \"jobs\" to tuple"
 msgstr  "Convertit en string l'argument \"jobs\" en tuple"
 
 msgid   "Copies a full system, app, or local license"
-msgstr  ""
+msgstr  "Copie une licence système, d'application ou locale complète"
 
 msgid   "Copies a template distributed with Debreate"
-msgstr  ""
+msgstr  "Copie un modèle distribué avec Debreate"
 
 msgid   "Copies a user-defined template from"
-msgstr  ""
+msgstr  "Copie un modèle défini par l'utilisateur depuis"
 
 msgid   "Copies text from a license stored in"
-msgstr  ""
+msgstr  "Copie le texte d'une licence stockée dans"
 
 msgid   "Copying files"
 msgstr  "En train de Copier les fichiers"
@@ -684,26 +684,26 @@ msgid   "Copyright file missing"
 msgstr  "Fichier de copyright manquant"
 
 msgid   "Copyright © {} <copyright holder(s)> [<email>]"
-msgstr  ""
+msgstr  "Copyright © {} <détenteur(s) des droits> [<email>]"
 
 msgid   "Could not build .deb package"
 msgstr  "Ne peut construire un paquet .deb"
 
 msgid   "Could not build the binary package for {}: {}"
-msgstr  ""
+msgstr  "Impossible de construire le paquet binaire pour {} : {}"
 
 msgid   "Could not compress changelog"
 msgstr  "Ne peut compresser changelog"
 
 msgid   "Could not create project {}: {}"
-msgstr  ""
+msgstr  "Impossible de créer le projet {} : {}"
 
 msgid   "Could not create the PPA"
 msgstr  "Impossible de créer le PPA"
 
 
 msgid   "Could not export the project copy for {}"
-msgstr  ""
+msgstr  "Impossible d'exporter la copie du projet pour {}"
 
 msgid   "Could not free stage directory: {}"
 msgstr  "ne peut libérer le répertoire de rangement: {}"
@@ -712,13 +712,13 @@ msgid   "Could not install package: {}"
 msgstr  "Ne peut installer:  \"{}\""
 
 msgid   "Could not locate license file: {}"
-msgstr  ""
+msgstr  "Impossible de localiser le fichier de licence : {}"
 
 msgid   "Could not locate the following files:"
 msgstr  "Ne peut localiser les fichiers suivants:"
 
 msgid   "Could not open project file"
-msgstr  ""
+msgstr  "Impossible d'ouvrir le fichier projet"
 
 msgid   "Could not prepare a .changes file for {}"
 msgstr  "Impossible de préparer un fichier .changes pour {}"
@@ -727,19 +727,19 @@ msgid   "Could not read package information:\n\n{}"
 msgstr  "Impossible de lire les informations du paquet :\n\n{}"
 
 msgid   "Could not retrieve file list"
-msgstr  ""
+msgstr  "Impossible de récupérer la liste des fichiers"
 
 msgid   "Could not stage {}: {}"
 msgstr  "Impossible de préparer {} : {}"
 
 msgid   "Could not start progress dialog timer"
-msgstr  ""
+msgstr  "Impossible de démarrer le minuteur de la boîte de progression"
 
 msgid   "Could not unpack the binary package; the project file list was left empty"
 msgstr  "Impossible de dépaqueter le paquet binaire ; la liste des fichiers du projet reste vide"
 
 msgid   "Counting Files"
-msgstr  ""
+msgstr  "Comptage des fichiers"
 
 msgid   "Create"
 msgstr  "Créer"
@@ -766,16 +766,16 @@ msgid   "Create system menu launcher"
 msgstr  "Créer un menu de lancement système"
 
 msgid   "Created files:"
-msgstr  ""
+msgstr  "Fichiers créés :"
 
 msgid   "Creates a checksum for all staged files within the package"
 msgstr  "Crée une checksum pour tous les fichiers rangés à l'intérieur du paquet"
 
 msgid   "Creates a copyright header & short reference to a standard system license in /usr/share/common-licenses"
-msgstr  ""
+msgstr  "Crée un en-tête de copyright et une référence courte à une licence système standard dans /usr/share/common-licenses"
 
 msgid   "Creates/Updates list of distribution names for changelog page"
-msgstr  ""
+msgstr  "Crée/met à jour la liste des noms de distribution pour la page changelog"
 
 msgid   "Creating GPG Key"
 msgstr  "Création de la clé GPG"
@@ -817,7 +817,7 @@ msgid   "Custom"
 msgstr  "Personnalisé"
 
 msgid   "Custom Fields"
-msgstr  ""
+msgstr  "Champs personnalisés"
 
 msgid   "Custom filename to use for launcher"
 msgstr  "Fichier particulier à utiliser par le lanceur"
@@ -859,13 +859,13 @@ msgid   "Debug"
 msgstr  "Debogage"
 
 msgid   "Delete"
-msgstr  ""
+msgstr  "Supprimer"
 
 msgid   "Delete '{}'?"
 msgstr  "Supprimer « {} » ?"
 
 msgid   "Delete staged directory"
-msgstr  ""
+msgstr  "Supprimer le répertoire de préparation"
 
 msgid   "Delete staged directory tree after package has been created"
 msgstr  "élimine l'arbre du répertoire temporaire  après que le paquet ait été créé."
