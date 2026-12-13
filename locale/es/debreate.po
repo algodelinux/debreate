@@ -1,13 +1,28 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-11 00:30+0100\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgid   "=== Generating .changes: {} / {} ==="
+msgstr  "=== Generando .changes: {} / {} ==="
+
 msgid   "=== Project file created: {} ===\n"
 msgstr  "=== Fichero de proyecto creado: {} ===\n"
 
 msgid   "=== Source build completed: {} ===\n"
 msgstr  "=== Construcción del fuente completada: {} ===\n"
 
+msgid   "=== dch ==="
+msgstr  "=== dch ==="
+
+msgid   "=== dpkg-buildpackage ==="
+msgstr  "=== dpkg-buildpackage ==="
+
 msgid   "=== lintian (source) ===\n"
 msgstr  "=== lintian (fuente) ===\n"
+
+msgid   "Adding the changelog entry (dch)..."
+msgstr  "Añadiendo la entrada del changelog (dch)..."
+
+msgid   "Adds the changelog entry (dch), builds the source package and signs it, ready to upload"
+msgstr  "Añade la entrada del changelog (dch), construye el paquete fuente y lo firma, listo para subir"
 
 msgid   "Binary package (.deb)"
 msgstr  "Paquete binario (.deb)"
@@ -21,14 +36,29 @@ msgstr  "Construir fuente"
 msgid   "Building source package"
 msgstr  "Construyendo paquete fuente"
 
+msgid   "Building the source package..."
+msgstr  "Construyendo el paquete fuente..."
+
+msgid   "Changelog message"
+msgstr  "Mensaje del changelog"
+
 msgid   "Changes file (.changes)"
 msgstr  "Fichero de cambios (.changes)"
 
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
 msgstr  "Elige una serie concreta de Ubuntu (p. ej. noble o jammy) en el fichero de cambios"
 
+msgid   "Could not find the generated .changes file"
+msgstr  "No se pudo encontrar el fichero .changes generado"
+
 msgid   "Could not read some sections:"
 msgstr  "No se pudieron leer algunas secciones:"
+
+msgid   "Enter the target version"
+msgstr  "Introduce la versión de destino"
+
+msgid   "Expected: {}"
+msgstr  "Se esperaba: {}"
 
 msgid   "Extra Options (binary)"
 msgstr  "Opciones extra (binario)"
@@ -36,11 +66,26 @@ msgstr  "Opciones extra (binario)"
 msgid   "File does not exist: {}"
 msgstr  "El archivo no existe: {}"
 
+msgid   "Generate"
+msgstr  "Generar"
+
+msgid   "Generate .changes from a source directory"
+msgstr  "Generar .changes desde un directorio fuente"
+
+msgid   "Generate .changes..."
+msgstr  "Generar .changes..."
+
+msgid   "Generate Changes File"
+msgstr  "Generar fichero changes"
+
 msgid   "Help information for page \"{}\""
 msgstr  "Información de ayuda para la página \"{}\""
 
 msgid   "Importing file: {}"
 msgstr  "Importando archivo: {}"
+
+msgid   "New release"
+msgstr  "Nueva versión"
 
 msgid   "None of the built distributions can be uploaded to a PPA"
 msgstr  "Ninguna de las distribuciones construidas se puede subir a un PPA"
@@ -72,6 +117,9 @@ msgstr  "Selecciona un fichero de cambios (.changes)"
 msgid   "Select a changes file (.changes) first"
 msgstr  "Selecciona primero un fichero de cambios (.changes)"
 
+msgid   "Select a valid source directory (it must contain debian/control and debian/changelog)"
+msgstr  "Selecciona un directorio fuente válido (debe contener debian/control y debian/changelog)"
+
 msgid   "Select at least one package type to build"
 msgstr  "Selecciona al menos un tipo de paquete para construir"
 
@@ -80,6 +128,9 @@ msgstr  "Selecciona el directorio de salida"
 
 msgid   "Select the changes file (.changes)"
 msgstr  "Selecciona el fichero de cambios (.changes)"
+
+msgid   "Select the source directory"
+msgstr  "Selecciona el directorio fuente"
 
 msgid   "Signed {} (also signs the referenced .dsc & .buildinfo)"
 msgstr  "Firmado {} (también firma el .dsc y el .buildinfo referenciados)"
@@ -92,6 +143,9 @@ msgstr  "Falló la construcción del paquete fuente"
 
 msgid   "Source package created successfully:\n{}"
 msgstr  "Paquete fuente creado correctamente:\n{}"
+
+msgid   "Source package generated: {}"
+msgstr  "Paquete fuente generado: {}"
 
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
 msgstr  "Resumen de los datos del paquete y construcción final. Elige un destino, un paquete binario .deb o un paquete fuente; solo se muestran las opciones del destino seleccionado."
@@ -125,6 +179,9 @@ msgstr  "Subiendo {} a {}..."
 
 msgid   "Warning: missing files next to the .changes: {}"
 msgstr  "Aviso: faltan ficheros junto al .changes: {}"
+
+msgid   "Working"
+msgstr  "Trabajando"
 
 msgid   "\"Changes\" section is empty"
 msgstr  "La sección \"Cambios\" está vacía"
@@ -2317,8 +2374,14 @@ msgstr  "all = independiente de la plataforma"
 msgid   "binary"
 msgstr  "binario"
 
+msgid   "dch failed"
+msgstr  "dch falló"
+
 msgid   "debugging"
 msgstr  "depuración"
+
+msgid   "dpkg-buildpackage failed"
+msgstr  "dpkg-buildpackage falló"
 
 msgid   "dpkg-buildpackage failed:\n\n{}"
 msgstr  "dpkg-buildpackage falló:\n\n{}"

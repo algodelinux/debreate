@@ -12,20 +12,35 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 2.0.1\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2026-12-12 12:00\n"
+        "POT-Creation-Date: 2026-12-14 12:00\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
         "Language: \n"
         "MIME-Version: 1.0\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
+msgid   "=== Generating .changes: {} / {} ==="
+msgstr  ""
+
 msgid   "=== Project file created: {} ===\n"
 msgstr  ""
 
 msgid   "=== Source build completed: {} ===\n"
 msgstr  ""
 
+msgid   "=== dch ==="
+msgstr  ""
+
+msgid   "=== dpkg-buildpackage ==="
+msgstr  ""
+
 msgid   "=== lintian (source) ===\n"
+msgstr  ""
+
+msgid   "Adding the changelog entry (dch)..."
+msgstr  ""
+
+msgid   "Adds the changelog entry (dch), builds the source package and signs it, ready to upload"
 msgstr  ""
 
 msgid   "Binary package (.deb)"
@@ -40,13 +55,28 @@ msgstr  ""
 msgid   "Building source package"
 msgstr  ""
 
+msgid   "Building the source package..."
+msgstr  ""
+
+msgid   "Changelog message"
+msgstr  ""
+
 msgid   "Changes file (.changes)"
 msgstr  ""
 
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
 msgstr  ""
 
+msgid   "Could not find the generated .changes file"
+msgstr  ""
+
 msgid   "Could not read some sections:"
+msgstr  ""
+
+msgid   "Enter the target version"
+msgstr  ""
+
+msgid   "Expected: {}"
 msgstr  ""
 
 msgid   "Extra Options (binary)"
@@ -55,10 +85,25 @@ msgstr  ""
 msgid   "File does not exist: {}"
 msgstr  ""
 
+msgid   "Generate"
+msgstr  ""
+
+msgid   "Generate .changes from a source directory"
+msgstr  ""
+
+msgid   "Generate .changes..."
+msgstr  ""
+
+msgid   "Generate Changes File"
+msgstr  ""
+
 msgid   "Help information for page \"{}\""
 msgstr  ""
 
 msgid   "Importing file: {}"
+msgstr  ""
+
+msgid   "New release"
 msgstr  ""
 
 msgid   "None of the built distributions can be uploaded to a PPA"
@@ -91,6 +136,9 @@ msgstr  ""
 msgid   "Select a changes file (.changes) first"
 msgstr  ""
 
+msgid   "Select a valid source directory (it must contain debian/control and debian/changelog)"
+msgstr  ""
+
 msgid   "Select at least one package type to build"
 msgstr  ""
 
@@ -98,6 +146,9 @@ msgid   "Select output directory"
 msgstr  ""
 
 msgid   "Select the changes file (.changes)"
+msgstr  ""
+
+msgid   "Select the source directory"
 msgstr  ""
 
 msgid   "Signed {} (also signs the referenced .dsc & .buildinfo)"
@@ -110,6 +161,9 @@ msgid   "Source package build failed"
 msgstr  ""
 
 msgid   "Source package created successfully:\n{}"
+msgstr  ""
+
+msgid   "Source package generated: {}"
 msgstr  ""
 
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
@@ -143,6 +197,9 @@ msgid   "Uploading {} to {}..."
 msgstr  ""
 
 msgid   "Warning: missing files next to the .changes: {}"
+msgstr  ""
+
+msgid   "Working"
 msgstr  ""
 
 msgid   "\"Changes\" section is empty"
@@ -2336,7 +2393,13 @@ msgstr  ""
 msgid   "binary"
 msgstr  ""
 
+msgid   "dch failed"
+msgstr  ""
+
 msgid   "debugging"
+msgstr  ""
+
+msgid   "dpkg-buildpackage failed"
 msgstr  ""
 
 msgid   "dpkg-buildpackage failed:\n\n{}"
