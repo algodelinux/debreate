@@ -188,9 +188,29 @@ def _listSecretKeys():
 def _runWithProgress(progress, args, input_text=None, cwd=None):
   # NOTE: devscripts tools (debsign, dput) mishandle paths containing
   # spaces, so callers pass a basename + the artifact directory as 'cwd'
-  proc = subprocess.Popen(args,
-      stdin=(subprocess.PIPE if input_text else subprocess.DEVNULL),
-      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=cwd)
+  try:
+    proc = subprocess.Popen(args,
+        stdin=(subprocess.PIPE if input_text else subprocess.DEVNULL),
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=cwd)
+
+  except OSError as err:
+    # devscripts tools (debsign, dput) are only Recommends: report a
+    # missing tool instead of crashing
+    return 127, str(err)
+
+  # Drain the pipe on a separate thread: polling without reading would
+  # deadlock once the output fills the OS pipe buffer
+  output_reader = []
+
+  def _reader():
+    try:
+      output_reader.append(proc.stdout.read())
+
+    except OSError:
+      output_reader.append("")
+
+  reader_thread = threading.Thread(target=_reader, daemon=True)
+  reader_thread.start()
 
   if input_text and proc.stdin:
     try:
@@ -205,11 +225,10 @@ def _runWithProgress(progress, args, input_text=None, cwd=None):
     wx.GetApp().Yield(True)
     time.sleep(0.08)
 
-  output = ""
-  try:
-    output = (proc.stdout.read() or "").strip()
-  except OSError:
-    pass
+  reader_thread.join()
+
+  output = (output_reader[0] if output_reader else "")
+  output = (output or "").strip()
 
   return proc.returncode, output
 

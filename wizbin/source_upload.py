@@ -512,15 +512,38 @@ class Page(ui.page.Page):
     progress = ProgressDialog(ui.app.getMainWindow(), GT("Working"), message)
 
     try:
-      proc = subprocess.Popen(args, cwd=cwd, env=env,
-          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+      try:
+        proc = subprocess.Popen(args, cwd=cwd, env=env,
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+      except OSError as err:
+        # dch & dpkg-buildpackage are only Recommends, not guaranteed
+        # to be installed: report instead of crashing
+        return 127, str(err)
+
+      # Drain the pipe on a separate thread: polling without reading
+      # would deadlock once the output fills the OS pipe buffer
+      output_reader = []
+
+      def _reader():
+        try:
+          output_reader.append(proc.stdout.read())
+
+        except OSError:
+          output_reader.append("")
+
+      reader_thread = threading.Thread(target=_reader, daemon=True)
+      reader_thread.start()
 
       while proc.poll() is None:
         progress.Pulse()
         wx.GetApp().Yield(True)
         time.sleep(0.08)
 
-      output = (proc.stdout.read() or "").strip()
+      reader_thread.join()
+
+      output = (output_reader[0] if output_reader else "")
+      output = (output or "").strip()
 
     finally:
       progress.Destroy()

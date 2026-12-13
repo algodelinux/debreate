@@ -71,7 +71,7 @@ class TerminalLog(wx.TextCtrl):
     if stripped.startswith(("\u26a0", "Warning", "warning")):
       return wx.Colour(CLR_LOG_WARN)
 
-    if "failed" in stripped or "Failed" in stripped or "error" in stripped:
+    if "failed" in stripped or "Failed" in stripped or "error" in stripped or "Error" in stripped:
       return wx.Colour(CLR_LOG_ERROR)
 
     for marker in ("Signed", "accepted", "generated", "created", "uploaded", "\u2713"):
@@ -85,7 +85,14 @@ class TerminalLog(wx.TextCtrl):
     if not text:
       return
 
-    for line in text.split("\n"):
+    lines = text.split("\n")
+
+    # A trailing newline only closes the last line: it must not add an
+    # extra blank line to the log
+    if lines and lines[-1] == "":
+      lines.pop()
+
+    for line in lines:
       self.SetDefaultStyle(wx.TextAttr(self.ColourFor(line)))
       wx.TextCtrl.AppendText(self, line + "\n")
 
