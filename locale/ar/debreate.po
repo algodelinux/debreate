@@ -207,7 +207,7 @@ msgid   "Working"
 msgstr  "جارٍ العمل"
 
 msgid   "\"Changes\" section is empty"
-msgstr  ""
+msgstr  "القسم \"Changes\" فارغ"
 
 msgid   "  ⚠ Could not list the source directory: {}"
 msgstr  "  ⚠ تعذّر سرد محتويات مجلد المصدر: {}"
@@ -851,7 +851,7 @@ msgid   "Debreate is up to date!"
 msgstr  "Debreate هو الحالي"
 
 msgid   "Debreate offers an Auto-Link Executables feature. What this does is finds any executables in the Files section and creates a postinst script that will create soft links to them in the specified path. This is useful if you are installing executables to a directory that is not found in the system PATH but want to access it from the PATH. For example, if you install an executable \"bar\" to the directory \"/usr/share/foo\" in order to execute \"bar\" from a terminal you would have to type /usr/share/foo/bar. Auto-Link can be used to place a link to \"bar\" somewhere on the system path like \"/usr/bin\". Then all that needs to be typed is bar to execute the program. Auto-Link also creates a prerm script that will delete the link upon removing the package."
-msgstr  ""
+msgstr  "يوفر Debreate ميزة الوصل التلقائي للملفات التنفيذية (Auto-Link). ما تفعله هو العثور على أي ملفات تنفيذية في قسم الملفات وإنشاء سكربت postinst ينشئ وصلات رمزية إليها في المسار المحدد. هذا مفيد إذا كنت تثبّت ملفات تنفيذية في مجلد غير موجود في مسار النظام PATH لكنك تريد الوصول إليه من PATH. مثلًا، إذا ثبّت ملفًا تنفيذيًا باسم \"bar\" في المجلد \"/usr/share/foo\" فلتشغيل \"bar\" من طرفية سيتعين عليك كتابة /usr/share/foo/bar. يمكن استخدام الوصل التلقائي لوضع وصلة إلى \"bar\" في مكان ما على مسار النظام مثل \"/usr/bin\". عندها كل ما سيتعين كتابته هو bar لتشغيل البرنامج. ينشئ الوصل التلقائي أيضًا سكربت prerm يحذف الوصلة عند إزالة الحزمة."
 
 msgid   "Debreate project files"
 msgstr  "ملفات مشاريع Debreate"
@@ -1147,16 +1147,16 @@ msgid   "Import"
 msgstr  "إستورد"
 
 msgid   "Import Cancelled"
-msgstr  ""
+msgstr  "أُلغي الاستيراد"
 
 msgid   "Import Source"
-msgstr  ""
+msgstr  "استيراد المصدر"
 
 msgid   "Import Source Package"
 msgstr  "استيراد حزمة المصدر"
 
 msgid   "Import a Debian source package as a Debreate project"
-msgstr  ""
+msgstr  "استيراد حزمة Debian مصدرية كمشروع Debreate"
 
 msgid   "Import a source package first"
 msgstr  "استورد حزمة مصدر أولاً"
@@ -1165,49 +1165,49 @@ msgid   "Import an existing Debian source package (.dsc) as a Debreate project, 
 msgstr  "يستورد حزمة مصدر دبيان موجودة (.dsc) كمشروع Debreate، مع إمكانية توقيع ملفاتها ورفعها إلى PPA."
 
 msgid   "Import files marked as executable from Files page"
-msgstr  ""
+msgstr  "استيراد الملفات المحددة كتنفيذية من صفحة الملفات"
 
 msgid   "Import information from Control page"
-msgstr  ""
+msgstr  "استيراد المعلومات من صفحة control"
 
 msgid   "Import launcher from file"
-msgstr  ""
+msgstr  "استيراد المُطلِق من ملف"
 
 msgid   "Import source"
-msgstr  ""
+msgstr  "استيراد المصدر"
 
 msgid   "Imported file {} of {}"
-msgstr  ""
+msgstr  "تم استيراد الملف {} من {}"
 
 msgid   "Importing page info from {}"
-msgstr  ""
+msgstr  "جارٍ استيراد معلومات الصفحة من {}"
 
 msgid   "Importing project from source package"
 msgstr  "استيراد المشروع من حزمة المصدر"
 
 msgid   "Importing script: {}"
-msgstr  ""
+msgstr  "جارٍ استيراد السكربت: {}"
 
 msgid   "Improperly formatted text may cause launcher to be unusable"
-msgstr  ""
+msgstr  "النص المنسق بشكل خاطئ قد يجعل المُطلِق غير قابل للاستخدام"
 
 msgid   "Include the following:"
-msgstr  ""
+msgstr  "تضمين ما يلي:"
 
 msgid   "Information"
 msgstr  "معلومات"
 
 msgid   "Insert new changelog entry"
-msgstr  ""
+msgstr  "إدراج مدخل جديد في سجل التغييرات"
 
 msgid   "Install binutils package for this option"
-msgstr  ""
+msgstr  "ثبّت حزمة binutils لهذا الخيار"
 
 msgid   "Install changelog to custom directory"
-msgstr  ""
+msgstr  "تثبيت سجل التغييرات في مجلد مخصص"
 
 msgid   "Install changelog to standard directory"
-msgstr  ""
+msgstr  "تثبيت سجل التغييرات في المجلد القياسي"
 
 msgid   "Install lintian package for this option"
 msgstr  "تثبيت حزمة lintian لهذا الخيار"
@@ -1219,13 +1219,13 @@ msgid   "Install package after build"
 msgstr  "بعد بنائه تثبيت حزمة"
 
 msgid   "Install package using a system installer after build"
-msgstr  ""
+msgstr  "تثبيت الحزمة باستخدام مثبّت النظام بعد البناء"
 
 msgid   "Installation requires one of the following utilities:"
-msgstr  ""
+msgstr  "يتطلب التثبيت إحدى الأدوات التالية:"
 
 msgid   "Installing with {}"
-msgstr  ""
+msgstr  "جارٍ التثبيت باستخدام {}"
 
 msgid   "Invalid PPA name: use lowercase letters, digits, '+' or '-',\nstarting with a letter or digit (2-63 characters)"
 msgstr  "اسم PPA غير صالح: استخدم أحرفًا صغيرة أو أرقام أو «+» أو «-»،\nمبتدئًا بحرف أو رقم (من 2 إلى 63 حرفًا)"
@@ -1246,7 +1246,7 @@ msgid   "Invalid source package: no 'Source' field"
 msgstr  "حزمة مصدر غير صالحة: الحقل 'Source' مفقود"
 
 msgid   "Is the staged directory formatted correctly?"
-msgstr  ""
+msgstr  "هل مجلد stage منسق بشكل صحيح؟"
 
 msgid   "Job"
 msgstr  "عمل"
@@ -1258,7 +1258,7 @@ msgid   "Key creation failed:"
 msgstr  "فشل إنشاء المفتاح:"
 
 msgid   "LOCAL:"
-msgstr  ""
+msgstr  "LOCAL:"
 
 msgid   "Language"
 msgstr  "اللغة"
@@ -1267,25 +1267,25 @@ msgid   "Language Changed"
 msgstr  "تم تغيير اللغة"
 
 msgid   "Launcher is only shown when options are satisfied"
-msgstr  ""
+msgstr  "لا يظهر المُطلِق إلا عند تحقق الخيارات"
 
 msgid   "Launchers / Desktop entries"
-msgstr  ""
+msgstr  "المُطلِقات / مداخل سطح المكتب"
 
 msgid   "License"
 msgstr  "الترخيص"
 
 msgid   "License template is empty"
-msgstr  ""
+msgstr  "قالب الرخصة فارغ"
 
 msgid   "Link:"
-msgstr  ""
+msgstr  "الوصلة:"
 
 msgid   "Lintian Errors"
 msgstr  "أخطاء Lintian"
 
 msgid   "Lintian Overrides"
-msgstr  ""
+msgstr  "تجاوزات lintian"
 
 msgid   "Lintian Tags"
 msgstr  "وسوم lintian"
@@ -1297,19 +1297,19 @@ msgid   "Lintian found some issues with the package."
 msgstr  "Lintian العثور على بعض القضايا مع الحزمة."
 
 msgid   "Lintian overrides"
-msgstr  ""
+msgstr  "تجاوزات lintian"
 
 msgid   "List files individually"
-msgstr  ""
+msgstr  "سرد الملفات كل على حدة"
 
 msgid   "List new changes here, separated one per line"
-msgstr  ""
+msgstr  "اسرد التغييرات الجديدة هنا، واحدة في كل سطر"
 
 msgid   "Long Description"
 msgstr  "وصف طويل"
 
 msgid   "MIME Type"
-msgstr  ""
+msgstr  "نوع MIME"
 
 msgid   "Maintainer"
 msgstr  "مسؤول"
@@ -1324,39 +1324,39 @@ msgid   "Make this script"
 msgstr  "إنشاء هذا السكربت"
 
 msgid   "Man"
-msgstr  ""
+msgstr  "Man"
 
 msgid   "Manual"
-msgstr  ""
+msgstr  "الدليل"
 
 msgid   "Menu"
-msgstr  ""
+msgstr  "القائمة"
 
 msgid   "Menu Launcher"
 msgstr  "القائمة الرئيسية قاذفة"
 
 msgid   "Menu Launcher Preview"
-msgstr  ""
+msgstr  "معاينة مُطلِق القائمة"
 
 msgid   "Message"
-msgstr  ""
+msgstr  "الرسالة"
 
 msgid   "Miscellaneous fields not available above"
-msgstr  ""
+msgstr  "حقول متنوعة غير متاحة أعلاه"
 
 
 msgid   "Missing 'CTRL' section in the project file"
-msgstr  ""
+msgstr  "القسم 'CTRL' مفقود في ملف المشروع"
 
 msgid   "Missing 'Version' field in the .changes file"
-msgstr  ""
+msgstr  "الحقل 'Version' مفقود في ملف .changes"
 
 
 msgid   "Missing 'Version' field in the project file"
-msgstr  ""
+msgstr  "الحقل 'Version' مفقود في ملف المشروع"
 
 msgid   "Missing 'Version' field in {}"
-msgstr  ""
+msgstr  "الحقل 'Version' مفقود في {}"
 
 msgid   "Missing Files"
 msgstr  "ملفات مفقودة"
@@ -1365,40 +1365,40 @@ msgid   "Missing required tool: dpkg-buildpackage (install the 'dpkg-dev' packag
 msgstr  "أداة مطلوبة غير موجودة: dpkg-buildpackage (ثبِّت حزمة 'dpkg-dev')"
 
 msgid   "More detailed description"
-msgstr  ""
+msgstr  "وصف أكثر تفصيلاً"
 
 msgid   "Move the following items to trash?"
-msgstr  ""
+msgstr  "هل تريد نقل العناصر التالية إلى المهملات؟"
 
 msgid   "Move {} items to trash?"
 msgstr  "نقل {} عنصرًا إلى المهملات؟"
 
 msgid   "Multiple lines can be used here, but lintian will complain if they are too long"
-msgstr  ""
+msgstr  "يمكن استخدام عدة أسطر هنا، لكن lintian سينبه إذا كانت طويلة جدًا"
 
 msgid   "Name"
 msgstr  "إسم"
 
 msgid   "Name already exists:"
-msgstr  ""
+msgstr  "الاسم موجود بالفعل:"
 
 msgid   "Name and email are required"
 msgstr  "الاسم والبريد الإلكتروني مطلوبان"
 
 msgid   "Name of Debian/Ubuntu/etc. target distribution"
-msgstr  ""
+msgstr  "اسم التوزيعة الهدف (Debian/Ubuntu/إلخ)"
 
 msgid   "Name of dependency/conflicting package"
-msgstr  ""
+msgstr  "اسم حزمة التبعية/التعارض"
 
 msgid   "Name of the package/software"
-msgstr  ""
+msgstr  "اسم الحزمة/البرنامج"
 
 msgid   "Name of upstream source package"
-msgstr  ""
+msgstr  "اسم حزمة المصدر الأولية"
 
 msgid   "Name to be displayed for the launcher"
-msgstr  ""
+msgstr  "الاسم المعروض للمُطلِق"
 
 msgid   "Name: lowercase letters, digits, '+' or '-' (e.g. 'my-app')"
 msgstr  "الاسم: أحرف صغيرة أو أرقام أو «+» أو «-» (مثل 'my-app')"
@@ -1410,10 +1410,10 @@ msgid   "New PPA..."
 msgstr  "PPA جديد..."
 
 msgid   "New project"
-msgstr  ""
+msgstr  "مشروع جديد"
 
 msgid   "Next page"
-msgstr  ""
+msgstr  "الصفحة التالية"
 
 msgid   "No 'debian' directory found in source tree"
 msgstr  "لم يتم العثور على دليل 'debian' في شجرة المصدر"
@@ -1422,7 +1422,7 @@ msgid   "No .changes file found next to the .dsc file"
 msgstr  "لم يتم العثور على ملف .changes بجانب .dsc"
 
 msgid   "No .dsc file listed in the .changes file"
-msgstr  ""
+msgstr  "لا يوجد ملف .dsc مذكور في ملف .changes"
 
 msgid   "No GPG key found"
 msgstr  "لم يتم العثور على مفتاح GPG"
@@ -1443,10 +1443,10 @@ msgid   "No copyright provided; consider filling the Copyright page to silence l
 msgstr  "لم تُقدَّم حقوق النشر؛ يُستحسن تعبئة صفحة Copyright لكتم تحذيرات lintian"
 
 msgid   "No license templates available"
-msgstr  ""
+msgstr  "لا توجد قوالب رخص متاحة"
 
 msgid   "No write access to target directory"
-msgstr  ""
+msgstr  "لا يوجد حق وصول للكتابة إلى المجلد الهدف"
 
 msgid   "None of the built distributions can be uploaded to a PPA (Ubuntu series only)"
 msgstr  "لا يمكن رفع أي من التوزيعات المبنية إلى PPA (سلاسل أوبونتو فقط)"
@@ -1455,16 +1455,16 @@ msgid   "None of the checked distributions can be uploaded to a PPA (Ubuntu seri
 msgstr  "لا يمكن رفع أي من التوزيعات المحددة إلى مستودع PPA (سلاسل أوبونتو فقط)"
 
 msgid   "Not a valid Debreate project: {}"
-msgstr  ""
+msgstr  "ليس مشروع Debreate صالحًا: {}"
 
 msgid   "Obsolete"
-msgstr  ""
+msgstr  "مهمل"
 
 msgid   "One line descriptions/synopsis"
-msgstr  ""
+msgstr  "أوصاف/ملخصات من سطر واحد"
 
 msgid   "One of the required fields is empty:"
-msgstr  ""
+msgstr  "أحد الحقول المطلوبة فارغ:"
 
 msgid   "One signed .changes copy is generated per checked distribution"
 msgstr  "يتم إنشاء نسخة موقعة من ملف .changes لكل توزيعة محددة"
@@ -1485,10 +1485,10 @@ msgid   "Open Launcher"
 msgstr  "فتح المطلقة"
 
 msgid   "Open Log"
-msgstr  ""
+msgstr  "فتح السجل"
 
 msgid   "Open Template Directory"
-msgstr  ""
+msgstr  "فتح مجلد القوالب"
 
 msgid   "Open a previously saved project"
 msgstr  "فتح مشروح تم حفظه سابقا"
@@ -1497,19 +1497,19 @@ msgid   "Open a usage document"
 msgstr  "فتح وثيقة الإستعمال"
 
 msgid   "Open and Display Log File"
-msgstr  ""
+msgstr  "فتح وعرض ملف السجل"
 
 msgid   "Open logs directory"
-msgstr  ""
+msgstr  "فتح مجلد السجلات"
 
 msgid   "Open pre-formatted control text"
-msgstr  ""
+msgstr  "فتح نص control المنسق مسبقًا"
 
 msgid   "Opening project from argument: {}"
-msgstr  ""
+msgstr  "جارٍ فتح المشروع من الوسيط: {}"
 
 msgid   "Operator"
-msgstr  ""
+msgstr  "المُشغِّل"
 
 msgid   "Optional"
 msgstr  "إخياري"
@@ -1521,10 +1521,10 @@ msgid   "Output directory"
 msgstr  "مجلد الإخراج"
 
 msgid   "Overriding Lintian Tags"
-msgstr  ""
+msgstr  "تجاوز وسوم lintian"
 
 msgid   "Overwrite file?"
-msgstr  ""
+msgstr  "هل تريد الكتابة فوق الملف؟"
 
 msgid   "PPA created: {}"
 msgstr  "تم إنشاء PPA: {}"
@@ -1542,10 +1542,10 @@ msgid   "Package"
 msgstr  "حزمة"
 
 msgid   "Package build failed"
-msgstr  ""
+msgstr  "فشل بناء الحزمة"
 
 msgid   "Package build failed with unknown error"
-msgstr  ""
+msgstr  "فشل بناء الحزمة بخطأ غير معروف"
 
 msgid   "Package conflicts and will be de-configured"
 msgstr  "تضاد في الحزم و سيتم إلغاء الإعداد"
@@ -1584,13 +1584,13 @@ msgid   "Package(s)"
 msgstr  "حزم(ة)"
 
 msgid   "Package/Software maintainer's email address"
-msgstr  ""
+msgstr  "البريد الإلكتروني لمشرف الحزمة/البرنامج"
 
 msgid   "Package/Software maintainer's full name"
-msgstr  ""
+msgstr  "الاسم الكامل لمشرف الحزمة/البرنامج"
 
 msgid   "Package/Software release version"
-msgstr  ""
+msgstr  "إصدار الحزمة/البرنامج"
 
 msgid   "Package: {}"
 msgstr  "الحزمة: {}"
@@ -1602,10 +1602,10 @@ msgid   "Page"
 msgstr  "صفحة"
 
 msgid   "Page help"
-msgstr  ""
+msgstr  "مساعدة الصفحة"
 
 msgid   "Page retrieved was not instance of a window/widget: Page name: {}"
-msgstr  ""
+msgstr  "الصفحة المُسترجعة ليست نسخة من نافذة/عنصر واجهة: اسم الصفحة: {}"
 
 msgid   "Passphrase (optional)"
 msgstr  "عبارة المرور (اختيارية)"
@@ -1620,7 +1620,7 @@ msgid   "Path \"{}\" does not exist."
 msgstr  "المسار {} غير موجود."
 
 msgid   "Platform on which package/software is meant to run"
-msgstr  ""
+msgstr  "المنصة التي يُفترض أن تعمل عليها الحزمة/البرنامج"
 
 msgid   "Post-Install"
 msgstr  "بعد التثبيت"
@@ -1644,7 +1644,7 @@ msgid   "Preparing"
 msgstr  "جارٍ التحضير"
 
 msgid   "Preparing binary package"
-msgstr  ""
+msgstr  "تحضير الحزمة الثنائية"
 
 msgid   "Preparing build tree"
 msgstr  "تهيئ شجرة الإنشاء"
@@ -1656,47 +1656,47 @@ msgid   "Preparing to build"
 msgstr  "تهيئ للإنشاء"
 
 msgid   "Prepend above changes as new log entry"
-msgstr  ""
+msgstr  "إضافة التغييرات أعلاه كمدخل سجل جديد"
 
 msgid   "Preserve indentation"
-msgstr  ""
+msgstr  "الحفاظ على الإزاحة"
 
 msgid   "Preserve top-level directories"
-msgstr  ""
+msgstr  "الحفاظ على المجلدات العليا"
 
 msgid   "Preview"
 msgstr  "سابق"
 
 msgid   "Preview cache"
-msgstr  ""
+msgstr  "معاينة الذاكرة المؤقتة"
 
 msgid   "Preview control file"
-msgstr  ""
+msgstr  "معاينة ملف control"
 
 msgid   "Preview launcher text"
-msgstr  ""
+msgstr  "معاينة نص المُطلِق"
 
 msgid   "Previous page"
-msgstr  ""
+msgstr  "الصفحة السابقة"
 
 msgid   "Priority"
 msgstr  "أولوية"
 
 msgid   "Process returned code {}"
-msgstr  ""
+msgstr  "أنهى العملية بالرمز {}"
 
 msgid   "Processing Files"
-msgstr  ""
+msgstr  "معالجة الملفات"
 
 msgid   "Progress"
 msgstr  "تقدم"
 
 
 msgid   "Project"
-msgstr  ""
+msgstr  "المشروع"
 
 msgid   "Project created: {}"
-msgstr  ""
+msgstr  "تم إنشاء المشروع: {}"
 
 msgid   "Project file already exists"
 msgstr  "ملف المشروع موجود مسبقًا"
@@ -1705,34 +1705,34 @@ msgid   "Project file: {}"
 msgstr  "ملف المشروع: {}"
 
 msgid   "Project files may be missing in file list."
-msgstr  ""
+msgstr  "قد تكون ملفات المشروع مفقودة في قائمة الملفات."
 
 msgid   "Provides"
-msgstr  ""
+msgstr  "يوفر"
 
 msgid   "Public key uploaded to {}"
 msgstr  "تم رفع المفتاح العام إلى {}"
 
 msgid   "Publish to PPA (optional - available after signing)"
-msgstr  ""
+msgstr  "النشر إلى PPA (اختياري - متاح بعد التوقيع)"
 
 msgid   "Publishing Key"
 msgstr  "جارٍ نشر المفتاح"
 
 msgid   "Python version: {}"
-msgstr  ""
+msgstr  "إصدارة Python: {}"
 
 msgid   "Quick Build"
 msgstr  "البناء سريع"
 
 msgid   "Quick build complete"
-msgstr  ""
+msgstr  "اكتمل البناء السريع"
 
 msgid   "Quilt (3.0) — for existing upstream sources"
 msgstr  "Quilt‏ (3.0) — لمصادر upstream الموجودة مسبقًا"
 
 msgid   "Quit"
-msgstr  ""
+msgstr  "إنهاء"
 
 msgid   "Quit?"
 msgstr  "خروج؟"
@@ -1741,7 +1741,7 @@ msgid   "Reading package information"
 msgstr  "جارٍ قراءة معلومات الحزمة"
 
 msgid   "Reading project file"
-msgstr  ""
+msgstr  "جارٍ قراءة ملف المشروع"
 
 msgid   "Reading source package"
 msgstr  "قراءة حزمة المصدر"
@@ -1753,10 +1753,10 @@ msgid   "Recommends"
 msgstr  "موصى به"
 
 msgid   "Red background = missing file/directory"
-msgstr  ""
+msgstr  "الخلفية الحمراء = ملف/مجلد مفقود"
 
 msgid   "Red text = executable"
-msgstr  ""
+msgstr  "النص الأحمر = ملف تنفيذي"
 
 msgid   "Reference"
 msgstr  "مرجع"
@@ -1765,25 +1765,25 @@ msgid   "Refresh"
 msgstr  "أنعش"
 
 msgid   "Refresh Template List"
-msgstr  ""
+msgstr  "تحديث قائمة القوالب"
 
 msgid   "Remove"
 msgstr  "حذف"
 
 msgid   "Remove any non-ASCII characters from your project."
-msgstr  ""
+msgstr  "أزل أي محارف غير ASCII من مشروعك."
 
 msgid   "Remove selected categories from list"
-msgstr  ""
+msgstr  "إزالة الفئات المحددة من القائمة"
 
 msgid   "Remove selected dependency package from list"
-msgstr  ""
+msgstr  "إزالة حزمة التبعية المحددة من القائمة"
 
 msgid   "Remove selected executables from list"
-msgstr  ""
+msgstr  "إزالة الملفات التنفيذية المحددة من القائمة"
 
 msgid   "Remove selected files from list"
-msgstr  ""
+msgstr  "إزالة الملفات المحددة من القائمة"
 
 msgid   "Removed binary package entries from the .changes (a PPA only accepts source uploads)"
 msgstr  "تمت إزالة إدخالات الحزم الثنائية من ملف .changes (مستودع PPA يقبل المصادر فقط)"
@@ -1804,7 +1804,7 @@ msgid   "Required field is empty on the Control page: {}"
 msgstr  "حقل مطلوب فارغ في صفحة Control: {}"
 
 msgid   "Retrieving checked label: {}"
-msgstr  ""
+msgstr  "استرجاع التسمية المحددة: {}"
 
 msgid   "Root directory of build tree"
 msgstr  "المسار إلى المجلد المؤقت"
@@ -1822,7 +1822,7 @@ msgid   "Runtime dependencies and package relationships (depends, recommends, co
 msgstr  "تبعيات التشغيل وعلاقات الحزمة (depends, recommends, conflicts)."
 
 msgid   "SYSTEM:"
-msgstr  ""
+msgstr  "SYSTEM:"
 
 msgid   "Save"
 msgstr  "حفظ"
@@ -1837,10 +1837,10 @@ msgid   "Save Launcher"
 msgstr  "حفظ المطلقة"
 
 msgid   "Save as"
-msgstr  ""
+msgstr  "حفظ باسم"
 
 msgid   "Save control information to text"
-msgstr  ""
+msgstr  "حفظ معلومات control في نص"
 
 msgid   "Save current project"
 msgstr  "خفظ المشروع الحالي"
@@ -1852,46 +1852,46 @@ msgid   "Save failed"
 msgstr  "فشل الحفظ"
 
 msgid   "Scanning default tags"
-msgstr  ""
+msgstr  "جارٍ فحص الوسوم الافتراضية"
 
 msgid   "Scanning directory {} ..."
-msgstr  ""
+msgstr  "جارٍ فحص المجلد {} ..."
 
 msgid   "Scanning files ..."
-msgstr  ""
+msgstr  "جارٍ فحص الملفات ..."
 
 msgid   "Script run after package uninstall completes"
-msgstr  ""
+msgstr  "سكربت يُشغَّل بعد اكتمال إزالة الحزمة"
 
 msgid   "Script run before package install begins"
-msgstr  ""
+msgstr  "سكربت يُشغَّل قبل بدء تثبيت الحزمة"
 
 msgid   "Script run before package uninstall begins"
-msgstr  ""
+msgstr  "سكربت يُشغَّل قبل بدء إزالة الحزمة"
 
 msgid   "Script text body"
-msgstr  ""
+msgstr  "نص السكربت"
 
 msgid   "Scripts"
 msgstr  "سكربت"
 
 msgid   "Scrtipt run after package install completes"
-msgstr  ""
+msgstr  "سكربت يُشغَّل بعد اكتمال تثبيت الحزمة"
 
 msgid   "Section"
 msgstr  "قسم"
 
 msgid   "Section under which package managers will list this package"
-msgstr  ""
+msgstr  "القسم الذي ستدرج مديرات الحزم هذه الحزمة تحته"
 
 msgid   "See \"Help ➜ Reference ➜ Launchers / Desktop Entries\" for more available options"
-msgstr  ""
+msgstr  "راجع \"مساعدة ➜ مرجع ➜ المُطلِقات / مداخل سطح المكتب\" لمزيد من الخيارات"
 
 msgid   "See \"Help ➜ Reference ➜ Lintian Tags Explanation\""
 msgstr  "انظر \"Help ➜ Reference ➜ Lintian Tags Explanation\""
 
 msgid   "See \"Options ➜ Update dist names cache\" to update this list."
-msgstr  ""
+msgstr  "راجع \"خيارات ➜ تحديث ذاكرة أسماء التوزيعات\" لتحديث هذه القائمة."
 
 msgid   "See \"man 1 strip\""
 msgstr  "انظر \"man 1 strip\""
@@ -1933,40 +1933,40 @@ msgid   "Set project directory"
 msgstr  "تعيين مجلد المشاريع"
 
 msgid   "Sets the encoding that should be used to read the launcher"
-msgstr  ""
+msgstr  "يحدد الترميز المستخدم لقراءة المُطلِق"
 
 msgid   "Setting Lintian overrides..."
-msgstr  ""
+msgstr  "جارٍ تعيين تجاوزات lintian..."
 
 msgid   "Setting MainWindow instance as top window"
-msgstr  ""
+msgstr  "تعيين نسخة MainWindow كنافذة رئيسية"
 
 msgid   "Setting selected overrides"
-msgstr  ""
+msgstr  "تعيين التجاوزات المحددة"
 
 msgid   "Short Description"
 msgstr  "وصف قصير"
 
 msgid   "Short Template"
-msgstr  ""
+msgstr  "قالب قصير"
 
 msgid   "Shortcut to a web URL"
-msgstr  ""
+msgstr  "اختصار إلى عنوان ويب"
 
 msgid   "Shortcut to an application"
-msgstr  ""
+msgstr  "اختصار إلى تطبيق"
 
 msgid   "Show Hidden"
-msgstr  ""
+msgstr  "إظهار المخفية"
 
 msgid   "Show or hide tooltips"
-msgstr  ""
+msgstr  "إظهار أو إخفاء التلميحات"
 
 msgid   "Show tooltips"
-msgstr  ""
+msgstr  "إظهار التلميحات"
 
 msgid   "Sign"
-msgstr  ""
+msgstr  "توقيع"
 
 msgid   "Sign Artifacts"
 msgstr  "توقيع الملفات"
@@ -1996,7 +1996,7 @@ msgid   "Source && PPA"
 msgstr  "المصدر && PPA"
 
 msgid   "Source directory: {}"
-msgstr  ""
+msgstr  "مجلد المصدر: {}"
 
 msgid   "Source format"
 msgstr  "صيغة المصدر"
@@ -2011,7 +2011,7 @@ msgid   "Source package not found: {}"
 msgstr  "حزمة المصدر غير موجودة: {}"
 
 msgid   "Source tarball listed in the .dsc not found: {}"
-msgstr  ""
+msgstr  "أرشيف المصدر المذكور في .dsc غير موجود: {}"
 
 msgid   "Source tarball not found next to the .dsc file"
 msgstr  "الأرشيف المصدر غير موجود بجانب ملف .dsc"
@@ -2020,13 +2020,13 @@ msgid   "SourceForge Project"
 msgstr  "خفظ المشروع الحالي"
 
 msgid   "Specifies whether application should be run in a terminal"
-msgstr  ""
+msgstr  "يحدد ما إذا كان التطبيق يجب أن يعمل في طرفية"
 
 msgid   "Stage directory does not exist"
-msgstr  ""
+msgstr  "مجلد stage غير موجود"
 
 msgid   "Staged directory tree"
-msgstr  ""
+msgstr  "شجرة مجلد stage"
 
 msgid   "Staging files"
 msgstr  "جارٍ تجهيز الملفات"
@@ -2047,10 +2047,10 @@ msgid   "Startup Notify"
 msgstr  "إشعارات البدء"
 
 msgid   "Strip binaries"
-msgstr  ""
+msgstr  "تجريد الملفات الثنائية"
 
 msgid   "Stripping binaries"
-msgstr  ""
+msgstr  "جارٍ تجريد الملفات الثنائية"
 
 msgid   "Success"
 msgstr  "تم بنجاح"
@@ -2059,19 +2059,19 @@ msgid   "Suggests"
 msgstr  "مقترحات"
 
 msgid   "Super user command (sudo) not available"
-msgstr  ""
+msgstr  "أمر المستخدم الخارق (sudo) غير متاح"
 
 msgid   "System"
-msgstr  ""
+msgstr  "النظام"
 
 msgid   "System Information"
-msgstr  ""
+msgstr  "معلومات النظام"
 
 msgid   "System default"
 msgstr  "الافتراضي للنظام"
 
 msgid   "System installer set to:"
-msgstr  ""
+msgstr  "مثبّت النظام مضبوط على:"
 
 msgid   "System name: {}"
 msgstr  "اسم النظام: {}"
@@ -2080,16 +2080,16 @@ msgid   "Target"
 msgstr  "هدف"
 
 msgid   "Target directory does not exist"
-msgstr  ""
+msgstr  "المجلد الهدف غير موجود"
 
 msgid   "Target file"
-msgstr  ""
+msgstr  "الملف الهدف"
 
 msgid   "Target installation directory for file(s)"
-msgstr  ""
+msgstr  "مجلد التثبيت الهدف للملف/الملفات"
 
 msgid   "Target output file"
-msgstr  ""
+msgstr  "ملف الإخراج الهدف"
 
 msgid   "Target: {}"
 msgstr  "الهدف: {}"
@@ -2098,13 +2098,13 @@ msgid   "Terminal"
 msgstr  "طرفية"
 
 msgid   "Testing for: {}"
-msgstr  ""
+msgstr  "جارٍ اختبار: {}"
 
 msgid   "Text Size"
-msgstr  ""
+msgstr  "حجم النص"
 
 msgid   "Text displayed when cursor hovers over launcher"
-msgstr  ""
+msgstr  "النص المعروض عند مرور المؤشر فوق المُطلِق"
 
 msgid   "Thank you for using Debreate."
 msgstr  "شكرا لإستعمالك Debreate."
@@ -2116,31 +2116,31 @@ msgid   "The .dsc and .changes files are signed with the selected key"
 msgstr  "تُوقَّع ملفات .dsc و .changes بالمفتاح المحدد"
 
 msgid   "The build output is shown here"
-msgstr  ""
+msgstr  "يُعرض ناتج البناء هنا"
 
 msgid   "The cache file exists but may not have been updated"
-msgstr  ""
+msgstr  "ملف الذاكرة المؤقتة موجود لكنه قد لا يكون محدثًا"
 
 msgid   "The default configuration file will now be created."
-msgstr  ""
+msgstr  "سيُنشأ ملف التهيئة الافتراضي الآن."
 
 msgid   "The distribution names cache has been updated but Debreate needs to restart to reflect the changes on the changelog page"
-msgstr  ""
+msgstr  "تم تحديث ذاكرة أسماء التوزيعات لكن Debreate يحتاج إلى إعادة التشغيل لتظهر التغييرات في صفحة سجل التغييرات"
 
 msgid   "The fingerprint was copied to the clipboard.\nLaunchpad requires you to confirm the key on your account before\na PPA accepts packages signed with it.\n\nOpen the Launchpad page now?"
 msgstr  "تم نسخ البصمة إلى الحافظة.\nيتطلب Launchpad تأكيد المفتاح في حسابك قبل\nأن يقبل PPA الحزم الموقّعة به.\n\nأتريد فتح صفحة Launchpad الآن؟"
 
 msgid   "The first line will be prepended with an asterix (*) automatically. To denote any other sections, put one of the following as the first character on the line:"
-msgstr  ""
+msgstr  "ستُسبق السطر الأول بنجمة (*) تلقائيًا. للدلالة على أقسام أخرى، ضع أحد المحارف التالية أول السطر:"
 
 msgid   "The following files conflict:"
 msgstr  "الملفات التالية متعارضة:"
 
 msgid   "The following files/folders are missing from the filesystem."
-msgstr  ""
+msgstr  "الملفات/المجلدات التالية مفقودة من نظام الملفات."
 
 msgid   "The following scripts will be overwritten if you continue: {}"
-msgstr  ""
+msgstr  "ستُستبدل السكربتات التالية إذا تابعت: {}"
 
 msgid   "The language has been changed. Debreate will restart to apply it."
 msgstr  "تم تغيير اللغة. سيعاد تشغيل Debreate لتطبيقها."
@@ -2152,7 +2152,7 @@ msgid   "The project file '{}' already exists.\n\nOverwrite it?"
 msgstr  "ملف المشروع '{}' موجود مسبقًا.\n\nهل تريد الكتابة فوقه؟"
 
 msgid   "The project file is missing - select a valid source package (.dsc)"
-msgstr  ""
+msgstr  "ملف المشروع مفقود - اختر حزمة مصدرية صالحة (.dsc)"
 
 msgid   "The source package does not include a copyright file.\n\nWould you like to select one to include in the project?"
 msgstr  "لا يتضمن الحزمة المصدر ملف حقوق نشر.\n\nهل تريد اختيار ملف لتضمينه في المشروع؟"
@@ -2167,13 +2167,13 @@ msgid   "Theme Changed"
 msgstr  "تم تغيير السمة"
 
 msgid   "There was an error reading file: {}"
-msgstr  ""
+msgstr  "حدث خطأ أثناء قراءة الملف: {}"
 
 msgid   "They will be highlighted on the Files page."
-msgstr  ""
+msgstr  "ستُبرز في صفحة الملفات."
 
 msgid   "This could take a VERY long time"
-msgstr  ""
+msgstr  "قد يستغرق هذا وقتًا طويلاً جدًا"
 
 msgid   "This message only displays on the first run, or if\nthe configuration file becomes corrupted."
 msgstr  "تظهر هذه الرسالة عند التشغيل الأول فقط، أو إذا\nتلف ملف الإعدادات."
@@ -2185,43 +2185,43 @@ msgid   "This package may be useful to enhanced package"
 msgstr  "حزمة المحسنة قد تستفيد من هذا واحد"
 
 msgid   "This will delete all text"
-msgstr  ""
+msgstr  "سيحذف هذا كل النص"
 
 msgid   "This will destroy all license text."
-msgstr  ""
+msgstr  "سيُتلف هذا كل نص الرخصة."
 
 msgid   "Timer is running"
-msgstr  ""
+msgstr  "المؤقت يعمل"
 
 msgid   "Timer is stopped"
-msgstr  ""
+msgstr  "المؤقت متوقف"
 
 msgid   "Timer stopped. Stopping gauge ..."
-msgstr  ""
+msgstr  "توقف المؤقت. جارٍ إيقاف المؤشر ..."
 
 msgid   "Title"
-msgstr  ""
+msgstr  "العنوان"
 
 msgid   "To delete this file, type the following command in a\nterminal:"
 msgstr  "لحذف هذا الملف، اكتب الأمر التالي في\nطرفية:"
 
 msgid   "Total tasks: {}"
-msgstr  ""
+msgstr  "إجمالي المهام: {}"
 
 msgid   "Translation"
 msgstr  "الترجمة"
 
 msgid   "Trash"
-msgstr  ""
+msgstr  "المهملات"
 
 msgid   "Type"
 msgstr  "نوع"
 
 msgid   "Type of launcher"
-msgstr  ""
+msgstr  "نوع المُطلِق"
 
 msgid   "URL request result: {}"
-msgstr  ""
+msgstr  "نتيجة طلب URL: {}"
 
 msgid   "URL: {}"
 msgstr  "المسار: {}"
@@ -2236,43 +2236,43 @@ msgid   "Unexpected error while importing the source package"
 msgstr  "خطأ غير متوقع أثناء استيراد حزمة المصدر"
 
 msgid   "Unfortunately Debreate does not support unicode yet."
-msgstr  ""
+msgstr  "للأسف، لا يدعم Debreate unicode بعد."
 
 msgid   "Unicode Error"
 msgstr  "خطأ في الـ إنكود"
 
 msgid   "Unless checked, the value of \"Filename\" will be used for the launcher's output filename"
-msgstr  ""
+msgstr  "إن لم يحدد، ستُستخدم قيمة \"Filename\" لاسم ملف إخراج المُطلِق"
 
 msgid   "Unpacking binary package"
 msgstr  "جارٍ فك حزمة ثنائية"
 
 msgid   "Unrecognized field type: {} (ID: {})"
-msgstr  ""
+msgstr  "نوع حقل غير معروف: {} (المعرف: {})"
 
 msgid   "Unstable"
-msgstr  ""
+msgstr  "Unstable"
 
 msgid   "Update"
-msgstr  ""
+msgstr  "تحديث"
 
 msgid   "Update Dist Names Cache"
-msgstr  ""
+msgstr  "تحديث ذاكرة أسماء التوزيعات"
 
 msgid   "Update cache"
-msgstr  ""
+msgstr  "تحديث الذاكرة المؤقتة"
 
 msgid   "Update checking is disabled in development versions"
-msgstr  ""
+msgstr  "التحقق من التحديثات معطل في إصدارات التطوير"
 
 msgid   "Update dist names cache"
-msgstr  ""
+msgstr  "تحديث ذاكرة أسماء التوزيعات"
 
 msgid   "Update files' executable status & availability"
-msgstr  ""
+msgstr  "تحديث حالة قابلية التنفيذ وتوافر الملفات"
 
 msgid   "Updating cache ..."
-msgstr  ""
+msgstr  "جارٍ تحديث الذاكرة المؤقتة ..."
 
 msgid   "Upload accepted for {}"
 msgstr  "تم قبول الرفع لـ {}"
@@ -2302,22 +2302,22 @@ msgid   "Upstream source directory"
 msgstr  "مجلد مصدر upstream"
 
 msgid   "Upstream source homepage URL"
-msgstr  ""
+msgstr  "عنوان صفحة المصدر الأولية"
 
 msgid   "Urgency"
 msgstr  "عاجل"
 
 msgid   "Urgency of this package update"
-msgstr  ""
+msgstr  "مدى إلحاح هذا التحديث للحزمة"
 
 msgid   "Use \"Name\" as output filename (<Name>.desktop)"
-msgstr  ""
+msgstr  "استخدام \"Name\" كاسم لملف الإخراج (<Name>.desktop)"
 
 msgid   "Version"
 msgstr  "إصدار"
 
 msgid   "Version corresponding to package name and operator"
-msgstr  ""
+msgstr  "الإصدارة المقابلة لاسم الحزمة والمُشغِّل"
 
 msgid   "Version {} is available!"
 msgstr  "{} يتوفر إصدار!"
@@ -2329,10 +2329,10 @@ msgid   "Waiting for the GPG passphrase prompt..."
 msgstr  "في انتظار نافذة عبارة مرور GPG..."
 
 msgid   "Warning"
-msgstr  ""
+msgstr  "تحذير"
 
 msgid   "Warning:"
-msgstr  ""
+msgstr  "تحذير:"
 
 msgid   "Warning: could not detect the new key fingerprint"
 msgstr  "تحذير: تعذّر كشف بصمة المفتاح الجديد"
@@ -2341,7 +2341,7 @@ msgid   "Warning: could not upload the key to {}"
 msgstr  "تحذير: تعذّر رفع المفتاح إلى {}"
 
 msgid   "Website Designer & Author"
-msgstr  ""
+msgstr  "مصمم الموقع ومؤلفه"
 
 msgid   "Welcome page with information about using Debreate."
 msgstr  "صفحة الترحيب التي تحتوي على معلومات عن استخدام Debreate."
@@ -2350,7 +2350,7 @@ msgid   "Welcome to Debreate!"
 msgstr  "مرحبا بكم في Debreate!"
 
 msgid   "Whether this package is essential for system's stability"
-msgstr  ""
+msgstr  "ما إذا كانت هذه الحزمة ضرورية لاستقرار النظام"
 
 msgid   "Would you like to go to Debreate's website?"
 msgstr  "هل تريد أن تذهب إلى موقع Debreate؟"
@@ -2359,7 +2359,7 @@ msgid   "Writing Debreate project file"
 msgstr  "كتابة ملف مشروع Debreate"
 
 msgid   "Writing changelog & copyright"
-msgstr  ""
+msgstr  "كتابة سجل التغييرات وحقوق النشر"
 
 msgid   "Writing debian directory"
 msgstr  "جارٍ كتابة مجلد debian"
@@ -2374,37 +2374,37 @@ msgid   "Writing debian/rules"
 msgstr  "جارٍ كتابة debian/rules"
 
 msgid   "Writing debian/{}"
-msgstr  ""
+msgstr  "كتابة debian/{}"
 
 msgid   "Writing maintainer scripts"
-msgstr  ""
+msgstr  "كتابة سكربتات المشرف"
 
 msgid   "Writing manual pages"
-msgstr  ""
+msgstr  "كتابة صفحات الدليل"
 
 msgid   "You will lose any unsaved information"
 msgstr  "سوف تفقد كل المعلومات الغير محفوظة"
 
 msgid   "You will lose any unsaved information."
-msgstr  ""
+msgstr  "ستفقد أي معلومات غير محفوظة."
 
 msgid   "Zoom Text"
-msgstr  ""
+msgstr  "تكبير النص"
 
 msgid   "all = platform independent"
-msgstr  ""
+msgstr  "all = مستقل عن المنصة"
 
 msgid   "binary"
 msgstr  "ثنائي"
 
 msgid   "dch failed"
-msgstr  ""
+msgstr  "فشل dch"
 
 msgid   "debugging"
-msgstr  ""
+msgstr  "وضع التصحيح"
 
 msgid   "dpkg-buildpackage failed"
-msgstr  ""
+msgstr  "فشل dpkg-buildpackage"
 
 msgid   "dpkg-buildpackage failed:\n\n{}"
 msgstr  "فشل dpkg-buildpackage:\n\n{}"
@@ -2416,19 +2416,19 @@ msgid   "dpkg-deb failed:\n\n{}"
 msgstr  "فشل dpkg-deb:\n\n{}"
 
 msgid   "dput only accepts Ubuntu series, but the changes file targets: {}"
-msgstr  ""
+msgstr  "لا يقبل dput إلا سلاسل Ubuntu، لكن ملف changes يستهدف: {}"
 
 msgid   "errors"
-msgstr  ""
+msgstr  "أخطاء"
 
 msgid   "finished"
-msgstr  ""
+msgstr  "انتهى"
 
 msgid   "gdebi-gtk, gdebi-kde"
-msgstr  ""
+msgstr  "gdebi-gtk, gdebi-kde"
 
 msgid   "in progress"
-msgstr  ""
+msgstr  "قيد التنفيذ"
 
 msgid   "libdbr version: {}"
 msgstr  "إصدار libdbr: {}"
@@ -2440,7 +2440,7 @@ msgid   "native"
 msgstr  "native"
 
 msgid   "none"
-msgstr  ""
+msgstr  "بلا"
 
 msgid   "project"
 msgstr  "مشروع"
@@ -2449,13 +2449,13 @@ msgid   "quilt"
 msgstr  "quilt"
 
 msgid   "script will be created from text below"
-msgstr  ""
+msgstr  "سيُنشأ السكربت من النص أدناه"
 
 msgid   "tags"
-msgstr  ""
+msgstr  "وسوم"
 
 msgid   "wxPython version: {}"
-msgstr  ""
+msgstr  "إصدارة wxPython: {}"
 
 msgid   "⚠ Built with failures"
 msgstr  "⚠ تم البناء مع وجود إخفاقات"
@@ -2480,7 +2480,7 @@ msgstr  "✓ تم إنشاء المشروع"
 
 
 msgid   "✓ Project loaded"
-msgstr  ""
+msgstr  "✓ تم تحميل المشروع"
 
 msgid   "✓ Uploaded to PPA"
 msgstr  "✓ تم الرفع إلى PPA"
