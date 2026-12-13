@@ -22,193 +22,193 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
 msgid   "=== Generating .changes: {} / {} ==="
-msgstr  ""
+msgstr  "=== Генерация .changes: {} / {} ==="
 
 msgid   "=== Project file created: {} ===\n"
-msgstr  ""
+msgstr  "=== Файл проекта создан: {} ===\n"
 
 msgid   "=== Source build completed: {} ===\n"
-msgstr  ""
+msgstr  "=== Сборка исходного пакета завершена: {} ===\n"
 
 msgid   "=== dch ==="
-msgstr  ""
+msgstr  "=== dch ==="
 
 msgid   "=== dpkg-buildpackage ==="
-msgstr  ""
+msgstr  "=== dpkg-buildpackage ==="
 
 msgid   "=== lintian (source) ===\n"
-msgstr  ""
+msgstr  "=== lintian (source) ===\n"
 
 msgid   "Adding the changelog entry (dch)..."
-msgstr  ""
+msgstr  "Добавление записи в changelog (dch)..."
 
 msgid   "Adds the changelog entry (dch), builds the source package and signs it, ready to upload"
-msgstr  ""
+msgstr  "Добавляет запись в changelog (dch), собирает исходный пакет и подписывает его, готовый к отправке"
 
 msgid   "Binary package (.deb)"
-msgstr  ""
+msgstr  "Бинарный пакет (.deb)"
 
 msgid   "Build a Debian source package, from an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
-msgstr  ""
+msgstr  "Собирает исходный пакет Debian из существующего бинарного .deb, с необязательными подписью и отправкой в PPA. Проверено с помощью lintian."
 
 msgid   "Build source"
-msgstr  ""
+msgstr  "Собрать исходный пакет"
 
 msgid   "Building source package"
-msgstr  ""
+msgstr  "Сборка исходного пакета"
 
 msgid   "Building the source package..."
-msgstr  ""
+msgstr  "Сборка исходного пакета..."
 
 msgid   "Changelog message"
-msgstr  ""
+msgstr  "Сообщение changelog"
 
 msgid   "Changes file (.changes)"
-msgstr  ""
+msgstr  "Файл changes (.changes)"
 
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
-msgstr  ""
+msgstr  "Выберите конкретную серию Ubuntu (напр. noble или jammy) в файле changes"
 
 msgid   "Could not find the generated .changes file"
-msgstr  ""
+msgstr  "Не удалось найти сгенерированный файл .changes"
 
 msgid   "Could not read some sections:"
-msgstr  ""
+msgstr  "Не удалось прочитать некоторые разделы:"
 
 msgid   "Enter the target version"
-msgstr  ""
+msgstr  "Введите целевую версию"
 
 msgid   "Expected: {}"
-msgstr  ""
+msgstr  "Ожидалось: {}"
 
 msgid   "Extra Options (binary)"
-msgstr  ""
+msgstr  "Дополнительные опции (бинарный)"
 
 msgid   "File does not exist: {}"
-msgstr  ""
+msgstr  "Файл не существует: {}"
 
 msgid   "Generate"
-msgstr  ""
+msgstr  "Сгенерировать"
 
 msgid   "Generate .changes from a source directory"
-msgstr  ""
+msgstr  "Сгенерировать .changes из каталога исходников"
 
 msgid   "Generate .changes..."
-msgstr  ""
+msgstr  "Сгенерировать .changes..."
 
 msgid   "Generate Changes File"
-msgstr  ""
+msgstr  "Сгенерировать файл changes"
 
 msgid   "Help information for page \"{}\""
-msgstr  ""
+msgstr  "Справка для страницы \"{}\""
 
 msgid   "Importing file: {}"
-msgstr  ""
+msgstr  "Импорт файла: {}"
 
 msgid   "New release"
-msgstr  ""
+msgstr  "Новый выпуск"
 
 msgid   "None of the built distributions can be uploaded to a PPA"
-msgstr  ""
+msgstr  "Ни одна из собранных дистрибуций не может быть отправлена в PPA"
 
 msgid   "Page {} does not override inherited method Get"
-msgstr  ""
+msgstr  "Страница {} не переопределяет унаследованный метод Get"
 
 msgid   "Page {} does not override inherited method ImportFromFile"
-msgstr  ""
+msgstr  "Страница {} не переопределяет унаследованный метод ImportFromFile"
 
 msgid   "Page {} does not override inherited method InitPage"
-msgstr  ""
+msgstr  "Страница {} не переопределяет унаследованный метод InitPage"
 
 msgid   "Page {} does not override inherited method IsOkay"
-msgstr  ""
+msgstr  "Страница {} не переопределяет унаследованный метод IsOkay"
 
 msgid   "Pages"
-msgstr  ""
+msgstr  "Страницы"
 
 msgid   "Pick the .changes of the source package to upload (the .dsc and tarballs are read from the same directory)"
-msgstr  ""
+msgstr  "Выберите .changes исходного пакета для отправки (.dsc и архивы читаются из того же каталога)"
 
 msgid   "Project file"
-msgstr  ""
+msgstr  "Файл проекта"
 
 msgid   "Select a changes file (.changes)"
-msgstr  ""
+msgstr  "Выберите файл changes (.changes)"
 
 msgid   "Select a changes file (.changes) first"
-msgstr  ""
+msgstr  "Сначала выберите файл changes (.changes)"
 
 msgid   "Select a valid source directory (it must contain debian/control and debian/changelog)"
-msgstr  ""
+msgstr  "Выберите допустимый каталог исходников (он должен содержать debian/control и debian/changelog)"
 
 msgid   "Select at least one package type to build"
-msgstr  ""
+msgstr  "Выберите хотя бы один тип пакета для сборки"
 
 msgid   "Select output directory"
-msgstr  ""
+msgstr  "Выберите выходной каталог"
 
 msgid   "Select the changes file (.changes)"
-msgstr  ""
+msgstr  "Выберите файл changes (.changes)"
 
 msgid   "Select the source directory"
-msgstr  ""
+msgstr  "Выберите каталог исходников"
 
 msgid   "Signed {} (also signs the referenced .dsc & .buildinfo)"
-msgstr  ""
+msgstr  "{} подписан (также подписываются указанные .dsc и .buildinfo)"
 
 msgid   "Source package"
-msgstr  ""
+msgstr  "Исходный пакет"
 
 msgid   "Source package build failed"
-msgstr  ""
+msgstr  "Сборка исходного пакета завершилась с ошибкой"
 
 msgid   "Source package created successfully:\n{}"
-msgstr  ""
+msgstr  "Исходный пакет успешно создан:\n{}"
 
 msgid   "Source package generated: {}"
-msgstr  ""
+msgstr  "Исходный пакет сгенерирован: {}"
 
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
-msgstr  ""
+msgstr  "Сводка данных пакета и финальной сборки. Выберите одну цель: бинарный .deb или исходный пакет; показываются только опции выбранной цели."
 
 msgid   "The .changes file is already signed"
-msgstr  ""
+msgstr  "Файл .changes уже подписан"
 
 msgid   "The .changes file is not signed yet"
-msgstr  ""
+msgstr  "Файл .changes ещё не подписан"
 
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
-msgstr  ""
+msgstr  "Файл .changes подписан выбранным ключом (debsign также подписывает указанные .dsc и .buildinfo)"
 
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
-msgstr  ""
+msgstr  "Пакет отправляется с помощью dput; PPA принимает только отправки, подписанные ключом GPG, подтверждённым в аккаунте Launchpad"
 
 msgid   "The picked .changes file is already signed; it can be uploaded directly"
-msgstr  ""
+msgstr  "Выбранный файл .changes уже подписан; его можно отправить напрямую"
 
 msgid   "The target series is not concrete enough"
-msgstr  ""
+msgstr  "Целевая серия недостаточно конкретна"
 
 msgid   "Unexpected changes file: {}"
-msgstr  ""
+msgstr  "Неожиданный файл changes: {}"
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
-msgstr  ""
+msgstr  "Отправляет артефакты существующего исходного пакета в PPA: выберите его файл .changes, подпишите при необходимости и отправьте с помощью dput."
 
 msgid   "Uploading {} to {}..."
-msgstr  ""
+msgstr  "Отправка {} в {}..."
 
 msgid   "Warning: missing files next to the .changes: {}"
-msgstr  ""
+msgstr  "Внимание: отсутствуют файлы рядом с .changes: {}"
 
 msgid   "Working"
-msgstr  ""
+msgstr  "Выполняется"
 
 msgid   "\"Changes\" section is empty"
-msgstr  ""
+msgstr  "Раздел \"Changes\" пуст"
 
 msgid   "  ⚠ Could not list the source directory: {}"
-msgstr  ""
+msgstr  "  ⚠ Не удалось получить содержимое каталога исходников: {}"
 
 msgid   "(A PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account)"
 msgstr  "(PPA принимает только загрузки, подписанные ключом GPG, подтверждённым в учётной записи Launchpad)"
@@ -217,7 +217,7 @@ msgid   "(Launchpad queues the build; check your PPA page or the notification em
 msgstr  "(Launchpad ставит сборку в очередь; проверьте страницу своего PPA или уведомление по электронной почте)"
 
 msgid   "(No concrete Ubuntu series was built; the artifacts cannot be uploaded to a PPA)"
-msgstr  ""
+msgstr  "(Не была собрана конкретная серия Ubuntu; артефакты не могут быть отправлены в PPA)"
 
 
 msgid   "(no output)"
@@ -266,13 +266,13 @@ msgid   "=== {} ==="
 msgstr  "=== {} ==="
 
 msgid   "A compatible package manager could not be found on the system"
-msgstr  ""
+msgstr  "В системе не найден совместимый менеджер пакетов"
 
 msgid   "A package builder for Debian based systems"
 msgstr  "Разработчик пакета для базовой Debian системы"
 
 msgid   "APP:"
-msgstr  ""
+msgstr  "APP:"
 
 msgid   "About"
 msgstr  "О программе"
@@ -284,67 +284,67 @@ msgid   "Add"
 msgstr  "Добавить"
 
 msgid   "Add as alternative to selected dependency packages in list"
-msgstr  ""
+msgstr  "Добавить как альтернативу выбранным пакетам зависимостей в списке"
 
 msgid   "Add custom"
-msgstr  ""
+msgstr  "Добавить свой"
 
 msgid   "Add dependency package to list"
-msgstr  ""
+msgstr  "Добавить пакет зависимостей в список"
 
 msgid   "Add manpage"
-msgstr  ""
+msgstr  "Добавить страницу man"
 
 msgid   "Add selected file/folder to list"
-msgstr  ""
+msgstr  "Добавить выбранные файлы/папки в список"
 
 msgid   "Add to project"
-msgstr  ""
+msgstr  "Добавить в проект"
 
 msgid   "Adding Files"
-msgstr  ""
+msgstr  "Добавление файлов"
 
 msgid   "Adding Lintian override: {}"
-msgstr  ""
+msgstr  "Добавление игнорирования lintian: {}"
 
 msgid   "Adding custom tags"
-msgstr  ""
+msgstr  "Добавление своих тегов"
 
 msgid   "Adding file {}"
-msgstr  ""
+msgstr  "Добавление файла {}"
 
 msgid   "All artifacts signed"
 msgstr  "Все артефакты подписаны"
 
 msgid   "An error has occurred"
-msgstr  ""
+msgstr  "Произошла ошибка"
 
 msgid   "An error occurred attempting to contact remote website"
-msgstr  ""
+msgstr  "Ошибка при попытке связаться с удалённым сайтом"
 
 msgid   "An error occurred during installation"
-msgstr  ""
+msgstr  "Ошибка во время установки"
 
 msgid   "An error occurred when trying to delete the build tree"
 msgstr  "Ошибка при попытке удалить дерево сборки"
 
 msgid   "An error occurred when trying to update the distribution names cache"
-msgstr  ""
+msgstr  "Ошибка при попытке обновить кэш названий дистрибуций"
 
 msgid   "An unhandled error occurred"
-msgstr  ""
+msgstr  "Произошла необработанная ошибка"
 
 msgid   "An unknown error occurred"
-msgstr  ""
+msgstr  "Произошла неизвестная ошибка"
 
 msgid   "App location: {}"
-msgstr  ""
+msgstr  "Расположение приложения: {}"
 
 msgid   "Append current category to list"
-msgstr  ""
+msgstr  "Добавить текущую категорию в список"
 
 msgid   "Application:"
-msgstr  ""
+msgstr  "Приложение:"
 
 msgid   "Architecture"
 msgstr  "Архитектура"
@@ -353,10 +353,10 @@ msgid   "Architecture: {}"
 msgstr  "Архитектура: {}"
 
 msgid   "Are you sure you want to continue?"
-msgstr  ""
+msgstr  "Вы уверены, что хотите продолжить?"
 
 msgid   "Attempting to install package: {}"
-msgstr  ""
+msgstr  "Попытка установить пакет: {}"
 
 msgid   "Auto-Link Executables"
 msgstr  "Автоссылка на выполнение"
@@ -365,10 +365,10 @@ msgid   "Auto-Link Help"
 msgstr  "Автоссылка на Помощь"
 
 msgid   "Available Distribution Names"
-msgstr  ""
+msgstr  "Доступные названия дистрибуций"
 
 msgid   "Available Templates"
-msgstr  ""
+msgstr  "Доступные шаблоны"
 
 msgid   "Binary package"
 msgstr  "Бинарный пакет"
@@ -380,7 +380,7 @@ msgid   "Binary: {}"
 msgstr  "Бинарный пакет: {}"
 
 msgid   "Blue text = directory"
-msgstr  ""
+msgstr  "Синий текст = каталог"
 
 msgid   "Breaks"
 msgstr  "Отказы"
@@ -389,13 +389,13 @@ msgid   "Browse"
 msgstr  "Обзор"
 
 msgid   "Browse for target installation directory"
-msgstr  ""
+msgstr  "Выбрать целевой каталог установки"
 
 msgid   "Build"
 msgstr  "Построение"
 
 msgid   "Build Complete"
-msgstr  ""
+msgstr  "Сборка завершена"
 
 msgid   "Build Deb Package"
 msgstr  "Собрать пакет Deb"
@@ -404,7 +404,7 @@ msgid   "Build Source Package"
 msgstr  "Собрать пакет исходного кода"
 
 msgid   "Build a Debian source package from an existing binary package"
-msgstr  ""
+msgstr  "Собрать исходный пакет Debian из существующего бинарного пакета"
 
 msgid   "Build a Debian source package, from the current project or an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."
 msgstr  "Собирает пакет исходного кода Debian из текущего проекта или существующего бинарного пакета .deb, с возможностью подписи и загрузки в PPA. Проверено с помощью lintian."
@@ -419,43 +419,43 @@ msgid   "Build failed"
 msgstr  "Сборка не удалась"
 
 msgid   "Build preparation failed"
-msgstr  ""
+msgstr  "Подготовка сборки завершилась с ошибкой"
 
 msgid   "Build preparation failed with unknown error"
-msgstr  ""
+msgstr  "Подготовка сборки завершилась с неизвестной ошибкой"
 
 msgid   "Build the binary .deb package with the selected options."
 msgstr  "Собирает бинарный пакет .deb с выбранными параметрами."
 
 msgid   "Build the binary package for each distribution"
-msgstr  ""
+msgstr  "Собрать бинарный пакет для каждой дистрибуции"
 
 msgid   "Building"
 msgstr  "Построение"
 
 msgid   "Building Tag List"
-msgstr  ""
+msgstr  "Построение списка тегов"
 
 msgid   "Building deb package"
-msgstr  ""
+msgstr  "Сборка deb-пакета"
 
 msgid   "Building deb packages"
 msgstr  "Сборка пакетов Deb"
 
 msgid   "Building debs from Source"
-msgstr  ""
+msgstr  "Сборка deb из исходников"
 
 msgid   "Building for {}..."
 msgstr  "Сборка для {}..."
 
 msgid   "Building for {}... ({}/{})"
-msgstr  ""
+msgstr  "Сборка для {}... ({}/{})"
 
 msgid   "Building source packages"
 msgstr  "Сборка пакетов исходного кода"
 
 msgid   "Button Base Image Designer"
-msgstr  ""
+msgstr  "Дизайнер базового изображения кнопки"
 
 msgid   "Cache"
 msgstr  "Кэш"
@@ -467,10 +467,10 @@ msgid   "Caching Lintian tags"
 msgstr  "Кэширование меток lintian"
 
 msgid   "Caching manual files"
-msgstr  ""
+msgstr  "Кэширование файлов руководства"
 
 msgid   "Can't change log window font"
-msgstr  ""
+msgstr  "Не удалось изменить шрифт окна журнала"
 
 msgid   "Cancel"
 msgstr  "Отмена"
@@ -479,13 +479,13 @@ msgid   "Cannot Continue"
 msgstr  "Продолжение невозможно"
 
 msgid   "Cannot decode, unrecognized mimetype: {}"
-msgstr  ""
+msgstr  "Не удалось декодировать, нераспознанный mimetype: {}"
 
 msgid   "Cannot install package"
-msgstr  ""
+msgstr  "Не удалось установить пакет"
 
 msgid   "Cannot move \"{}\" to trash, no write access"
-msgstr  ""
+msgstr  "Невозможно переместить \"{}\" в корзину, нет доступа на запись"
 
 msgid   "Cannot run \"fakeroot dpkg\""
 msgstr  "Невозможно выполнить «fakeroot dpkg»"
@@ -494,7 +494,7 @@ msgid   "Categories"
 msgstr  "Категории"
 
 msgid   "Categories dictate where the launcher will be located in the system menu"
-msgstr  ""
+msgstr  "Категории определяют, где будет находиться launcher в системном меню"
 
 msgid   "Category"
 msgstr  "Категории"
@@ -503,7 +503,7 @@ msgid   "Changelog"
 msgstr  "Изменения"
 
 msgid   "Changelog mimetype: {}"
-msgstr  ""
+msgstr  "Mimetype changelog: {}"
 
 msgid   "Changelog text is required (Changelog page)"
 msgstr  "Текст журнала изменений обязателен (страница Changelog)"
@@ -521,7 +521,7 @@ msgid   "Check for update"
 msgstr  "Проверить обновления"
 
 msgid   "Check if a new version is available for download"
-msgstr  ""
+msgstr  "Проверить, доступна ли новая версия для загрузки"
 
 msgid   "Check package for errors with lintian"
 msgstr  "Проверить ошибки с lintian"
@@ -530,10 +530,10 @@ msgid   "Checking package for errors"
 msgstr  "Проверка ошибок пакета"
 
 msgid   "Checking {}"
-msgstr  ""
+msgstr  "Проверка {}"
 
 msgid   "Checks the package for warnings & errors according to lintian specifications"
-msgstr  ""
+msgstr  "Проверяет пакет на предупреждения и ошибки согласно спецификациям lintian"
 
 msgid   "Checksum mismatch for {}: the file changed since the source package was imported"
 msgstr  "Несовпадение контрольной суммы {}: файл изменился с момента импорта пакета с исходным кодом"
@@ -542,7 +542,7 @@ msgid   "Choose Directory"
 msgstr  "Выбор папки"
 
 msgid   "Choose Filename"
-msgstr  ""
+msgstr  "Выберите имя файла"
 
 msgid   "Choose Target Directory"
 msgstr  "Выбор целевой папки"
@@ -563,7 +563,7 @@ msgid   "Clear"
 msgstr  "Очистить"
 
 msgid   "Clear Lintian overrides list?"
-msgstr  ""
+msgstr  "Очистить список игнорирований lintian?"
 
 msgid   "Clear all dependencies?"
 msgstr  "Стереть все зависимости?"
@@ -572,31 +572,31 @@ msgid   "Clear all files?"
 msgstr  "Стереть все файлы?"
 
 msgid   "Clear cache"
-msgstr  ""
+msgstr  "Очистить кэш"
 
 msgid   "Clear categories?"
-msgstr  ""
+msgstr  "Очистить категории?"
 
 msgid   "Clear category list"
-msgstr  ""
+msgstr  "Очистить список категорий"
 
 msgid   "Clear file list"
-msgstr  ""
+msgstr  "Очистить список файлов"
 
 msgid   "Clear local cache"
-msgstr  ""
+msgstr  "Очистить локальный кэш"
 
 msgid   "Clear the list of dependency packages"
-msgstr  ""
+msgstr  "Очистить список пакетов зависимостей"
 
 msgid   "Close dialog"
-msgstr  ""
+msgstr  "Закрыть диалог"
 
 msgid   "Code Contributor"
-msgstr  ""
+msgstr  "Разработчик кода"
 
 msgid   "Collapse"
-msgstr  ""
+msgstr  "Свернуть"
 
 msgid   "Collecting package information"
 msgstr  "Сбор сведений о пакете"
@@ -611,7 +611,7 @@ msgid   "Composing changelog"
 msgstr  "Формирование журнала изменений"
 
 msgid   "Compressing changelog"
-msgstr  ""
+msgstr  "Сжатие changelog"
 
 msgid   "Confirm"
 msgstr  "Подтверждение"
@@ -629,10 +629,10 @@ msgid   "Contacting Launchpad (authorize debreate in the browser if asked)..."
 msgstr  "Соединение с Launchpad (при необходимости разрешите debreate в браузере)..."
 
 msgid   "Contacting remote sites"
-msgstr  ""
+msgstr  "Связь с удалёнными сайтами"
 
 msgid   "Container of meta data of a menu entry"
-msgstr  ""
+msgstr  "Контейнер метаданных пункта меню"
 
 msgid   "Continue"
 msgstr  "Продолжить"
@@ -644,31 +644,31 @@ msgid   "Control"
 msgstr  "Контроль"
 
 msgid   "Control File Preview"
-msgstr  ""
+msgstr  "Предпросмотр файла control"
 
 msgid   "Control files"
 msgstr  "Контроль файлов"
 
 msgid   "Convert between package types"
-msgstr  ""
+msgstr  "Преобразовать между типами пакетов"
 
 msgid   "Convert packages"
-msgstr  ""
+msgstr  "Преобразовать пакеты"
 
 msgid   "Converting string argument \"jobs\" to tuple"
-msgstr  ""
+msgstr  "Преобразование строкового аргумента \"jobs\" в кортеж"
 
 msgid   "Copies a full system, app, or local license"
-msgstr  ""
+msgstr  "Копирует полную системную, прикладную или локальную лицензию"
 
 msgid   "Copies a template distributed with Debreate"
-msgstr  ""
+msgstr  "Копирует шаблон, поставляемый с Debreate"
 
 msgid   "Copies a user-defined template from"
-msgstr  ""
+msgstr  "Копирует пользовательский шаблон из"
 
 msgid   "Copies text from a license stored in"
-msgstr  ""
+msgstr  "Копирует текст из лицензии, хранящейся в"
 
 msgid   "Copying files"
 msgstr  "Копирование файлов"
@@ -683,41 +683,41 @@ msgid   "Copyright file missing"
 msgstr  "Отсутствует файл авторских прав"
 
 msgid   "Copyright © {} <copyright holder(s)> [<email>]"
-msgstr  ""
+msgstr  "Copyright © {} <обладатели авторских прав> [<email>]"
 
 msgid   "Could not build .deb package"
-msgstr  ""
+msgstr  "Не удалось собрать .deb-пакет"
 
 msgid   "Could not build the binary package for {}: {}"
-msgstr  ""
+msgstr  "Не удалось собрать бинарный пакет для {}: {}"
 
 msgid   "Could not compress changelog"
-msgstr  ""
+msgstr  "Не удалось сжать changelog"
 
 msgid   "Could not create project {}: {}"
-msgstr  ""
+msgstr  "Не удалось создать проект {}: {}"
 
 msgid   "Could not create the PPA"
 msgstr  "Не удалось создать PPA"
 
 
 msgid   "Could not export the project copy for {}"
-msgstr  ""
+msgstr  "Не удалось экспортировать копию проекта для {}"
 
 msgid   "Could not free stage directory: {}"
-msgstr  ""
+msgstr  "Не удалось освободить каталог stage: {}"
 
 msgid   "Could not install package: {}"
 msgstr  "Невозможно установить {}"
 
 msgid   "Could not locate license file: {}"
-msgstr  ""
+msgstr  "Не удалось найти файл лицензии: {}"
 
 msgid   "Could not locate the following files:"
 msgstr  "Невозможно определить местоположение следующих файлов:"
 
 msgid   "Could not open project file"
-msgstr  ""
+msgstr  "Не удалось открыть файл проекта"
 
 msgid   "Could not prepare a .changes file for {}"
 msgstr  "Не удалось подготовить файл .changes для {}"
@@ -726,19 +726,19 @@ msgid   "Could not read package information:\n\n{}"
 msgstr  "Не удалось прочитать сведения о пакете:\n\n{}"
 
 msgid   "Could not retrieve file list"
-msgstr  ""
+msgstr  "Не удалось получить список файлов"
 
 msgid   "Could not stage {}: {}"
 msgstr  "Не удалось подготовить {}: {}"
 
 msgid   "Could not start progress dialog timer"
-msgstr  ""
+msgstr  "Не удалось запустить таймер диалога прогресса"
 
 msgid   "Could not unpack the binary package; the project file list was left empty"
 msgstr  "Не удалось распаковать бинарный пакет; список файлов проекта остался пустым"
 
 msgid   "Counting Files"
-msgstr  ""
+msgstr  "Подсчёт файлов"
 
 msgid   "Create"
 msgstr  "Создать"
@@ -765,16 +765,16 @@ msgid   "Create system menu launcher"
 msgstr  "Создать меню запуска"
 
 msgid   "Created files:"
-msgstr  ""
+msgstr  "Созданные файлы:"
 
 msgid   "Creates a checksum for all staged files within the package"
-msgstr  ""
+msgstr  "Создаёт контрольную сумму для всех файлов пакета в stage"
 
 msgid   "Creates a copyright header & short reference to a standard system license in /usr/share/common-licenses"
-msgstr  ""
+msgstr  "Создаёт заголовок copyright и краткую ссылку на стандартную системную лицензию в /usr/share/common-licenses"
 
 msgid   "Creates/Updates list of distribution names for changelog page"
-msgstr  ""
+msgstr  "Создаёт/обновляет список названий дистрибуций для страницы changelog"
 
 msgid   "Creating GPG Key"
 msgstr  "Создание ключа GPG"
@@ -816,10 +816,10 @@ msgid   "Custom"
 msgstr  "Выбор"
 
 msgid   "Custom Fields"
-msgstr  ""
+msgstr  "Пользовательские поля"
 
 msgid   "Custom filename to use for launcher"
-msgstr  ""
+msgstr  "Пользовательское имя файла для launcher"
 
 msgid   "Deb package ({}): {}"
 msgstr  "Пакет Deb ({}): {}"
@@ -831,7 +831,7 @@ msgid   "Debian packages"
 msgstr  "Debian пакеты"
 
 msgid   "Debreate"
-msgstr  ""
+msgstr  "Debreate"
 
 msgid   "Debreate - Debian Package Builder"
 msgstr  "Debreate - построитель deb пакетов"
@@ -855,16 +855,16 @@ msgid   "Debreate project files"
 msgstr  "Файлы проекта"
 
 msgid   "Debug"
-msgstr  ""
+msgstr  "Отладка"
 
 msgid   "Delete"
-msgstr  ""
+msgstr  "Удалить"
 
 msgid   "Delete '{}'?"
 msgstr  "Удалить «{}»?"
 
 msgid   "Delete staged directory"
-msgstr  ""
+msgstr  "Удалить каталог stage"
 
 msgid   "Delete staged directory tree after package has been created"
 msgstr  "Удалить временные папки и дерево после посртоения пакета"
@@ -873,10 +873,10 @@ msgid   "Dependencies and Conflicts"
 msgstr  "Зависимости и конфликты"
 
 msgid   "Dependencies to be added"
-msgstr  ""
+msgstr  "Зависимости для добавления"
 
 msgid   "Dependency/Conflict Package Name"
-msgstr  ""
+msgstr  "Имя пакета зависимостей/конфликта"
 
 msgid   "Depends"
 msgstr  "Зависимости"
@@ -894,7 +894,7 @@ msgid   "Details"
 msgstr  "Подробности"
 
 msgid   "Details below:"
-msgstr  ""
+msgstr  "Подробности ниже:"
 
 msgid   "Details saved to {}"
 msgstr  "Подробности сохранены в {}"
@@ -903,16 +903,16 @@ msgid   "Developer"
 msgstr  "Разработчик"
 
 msgid   "Directory options"
-msgstr  ""
+msgstr  "Опции каталога"
 
 msgid   "Directory where scripts should create symlinks"
-msgstr  ""
+msgstr  "Каталог, где скрипты должны создавать символические ссылки"
 
 msgid   "Directory:"
-msgstr  ""
+msgstr  "Каталог:"
 
 msgid   "Discards unneeded symbols from binary files"
-msgstr  ""
+msgstr  "Удаляет ненужные символы из бинарных файлов"
 
 msgid   "Display name"
 msgstr  "Отображаемое имя"
@@ -936,10 +936,10 @@ msgid   "Distributions (one package per distribution)"
 msgstr  "Дистрибутивы (по одному пакету на дистрибутив)"
 
 msgid   "Do not strip preceding whitespace from regular lines"
-msgstr  ""
+msgstr  "Не удалять начальные пробелы обычных строк"
 
 msgid   "Don't follow symbolic links"
-msgstr  ""
+msgstr  "Не следовать по символическим ссылкам"
 
 msgid   "Done"
 msgstr  "Готово"
@@ -948,10 +948,10 @@ msgid   "Downloads list of available tags recognized by lintian"
 msgstr  "Загружает список меток, распознаваемых lintian"
 
 msgid   "Email"
-msgstr  ""
+msgstr  "Email"
 
 msgid   "Empty password"
-msgstr  ""
+msgstr  "Пустой пароль"
 
 msgid   "Encoding"
 msgstr  "Кодировка"
@@ -972,13 +972,13 @@ msgid   "Error reading changelog: {}\n\t"
 msgstr  "Ошибка чтения changelog: {}\n\t"
 
 msgid   "Error retrieving template path: {}"
-msgstr  ""
+msgstr  "Ошибка получения пути шаблона: {}"
 
 msgid   "Essential"
 msgstr  "Необходим"
 
 msgid   "Event: EVT_CHANGE_PAGE, Page ID: {}"
-msgstr  ""
+msgstr  "Событие: EVT_CHANGE_PAGE, ID страницы: {}"
 
 msgid   "Executable"
 msgstr  "Выполняемый"
@@ -987,30 +987,30 @@ msgid   "Executable to be launched"
 msgstr  "Выполнить при запуске"
 
 msgid   "Executables from file list to be linked against"
-msgstr  ""
+msgstr  "Исполняемые файлы из списка для создания ссылок"
 
 
 msgid   "Existing project loaded: {}"
-msgstr  ""
+msgstr  "Загружен существующий проект: {}"
 
 msgid   "Exit Debreate"
-msgstr  ""
+msgstr  "Выйти из Debreate"
 
 msgid   "Expand"
-msgstr  ""
+msgstr  "Развернуть"
 
 msgid   "Export a project copy per checked distribution"
-msgstr  ""
+msgstr  "Экспортировать копию проекта для каждой отмеченной дистрибуции"
 
 msgid   "Export launcher to text file"
-msgstr  ""
+msgstr  "Экспортировать launcher в текстовый файл"
 
 
 msgid   "Exported project copy: {}"
-msgstr  ""
+msgstr  "Экспортированная копия проекта: {}"
 
 msgid   "Exporting {} field"
-msgstr  ""
+msgstr  "Экспорт поля {}"
 
 msgid   "Extra Options"
 msgstr  "Дополнительные опции"
@@ -1022,7 +1022,7 @@ msgid   "Failed to create the GPG key"
 msgstr  "Не удалось создать ключ GPG"
 
 msgid   "Failed to set cursor"
-msgstr  ""
+msgstr  "Не удалось установить курсор"
 
 msgid   "Failed to sign {}"
 msgstr  "Не удалось подписать {}"
@@ -1031,49 +1031,49 @@ msgid   "Failed to sign {}:"
 msgstr  "Не удалось подписать {}:"
 
 msgid   "Field ID does not exist or match any fields: {}"
-msgstr  ""
+msgstr  "ID поля не существует или не совпадает ни с одним полем: {}"
 
 msgid   "File"
 msgstr  "Файл"
 
 msgid   "File Count"
-msgstr  ""
+msgstr  "Количество файлов"
 
 msgid   "File Exists"
 msgstr  "Файл существует"
 
 msgid   "File does not exist"
-msgstr  ""
+msgstr  "Файл не существует"
 
 msgid   "File does not exist or is not a regular file: {}"
-msgstr  ""
+msgstr  "Файл не существует или не является обычным файлом: {}"
 
 msgid   "File import did not complete."
-msgstr  ""
+msgstr  "Импорт файла не завершён."
 
 msgid   "File list failed to resize. Forcing manual resize to target width: {}"
-msgstr  ""
+msgstr  "Не удалось изменить размер списка файлов. Принудительное изменение до целевой ширины: {}"
 
 msgid   "File listed in the .changes not found: {}"
 msgstr  "Файл, указанный в .changes, не найден: {}"
 
 msgid   "File not found: {}"
-msgstr  ""
+msgstr  "Файл не найден: {}"
 
 msgid   "Filename"
-msgstr  ""
+msgstr  "Имя файла"
 
 msgid   "Files"
 msgstr  "Файлы"
 
 msgid   "Files from selected directories will be added individually to list"
-msgstr  ""
+msgstr  "Файлы из выбранных каталогов будут добавлены в список по отдельности"
 
 msgid   "Files to be added to package & their target directories"
-msgstr  ""
+msgstr  "Файлы для добавления в пакет и их целевые каталоги"
 
 msgid   "Formatted changelog entries (editable)"
-msgstr  ""
+msgstr  "Отформатированные записи changelog (редактируемые)"
 
 msgid   "From binary package (.deb)"
 msgstr  "Из бинарного пакета (.deb)"
@@ -1082,55 +1082,55 @@ msgid   "From current project"
 msgstr  "Из текущего проекта"
 
 msgid   "Full Template"
-msgstr  ""
+msgstr  "Полный шаблон"
 
 msgid   "GPG key"
 msgstr  "Ключ GPG"
 
 msgid   "General Contributor"
-msgstr  ""
+msgstr  "Участник проекта"
 
 msgid   "General package information: name, version, maintainer, architecture and description."
 msgstr  "Общие сведения о пакете: имя, версия, сопровождающий, архитектура и описание."
 
 msgid   "Generate scripts"
-msgstr  ""
+msgstr  "Сгенерировать скрипты"
 
 msgid   "Generating key..."
 msgstr  "Создание ключа..."
 
 msgid   "Generic (Debian names only)"
-msgstr  ""
+msgstr  "Универсальные (только названия Debian)"
 
 msgid   "Getting installed size"
-msgstr  ""
+msgstr  "Определение установленного размера"
 
 msgid   "GitHub Project"
-msgstr  ""
+msgstr  "Проект GitHub"
 
 msgid   "GitLab Project"
-msgstr  ""
+msgstr  "Проект GitLab"
 
 msgid   "Got error when attempting to retrieve field value"
-msgstr  ""
+msgstr  "Ошибка при попытке получить значение поля"
 
 msgid   "Head Developer"
-msgstr  ""
+msgstr  "Ведущий разработчик"
 
 msgid   "Help"
 msgstr  "Помощь"
 
 msgid   "Hide"
-msgstr  ""
+msgstr  "Скрыть"
 
 msgid   "Home directory"
-msgstr  ""
+msgstr  "Домашний каталог"
 
 msgid   "Homepage"
 msgstr  "Дом.страница"
 
 msgid   "How to use Auto-Link"
-msgstr  ""
+msgstr  "Как использовать Auto-Link"
 
 msgid   "How to use Auto-Link: Press the IMPORT button to import any executables from the Files section. Then press the GENERATE button. Post-Install and Pre-Remove scripts will be created that will place symbolic links to your executables in the path displayed above."
 msgstr  "Как использовать Автоссылку: нажмите Импорт, чтобы импортировать любые исполнимые программы из раздела Файлы. Затем нажмите кнопку Генерировать. Будет создан сценарий постустаноки и предудаления, который поместит символьные ссылки на Ваши исполнимые программы в пути, выведенном на экран выше."
