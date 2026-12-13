@@ -1,0 +1,76 @@
+debreate (2.0.1) noble; urgency=medium
+
+  * Summary page can also build a source package; binary and source
+    targets are mutually exclusive.
+  * Every source build also writes a Debreate project file (.dbp) with
+    the version sealed for the target distribution.
+  * The last PPA target is remembered in the user configuration and
+    shared by the three 'Publish' pages.
+  * 'Build source' always builds from an existing binary package.
+  * All distribution selectors offer the same distribution set.
+  * i18n catalogs updated (es fully translated; ar/fr/it/ru pending).
+  * Fixed: the Summary page no longer stays blank (wxPython 4 IsShown).
+  * Fixed: the Upload to PPA page reads the package information of
+    signed .changes files.
+  * Fixed: rebuilding a source package from a binary auto-increments
+    the version revision for the target distribution.
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Sat, 12 Dec 2026 12:00:00 +0100
+
+debreate (2.0) unstable; urgency=medium
+
+  * 'Source & PPA' page: build a source package from the current
+    project, sign it and upload it to a Launchpad PPA in three guided
+    steps (Build, Sign, Upload).
+  * 'Import Source Package': turn an existing Debian source package
+    (.dsc/.changes) back into a Debreate project.
+  * Documentation tour mode: 'debreate --tour <file>' visits each stop
+    of a JSON tour, takes a screenshot of every page and writes a
+    manifest for the course documentation.
+  * New light and dark themes with a redesigned sidebar grouped in
+    three sections: Project, Package and Publish.
+  * Redesigned 'Welcome' and new 'Summary' pages.
+  * Status bar with three fields (project, page, version).
+  * New application logo: a modern redesign of the classic blue disc
+    with two red lobes.
+  * i18n catalogs updated (es, fr, it, ru, ar).
+  * Project maintenance and credits updated (2.0).
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Fri, 11 Dec 2026 12:00:00 +0100
+
+debreate (1.7) unstable; urgency=medium
+
+  * New 'Welcome' page for first-time users, with quick links to the
+    manual, the changelog and the first steps of packaging.
+  * New 'Summary' page at the end of the binary wizard: overview of
+    the package data with per-section completion marks.
+  * Status bar with three fields: build status, staged files count and
+    current distribution.
+  * python3-wxgtk-webview4.0 declared in Recommends, used to render
+    the manual.
+  * Fixed: latent crash in the system info page on systems without
+    lsb_release data.
+  * i18n: template and catalogs updated with the new strings.
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Fri, 11 Dec 2026 11:00:00 +0100
+
+debreate (1.3) unstable; urgency=medium
+
+  * New 'Import Source Package' wizard page: import a Debian source
+    package (.dsc + tarball + .changes) into a Debreate project (.dbp).
+  * Multi-distribution binary build from the imported project.
+  * Sign and upload to a PPA from the page, with per-series changes
+    copies.
+  * Missing debian/copyright detection on import.
+  * Fixed: Launchpad 'Mismatch in binaryfulness' rejection of
+    source-only uploads.
+  * Fixed: dput 'No Files field in upload control file' rejection.
+  * Fixed: stale dput .upload markers removed before uploading.
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Wed, 09 Dec 2026 12:00:00 +0100
+
+debreate (0.8) unstable; urgency=medium
+
+  * Initial packaging of the Debreate 0.8 codebase.
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Mon, 01 Dec 2026 12:00:00 +0100
