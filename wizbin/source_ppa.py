@@ -46,6 +46,7 @@ from ui.dialog          import BaseDialog
 from ui.dialog          import ConfirmationDialog
 from ui.dialog          import ShowErrorDialog
 from ui.layout          import BoxSizer
+from ui.output          import TerminalLog
 from ui.panel           import BorderedPanel
 from ui.progress        import ProgressDialog
 from ui.progress        import ProgressSlice
@@ -567,8 +568,7 @@ class Page(ui.page.Page):
 
     # *** Log output (compact, inside the flow panel) *** #
 
-    self.txt_log = wx.TextCtrl(self.pnl_flow,
-        style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2|wx.HSCROLL|wx.BORDER_SUNKEN)
+    self.txt_log = TerminalLog(self.pnl_flow, style=wx.HSCROLL|wx.BORDER_SUNKEN)
     # The log takes most of the remaining vertical space (no max cap:
     # it grows when the window is enlarged)
     self.txt_log.SetMinSize(wx.Size(-1, 220))

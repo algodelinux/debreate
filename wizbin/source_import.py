@@ -46,6 +46,7 @@ from ui.button            import AccentButton
 from ui.dialog            import ConfirmationDialog
 from ui.dialog            import ShowErrorDialog
 from ui.layout            import BoxSizer
+from ui.output          import TerminalLog
 from ui.panel             import BorderedPanel
 from ui.progress          import ProgressDialog
 from ui.progress          import ProgressSlice
@@ -164,8 +165,7 @@ class Page(ui.page.Page):
     self.pnl_info = BorderedPanel(self)
 
     txt_info = wx.StaticText(self.pnl_info, label=GT("Package information"))
-    self.txt_info = wx.TextCtrl(self.pnl_info,
-        style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2)
+    self.txt_info = TerminalLog(self.pnl_info)
     self.txt_info.SetValue(GT("Select a source package (.dsc)"))
     self.txt_info.SetMinSize(wx.Size(-1, 150))
 
@@ -271,8 +271,7 @@ class Page(ui.page.Page):
 
     # *** Log output *** #
 
-    self.txt_log = wx.TextCtrl(self.pnl_flow,
-        style=wx.TE_MULTILINE|wx.TE_READONLY|wx.TE_RICH2|wx.HSCROLL)
+    self.txt_log = TerminalLog(self.pnl_flow, style=wx.HSCROLL)
     self.txt_log.SetMinSize(wx.Size(-1, 90))
 
     # *** Event Handling *** #

@@ -50,7 +50,7 @@ from ui.dialog          import ShowErrorDialog
 from ui.helper          import FieldEnabled
 from ui.helper          import GetField
 from ui.layout          import BoxSizer
-from ui.output          import OutputLog
+from ui.output          import TerminalLog
 from ui.panel           import BorderedPanel
 from ui.progress        import PD_DEFAULT_STYLE
 from ui.progress        import ProgressDialog
@@ -159,7 +159,7 @@ class Page(ui.page.Page):
     btn_build = AccentButton(self, btnid.BUILD, GT("Build"))
 
     # Display log
-    self.dsp_log = OutputLog(self)
+    self.dsp_log = TerminalLog(self)
     # The log starts compact and grows to fill the remaining window space
     self.dsp_log.SetMinSize(wx.Size(-1, 120))
 
