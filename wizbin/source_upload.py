@@ -257,9 +257,18 @@ class Page(ui.page.Page):
 
     self.pnl_changes = BorderedPanel(self)
 
-    txt_changes = wx.StaticText(self.pnl_changes, label=GT("Changes file (.changes)"))
+    # *** Upload mode: pick an existing .changes OR generate one *** #
+
+    self.rb_changes = wx.RadioButton(self.pnl_changes, wx.ID_ANY,
+        GT("Changes file (.changes)"), style=wx.RB_GROUP)
+    self.rb_generate = wx.RadioButton(self.pnl_changes, wx.ID_ANY,
+        GT("Generate .changes from a source directory"))
+
     self.file_changes = _ChangesPicker(self.pnl_changes)
     self.file_changes.Bind(wx.EVT_BUTTON, self.OnChangesPicked)
+
+    self.rb_changes.Bind(wx.EVT_RADIOBUTTON, self.OnModeChanges)
+    self.rb_generate.Bind(wx.EVT_RADIOBUTTON, self.OnModeChanges)
 
     txt_changes_note = wx.StaticText(self.pnl_changes,
         label=GT("Pick the .changes of the source package to upload (the .dsc and tarballs are read from the same directory)"))
@@ -267,7 +276,6 @@ class Page(ui.page.Page):
 
     # *** Generate the .changes from an existing source tree *** #
 
-    txt_source = wx.StaticText(self.pnl_changes, label=GT("Source directory (with debian/)"))
     self.dir_source = wx.DirPickerCtrl(self.pnl_changes, wx.ID_ANY, wx.EmptyString,
         message=GT("Select the source directory"))
 
@@ -285,14 +293,15 @@ class Page(ui.page.Page):
     self.txt_info.SetValue(GT("Select a changes file (.changes)"))
 
     lyt_changes = BoxSizer(wx.VERTICAL)
-    lyt_changes.Add(txt_changes, 0, wx.LEFT|wx.TOP, 5)
+    lyt_changes.Add(self.rb_changes, 0, wx.LEFT|wx.TOP, 5)
     lyt_changes.Add(self.file_changes, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 5)
     lyt_changes.Add(txt_changes_note, 0, wx.LEFT|wx.RIGHT|wx.TOP, 4)
     lyt_changes.AddSpacer(6)
-    lyt_changes.Add(txt_source, 0, wx.LEFT|wx.TOP, 5)
+    lyt_changes.Add(self.rb_generate, 0, wx.LEFT|wx.TOP, 5)
     lyt_changes.Add(self.dir_source, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 5)
     lyt_changes.Add(self.btn_generate, 0, wx.LEFT|wx.TOP, 5)
     lyt_changes.Add(txt_generate_note, 0, wx.LEFT|wx.RIGHT|wx.TOP, 4)
+    lyt_changes.AddSpacer(6)
     lyt_changes.Add(self.txt_info, 1, wx.EXPAND|wx.ALL, 5)
 
     self.pnl_changes.SetSizer(lyt_changes)
@@ -377,12 +386,25 @@ class Page(ui.page.Page):
     self.SetAutoLayout(True)
 
     self.__setPublishEnabled(False)
+    self.__UpdatePickersEnabled()
 
   ## Enables/disables the upload controls
   def __setPublishEnabled(self, enabled):
     self.txt_ppa.Enable(enabled)
     self.btn_ppanew.SetAccentEnabled(enabled)
     self.btn_upload.SetAccentEnabled(enabled)
+
+  ## Toggles between the 'pick a .changes' and 'generate one' modes
+  def OnModeChanges(self, event=None): #@UnusedVariable
+    self.__UpdatePickersEnabled()
+
+  ## Enables the controls of the active mode only (mutually exclusive)
+  def __UpdatePickersEnabled(self):
+    mode_changes = self.rb_changes.GetValue()
+
+    self.file_changes.Enable(mode_changes)
+    self.dir_source.Enable(not mode_changes)
+    self.btn_generate.SetAccentEnabled(not mode_changes)
 
   ## True if the picked .changes file already carries a GPG signature
   def __changesIsSigned(self):
@@ -586,6 +608,10 @@ class Page(ui.page.Page):
     self.file_changes.SetPath(changes_file)
     self.__UpdateInfo()
     self.__setPublishEnabled(False)
+
+    # Switch back to the 'changes file' mode: the generated file is now picked
+    self.rb_changes.SetValue(True)
+    self.__UpdatePickersEnabled()
 
     log.append(GT("Source package generated: {}").format(os.path.basename(changes_file)))
     self.txt_log.AppendText("\n\n" + "\n".join(log))
