@@ -14,6 +14,8 @@
 #  @module wizbin.source_upload
 
 import os
+import subprocess
+import time
 import threading
 
 import wx
@@ -37,10 +39,13 @@ from ui.layout            import BoxSizer
 from ui.panel             import BorderedPanel
 from ui.progress          import ProgressDialog
 from ui.progress          import TimedProgressDialog
+from wizbin.source_ppa    import DISTRIBUTIONS
 from wizbin.source_ppa    import GPGKeyDialog
 from wizbin.source_ppa    import NewPPADialog
 from wizbin.source_ppa    import PPA_GENERIC_SERIES
 from wizbin.source_ppa    import UBUNTU_SERIES
+from wizbin.source_ppa    import _distFromLabel
+from wizbin.source_ppa    import _distLabel
 from wizbin.source_ppa    import _listSecretKeys
 from wizbin.source_ppa    import _runWithProgress
 
@@ -169,6 +174,73 @@ class _ChangesPicker(wx.Panel):
       wx.CallAfter(self.__handler)
 
 
+## Dialog asking for the version & distribution of the generated .changes.
+class GenerateChangesDialog(BaseDialog):
+  ## Constructor
+  def __init__(self, parent):
+    BaseDialog.__init__(self, parent, wx.ID_ANY, GT("Generate Changes File"))
+
+    self.txt_version = wx.TextCtrl(self)
+
+    dist_choices = [_distLabel(N) for N in DISTRIBUTIONS]
+    self.chc_distribution = wx.Choice(self, choices=dist_choices)
+    self.chc_distribution.SetStringSelection(_distLabel("noble"))
+
+    self.txt_message = wx.TextCtrl(self)
+
+    lyt_fields = wx.FlexGridSizer(3, 2, 6, 8)
+
+    for label, field in (
+        (GT("Version"), self.txt_version),
+        (GT("Distribution"), self.chc_distribution),
+        (GT("Changelog message"), self.txt_message),
+        ):
+      lyt_fields.Add(wx.StaticText(self, label=label), 0, wx.ALIGN_CENTER_VERTICAL)
+      lyt_fields.Add(field, 0, wx.EXPAND)
+
+    lyt_fields.AddGrowableCol(1)
+
+    btn_ok = AccentButton(self, wx.ID_OK, GT("Generate"))
+    btn_cancel = AccentButton(self, wx.ID_CANCEL, GT("Cancel"))
+
+    btn_ok.Bind(wx.EVT_BUTTON, self.OnConfirm)
+    btn_cancel.Bind(wx.EVT_BUTTON, self.OnCancel)
+
+    lyt_buttons = BoxSizer(wx.HORIZONTAL)
+    lyt_buttons.Add(btn_ok, 0)
+    lyt_buttons.AddSpacer(6)
+    lyt_buttons.Add(btn_cancel, 0)
+
+    lyt_main = BoxSizer(wx.VERTICAL)
+    lyt_main.Add(lyt_fields, 0, wx.EXPAND|wx.ALL, 12)
+    lyt_main.Add(lyt_buttons, 0, wx.ALIGN_RIGHT|wx.LEFT|wx.RIGHT|wx.BOTTOM, 12)
+
+    self.SetSizer(lyt_main)
+    self.Fit()
+    self.SetMinSize(self.GetSize())
+
+  ## Values entered in the dialog
+  #
+  #  @return
+  #    \b \e tuple : (version, distribution, message)
+  def GetValues(self):
+    return (self.txt_version.GetValue().strip(),
+        _distFromLabel(self.chc_distribution.GetStringSelection()),
+        self.txt_message.GetValue().strip())
+
+  ## Validates the fields & closes the dialog on success
+  def OnConfirm(self, event=None):
+    if not self.txt_version.GetValue().strip():
+      ShowErrorDialog(GT("Enter the target version"), parent=self)
+      return
+
+    self.EndModal(wx.ID_OK)
+
+  ## Closes the dialog without generating
+  def OnCancel(self, event=None):
+    self.EndModal(wx.ID_CANCEL)
+
+
 ## Source package upload page
 class Page(ui.page.Page):
   ## Constructor
@@ -193,6 +265,19 @@ class Page(ui.page.Page):
         label=GT("Pick the .changes of the source package to upload (the .dsc and tarballs are read from the same directory)"))
     txt_changes_note.Wrap(620)
 
+    # *** Generate the .changes from an existing source tree *** #
+
+    txt_source = wx.StaticText(self.pnl_changes, label=GT("Source directory (with debian/)"))
+    self.dir_source = wx.DirPickerCtrl(self.pnl_changes, wx.ID_ANY, wx.EmptyString,
+        message=GT("Select the source directory"))
+
+    self.btn_generate = AccentButton(self.pnl_changes, wx.ID_ANY, GT("Generate .changes..."))
+    self.btn_generate.Bind(wx.EVT_BUTTON, self.OnGenerateChanges)
+
+    txt_generate_note = wx.StaticText(self.pnl_changes,
+        label=GT("Adds the changelog entry (dch), builds the source package and signs it, ready to upload"))
+    txt_generate_note.Wrap(620)
+
     # *** Read-only package information *** #
 
     self.txt_info = wx.TextCtrl(self.pnl_changes, style=wx.TE_READONLY|wx.TE_MULTILINE)
@@ -203,6 +288,11 @@ class Page(ui.page.Page):
     lyt_changes.Add(txt_changes, 0, wx.LEFT|wx.TOP, 5)
     lyt_changes.Add(self.file_changes, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 5)
     lyt_changes.Add(txt_changes_note, 0, wx.LEFT|wx.RIGHT|wx.TOP, 4)
+    lyt_changes.AddSpacer(6)
+    lyt_changes.Add(txt_source, 0, wx.LEFT|wx.TOP, 5)
+    lyt_changes.Add(self.dir_source, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 5)
+    lyt_changes.Add(self.btn_generate, 0, wx.LEFT|wx.TOP, 5)
+    lyt_changes.Add(txt_generate_note, 0, wx.LEFT|wx.RIGHT|wx.TOP, 4)
     lyt_changes.Add(self.txt_info, 1, wx.EXPAND|wx.ALL, 5)
 
     self.pnl_changes.SetSizer(lyt_changes)
@@ -378,6 +468,134 @@ class Page(ui.page.Page):
     if self.__signed:
       self.txt_log.AppendText("\n\n" + GT(
           "The picked .changes file is already signed; it can be uploaded directly"))
+
+  ## Runs a short command of the generate flow (dch, dpkg-buildpackage)
+  #
+  #  The environment is adjusted so that devscripts records the maintainer
+  #  of 'debian/control'; a pulsing dialog keeps the UI responsive.
+  #
+  #  @param args
+  #    \b \e tuple<string> : Command sequence.
+  #  @param cwd
+  #    \b \e string : Working directory.
+  #  @param env
+  #    \b \e dict : Full environment for the subprocess.
+  #  @param message
+  #    \b \e string : Text shown in the progress dialog.
+  #  @return
+  #    \b \e tuple : (returncode, combined_output)
+  def __runGenerateCommand(self, args, cwd, env, message):
+    progress = ProgressDialog(ui.app.getMainWindow(), GT("Working"), message)
+
+    try:
+      proc = subprocess.Popen(args, cwd=cwd, env=env,
+          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+      while proc.poll() is None:
+        progress.Pulse()
+        wx.GetApp().Yield(True)
+        time.sleep(0.08)
+
+      output = (proc.stdout.read() or "").strip()
+
+    finally:
+      progress.Destroy()
+
+    return proc.returncode, output
+
+  ## Generates a signed .changes from an existing source tree
+  #
+  #  Asks for the target version & distribution, adds the changelog entry
+  #  with 'dch', builds the source package with 'dpkg-buildpackage -S -sa',
+  #  signs the artifacts and offers the upload.
+  def OnGenerateChanges(self, event=None): #@UnusedVariable
+    source_dir = self.dir_source.GetPath()
+
+    if not source_dir or not os.path.isdir(source_dir):
+      ShowErrorDialog(GT("Select a valid source directory (it must contain debian/control and debian/changelog)"))
+      return
+
+    control_path = os.path.join(source_dir, "debian", "control")
+    changelog_path = os.path.join(source_dir, "debian", "changelog")
+
+    if not os.path.isfile(control_path) or not os.path.isfile(changelog_path):
+      ShowErrorDialog(GT("Select a valid source directory (it must contain debian/control and debian/changelog)"))
+      return
+
+    dialog = GenerateChangesDialog(ui.app.getMainWindow())
+    confirmed = dialog.ShowModal() == wx.ID_OK
+    version, distribution, message = dialog.GetValues()
+    dialog.Destroy()
+
+    if not confirmed:
+      return
+
+    log = [GT("=== Generating .changes: {} / {} ===").format(version, distribution)]
+
+    # devscripts (dch) records the maintainer from the environment
+    ctrl = _parseControlFields(control_path)
+    maintainer = ctrl.get("Maintainer", "")
+    name, _, email_part = maintainer.partition("<")
+    env = dict(os.environ)
+    env["DEBFULLNAME"] = name.strip() or "Unknown"
+    env["DEBEMAIL"] = email_part.rstrip(">").strip() or "unknown@example.com"
+
+    # 1) Add the changelog entry for the target version & distribution
+    returncode, output = self.__runGenerateCommand(
+        ("dch", "-v", version, "--distribution", distribution, message or GT("New release")),
+        source_dir, env, GT("Adding the changelog entry (dch)..."))
+
+    if output:
+      log.append(output)
+
+    if returncode:
+      log.append(GT("dch failed"))
+      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      ShowErrorDialog(GT("dch failed"), details=output)
+      return
+
+    # 2) Build the source package ('-sa' includes the orig tarball)
+    returncode, output = self.__runGenerateCommand(
+        ("dpkg-buildpackage", "-S", "-sa", "-us", "-uc"),
+        source_dir, env, GT("Building the source package..."))
+
+    if output:
+      log.append(output)
+
+    if returncode:
+      log.append(GT("dpkg-buildpackage failed"))
+      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      ShowErrorDialog(GT("dpkg-buildpackage failed"), details=output)
+      return
+
+    # dpkg-buildpackage writes the artifacts next to the source tree
+    source_name = ctrl.get("Source") or ctrl.get("Package") or ""
+    changes_file = os.path.join(os.path.dirname(source_dir.rstrip(os.sep)),
+        "{}_{}_source.changes".format(source_name, version))
+
+    if not os.path.isfile(changes_file):
+      log.append(GT("Could not find the generated .changes file"))
+      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      ShowErrorDialog(GT("Could not find the generated .changes file"),
+          GT("Expected: {}").format(changes_file))
+      return
+
+    # Pick the generated file as if the user had chosen it
+    self.__changes_file = changes_file
+    self.__signed = False
+    self.file_changes.SetPath(changes_file)
+    self.__UpdateInfo()
+    self.__setPublishEnabled(False)
+
+    log.append(GT("Source package generated: {}").format(os.path.basename(changes_file)))
+    self.txt_log.AppendText("\n\n" + "\n".join(log))
+
+    # 3) Sign with the selected key
+    self.OnSignArtifacts()
+
+    # 4) Upload, if signing succeeded
+    if self.__signed:
+      self.OnUploadToPPA()
 
   ## Signs the picked .changes file with the selected GPG key
   def OnSignArtifacts(self, event=None): #@UnusedVariable
@@ -646,6 +864,7 @@ class Page(ui.page.Page):
     self.__changes_file = None
     self.__signed = False
     self.file_changes.SetPath(None)
+    self.dir_source.SetPath("")
     self.txt_info.SetValue(GT("Select a changes file (.changes)"))
     self.__setPublishEnabled(False)
 
