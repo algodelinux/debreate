@@ -374,6 +374,16 @@ class Page(ui.page.Page):
     txt_log = wx.StaticText(self, label=GT("Details"))
     self.txt_log = wx.TextCtrl(self, style=wx.TE_READONLY|wx.TE_MULTILINE|wx.HSCROLL)
 
+    # *** Terminal-like log colors (dark background, colored lines) *** #
+
+    self.__clr_log_default = wx.Colour("#9aa0aa")
+    self.__clr_log_ok = wx.Colour("#7ec97e")
+    self.__clr_log_error = wx.Colour("#e06c75")
+    self.__clr_log_warn = wx.Colour("#e5a54a")
+
+    self.txt_log.SetBackgroundColour(wx.Colour("#1e1f22"))
+    self.txt_log.SetDefaultStyle(wx.TextAttr(self.__clr_log_default))
+
     # *** Layout *** #
 
     lyt_page = BoxSizer(wx.VERTICAL)
@@ -388,6 +398,34 @@ class Page(ui.page.Page):
 
     self.__setPublishEnabled(False)
     self.__UpdatePickersEnabled()
+
+  ## Appends a text block to the log, coloring each line
+  #
+  #  The log mimics a terminal: dark background, light gray text,
+  #  green success lines, red errors & orange warnings.
+  def __AppendLogLines(self, text):
+    for line in text.split("\n"):
+      self.txt_log.SetDefaultStyle(wx.TextAttr(self.__logColourFor(line)))
+      self.txt_log.AppendText(line + "\n")
+
+  ## Chooses the color of a log line by its content
+  def __logColourFor(self, line):
+    stripped = line.strip()
+
+    if not stripped:
+      return self.__clr_log_default
+
+    if stripped.startswith(("\u26a0", "Warning", "warning")):
+      return self.__clr_log_warn
+
+    if "failed" in stripped or "Failed" in stripped or "error" in stripped:
+      return self.__clr_log_error
+
+    for marker in ("Signed", "accepted", "generated", "created", "uploaded", "\u2713"):
+      if marker in stripped:
+        return self.__clr_log_ok
+
+    return self.__clr_log_default
 
   ## Enables/disables the upload controls
   def __setPublishEnabled(self, enabled):
@@ -489,7 +527,7 @@ class Page(ui.page.Page):
     self.__setPublishEnabled(self.__signed)
 
     if self.__signed:
-      self.txt_log.AppendText("\n\n" + GT(
+      self.__AppendLogLines("\n\n" + GT(
           "The picked .changes file is already signed; it can be uploaded directly"))
 
   ## Runs a short command of the generate flow (dch, dpkg-buildpackage)
@@ -574,7 +612,7 @@ class Page(ui.page.Page):
 
     if returncode:
       log.append(GT("dch failed"))
-      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      self.__AppendLogLines("\n\n" + "\n".join(log))
       ShowErrorDialog(GT("dch failed"), details=output)
       return
 
@@ -589,7 +627,7 @@ class Page(ui.page.Page):
 
     if returncode:
       log.append(GT("dpkg-buildpackage failed"))
-      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      self.__AppendLogLines("\n\n" + "\n".join(log))
       ShowErrorDialog(GT("dpkg-buildpackage failed"), details=output)
       return
 
@@ -600,7 +638,7 @@ class Page(ui.page.Page):
 
     if not os.path.isfile(changes_file):
       log.append(GT("Could not find the generated .changes file"))
-      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      self.__AppendLogLines("\n\n" + "\n".join(log))
       ShowErrorDialog(GT("Could not find the generated .changes file"),
           GT("Expected: {}").format(changes_file))
       return
@@ -617,7 +655,7 @@ class Page(ui.page.Page):
     self.__UpdatePickersEnabled()
 
     log.append(GT("Source package generated: {}").format(os.path.basename(changes_file)))
-    self.txt_log.AppendText("\n\n" + "\n".join(log))
+    self.__AppendLogLines("\n\n" + "\n".join(log))
 
     # 3) Sign with the selected key
     self.OnSignArtifacts()
@@ -676,7 +714,7 @@ class Page(ui.page.Page):
       self.__setPublishEnabled(True)
 
     self.__UpdateInfo()
-    self.txt_log.AppendText("\n\n" + "\n".join(log))
+    self.__AppendLogLines("\n\n" + "\n".join(log))
 
   ## Opens the 'Create GPG Key' dialog & generates a new key
   def OnCreateGPGKey(self, event=None): #@UnusedVariable
@@ -712,7 +750,7 @@ class Page(ui.page.Page):
       log.append(GT("Key creation failed:"))
       if output:
         log.append(output)
-      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      self.__AppendLogLines("\n\n" + "\n".join(log))
       ShowErrorDialog(GT("Failed to create the GPG key"), details=output)
       return
 
@@ -722,7 +760,7 @@ class Page(ui.page.Page):
 
     if not fpr:
       log.append(GT("Warning: could not detect the new key fingerprint"))
-      self.txt_log.AppendText("\n\n" + "\n".join(log))
+      self.__AppendLogLines("\n\n" + "\n".join(log))
       return
 
     log.append(GT("Key created: {}").format(fpr))
@@ -754,7 +792,7 @@ class Page(ui.page.Page):
         self.chc_gpgkey.SetSelection(i)
         break
 
-    self.txt_log.AppendText("\n\n" + "\n".join(log))
+    self.__AppendLogLines("\n\n" + "\n".join(log))
 
     # Copy the fingerprint & offer to open the Launchpad confirmation page
     if wx.TheClipboard and wx.TheClipboard.Open():
@@ -804,7 +842,7 @@ class Page(ui.page.Page):
     progress.Stop()
 
     if error:
-      self.txt_log.AppendText("\n\n".join((
+      self.__AppendLogLines("\n\n".join((
           GT("=== Launchpad ==="), GT("PPA creation failed:"), error)))
       ShowErrorDialog(GT("Could not create the PPA"), details=error)
       return
@@ -812,7 +850,7 @@ class Page(ui.page.Page):
     self.txt_ppa.SetValue(info["address"])
     SetPPATarget(info["address"])
 
-    self.txt_log.AppendText("\n\n".join((
+    self.__AppendLogLines("\n\n".join((
         GT("=== Launchpad ==="),
         GT("PPA created: {}").format(info["address"]),
         GT("URL: {}").format(info["url"]),
@@ -886,7 +924,7 @@ class Page(ui.page.Page):
     finally:
       progress.Destroy()
 
-    self.txt_log.AppendText("\n\n" + "\n".join(log))
+    self.__AppendLogLines("\n\n" + "\n".join(log))
 
   ## Resets the page to its default state
   def reset(self):
