@@ -367,7 +367,9 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
 #  @param shipped_changelog
 #    Changelog text shipped inside the binary, or None.
 #  @param fallback_changelog
-#    Debian-formatted changelog composed during staging.
+#    Debian-formatted changelog composed during staging; its heading
+#    carries the target distribution's version and it takes precedence
+#    over the raw shipped text.
 #  @return
 #    Absolute path to the written project file.
 def writeProjectFile(unpack_dir, tree_dir, package, version, ctrl_fields,
@@ -444,7 +446,11 @@ def writeProjectFile(unpack_dir, tree_dir, package, version, ctrl_fields,
 
   # *** Changelog section *** #
 
-  changelog_text = shipped_changelog or fallback_changelog or ""
+  # The changelog composed during staging is preferred: its heading is
+  # sealed with the target distribution's version ('~<dist>'), while the
+  # raw shipped text still carries the original version. This way the
+  # project file matches the source package that was just built.
+  changelog_text = fallback_changelog or shipped_changelog or ""
 
   changelog_section = "<<CHANGELOG>>\n<<DEST>>DEFAULT<</DEST>>\n{}<</CHANGELOG>>".format(
       changelog_text.rstrip("\n") + "\n")
