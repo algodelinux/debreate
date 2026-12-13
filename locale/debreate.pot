@@ -10,7 +10,7 @@
 #   If you do not wish to translate a line just leave its
 #   msgstr blank
 msgid   ""
-msgstr  "Project-Id-Version: Debreate 2.0\n"
+msgstr  "Project-Id-Version: Debreate 2.0.1\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2026-12-12 12:00\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
