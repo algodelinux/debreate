@@ -89,6 +89,29 @@ def _readShippedChangelog(tree_dir, package):
   return None
 
 
+## Lists files of an unpacked binary installed under 'usr/local'.
+#
+#  Debian policy 10.1 forbids packages installing into '/usr/local'; dh_usrlocal
+#  fails builds that do. The source tree is staged unchanged, so the files
+#  are only reported to the log.
+#
+#  @param unpack_dir
+#    \b \e string : Directory where the binary package has been unpacked.
+#  @return
+#    \b \e list : Sorted relative paths of files under 'usr/local'.
+def _findUsrLocalEntries(unpack_dir):
+  local_prefix = os.path.join("usr", "local")
+  found = []
+
+  for root, dirs, files in os.walk(unpack_dir):
+    for name in files:
+      rel = os.path.relpath(os.path.join(root, name), unpack_dir)
+      if rel.startswith(local_prefix + os.sep):
+        found.append(rel.replace(os.sep, "/"))
+
+  return sorted(found)
+
+
 ## Unpacks the binary package and stages a complete native source tree.
 #
 #  The tree is staged in '<output_dir>/<package>_<version>_source/<pkg>_<ver>'
@@ -267,6 +290,15 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
             os.symlink(os.path.realpath(f_src), f_dst)
 
         install_lines.append(rel)
+
+    # Debian policy 10.1 forbids installing into '/usr/local'; dh_usrlocal
+    # fails the build on such files. They are staged unchanged and only
+    # reported to the log so the user can fix the binary package.
+    local_entries = _findUsrLocalEntries(unpack_dir)
+
+    if local_entries:
+      __logger.warn("package installs into /usr/local, forbidden by Debian "
+          "policy; dh_usrlocal will fail the build: {}".format(", ".join(local_entries)))
 
     # *** debian/ directory *** #
 
