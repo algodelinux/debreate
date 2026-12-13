@@ -33,6 +33,7 @@ from dbr.launchpad        import GetGPGKeysURL
 from dbr.launchpad        import KEYSERVER
 from libdebreate.ident    import pgid
 from ui.button            import AccentButton
+from ui.dialog            import BaseDialog
 from ui.dialog            import ConfirmationDialog
 from ui.dialog            import ShowErrorDialog
 from ui.layout            import BoxSizer
@@ -563,6 +564,7 @@ class Page(ui.page.Page):
     env["DEBEMAIL"] = email_part.rstrip(">").strip() or "unknown@example.com"
 
     # 1) Add the changelog entry for the target version & distribution
+    log.append(GT("=== dch ==="))
     returncode, output = self.__runGenerateCommand(
         ("dch", "-v", version, "--distribution", distribution, message or GT("New release")),
         source_dir, env, GT("Adding the changelog entry (dch)..."))
@@ -577,6 +579,7 @@ class Page(ui.page.Page):
       return
 
     # 2) Build the source package ('-sa' includes the orig tarball)
+    log.append(GT("=== dpkg-buildpackage ==="))
     returncode, output = self.__runGenerateCommand(
         ("dpkg-buildpackage", "-S", "-sa", "-us", "-uc"),
         source_dir, env, GT("Building the source package..."))
