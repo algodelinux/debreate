@@ -1,4 +1,4 @@
-debreate (2.5) unstable; urgency=medium
+debreate (2.6) unstable; urgency=medium
 
   * The 'Generate Changes File' dialog is prefilled from the source
     tree's debian/changelog (version, distribution and message).
