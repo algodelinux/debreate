@@ -32,6 +32,8 @@ from dbr.language         import GT
 from dbr.launchpad        import CreatePPA
 from dbr.launchpad        import GetGPGKeysURL
 from dbr.launchpad        import KEYSERVER
+from dbr.sourcebuild      import stripVersionCodename
+from dbr.sourcebuild      import stripVersionRevision
 from libdebreate.ident    import pgid
 from ui.button            import AccentButton
 from ui.dialog            import BaseDialog
@@ -171,6 +173,35 @@ def _prefillableDistribution(distribution):
   return None
 
 
+## Target version proposed in the 'Generate Changes File' dialog.
+#
+#  Appends '~<series>' to the version when it does not carry a
+#  '~codename' suffix yet (e.g. '2.0.1' -> '2.0.1~noble'). A version that
+#  already has one, with or without rebuild revision, is left untouched.
+#  Only concrete Ubuntu series add a suffix.
+#
+#  @param version
+#    Version of the changelog's top entry, or typed by the user.
+#  @param distribution
+#    Selected target distribution.
+#  @return
+#    \b \e str : proposed version.
+def _versionForDistribution(version, distribution):
+  if not version:
+    return version
+
+  base = stripVersionCodename(stripVersionRevision(version))
+
+  # Already carries a '~codename' suffix (with or without revision)
+  if base != version:
+    return version
+
+  if _prefillableDistribution(distribution):
+    return "{}~{}".format(version, distribution)
+
+  return version
+
+
 ## File picker that shows a translatable placeholder while no file is chosen.
 class _ChangesPicker(wx.Panel):
   ## Constructor
@@ -258,6 +289,12 @@ class GenerateChangesDialog(BaseDialog):
 
     self.txt_message = wx.TextCtrl(self)
 
+    # '~<series>' suffix appended by the version proposal, so that
+    # switching series replaces it instead of piling up
+    self.__added_suffix = ""
+
+    self.chc_distribution.Bind(wx.EVT_CHOICE, self.__proposeVersion)
+
     if changelog:
       version, distribution, message = changelog
 
@@ -271,6 +308,23 @@ class GenerateChangesDialog(BaseDialog):
 
       if message:
         self.txt_message.SetValue(message)
+
+    self.__proposeVersion()
+
+  ## (Re)proposes the target version for the selected distribution
+  def __proposeVersion(self, event=None): #@UnusedVariable
+    version = self.txt_version.GetValue().strip()
+
+    # Drop the suffix added by a previous selection
+    if self.__added_suffix and version.endswith(self.__added_suffix):
+      version = version[:-len(self.__added_suffix)]
+
+    distribution = _distFromLabel(self.chc_distribution.GetStringSelection())
+    proposed = _versionForDistribution(version, distribution)
+    self.__added_suffix = proposed[len(version):] if len(proposed) > len(version) else ""
+
+    if proposed != self.txt_version.GetValue().strip():
+      self.txt_version.SetValue(proposed)
 
     lyt_fields = wx.FlexGridSizer(3, 2, 6, 8)
 
