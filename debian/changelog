@@ -1,5 +1,21 @@
 debreate (2.6) unstable; urgency=medium
 
+  * New 'Add Copyright' dialog on the 'Build' page: if the binary
+    package ships no copyright file, one can be added from a license
+    template (full or short) before building; it opens automatically
+    before the build starts or on demand with 'Copyright...'.
+  * The license list of the 'Add Copyright' dialog merges the same
+    sources as the Copyright page: application templates, system
+    licenses (/usr/share/common-licenses) and user-local templates,
+    deduplicated and sorted case-insensitively.
+  * Rebuilding a source package from a binary now writes
+    'debian/source/format' ('3.0 (native)') and warns when the binary
+    ships no copyright file.
+  * Tour mode: new 'add-copyright' and 'generate-changes' dialog
+    scenes.
+  * Documentation: the Spanish user manual is rewritten (15 sections,
+    12 figures) and shipped with 'docs/tour-manual.json', the tour
+    script used to capture its images.
   * The 'Generate Changes File' dialog is prefilled from the source
     tree's debian/changelog (version, distribution and message).
   * The version proposed by the dialog follows the selected
