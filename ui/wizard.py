@@ -170,6 +170,7 @@ def getPageDescription(page_id):
     pgid.SOURCE_PPA: GT("Build a Debian source package, from an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."),
     pgid.SOURCE_IMPORT: GT("Import an existing Debian source package (.dsc) as a Debreate project, and optionally sign its artifacts and upload them to a PPA."),
     pgid.SOURCE_UPLOAD: GT("Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."),
+    pgid.SOURCE_RETARGET: GT("Transform an existing source package for another distribution: the changelog heading and version suffix are rewritten and the source is rebuilt, without adding a revision."),
     }
   return descriptions.get(page_id)
 
@@ -815,6 +816,7 @@ class Wizard(wx.Panel):
       "source_ppa",
       "source_import",
       "source_upload",
+      "source_retarget",
       ]
 
     for M in mods:

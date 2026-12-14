@@ -108,6 +108,7 @@ class PageId(FieldId):
     self.SOURCE_PPA = self.NewId(GT("Build source"))
     self.SOURCE_IMPORT = self.NewId(GT("Import source"))
     self.SOURCE_UPLOAD = self.NewId(GT("Upload to PPA"))
+    self.SOURCE_RETARGET = self.NewId(GT("Retarget source"))
 
   ## Adds a predetermined ID to ID list & text label to label list.
   #
