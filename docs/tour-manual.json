@@ -1,0 +1,68 @@
+{
+  "salida": "manual-images",
+  "pausa": 1.5,
+  "paradas": [
+    {
+      "id": "welcome",
+      "titulo": "Pagina de bienvenida con la barra lateral agrupada (Project, Package, Publish)",
+      "pagina": "GREETING"
+    },
+    {
+      "id": "control",
+      "titulo": "Pagina Control con los metadatos del paquete",
+      "pagina": "CONTROL"
+    },
+    {
+      "id": "depends",
+      "titulo": "Pagina Depends con las relaciones entre paquetes",
+      "pagina": "DEPENDS"
+    },
+    {
+      "id": "files",
+      "titulo": "Pagina Files con el arbol de origen y la lista de ficheros a instalar",
+      "pagina": "FILES"
+    },
+    {
+      "id": "changelog",
+      "titulo": "Pagina Changelog con la distribution editable",
+      "pagina": "CHANGELOG"
+    },
+    {
+      "id": "copyright",
+      "titulo": "Pagina Copyright con las plantillas de licencia",
+      "pagina": "COPYRIGHT"
+    },
+    {
+      "id": "summary",
+      "titulo": "Pagina Summary con el resumen de comprobaciones y los targets binario/fuente exclusivos",
+      "pagina": "SUMMARY"
+    },
+    {
+      "id": "build",
+      "titulo": "Pagina Build: reconstruccion del fuente desde un binario con el checklist de distribuciones",
+      "pagina": "SOURCE_PPA"
+    },
+    {
+      "id": "add-copyright",
+      "titulo": "Dialogo Add Copyright con la plantilla de licencia y su vista previa",
+      "pagina": "SOURCE_PPA",
+      "dialogo": "add-copyright"
+    },
+    {
+      "id": "import-source",
+      "titulo": "Pagina Import source con el selector de .dsc y el flujo de dos pasos",
+      "pagina": "SOURCE_IMPORT"
+    },
+    {
+      "id": "upload-to-ppa",
+      "titulo": "Pagina Upload to PPA con los modos Changes file y Generate .changes",
+      "pagina": "SOURCE_UPLOAD"
+    },
+    {
+      "id": "generate-changes",
+      "titulo": "Dialogo Generate Changes File con distribucion, version y mensaje del changelog",
+      "pagina": "SOURCE_UPLOAD",
+      "dialogo": "generate-changes"
+    }
+  ]
+}
