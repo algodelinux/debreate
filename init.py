@@ -222,6 +222,12 @@ def main():
     if Debreate.OpenProject(command_line.options.project):
       working_dir = os.path.dirname(command_line.options.project)
 
+  # Resolve the tour file against the directory the app was launched
+  # from, BEFORE changing the working directory (the working directory
+  # points to the Debreate projects dir, not the shell's cwd)
+  if command_line.options.tour:
+    command_line.options.tour = os.path.realpath(command_line.options.tour)
+
   # Set working directory
   ChangeWorkingDirectory(working_dir)
 
