@@ -140,7 +140,11 @@ def runWithProgress(progress, args, cwd=None):
     except Exception:
       app = None
 
-    while proc.poll() is None:
+  # Always wait for the child: without this loop the process was only
+  # waited on when a progress dialog was given, leaving 'returncode' as
+  # None (a falsy value) whenever progress was None
+  while proc.poll() is None:
+    if progress:
       try:
         progress.Pulse()
 
@@ -150,7 +154,7 @@ def runWithProgress(progress, args, cwd=None):
       except Exception:
         break
 
-      time.sleep(0.08)
+    time.sleep(0.08)
 
   output = b""
 
