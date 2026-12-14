@@ -327,6 +327,23 @@ class PrepareSourceFromDeb(unittest.TestCase):
     self.assertTrue(changelog.startswith("toypkg (1.4~jammy2) jammy; urgency="))
     self.assertIn("Version: 1.4", self._read(project_file))
 
+  def test_copyright_text_used_when_missing(self):
+    # The binary ships no copyright: an explicit text fills debian/copyright
+    deb = make_deb(os.path.join(self._tmp, "toypkg_1.0_all.deb"), with_copyright=False)
+    tree_dir, *_ = prepareSourceFromDeb(deb, self._tmp,
+        copyright_text="Copyright 2026 Test User\nLicense: MIT\n")
+
+    self.assertEqual(self._read(tree_dir, "debian", "copyright"),
+        "Copyright 2026 Test User\nLicense: MIT\n")
+
+  def test_copyright_text_overrides_shipped(self):
+    # An explicit text takes priority over the copyright shipped in the .deb
+    deb = make_deb(os.path.join(self._tmp, "toypkg_1.0_all.deb"), with_copyright=True)
+    tree_dir, *_ = prepareSourceFromDeb(deb, self._tmp,
+        copyright_text="Custom copyright\n")
+
+    self.assertEqual(self._read(tree_dir, "debian", "copyright"), "Custom copyright\n")
+
   def test_invalid_inputs_raise(self):
     self.assertRaises(RuntimeError, prepareSourceFromDeb,
         "/nonexistent/toypkg.deb", self._tmp)

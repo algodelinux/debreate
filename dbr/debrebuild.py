@@ -125,9 +125,12 @@ def _findUsrLocalEntries(unpack_dir):
 #    \b \e string : Target series for the changelog entry.
 #  @param progress
 #    Progress dialog with an \c Update(percent, message) method, or \c None.
+#  @param copyright_text
+#    \b \e string : Copyright/license text to use for 'debian/copyright'.
+#    Takes priority over the copyright shipped inside the binary.
 #  @return
 #    \b \e tuple : (tree_dir, package, version, ctrl_fields, project_file)
-def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress=None, version_suffix=""):
+def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress=None, version_suffix="", copyright_text=None):
   def UpdateProgress(percent, message):
     if progress:
       progress.Update(percent, message)
@@ -318,10 +321,14 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
     fileio_writeFile(rules_path, RULES_TEMPLATE)
     os.chmod(rules_path, 0o755)
 
-    # Copyright: prefer the one shipped in the binary
+    # Copyright: an explicit text (e.g. picked from a license template)
+    # takes priority; otherwise prefer the one shipped in the binary
     shipped_copyright = os.path.join(unpack_dir, doc_prefix, "copyright")
 
-    if os.path.isfile(shipped_copyright):
+    if copyright_text:
+      fileio_writeFile(os.path.join(dir_debian, "copyright"), copyright_text)
+
+    elif os.path.isfile(shipped_copyright):
       with open(shipped_copyright, "r", encoding="utf-8", errors="replace") as f:
         fileio_writeFile(os.path.join(dir_debian, "copyright"), f.read())
 
@@ -530,15 +537,19 @@ def readDebInfo(deb_path):
 #  Same contract as dbr.sourcebuild.buildSourcePackage: stages the source
 #  tree, runs 'dpkg-buildpackage -S -us -uc' and optionally lintian.
 #
+#  @param copyright_text
+#    \b \e string : Copyright/license text for 'debian/copyright'; takes
+#    priority over the copyright shipped inside the binary.
 #  @return
 #    \b \e tuple : (changes_file, lintian_output, build_output, warnings, project_file)
-def rebuildSourceFromDeb(deb_path, output_dir, distribution="unstable", progress=None, version_suffix=""):
+def rebuildSourceFromDeb(deb_path, output_dir, distribution="unstable", progress=None, version_suffix="", copyright_text=None):
   def UpdateProgress(percent, message):
     if progress:
       progress.Update(percent, message)
 
   tree_dir, package, version, _ctrl, project_file = prepareSourceFromDeb(deb_path,
-      output_dir, distribution=distribution, progress=progress, version_suffix=version_suffix)
+      output_dir, distribution=distribution, progress=progress, version_suffix=version_suffix,
+      copyright_text=copyright_text)
 
   warnings = []
 

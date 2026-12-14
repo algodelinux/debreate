@@ -39,6 +39,10 @@ from dbr.launchpad      import CreatePPA
 from dbr.launchpad      import GetGPGKeysURL
 from dbr.launchpad      import KEYSERVER
 from dbr.sourceimport    import buildDebFromProject
+from dbr.templates      import GetCustomLicenses
+from dbr.templates      import GetLicenseTemplateFile
+from globals.dateinfo   import GetYear
+from libdbr             import fileio
 from libdebreate.ident  import btnid
 from libdebreate.ident  import pgid
 from ui.button          import AccentButton
@@ -53,11 +57,14 @@ from ui.progress        import ProgressSlice
 from ui.progress        import TimedProgressDialog
 from ui.style           import layout as lyt
 
+from wizbin.copyright   import copyright_header
+
 
 ID_BTN_SIGN = wx.NewId()
 ID_BTN_UPLOAD = wx.NewId()
 ID_BTN_GPGNEW = wx.NewId()
 ID_BTN_PPANEW = wx.NewId()
+ID_BTN_COPYRIGHT = wx.NewId()
 
 ## Valid PPA names on Launchpad: lowercase alphanumerics, '+' and '-'
 PPA_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9+-]{1,62}$")
@@ -461,6 +468,107 @@ class NewPPADialog(BaseDialog):
     self.EndModal(wx.ID_CANCEL)
 
 
+## Dialog for adding a 'debian/copyright' file to a source package rebuilt
+#  from a binary.
+#
+#  Reuses the license templates of the 'Copyright' page (dbr.templates):
+#  the full license text or a short reference (copyright header + path).
+class CopyrightDialog(BaseDialog):
+  ## Constructor
+  #
+  #  @param initial_text
+  #    Optional text to prefill the copyright area with.
+  def __init__(self, parent, initial_text=""):
+    BaseDialog.__init__(self, parent, wx.ID_ANY, GT("Add Copyright"))
+
+    licenses = GetCustomLicenses()
+
+    self.chc_license = wx.Choice(self, choices=licenses)
+
+    if licenses:
+      self.chc_license.SetSelection(0)
+
+    self.rb_full = wx.RadioButton(self, label=GT("Full Template"), style=wx.RB_GROUP)
+    self.rb_short = wx.RadioButton(self, label=GT("Short Template"))
+    self.rb_full.SetValue(True)
+
+    txt_note = wx.StaticText(self,
+        label=GT("The binary package does not include a copyright file."))
+
+    self.txt_copyright = wx.TextCtrl(self, style=wx.TE_MULTILINE)
+    self.txt_copyright.SetMinSize(wx.Size(440, 220))
+
+    if initial_text:
+      self.txt_copyright.SetValue(initial_text)
+
+    self.chc_license.Bind(wx.EVT_CHOICE, self.__updatePreview)
+    self.rb_full.Bind(wx.EVT_RADIOBUTTON, self.__updatePreview)
+    self.rb_short.Bind(wx.EVT_RADIOBUTTON, self.__updatePreview)
+
+    btn_add = AccentButton(self, wx.ID_OK, GT("Add"))
+    btn_cancel = AccentButton(self, wx.ID_CANCEL, GT("Cancel"))
+
+    btn_add.Bind(wx.EVT_BUTTON, self.OnConfirm)
+    btn_cancel.Bind(wx.EVT_BUTTON, self.OnCancel)
+
+    lyt_license_row = BoxSizer(wx.HORIZONTAL)
+    lyt_license_row.Add(wx.StaticText(self, label=GT("License")), 0,
+        wx.ALIGN_CENTER_VERTICAL)
+    lyt_license_row.Add(self.chc_license, 0, wx.LEFT, 8)
+    lyt_license_row.AddSpacer(12)
+    lyt_license_row.Add(self.rb_full, 0, wx.ALIGN_CENTER_VERTICAL)
+    lyt_license_row.AddSpacer(8)
+    lyt_license_row.Add(self.rb_short, 0, wx.ALIGN_CENTER_VERTICAL)
+
+    lyt_buttons = BoxSizer(wx.HORIZONTAL)
+    lyt_buttons.Add(btn_add, 0)
+    lyt_buttons.AddSpacer(6)
+    lyt_buttons.Add(btn_cancel, 0)
+
+    lyt_main = BoxSizer(wx.VERTICAL)
+    lyt_main.Add(txt_note, 0, wx.LEFT|wx.RIGHT|wx.TOP, 12)
+    lyt_main.Add(lyt_license_row, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 10)
+    lyt_main.Add(self.txt_copyright, 0, wx.EXPAND|wx.ALL, 10)
+    lyt_main.Add(lyt_buttons, 0, wx.ALIGN_RIGHT|wx.LEFT|wx.RIGHT|wx.BOTTOM, 12)
+
+    self.SetSizer(lyt_main)
+    self.Fit()
+    self.SetMinSize(self.GetSize())
+
+    self.__updatePreview()
+
+  ## Fills the text area with the selected license template
+  def __updatePreview(self, event=None): #@UnusedVariable
+    license_name = self.chc_license.GetStringSelection()
+
+    if not license_name:
+      return
+
+    template_path = GetLicenseTemplateFile(license_name)
+
+    if not template_path:
+      return
+
+    if self.rb_full.GetValue():
+      self.txt_copyright.SetValue(fileio.readFile(template_path) or "")
+
+    else:
+      self.txt_copyright.SetValue("{}\n\n{}\n".format(
+          copyright_header.format(GetYear()), template_path))
+
+  ## Copyright text entered in the dialog
+  def GetValues(self):
+    return self.txt_copyright.GetValue()
+
+  ## Closes the dialog
+  def OnConfirm(self, event=None): #@UnusedVariable
+    self.EndModal(wx.ID_OK)
+
+  ## Closes the dialog without changes
+  def OnCancel(self, event=None): #@UnusedVariable
+    self.EndModal(wx.ID_CANCEL)
+
+
 class Page(ui.page.Page):
   ## Constructor
   #
@@ -529,6 +637,10 @@ class Page(ui.page.Page):
     self.__step = 1
     self.__upload_available = False
 
+    # Optional copyright/license text for 'debian/copyright' when the
+    # binary package does not ship one (see OnBuildSource)
+    self.__copyright_text = None
+
     self.pnl_flow = BorderedPanel(self)
 
     # Step indicator: a badge + a label per step
@@ -551,6 +663,9 @@ class Page(ui.page.Page):
     self.chk_build_binaries = wx.CheckBox(self.pnl_step_build,
         label=GT("Build the binary package for each distribution"))
     self.chk_build_binaries.SetValue(True)
+
+    # Add or change the 'debian/copyright' text of the rebuilt source
+    self.btn_copyright = AccentButton(self.pnl_step_build, ID_BTN_COPYRIGHT, GT("Copyright..."))
 
     self.pnl_step_sign = wx.Panel(self.pnl_flow)
     txt_gpgkey = wx.StaticText(self.pnl_step_sign, label=GT("GPG key"))
@@ -598,6 +713,7 @@ class Page(ui.page.Page):
 
     self.file_deb.Bind(wx.EVT_FILEPICKER_CHANGED, self.OnDebPicked)
     btn_build.Bind(wx.EVT_BUTTON, self.OnBuildSource)
+    self.btn_copyright.Bind(wx.EVT_BUTTON, self.OnCopyright)
     btn_sign.Bind(wx.EVT_BUTTON, self.OnSignArtifacts)
     self.btn_upload.Bind(wx.EVT_BUTTON, self.OnUploadToPPA)
 
@@ -632,6 +748,8 @@ class Page(ui.page.Page):
 
     lyt_step_build_btns = BoxSizer(wx.HORIZONTAL)
     lyt_step_build_btns.AddStretchSpacer()
+    lyt_step_build_btns.Add(self.btn_copyright, 0)
+    lyt_step_build_btns.AddSpacer(12)
     lyt_step_build_btns.Add(btn_build, 0)
     lyt_step_build_btns.AddStretchSpacer()
     lyt_step_build.Add(lyt_step_build_btns, 0, wx.EXPAND|wx.TOP, 4)
@@ -722,6 +840,7 @@ class Page(ui.page.Page):
     self.__last_artifacts = []
     self.__signed = False
     self.__upload_available = False
+    self.__copyright_text = None
     self.txt_step_result.SetLabel(wx.EmptyString)
     self.__setPublishEnabled(False)
     self.__setStep(1)
@@ -824,6 +943,23 @@ class Page(ui.page.Page):
     self.lst_distributions.Set([_distLabel(NAME) for NAME in dist_choices])
     self.lst_distributions.SetCheckedStrings(checked)
 
+  ## Checks if a binary package ships a 'copyright' file
+  def __debShipsCopyright(self, deb_path):
+    result = subprocess.run(("dpkg-deb", "-c", deb_path),
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+
+    return "/copyright" in result.stdout.decode("utf-8", "replace")
+
+  ## Opens the copyright dialog and stores the chosen text
+  def OnCopyright(self, event=None): #@UnusedVariable
+    dialog = CopyrightDialog(ui.app.getMainWindow(),
+        initial_text=self.__copyright_text or "")
+
+    if dialog.ShowModal() == wx.ID_OK:
+      self.__copyright_text = dialog.GetValues().strip() or None
+
+    dialog.Destroy()
+
   def OnBuildSource(self, event=None): #@UnusedVariable
     output_dir = self.dir_output.GetPath()
 
@@ -843,6 +979,12 @@ class Page(ui.page.Page):
     if not deb_path or not os.path.isfile(deb_path):
       ShowErrorDialog(GT("Select a valid binary package (.deb)"))
       return
+
+    # The binary does not ship a copyright file: offer adding one from a
+    # license template before building (the source tarball is sealed by
+    # dpkg-buildpackage, so it cannot be changed afterwards)
+    if not self.__copyright_text and not self.__debShipsCopyright(deb_path):
+      self.OnCopyright()
 
     progress = ProgressDialog(ui.app.getMainWindow(),
         GT("Building source packages"), GT("Preparing"), maximum=100)
@@ -870,7 +1012,7 @@ class Page(ui.page.Page):
         # Rebuild the source from the binary package
         changes_file, lintian_output, build_output, warnings, project_file = rebuildSourceFromDeb(
             deb_path, output_dir, distribution=distribution, progress=slice_progress,
-            version_suffix=version_suffix)
+            version_suffix=version_suffix, copyright_text=self.__copyright_text)
 
         # Create a project file per distribution, named after the source
         # output directory ('pkgsync_3.22~noble_source' -> 'pkgsync_3.22~noble.dbp')
@@ -932,6 +1074,9 @@ class Page(ui.page.Page):
     progress.Destroy()
 
     log = []
+
+    if self.__copyright_text:
+      log.append(GT("Copyright: added to the source packages"))
 
     for res in results:
       log.append(GT("=== {} ===").format(res["distribution"]))
