@@ -150,8 +150,8 @@ class Page(ui.page.Page):
 
     lyt_main = BoxSizer(wx.VERTICAL)
     lyt_main.Add(self.pnl_source, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
-    lyt_main.Add(self.pnl_info, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
     lyt_main.Add(self.pnl_target, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
+    lyt_main.Add(self.pnl_info, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
     lyt_main.Add(self.pnl_result, 1, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP|wx.BOTTOM, 20)
 
     self.SetAutoLayout(True)
