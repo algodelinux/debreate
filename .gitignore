@@ -22,8 +22,8 @@ bin
 build
 INSTALLED
 
-# Debian dist files
-debian/changelog
+# Debian dist files (debian/changelog is now tracked:
+# the canonical changelog lives in the repository)
 debian/debreate
 debian/debhelper-build-stamp
 debian/debreate.debhelper.log
