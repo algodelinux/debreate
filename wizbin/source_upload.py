@@ -347,21 +347,11 @@ class GenerateChangesDialog(BaseDialog):
 
     self.__proposeVersion()
 
-  ## (Re)proposes the target version for the selected distribution
-  def __proposeVersion(self, event=None): #@UnusedVariable
-    version = self.txt_version.GetValue().strip()
-
-    distribution = _distFromLabel(self.chc_distribution.GetStringSelection())
-    proposed = _versionForDistribution(version, distribution)
-
-    if proposed != version:
-      self.txt_version.SetValue(proposed)
-
     lyt_fields = wx.FlexGridSizer(3, 2, 6, 8)
 
     for label, field in (
-        (GT("Version"), self.txt_version),
         (GT("Distribution"), self.chc_distribution),
+        (GT("Version"), self.txt_version),
         (GT("Changelog message"), self.txt_message),
         ):
       lyt_fields.Add(wx.StaticText(self, label=label), 0, wx.ALIGN_CENTER_VERTICAL)
@@ -387,6 +377,16 @@ class GenerateChangesDialog(BaseDialog):
     self.SetSizer(lyt_main)
     self.Fit()
     self.SetMinSize(self.GetSize())
+
+  ## (Re)proposes the target version for the selected distribution
+  def __proposeVersion(self, event=None): #@UnusedVariable
+    version = self.txt_version.GetValue().strip()
+
+    distribution = _distFromLabel(self.chc_distribution.GetStringSelection())
+    proposed = _versionForDistribution(version, distribution)
+
+    if proposed != version:
+      self.txt_version.SetValue(proposed)
 
   ## Values entered in the dialog
   #
