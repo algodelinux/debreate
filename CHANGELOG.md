@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5] - 2026-12-14
+
+### Added
+
+- The 'Generate Changes File' dialog is prefilled from the source tree's
+  debian/changelog (version, distribution and message).
+- The version proposed by the dialog follows the selected distribution:
+  it adds the '~series' suffix when missing and replaces the suffix of
+  already-sealed versions pointing at another series.
+- The Version field of debian/control is updated to the new version
+  when it differs.
+
+### Changed
+
+- The fields of the 'Generate Changes File' dialog are ordered
+  Distribution, Version, Changelog message.
+- On the publish pages 'Upload to PPA' comes before 'New PPA...'.
+- All action buttons follow the theme accent color instead of a fixed
+  success green.
+- Generating a .changes file no longer signs or uploads automatically:
+  the 'Sign' and 'Upload to PPA' buttons stay in control of each step.
+- dch is invoked with '-b' so proposing an older-looking version does
+  not abort, and it is skipped when the changelog entry is already
+  sealed with the target version.
+
+### Fixed
+
+- Tests expect the rebuild revision digit on the debrebuild version
+  suffix and lock the increment chain (e.g. 1.4~noble1 -> 1.4~jammy2).
+
 ## [2.0.1] - 2026-12-12
 
 ### Added
