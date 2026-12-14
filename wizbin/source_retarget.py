@@ -5,13 +5,14 @@
 # * See: LICENSE.txt for details.                      * #
 # ****************************************************** #
 
-## Transform an existing Debian source package for another distribution.
+## Copy an existing Debian source package for another distribution.
 #
 #  The source tarball is extracted, the changelog heading is rewritten
 #  with the target distribution and a '~<distribution>' version suffix
 #  (NO rebuild revision is added), and the source is rebuilt with
 #  'dpkg-buildpackage -S' so the checksums of the generated artifacts
-#  are correct.
+#  are correct. The artifacts are written to a '<package>_<version>_source'
+#  directory inside the Debreate projects directory.
 #
 #  @module wizbin.source_retarget
 
@@ -24,6 +25,7 @@ import ui.page
 import dbr.theme
 
 from dbr.config             import GetDistributionList
+from dbr.config             import GetProjectDir
 from dbr.language           import GT
 from dbr.sourceretarget     import computeTargetVersion
 from dbr.sourceretarget     import retargetSourcePackage
@@ -39,7 +41,7 @@ from wizbin.source_ppa      import DISTRIBUTIONS
 from wizbin.source_ppa      import _detectDistribution
 
 
-## Page: retarget an existing source package for another distribution.
+## Page: copy an existing source package for another distribution.
 class Page(ui.page.Page):
   ## Constructor
   #
@@ -65,9 +67,9 @@ class Page(ui.page.Page):
     txt_info = wx.StaticText(self.pnl_info, label=GT("Package information"))
     self.txt_info = TerminalLog(self.pnl_info)
     self.txt_info.SetValue(GT("Select a source package (.dsc)"))
-    self.txt_info.SetMinSize(wx.Size(-1, 100))
+    self.txt_info.SetMinSize(wx.Size(-1, 110))
 
-    # *** Target distribution & output *** #
+    # *** Target distribution *** #
 
     self.pnl_target = BorderedPanel(self)
 
@@ -92,10 +94,7 @@ class Page(ui.page.Page):
     txt_suffix_note = wx.StaticText(self.pnl_target,
         label=GT("Only the '~<distribution>' version suffix changes; the version base is kept and no revision is added"))
 
-    txt_output = wx.StaticText(self.pnl_target, label=GT("Output directory"))
-    self.dir_output = wx.DirPickerCtrl(self.pnl_target, wx.ID_ANY)
-
-    self.btn_retarget = AccentButton(self.pnl_target, wx.ID_ANY, GT("Retarget source"))
+    self.btn_retarget = AccentButton(self.pnl_target, wx.ID_ANY, GT("Copy source"))
 
     # *** Result *** #
 
@@ -112,7 +111,7 @@ class Page(ui.page.Page):
 
     self.file_dsc.Bind(wx.EVT_FILEPICKER_CHANGED, self.OnDscPicked)
     self.chc_distribution.Bind(wx.EVT_CHOICE, self.OnChangeDistribution)
-    self.btn_retarget.Bind(wx.EVT_BUTTON, self.OnRetarget)
+    self.btn_retarget.Bind(wx.EVT_BUTTON, self.OnCopySource)
 
     # *** Layout *** #
 
@@ -135,8 +134,6 @@ class Page(ui.page.Page):
     lyt_target.Add(txt_distribution, 0)
     lyt_target.Add(self.chc_distribution, 0, wx.EXPAND|wx.TOP, 3)
     lyt_target.Add(txt_suffix_note, 0, wx.LEFT|wx.TOP, 3)
-    lyt_target.Add(txt_output, 0, wx.TOP, 8)
-    lyt_target.Add(self.dir_output, 0, wx.EXPAND|wx.TOP, 3)
     lyt_target.Add(self.btn_retarget, 0, wx.TOP, 8)
 
     self.pnl_target.SetSizer(lyt_target)
@@ -189,6 +186,18 @@ class Page(ui.page.Page):
 
     return self.chc_distribution.GetString(selected)
 
+  ## Destination directory for the copied source, inside the projects
+  #  directory (e.g. '~/Debreate projects/pkgsync_3.24~trixie_source').
+  def __GetTargetDir(self):
+    if not self.__fields or not self.__GetDistribution():
+      return None
+
+    package = self.__fields.get("Source", "")
+    version = self.__fields.get("Version", "")
+    new_version = computeTargetVersion(version, self.__GetDistribution())
+
+    return os.path.join(GetProjectDir(), "{}_{}_source".format(package, new_version))
+
   ## Refreshes the package information panel and the version preview.
   def __UpdateInfo(self):
     if not self.__fields:
@@ -204,6 +213,7 @@ class Page(ui.page.Page):
         "Version: {}".format(version),
         "Target distribution: {}".format(distribution),
         "Target version: {}".format(computeTargetVersion(version, distribution)),
+        "Target directory: {}".format(self.__GetTargetDir()),
         ]
 
     self.txt_info.SetValue("\n".join(lines))
@@ -233,11 +243,11 @@ class Page(ui.page.Page):
   def OnChangeDistribution(self, event=None): #@UnusedVariable
     self.__UpdateInfo()
 
-  ## Event handler: retarget the source package.
+  ## Event handler: copy the source package for the target distribution.
   #
   #  The transformation runs synchronously (it is a fast repackage, not a
   #  compilation); the output of the build is written to the log.
-  def OnRetarget(self, event=None): #@UnusedVariable
+  def OnCopySource(self, event=None): #@UnusedVariable
     if not self.__dsc_path:
       ShowErrorDialog(GT("Select a valid source package (.dsc)"))
       return
@@ -248,10 +258,16 @@ class Page(ui.page.Page):
       ShowErrorDialog(GT("Select a target distribution"))
       return
 
-    out_dir = self.dir_output.GetPath() or os.path.dirname(self.__dsc_path)
+    out_dir = self.__GetTargetDir()
+
+    if not out_dir:
+      ShowErrorDialog(GT("Select a valid source package (.dsc) and a target distribution"))
+      return
+
+    os.makedirs(out_dir, exist_ok=True)
 
     self.txt_result.SetLabel(wx.EmptyString)
-    self.txt_log.SetValue(GT("Retargeting to {}...").format(distribution))
+    self.txt_log.SetValue(GT("Copying to {}...").format(distribution))
 
     try:
       artifacts, output = retargetSourcePackage(self.__dsc_path, distribution,
