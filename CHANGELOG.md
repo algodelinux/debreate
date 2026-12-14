@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7] - 2026-12-14
+
+### Added
+
+- New 'Copy source' page: copies an existing source package (.dsc) to
+  another distribution, rewriting the changelog heading; the version
+  base is kept (only the '~distribution' suffix changes, no revision is
+  added) and the artifacts land in '<package>_<version>_source' inside
+  the projects directory, with a progress dialog.
+- Spanish manual: 'Copy source' page walkthrough; the manual now has
+  16 sections.
+
+### Changed
+
+- All five languages (Spanish, French, Italian, Russian, Arabic) are
+  now 100% translated and fully synced with the template (863 entries
+  per language).
+
+### Fixed
+
+- Tour mode resolves a relative --tour path against the launch
+  directory instead of the Debreate projects directory.
+- The Doxyfile project number tracks the release version again.
+
 ## [2.6] - 2026-12-14
 
 ### Added

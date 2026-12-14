@@ -1,3 +1,22 @@
+debreate (2.7) unstable; urgency=medium
+
+  * New 'Copy source' page (PUBLISH group): copies an existing source
+    package (.dsc) to another distribution, rewriting the changelog
+    heading; the version base is kept (only the '~distribution' suffix
+    changes, no revision is added) and the artifacts are rebuilt with
+    dpkg-buildpackage into '<package>_<version>_source' inside the
+    projects directory, with a progress dialog and the artifacts listed
+    with their full paths.
+  * Documentation: new 'Copy source' sections in the Spanish user
+    manual (now 16 sections) and a new tour stop for its screenshot.
+  * Internationalization: the catalogs of the five languages (Spanish,
+    French, Italian, Russian, Arabic) are fully synced with the template
+    and 100% translated (863 entries each).
+  * Tour mode: a relative --tour path is resolved against the directory
+    the application was launched from, not the projects directory.
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Mon, 14 Dec 2026 20:00:00 +0100
+
 debreate (2.6) unstable; urgency=medium
 
   * New 'Add Copyright' dialog on the 'Build' page: if the binary

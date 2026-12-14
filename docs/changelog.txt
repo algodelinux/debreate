@@ -1,3 +1,23 @@
+2.7
+- New: 'Copy source' page, copies an existing source package (.dsc) to
+  another distribution keeping the version base (only the
+  '~distribution' suffix changes, no revision is added); artifacts are
+  written to '<package>_<version>_source' inside the projects directory
+- New: 'Copy source' sections in the Spanish user manual (16 sections)
+  and a new tour stop for its screenshot
+- All five languages (es, fr, it, ru, ar) are 100% translated and fully
+  synced with the template (863 entries)
+- Fix: a relative --tour path is resolved against the launch directory,
+  not the projects directory
+
+2.6
+- New: 'Add Copyright' dialog on the 'Build' page (license templates,
+  opens automatically before building when the binary ships none)
+- New: 'debian/source/format' ('3.0 native') is written when rebuilding
+  a source package from a binary
+- New: 'add-copyright' and 'generate-changes' tour scenes
+- Rewritten Spanish user manual (15 sections, 12 figures)
+
 2.5
 - New: the 'Generate Changes File' dialog is prefilled from the source
   tree's debian/changelog (version, distribution and message)
