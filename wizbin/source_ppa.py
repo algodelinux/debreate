@@ -40,6 +40,8 @@ from dbr.launchpad      import GetGPGKeysURL
 from dbr.launchpad      import KEYSERVER
 from dbr.sourceimport    import buildDebFromProject
 from dbr.templates      import GetCustomLicenses
+from dbr.templates      import GetLocalLicenses
+from dbr.templates      import GetSysLicenses
 from dbr.templates      import GetLicenseTemplateFile
 from globals.dateinfo   import GetYear
 from libdbr             import fileio
@@ -481,7 +483,17 @@ class CopyrightDialog(BaseDialog):
   def __init__(self, parent, initial_text=""):
     BaseDialog.__init__(self, parent, wx.ID_ANY, GT("Add Copyright"))
 
-    licenses = GetCustomLicenses()
+    # Same license sources as the 'Available Templates' list of the
+    # Copyright page: user's local licenses + system licenses
+    # (/usr/share/common-licenses) + the app's templates.
+    licenses = GetLocalLicenses()
+    for LIC in GetSysLicenses():
+      if LIC not in licenses:
+        licenses.append(LIC)
+    for LIC in GetCustomLicenses():
+      if LIC not in licenses:
+        licenses.append(LIC)
+    licenses.sort(key=str.lower)
 
     self.chc_license = wx.Choice(self, choices=licenses)
 
