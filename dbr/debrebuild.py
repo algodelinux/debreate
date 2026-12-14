@@ -308,6 +308,12 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
     fileio_writeFile(os.path.join(dir_debian, "changelog"), changelog_text)
     fileio_writeFile(os.path.join(dir_debian, "compat"), "{}\n".format(DH_COMPAT))
 
+    # Source format: explicit, so lintian does not warn and dpkg-source
+    # does not fall back to the implicit (old) 1.0 format.
+    # Same value as the wizard flow (dbr.sourcebuild).
+    os.makedirs(os.path.join(dir_debian, "source"), exist_ok=True)
+    fileio_writeFile(os.path.join(dir_debian, "source", "format"), "3.0 (native)\n")
+
     rules_path = os.path.join(dir_debian, "rules")
     fileio_writeFile(rules_path, RULES_TEMPLATE)
     os.chmod(rules_path, 0o755)
@@ -318,6 +324,11 @@ def prepareSourceFromDeb(deb_path, output_dir, distribution="unstable", progress
     if os.path.isfile(shipped_copyright):
       with open(shipped_copyright, "r", encoding="utf-8", errors="replace") as f:
         fileio_writeFile(os.path.join(dir_debian, "copyright"), f.read())
+
+    else:
+      __logger.warn(
+          "no copyright file found in the binary package; "
+          "debian/copyright will be missing from the source tree")
 
     if install_lines:
       fileio_writeFile(os.path.join(dir_debian, "install"), "\n".join(install_lines) + "\n")
