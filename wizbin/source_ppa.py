@@ -656,9 +656,9 @@ class Page(ui.page.Page):
     lyt_ppa_row.AddSpacer(8)
     lyt_ppa_row.Add(self.txt_ppa, 1, wx.EXPAND|wx.TOP, 6)
     lyt_ppa_row.AddSpacer(8)
-    lyt_ppa_row.Add(self.btn_ppanew, 0, wx.TOP, 6)
+    lyt_ppa_row.Add(self.btn_upload, 0, wx.TOP, 6)
     lyt_ppa_row.AddSpacer(8)
-    lyt_ppa_row.Add(self.btn_upload, 0, wx.TOP|wx.RIGHT, 6)
+    lyt_ppa_row.Add(self.btn_ppanew, 0, wx.TOP|wx.RIGHT, 6)
 
     lyt_step_upload = BoxSizer(wx.VERTICAL)
     lyt_step_upload.Add(self.txt_publish, 0, wx.LEFT|wx.TOP, 6)

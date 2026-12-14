@@ -39,8 +39,9 @@ class Button(wx.Button, CommandField):
 ## A native button styled like the dialogs' affirmative action button.
 #
 #  Same look & feel as the redesigned dialogs' OK button: bold label,
-#  white text, solid success color background. Because it is a real
-#  wx.Button, all native rendering (padding, focus, hover) is kept.
+#  white text, solid accent color background (follows the theme palette).
+#  Because it is a real wx.Button, all native rendering (padding, focus,
+#  hover) is kept.
 class AccentButton(Button):
   ## Constructor
   #
@@ -57,7 +58,7 @@ class AccentButton(Button):
     self.SetForegroundColour(wx.WHITE)
     import dbr.theme
     self.SetBackgroundColour(
-        wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745")))
+        wx.Colour(getattr(dbr.theme, "ACCENT_COLOR", "#4f7cff")))
 
   ## Enables/disables the button, greying it out visually while disabled
   #  (a plain Enable() keeps the accent background, which looks active)
@@ -67,7 +68,7 @@ class AccentButton(Button):
 
     if enabled:
       self.SetBackgroundColour(
-          wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745")))
+          wx.Colour(getattr(dbr.theme, "ACCENT_COLOR", "#4f7cff")))
       self.SetForegroundColour(wx.WHITE)
 
     else:

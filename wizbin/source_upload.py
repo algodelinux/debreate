@@ -527,8 +527,8 @@ class Page(ui.page.Page):
     lyt_ppa_row = BoxSizer(wx.HORIZONTAL)
     lyt_ppa_row.Add(txt_ppa, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
     lyt_ppa_row.Add(self.txt_ppa, 1, wx.EXPAND|wx.LEFT, 6)
-    lyt_ppa_row.Add(self.btn_ppanew, 0, wx.LEFT, 6)
-    lyt_ppa_row.Add(self.btn_upload, 0, wx.LEFT|wx.RIGHT, 6)
+    lyt_ppa_row.Add(self.btn_upload, 0, wx.LEFT, 6)
+    lyt_ppa_row.Add(self.btn_ppanew, 0, wx.LEFT|wx.RIGHT, 6)
 
     lyt_publish = BoxSizer(wx.VERTICAL)
     lyt_publish.Add(lyt_ppa_row, 0, wx.EXPAND|wx.TOP, 6)
