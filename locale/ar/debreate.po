@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-11 00:30+0100"
+        "PO-Revision-Date: 2026-12-14 16:00+0100\n"
         "Last-Translator: Karim Oulad Chalha <herr.linux88@gmail.com>\n"
         "Language-Team: Arabic <herr.linux88@gmail.com>\n"
         "Language: ar\n"
@@ -25,6 +25,9 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "X-Poedit-Country: Morocco\n"
 msgid   "=== Generating .changes: {} / {} ==="
 msgstr  "=== إنشاء .changes: {} / {} ==="
+
+msgid   "'dpkg-buildpackage' is required to retarget the source package"
+msgstr  "يلزم 'dpkg-buildpackage' لنسخ الحزمة المصدرية إلى توزيعة أخرى"
 
 msgid   "=== Project file created: {} ===\n"
 msgstr  "=== تم إنشاء ملف المشروع: {} ===\n"
@@ -42,13 +45,18 @@ msgid   "=== lintian (source) ===\n"
 msgstr  "=== lintian (source) ===\n"
 
 msgid   "Add Copyright"
-msgstr  ""
+msgstr  "إضافة حقوق النشر"
 
 msgid   "Adding the changelog entry (dch)..."
 msgstr  "إضافة مدخل سجل التغييرات (dch)..."
 
 msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
 msgstr  ""
+"يضيف مدخلة سجل التغييرات (dch)، ويبني الحزمة المصدرية ويتركها جاهزة "
+"للتوقيع والرفع"
+
+msgid   "Artifact: {}"
+msgstr  "ملف ناتج: {}"
 
 msgid   "Binary package (.deb)"
 msgstr  "حزمة ثنائية (.deb)"
@@ -58,6 +66,9 @@ msgstr  "يبني حزمة Debian مصدرية من ملف .deb ثنائي مو�
 
 msgid   "Build source"
 msgstr  "بناء المصدر"
+
+msgid   "Building source and binary packages"
+msgstr  "بناء الحزم المصدرية والثنائية"
 
 msgid   "Building source package"
 msgstr  "بناء الحزمة المصدرية"
@@ -74,11 +85,23 @@ msgstr  "ملف changes ‏(.changes)"
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
 msgstr  "اختر سلسلة Ubuntu محددة (مثل noble أو jammy) في ملف changes"
 
+msgid   "Collecting artifacts"
+msgstr  "جمع الملفات الناتجة"
+
+msgid   "Copy source"
+msgstr  "نسخ المصدر"
+
+msgid   "Copying source package"
+msgstr  "نسخ الحزمة المصدرية"
+
+msgid   "Copying to {}..."
+msgstr  "النسخ إلى {}..."
+
 msgid   "Copyright..."
-msgstr  ""
+msgstr  "حقوق النشر..."
 
 msgid   "Copyright: added to the source packages"
-msgstr  ""
+msgstr  "حقوق النشر: أضيفت إلى الحزم المصدرية"
 
 msgid   "Could not find the generated .changes file"
 msgstr  "تعذر العثور على ملف .changes المُنشأ"
@@ -116,11 +139,30 @@ msgstr  "معلومات المساعدة للصفحة \"{}\""
 msgid   "Importing file: {}"
 msgstr  "استيراد الملف: {}"
 
+msgid   "Invalid changelog heading in the source package"
+msgstr  "ترويسة سجل التغييرات غير صالحة في الحزمة المصدرية"
+
+msgid   "Invalid path in the source tarball: {}"
+msgstr  "مسار غير صالح في أرشيف المصدر: {}"
+
 msgid   "New release"
 msgstr  "إصدار جديد"
 
+msgid   "No 'debian' directory found in the source tree"
+msgstr  "لم يتم العثور على مجلد 'debian' في شجرة المصدر"
+
+msgid   "No 'debian/changelog' found in the source tree"
+msgstr  "لم يتم العثور على 'debian/changelog' في شجرة المصدر"
+
 msgid   "None of the built distributions can be uploaded to a PPA"
 msgstr  "لا يمكن إرسال أي من التوزيعات المبنية إلى PPA"
+
+msgid   ""
+"Only the '~<distribution>' version suffix changes; the version base is "
+"kept and no revision is added"
+msgstr  ""
+"يتغير فقط لاحقة الإصدار '~<توزيعة>'؛ يبقى الإصدار الأساسي كما هو ولا تضاف "
+"أي مراجعة"
 
 msgid   "Page {} does not override inherited method Get"
 msgstr  "الصفحة {} لا تتجاوز الطريقة الموروثة Get"
@@ -149,8 +191,14 @@ msgstr  "اختر ملف changes ‏(.changes)"
 msgid   "Select a changes file (.changes) first"
 msgstr  "اختر ملف changes ‏(.changes) أولاً"
 
+msgid   "Select a target distribution"
+msgstr  "اختر توزيعة الهدف"
+
 msgid   "Select a valid source directory (it must contain debian/control and debian/changelog)"
 msgstr  "اختر مجلد مصدر صالحًا (يجب أن يحتوي على debian/control و debian/changelog)"
+
+msgid   "Select a valid source package (.dsc) and a target distribution"
+msgstr  "اختر حزمة مصدرية صالحة (.dsc) وتوزيعة هدف"
 
 msgid   "Select at least one package type to build"
 msgstr  "اختر نوع حزمة واحدًا على الأقل لبنائه"
@@ -173,6 +221,9 @@ msgstr  "حزمة مصدرية"
 msgid   "Source package build failed"
 msgstr  "فشل بناء الحزمة المصدرية"
 
+msgid   "Source package created for {}"
+msgstr  "تم إنشاء الحزمة المصدرية لـ {}"
+
 msgid   "Source package created successfully:\n{}"
 msgstr  "تم إنشاء الحزمة المصدرية بنجاح:\n{}"
 
@@ -181,6 +232,12 @@ msgstr  "الحزمة المصدرية المُنشأة: {}"
 
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
 msgstr  "ملخص بيانات الحزمة والبناء النهائي. اختر هدفًا واحدًا، حزمة .deb ثنائية أو حزمة مصدرية؛ تُعرض فقط خيارات الهدف المختار."
+
+msgid   "Target directory: {}"
+msgstr  "مجلد الهدف: {}"
+
+msgid   "Target distribution"
+msgstr  "التوزيعة الهدف"
 
 msgid   "The .changes file is already signed"
 msgstr  "ملف .changes موقَّع بالفعل"
@@ -191,14 +248,17 @@ msgstr  "ملف .changes غير موقَّع بعد"
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
 msgstr  "ملف .changes موقَّع بالمفتاح المحدد (debsign يوقّع أيضًا ملفي .dsc و .buildinfo المُشار إليهما)"
 
+msgid   "The binary build failed; building the source package only"
+msgstr  "فشل البناء الثنائي؛ سيتم بناء الحزمة المصدرية فقط"
+
 msgid   "The binary package does not include a copyright file."
-msgstr  ""
+msgstr  "لا تتضمن الحزمة الثنائية ملف حقوق نشر."
 
 msgid   "The changelog entry is already sealed with the target version"
-msgstr  ""
+msgstr  "مدخلة سجل التغييرات مختومة بالفعل بالإصدار الهدف"
 
 msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
-msgstr  ""
+msgstr  "الحزمة موقعة: يمكنك رفعها إلى الـ PPA بزر 'Upload to PPA'"
 
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
 msgstr  "تُرسل الحزمة باستخدام dput؛ لا يقبل PPA إلا الإرسالات الموقعة بمفتاح GPG مؤكد في حساب Launchpad"
@@ -206,14 +266,20 @@ msgstr  "تُرسل الحزمة باستخدام dput؛ لا يقبل PPA إل�
 msgid   "The picked .changes file is already signed; it can be uploaded directly"
 msgstr  "ملف .changes المختار موقَّع بالفعل؛ يمكن إرساله مباشرة"
 
+msgid   "The source package build failed"
+msgstr  "فشل بناء الحزمة المصدرية"
+
 msgid   "The target series is not concrete enough"
 msgstr  "السلسلة الهدف غير محددة بما يكفي"
 
 msgid   "Unexpected changes file: {}"
 msgstr  "ملف changes غير متوقع: {}"
 
+msgid   "Unexpected error while copying the source package"
+msgstr  "خطأ غير متوقع أثناء نسخ الحزمة المصدرية"
+
 msgid   "Updated the Version field of debian/control: {} -> {}"
-msgstr  ""
+msgstr  "تم تحديث حقل Version في debian/control: {} -> {}"
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
 msgstr  "يرسل ملفات حزمة مصدرية موجودة إلى PPA: اختر ملف .changes الخاص بها، ووقّعه إذا لزم الأمر وأرسله باستخدام dput."
@@ -1948,3 +2014,4 @@ msgid   "Select the source package (.dsc)"
 msgstr  "اختر حزمة المصدر (.dsc)"
 
 msgid   "Select the upstream source directory"
+msgstr  "اختر مجلد المصدر الأصلي (upstream)"

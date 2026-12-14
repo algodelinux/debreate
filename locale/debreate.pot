@@ -12,7 +12,7 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 2.6\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2026-12-14 12:00\n"
+        "POT-Creation-Date: 2026-12-14 16:00+0100\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
         "Language: \n"
@@ -20,6 +20,9 @@ msgstr  "Project-Id-Version: Debreate 2.6\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
 msgid   "=== Generating .changes: {} / {} ==="
+msgstr  ""
+
+msgid   "'dpkg-buildpackage' is required to retarget the source package"
 msgstr  ""
 
 msgid   "=== Project file created: {} ===\n"
@@ -46,6 +49,9 @@ msgstr  ""
 msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
 msgstr  ""
 
+msgid   "Artifact: {}"
+msgstr  ""
+
 msgid   "Binary package (.deb)"
 msgstr  ""
 
@@ -53,6 +59,9 @@ msgid   "Build a Debian source package, from an existing binary .deb, and option
 msgstr  ""
 
 msgid   "Build source"
+msgstr  ""
+
+msgid   "Building source and binary packages"
 msgstr  ""
 
 msgid   "Building source package"
@@ -68,6 +77,18 @@ msgid   "Changes file (.changes)"
 msgstr  ""
 
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
+msgstr  ""
+
+msgid   "Collecting artifacts"
+msgstr  ""
+
+msgid   "Copy source"
+msgstr  ""
+
+msgid   "Copying source package"
+msgstr  ""
+
+msgid   "Copying to {}..."
 msgstr  ""
 
 msgid   "Copyright..."
@@ -112,10 +133,27 @@ msgstr  ""
 msgid   "Importing file: {}"
 msgstr  ""
 
+msgid   "Invalid changelog heading in the source package"
+msgstr  ""
+
+msgid   "Invalid path in the source tarball: {}"
+msgstr  ""
+
 msgid   "New release"
 msgstr  ""
 
+msgid   "No 'debian' directory found in the source tree"
+msgstr  ""
+
+msgid   "No 'debian/changelog' found in the source tree"
+msgstr  ""
+
 msgid   "None of the built distributions can be uploaded to a PPA"
+msgstr  ""
+
+msgid   ""
+"Only the '~<distribution>' version suffix changes; the version base is "
+"kept and no revision is added"
 msgstr  ""
 
 msgid   "Page {} does not override inherited method Get"
@@ -145,7 +183,13 @@ msgstr  ""
 msgid   "Select a changes file (.changes) first"
 msgstr  ""
 
+msgid   "Select a target distribution"
+msgstr  ""
+
 msgid   "Select a valid source directory (it must contain debian/control and debian/changelog)"
+msgstr  ""
+
+msgid   "Select a valid source package (.dsc) and a target distribution"
 msgstr  ""
 
 msgid   "Select at least one package type to build"
@@ -169,6 +213,9 @@ msgstr  ""
 msgid   "Source package build failed"
 msgstr  ""
 
+msgid   "Source package created for {}"
+msgstr  ""
+
 msgid   "Source package created successfully:\n{}"
 msgstr  ""
 
@@ -178,6 +225,12 @@ msgstr  ""
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
 msgstr  ""
 
+msgid   "Target directory: {}"
+msgstr  ""
+
+msgid   "Target distribution"
+msgstr  ""
+
 msgid   "The .changes file is already signed"
 msgstr  ""
 
@@ -185,6 +238,9 @@ msgid   "The .changes file is not signed yet"
 msgstr  ""
 
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
+msgstr  ""
+
+msgid   "The binary build failed; building the source package only"
 msgstr  ""
 
 msgid   "The binary package does not include a copyright file."
@@ -202,10 +258,16 @@ msgstr  ""
 msgid   "The picked .changes file is already signed; it can be uploaded directly"
 msgstr  ""
 
+msgid   "The source package build failed"
+msgstr  ""
+
 msgid   "The target series is not concrete enough"
 msgstr  ""
 
 msgid   "Unexpected changes file: {}"
+msgstr  ""
+
+msgid   "Unexpected error while copying the source package"
 msgstr  ""
 
 msgid   "Updated the Version field of debian/control: {} -> {}"

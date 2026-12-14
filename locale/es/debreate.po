@@ -3,6 +3,11 @@ msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gma
 msgid   "=== Generating .changes: {} / {} ==="
 msgstr  "=== Generando .changes: {} / {} ==="
 
+msgid   "'dpkg-buildpackage' is required to retarget the source package"
+msgstr  ""
+"Se necesita 'dpkg-buildpackage' para copiar el paquete fuente a otra "
+"distribución"
+
 msgid   "=== Project file created: {} ===\n"
 msgstr  "=== Fichero de proyecto creado: {} ===\n"
 
@@ -27,6 +32,9 @@ msgstr  "Añadiendo la entrada del changelog (dch)..."
 msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
 msgstr  "Añade la entrada del changelog (dch), construye el paquete fuente y lo deja listo para firmar y subir"
 
+msgid   "Artifact: {}"
+msgstr  "Artefacto: {}"
+
 msgid   "Binary package (.deb)"
 msgstr  "Paquete binario (.deb)"
 
@@ -35,6 +43,9 @@ msgstr  "Construye un paquete fuente Debian a partir de un binario .deb existent
 
 msgid   "Build source"
 msgstr  "Construir fuente"
+
+msgid   "Building source and binary packages"
+msgstr  "Construyendo los paquetes fuente y binario"
 
 msgid   "Building source package"
 msgstr  "Construyendo paquete fuente"
@@ -50,6 +61,18 @@ msgstr  "Fichero de cambios (.changes)"
 
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
 msgstr  "Elige una serie concreta de Ubuntu (p. ej. noble o jammy) en el fichero de cambios"
+
+msgid   "Collecting artifacts"
+msgstr  "Recogiendo artefactos"
+
+msgid   "Copy source"
+msgstr  "Copiar fuente"
+
+msgid   "Copying source package"
+msgstr  "Copiando paquete fuente"
+
+msgid   "Copying to {}..."
+msgstr  "Copiando a {}..."
 
 msgid   "Copyright..."
 msgstr  "Copyright..."
@@ -93,11 +116,30 @@ msgstr  "Información de ayuda para la página \"{}\""
 msgid   "Importing file: {}"
 msgstr  "Importando archivo: {}"
 
+msgid   "Invalid changelog heading in the source package"
+msgstr  "Cabecera de changelog inválida en el paquete fuente"
+
+msgid   "Invalid path in the source tarball: {}"
+msgstr  "Ruta inválida en el archivo tar fuente: {}"
+
 msgid   "New release"
 msgstr  "Nueva versión"
 
+msgid   "No 'debian' directory found in the source tree"
+msgstr  "No se encontró el directorio 'debian' en el árbol fuente"
+
+msgid   "No 'debian/changelog' found in the source tree"
+msgstr  "No se encontró 'debian/changelog' en el árbol fuente"
+
 msgid   "None of the built distributions can be uploaded to a PPA"
 msgstr  "Ninguna de las distribuciones construidas se puede subir a un PPA"
+
+msgid   ""
+"Only the '~<distribution>' version suffix changes; the version base is "
+"kept and no revision is added"
+msgstr  ""
+"Solo cambia el sufijo de versión '~<distribución>'; se mantiene la versión "
+"base y no se añade ninguna revisión"
 
 msgid   "Page {} does not override inherited method Get"
 msgstr  "La página {} no sobrescribe el método heredado Get"
@@ -126,8 +168,14 @@ msgstr  "Selecciona un fichero de cambios (.changes)"
 msgid   "Select a changes file (.changes) first"
 msgstr  "Selecciona primero un fichero de cambios (.changes)"
 
+msgid   "Select a target distribution"
+msgstr  "Seleccione una distribución de destino"
+
 msgid   "Select a valid source directory (it must contain debian/control and debian/changelog)"
 msgstr  "Selecciona un directorio fuente válido (debe contener debian/control y debian/changelog)"
+
+msgid   "Select a valid source package (.dsc) and a target distribution"
+msgstr  "Seleccione un paquete fuente válido (.dsc) y una distribución de destino"
 
 msgid   "Select at least one package type to build"
 msgstr  "Selecciona al menos un tipo de paquete para construir"
@@ -150,6 +198,9 @@ msgstr  "Paquete fuente"
 msgid   "Source package build failed"
 msgstr  "Falló la construcción del paquete fuente"
 
+msgid   "Source package created for {}"
+msgstr  "Paquete fuente creado para {}"
+
 msgid   "Source package created successfully:\n{}"
 msgstr  "Paquete fuente creado correctamente:\n{}"
 
@@ -159,6 +210,12 @@ msgstr  "Paquete fuente generado: {}"
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
 msgstr  "Resumen de los datos del paquete y construcción final. Elige un destino, un paquete binario .deb o un paquete fuente; solo se muestran las opciones del destino seleccionado."
 
+msgid   "Target directory: {}"
+msgstr  "Directorio de destino: {}"
+
+msgid   "Target distribution"
+msgstr  "Distribución de destino"
+
 msgid   "The .changes file is already signed"
 msgstr  "El fichero .changes ya está firmado"
 
@@ -167,6 +224,9 @@ msgstr  "El fichero .changes todavía no está firmado"
 
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
 msgstr  "El fichero .changes se firma con la clave seleccionada (debsign también firma el .dsc y el .buildinfo referenciados)"
+
+msgid   "The binary build failed; building the source package only"
+msgstr  "La construcción binaria falló; se construye solo el paquete fuente"
 
 msgid   "The binary package does not include a copyright file."
 msgstr  "El paquete binario no incluye un fichero de copyright."
@@ -183,11 +243,17 @@ msgstr  "El paquete se sube con dput; un PPA solo acepta subidas firmadas con un
 msgid   "The picked .changes file is already signed; it can be uploaded directly"
 msgstr  "El fichero .changes elegido ya está firmado; se puede subir directamente"
 
+msgid   "The source package build failed"
+msgstr  "Falló la construcción del paquete fuente"
+
 msgid   "The target series is not concrete enough"
 msgstr  "La serie de destino no es lo bastante concreta"
 
 msgid   "Unexpected changes file: {}"
 msgstr  "Fichero de cambios inesperado: {}"
+
+msgid   "Unexpected error while copying the source package"
+msgstr  "Error inesperado al copiar el paquete fuente"
 
 msgid   "Updated the Version field of debian/control: {} -> {}"
 msgstr  "Actualizado el campo Version de debian/control: {} -> {}"

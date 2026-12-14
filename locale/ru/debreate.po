@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-11 00:30+0100"
+        "PO-Revision-Date: 2026-12-14 16:00+0100\n"
         "Last-Translator: Zhmurkov Sergey <LL@li.org>\n"
         "Language-Team: Russian <LL@li.org>\n"
         "Language: ru\n"
@@ -23,6 +23,11 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Content-Transfer-Encoding: 8bit\n"
 msgid   "=== Generating .changes: {} / {} ==="
 msgstr  "=== Генерация .changes: {} / {} ==="
+
+msgid   "'dpkg-buildpackage' is required to retarget the source package"
+msgstr  ""
+"Для копирования исходного пакета в другой дистрибутив требуется "
+"'dpkg-buildpackage'"
 
 msgid   "=== Project file created: {} ===\n"
 msgstr  "=== Файл проекта создан: {} ===\n"
@@ -40,13 +45,18 @@ msgid   "=== lintian (source) ===\n"
 msgstr  "=== lintian (source) ===\n"
 
 msgid   "Add Copyright"
-msgstr  ""
+msgstr  "Добавить авторские права"
 
 msgid   "Adding the changelog entry (dch)..."
 msgstr  "Добавление записи в changelog (dch)..."
 
 msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
 msgstr  ""
+"Добавляет запись в changelog (dch), собирает исходный пакет и оставляет "
+"его готовым к подписи и загрузке"
+
+msgid   "Artifact: {}"
+msgstr  "Артефакт: {}"
 
 msgid   "Binary package (.deb)"
 msgstr  "Бинарный пакет (.deb)"
@@ -56,6 +66,9 @@ msgstr  "Собирает исходный пакет Debian из существ
 
 msgid   "Build source"
 msgstr  "Собрать исходный пакет"
+
+msgid   "Building source and binary packages"
+msgstr  "Сборка исходного и двоичного пакетов"
 
 msgid   "Building source package"
 msgstr  "Сборка исходного пакета"
@@ -72,11 +85,23 @@ msgstr  "Файл changes (.changes)"
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
 msgstr  "Выберите конкретную серию Ubuntu (напр. noble или jammy) в файле changes"
 
+msgid   "Collecting artifacts"
+msgstr  "Сбор артефактов"
+
+msgid   "Copy source"
+msgstr  "Копировать исходный пакет"
+
+msgid   "Copying source package"
+msgstr  "Копирование исходного пакета"
+
+msgid   "Copying to {}..."
+msgstr  "Копирование в {}..."
+
 msgid   "Copyright..."
-msgstr  ""
+msgstr  "Авторские права..."
 
 msgid   "Copyright: added to the source packages"
-msgstr  ""
+msgstr  "Авторские права: добавлены в исходные пакеты"
 
 msgid   "Could not find the generated .changes file"
 msgstr  "Не удалось найти сгенерированный файл .changes"
@@ -114,11 +139,30 @@ msgstr  "Справка для страницы \"{}\""
 msgid   "Importing file: {}"
 msgstr  "Импорт файла: {}"
 
+msgid   "Invalid changelog heading in the source package"
+msgstr  "Неверный заголовок changelog в исходном пакете"
+
+msgid   "Invalid path in the source tarball: {}"
+msgstr  "Недопустимый путь в архиве исходных текстов: {}"
+
 msgid   "New release"
 msgstr  "Новый выпуск"
 
+msgid   "No 'debian' directory found in the source tree"
+msgstr  "В дереве исходных текстов не найден каталог 'debian'"
+
+msgid   "No 'debian/changelog' found in the source tree"
+msgstr  "В дереве исходных текстов не найден 'debian/changelog'"
+
 msgid   "None of the built distributions can be uploaded to a PPA"
 msgstr  "Ни одна из собранных дистрибуций не может быть отправлена в PPA"
+
+msgid   ""
+"Only the '~<distribution>' version suffix changes; the version base is "
+"kept and no revision is added"
+msgstr  ""
+"Меняется только суффикс версии '~<дистрибутив>'; базовая версия "
+"сохраняется, номер сборки не добавляется"
 
 msgid   "Page {} does not override inherited method Get"
 msgstr  "Страница {} не переопределяет унаследованный метод Get"
@@ -147,8 +191,14 @@ msgstr  "Выберите файл changes (.changes)"
 msgid   "Select a changes file (.changes) first"
 msgstr  "Сначала выберите файл changes (.changes)"
 
+msgid   "Select a target distribution"
+msgstr  "Выберите целевой дистрибутив"
+
 msgid   "Select a valid source directory (it must contain debian/control and debian/changelog)"
 msgstr  "Выберите допустимый каталог исходников (он должен содержать debian/control и debian/changelog)"
+
+msgid   "Select a valid source package (.dsc) and a target distribution"
+msgstr  "Выберите корректный исходный пакет (.dsc) и целевой дистрибутив"
 
 msgid   "Select at least one package type to build"
 msgstr  "Выберите хотя бы один тип пакета для сборки"
@@ -171,6 +221,9 @@ msgstr  "Исходный пакет"
 msgid   "Source package build failed"
 msgstr  "Сборка исходного пакета завершилась с ошибкой"
 
+msgid   "Source package created for {}"
+msgstr  "Исходный пакет создан для {}"
+
 msgid   "Source package created successfully:\n{}"
 msgstr  "Исходный пакет успешно создан:\n{}"
 
@@ -179,6 +232,12 @@ msgstr  "Исходный пакет сгенерирован: {}"
 
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
 msgstr  "Сводка данных пакета и финальной сборки. Выберите одну цель: бинарный .deb или исходный пакет; показываются только опции выбранной цели."
+
+msgid   "Target directory: {}"
+msgstr  "Каталог назначения: {}"
+
+msgid   "Target distribution"
+msgstr  "Целевой дистрибутив"
 
 msgid   "The .changes file is already signed"
 msgstr  "Файл .changes уже подписан"
@@ -189,14 +248,17 @@ msgstr  "Файл .changes ещё не подписан"
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
 msgstr  "Файл .changes подписан выбранным ключом (debsign также подписывает указанные .dsc и .buildinfo)"
 
+msgid   "The binary build failed; building the source package only"
+msgstr  "Двоичная сборка не удалась; выполняется сборка только исходного пакета"
+
 msgid   "The binary package does not include a copyright file."
-msgstr  ""
+msgstr  "Двоичный пакет не содержит файла авторских прав."
 
 msgid   "The changelog entry is already sealed with the target version"
-msgstr  ""
+msgstr  "Запись в changelog уже запечатана целевой версией"
 
 msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
-msgstr  ""
+msgstr  "Пакет подписан: его можно загрузить в PPA кнопкой 'Upload to PPA'"
 
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
 msgstr  "Пакет отправляется с помощью dput; PPA принимает только отправки, подписанные ключом GPG, подтверждённым в аккаунте Launchpad"
@@ -204,14 +266,20 @@ msgstr  "Пакет отправляется с помощью dput; PPA при�
 msgid   "The picked .changes file is already signed; it can be uploaded directly"
 msgstr  "Выбранный файл .changes уже подписан; его можно отправить напрямую"
 
+msgid   "The source package build failed"
+msgstr  "Не удалось собрать исходный пакет"
+
 msgid   "The target series is not concrete enough"
 msgstr  "Целевая серия недостаточно конкретна"
 
 msgid   "Unexpected changes file: {}"
 msgstr  "Неожиданный файл changes: {}"
 
+msgid   "Unexpected error while copying the source package"
+msgstr  "Неожиданная ошибка при копировании исходного пакета"
+
 msgid   "Updated the Version field of debian/control: {} -> {}"
-msgstr  ""
+msgstr  "Обновлено поле Version в debian/control: {} -> {}"
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
 msgstr  "Отправляет артефакты существующего исходного пакета в PPA: выберите его файл .changes, подпишите при необходимости и отправьте с помощью dput."

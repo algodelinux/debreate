@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-11 00:30+0100"
+        "PO-Revision-Date: 2026-12-14 16:00+0100\n"
         "Last-Translator: Jordan Irwin <antumdeluge@gmail.com>\n"
         "Language-Team: Italian <antumdeluge@gmail.com>\n"
         "Language: it\n"
@@ -23,6 +23,11 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Content-Transfer-Encoding: 8bit\n"
 msgid   "=== Generating .changes: {} / {} ==="
 msgstr  "=== Generazione del .changes: {} / {} ==="
+
+msgid   "'dpkg-buildpackage' is required to retarget the source package"
+msgstr  ""
+"'dpkg-buildpackage' è necessario per copiare il pacchetto sorgente in "
+"un'altra distribuzione"
 
 msgid   "=== Project file created: {} ===\n"
 msgstr  "=== File di progetto creato: {} ===\n"
@@ -40,13 +45,18 @@ msgid   "=== lintian (source) ===\n"
 msgstr  "=== lintian (source) ===\n"
 
 msgid   "Add Copyright"
-msgstr  ""
+msgstr  "Aggiungi copyright"
 
 msgid   "Adding the changelog entry (dch)..."
 msgstr  "Aggiunta della voce del changelog (dch)..."
 
 msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
 msgstr  ""
+"Aggiunge la voce del changelog (dch), costruisce il pacchetto sorgente e "
+"lo lascia pronto per firmare e caricare"
+
+msgid   "Artifact: {}"
+msgstr  "Artefatto: {}"
 
 msgid   "Binary package (.deb)"
 msgstr  "Pacchetto binario (.deb)"
@@ -56,6 +66,9 @@ msgstr  "Compila un pacchetto sorgente Debian a partire da un .deb binario esist
 
 msgid   "Build source"
 msgstr  "Compila sorgente"
+
+msgid   "Building source and binary packages"
+msgstr  "Compilazione dei pacchetti sorgente e binario"
 
 msgid   "Building source package"
 msgstr  "Compilazione del pacchetto sorgente"
@@ -72,11 +85,23 @@ msgstr  "File changes (.changes)"
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
 msgstr  "Scegli una serie Ubuntu concreta (es. noble o jammy) nel file changes"
 
+msgid   "Collecting artifacts"
+msgstr  "Raccolta degli artefatti"
+
+msgid   "Copy source"
+msgstr  "Copia sorgente"
+
+msgid   "Copying source package"
+msgstr  "Copia del pacchetto sorgente"
+
+msgid   "Copying to {}..."
+msgstr  "Copia verso {}..."
+
 msgid   "Copyright..."
-msgstr  ""
+msgstr  "Copyright..."
 
 msgid   "Copyright: added to the source packages"
-msgstr  ""
+msgstr  "Copyright: aggiunto ai pacchetti sorgente"
 
 msgid   "Could not find the generated .changes file"
 msgstr  "Impossibile trovare il file .changes generato"
@@ -114,11 +139,30 @@ msgstr  "Informazioni della guida per la pagina \"{}\""
 msgid   "Importing file: {}"
 msgstr  "Importazione del file: {}"
 
+msgid   "Invalid changelog heading in the source package"
+msgstr  "Intestazione del changelog non valida nel pacchetto sorgente"
+
+msgid   "Invalid path in the source tarball: {}"
+msgstr  "Percorso non valido nell'archivio sorgente: {}"
+
 msgid   "New release"
 msgstr  "Nuova versione"
 
+msgid   "No 'debian' directory found in the source tree"
+msgstr  "Nessuna directory 'debian' trovata nell'albero sorgente"
+
+msgid   "No 'debian/changelog' found in the source tree"
+msgstr  "'debian/changelog' non trovato nell'albero sorgente"
+
 msgid   "None of the built distributions can be uploaded to a PPA"
 msgstr  "Nessuna delle distribuzioni compilate può essere inviata a un PPA"
+
+msgid   ""
+"Only the '~<distribution>' version suffix changes; the version base is "
+"kept and no revision is added"
+msgstr  ""
+"Cambia solo il suffisso di versione '~<distribuzione>'; la versione base "
+"resta invariata e non viene aggiunta alcuna revisione"
 
 msgid   "Page {} does not override inherited method Get"
 msgstr  "La pagina {} non sovrascrive il metodo ereditato Get"
@@ -147,8 +191,16 @@ msgstr  "Seleziona un file changes (.changes)"
 msgid   "Select a changes file (.changes) first"
 msgstr  "Seleziona prima un file changes (.changes)"
 
+msgid   "Select a target distribution"
+msgstr  "Selezionare una distribuzione di destinazione"
+
 msgid   "Select a valid source directory (it must contain debian/control and debian/changelog)"
 msgstr  "Seleziona una directory sorgente valida (deve contenere debian/control e debian/changelog)"
+
+msgid   "Select a valid source package (.dsc) and a target distribution"
+msgstr  ""
+"Selezionare un pacchetto sorgente valido (.dsc) e una distribuzione di "
+"destinazione"
 
 msgid   "Select at least one package type to build"
 msgstr  "Seleziona almeno un tipo di pacchetto da compilare"
@@ -171,6 +223,9 @@ msgstr  "Pacchetto sorgente"
 msgid   "Source package build failed"
 msgstr  "Compilazione del pacchetto sorgente non riuscita"
 
+msgid   "Source package created for {}"
+msgstr  "Pacchetto sorgente creato per {}"
+
 msgid   "Source package created successfully:\n{}"
 msgstr  "Pacchetto sorgente creato correttamente:\n{}"
 
@@ -179,6 +234,12 @@ msgstr  "Pacchetto sorgente generato: {}"
 
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
 msgstr  "Riepilogo dei dati del pacchetto e compilazione finale. Scegli una destinazione, un .deb binario o un pacchetto sorgente; vengono mostrate solo le opzioni della destinazione scelta."
+
+msgid   "Target directory: {}"
+msgstr  "Cartella di destinazione: {}"
+
+msgid   "Target distribution"
+msgstr  "Distribuzione di destinazione"
 
 msgid   "The .changes file is already signed"
 msgstr  "Il file .changes è già firmato"
@@ -189,14 +250,21 @@ msgstr  "Il file .changes non è ancora firmato"
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
 msgstr  "Il file .changes è firmato con la chiave selezionata (debsign firma anche il .dsc e il .buildinfo referenziati)"
 
-msgid   "The binary package does not include a copyright file."
+msgid   "The binary build failed; building the source package only"
 msgstr  ""
+"La compilazione binaria non è riuscita; si costruisce solo il pacchetto "
+"sorgente"
+
+msgid   "The binary package does not include a copyright file."
+msgstr  "Il pacchetto binario non include un file di copyright."
 
 msgid   "The changelog entry is already sealed with the target version"
-msgstr  ""
+msgstr  "La voce del changelog è già sigillata con la versione di destinazione"
 
 msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
 msgstr  ""
+"Il pacchetto è firmato: puoi caricarlo sul PPA con il pulsante 'Upload to "
+"PPA'"
 
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
 msgstr  "Il pacchetto viene inviato con dput; un PPA accetta solo invii firmati con una chiave GPG confermata sull'account Launchpad"
@@ -204,14 +272,20 @@ msgstr  "Il pacchetto viene inviato con dput; un PPA accetta solo invii firmati 
 msgid   "The picked .changes file is already signed; it can be uploaded directly"
 msgstr  "Il file .changes scelto è già firmato; può essere inviato direttamente"
 
+msgid   "The source package build failed"
+msgstr  "Compilazione del pacchetto sorgente non riuscita"
+
 msgid   "The target series is not concrete enough"
 msgstr  "La serie di destinazione non è abbastanza concreta"
 
 msgid   "Unexpected changes file: {}"
 msgstr  "File changes inatteso: {}"
 
+msgid   "Unexpected error while copying the source package"
+msgstr  "Errore imprevisto durante la copia del pacchetto sorgente"
+
 msgid   "Updated the Version field of debian/control: {} -> {}"
-msgstr  ""
+msgstr  "Aggiornato il campo Version di debian/control: {} -> {}"
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
 msgstr  "Invia gli artefatti di un pacchetto sorgente esistente a un PPA: scegli il suo file .changes, firmalo se necessario e invialo con dput."
@@ -2147,3 +2221,7 @@ msgid   "The distribution names cache has been updated but Debreate needs to res
 msgstr  "La cache dei nomi di distribuzione è stata aggiornata ma Debreate deve essere riavviato per riflettere le modifiche nella pagina changelog"
 
 msgid   "The fingerprint was copied to the clipboard.\nLaunchpad requires you to confirm the key on your account before\na PPA accepts packages signed with it.\n\nOpen the Launchpad page now?"
+msgstr  ""
+"L'impronta è stata copiata negli appunti.\nLaunchpad richiede di "
+"confermare la chiave sul tuo account prima\nche un PPA accetti pacchetti "
+"firmati con essa.\n\nAprire la pagina Launchpad adesso?"

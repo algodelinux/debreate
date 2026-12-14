@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-11 00:30+0100"
+        "PO-Revision-Date: 2026-12-14 16:00+0100\n"
         "Last-Translator: Philippe Dalet <philippe.dalet@ac-toulouse.fr>\n"
         "Language-Team: French <philippe.dalet@ac-toulouse.fr>\n"
         "Language: fr\n"
@@ -24,6 +24,11 @@ msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "X-Generator: Poedit 1.8.7.1\n"
 msgid   "=== Generating .changes: {} / {} ==="
 msgstr  "=== Génération du .changes : {} / {} ==="
+
+msgid   "'dpkg-buildpackage' is required to retarget the source package"
+msgstr  ""
+"'dpkg-buildpackage' est requis pour copier le paquet source vers une autre "
+"distribution"
 
 msgid   "=== Project file created: {} ===\n"
 msgstr  "=== Fichier projet créé : {} ===\n"
@@ -41,13 +46,18 @@ msgid   "=== lintian (source) ===\n"
 msgstr  "=== lintian (source) ===\n"
 
 msgid   "Add Copyright"
-msgstr  ""
+msgstr  "Ajouter le copyright"
 
 msgid   "Adding the changelog entry (dch)..."
 msgstr  "Ajout de l'entrée du changelog (dch)..."
 
 msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
 msgstr  ""
+"Ajoute l'entrée du changelog (dch), construit le paquet source et le "
+"laisse prêt à signer et téléverser"
+
+msgid   "Artifact: {}"
+msgstr  "Artefact : {}"
 
 msgid   "Binary package (.deb)"
 msgstr  "Paquet binaire (.deb)"
@@ -57,6 +67,9 @@ msgstr  "Construit un paquet source Debian à partir d'un .deb binaire existant,
 
 msgid   "Build source"
 msgstr  "Construire la source"
+
+msgid   "Building source and binary packages"
+msgstr  "Construction des paquets source et binaire"
 
 msgid   "Building source package"
 msgstr  "Construction du paquet source"
@@ -73,11 +86,23 @@ msgstr  "Fichier changes (.changes)"
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
 msgstr  "Choisissez une série Ubuntu concrète (p. ex. noble ou jammy) dans le fichier changes"
 
+msgid   "Collecting artifacts"
+msgstr  "Collecte des artefacts"
+
+msgid   "Copy source"
+msgstr  "Copier la source"
+
+msgid   "Copying source package"
+msgstr  "Copie du paquet source"
+
+msgid   "Copying to {}..."
+msgstr  "Copie vers {}..."
+
 msgid   "Copyright..."
-msgstr  ""
+msgstr  "Copyright..."
 
 msgid   "Copyright: added to the source packages"
-msgstr  ""
+msgstr  "Copyright : ajouté aux paquets source"
 
 msgid   "Could not find the generated .changes file"
 msgstr  "Impossible de trouver le fichier .changes généré"
@@ -115,11 +140,30 @@ msgstr  "Aide pour la page \"{}\""
 msgid   "Importing file: {}"
 msgstr  "Import du fichier : {}"
 
+msgid   "Invalid changelog heading in the source package"
+msgstr  "En-tête de changelog invalide dans le paquet source"
+
+msgid   "Invalid path in the source tarball: {}"
+msgstr  "Chemin invalide dans l'archive source : {}"
+
 msgid   "New release"
 msgstr  "Nouvelle version"
 
+msgid   "No 'debian' directory found in the source tree"
+msgstr  "Aucun répertoire 'debian' trouvé dans l'arborescence source"
+
+msgid   "No 'debian/changelog' found in the source tree"
+msgstr  "Aucun 'debian/changelog' trouvé dans l'arborescence source"
+
 msgid   "None of the built distributions can be uploaded to a PPA"
 msgstr  "Aucune des distributions construites ne peut être envoyée à un PPA"
+
+msgid   ""
+"Only the '~<distribution>' version suffix changes; the version base is "
+"kept and no revision is added"
+msgstr  ""
+"Seul le suffixe de version '~<distribution>' change ; la version de base "
+"est conservée et aucune révision n'est ajoutée"
 
 msgid   "Page {} does not override inherited method Get"
 msgstr  "La page {} ne redéfinit pas la méthode héritée Get"
@@ -148,8 +192,14 @@ msgstr  "Sélectionnez un fichier changes (.changes)"
 msgid   "Select a changes file (.changes) first"
 msgstr  "Sélectionnez d'abord un fichier changes (.changes)"
 
+msgid   "Select a target distribution"
+msgstr  "Sélectionnez une distribution cible"
+
 msgid   "Select a valid source directory (it must contain debian/control and debian/changelog)"
 msgstr  "Sélectionnez un répertoire source valide (il doit contenir debian/control et debian/changelog)"
+
+msgid   "Select a valid source package (.dsc) and a target distribution"
+msgstr  "Sélectionnez un paquet source valide (.dsc) et une distribution cible"
 
 msgid   "Select at least one package type to build"
 msgstr  "Sélectionnez au moins un type de paquet à construire"
@@ -172,6 +222,9 @@ msgstr  "Paquet source"
 msgid   "Source package build failed"
 msgstr  "Échec de la construction du paquet source"
 
+msgid   "Source package created for {}"
+msgstr  "Paquet source créé pour {}"
+
 msgid   "Source package created successfully:\n{}"
 msgstr  "Paquet source créé avec succès :\n{}"
 
@@ -180,6 +233,12 @@ msgstr  "Paquet source généré : {}"
 
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
 msgstr  "Résumé des données du paquet et construction finale. Choisissez une cible, un .deb binaire ou un paquet source ; seules les options de la cible choisie sont affichées."
+
+msgid   "Target directory: {}"
+msgstr  "Répertoire de destination : {}"
+
+msgid   "Target distribution"
+msgstr  "Distribution cible"
 
 msgid   "The .changes file is already signed"
 msgstr  "Le fichier .changes est déjà signé"
@@ -190,14 +249,21 @@ msgstr  "Le fichier .changes n'est pas encore signé"
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
 msgstr  "Le fichier .changes est signé avec la clé sélectionnée (debsign signe aussi le .dsc et le .buildinfo référencés)"
 
-msgid   "The binary package does not include a copyright file."
+msgid   "The binary build failed; building the source package only"
 msgstr  ""
+"La construction binaire a échoué ; construction du paquet source "
+"uniquement"
+
+msgid   "The binary package does not include a copyright file."
+msgstr  "Le paquet binaire ne contient pas de fichier de copyright."
 
 msgid   "The changelog entry is already sealed with the target version"
-msgstr  ""
+msgstr  "L'entrée du changelog est déjà scellée avec la version cible"
 
 msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
 msgstr  ""
+"Le paquet est signé : vous pouvez le téléverser sur le PPA avec le bouton "
+"'Upload to PPA'"
 
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
 msgstr  "Le paquet est envoyé avec dput ; un PPA n'accepte que les envois signés avec une clé GPG confirmée sur le compte Launchpad"
@@ -205,14 +271,20 @@ msgstr  "Le paquet est envoyé avec dput ; un PPA n'accepte que les envois sign�
 msgid   "The picked .changes file is already signed; it can be uploaded directly"
 msgstr  "Le fichier .changes choisi est déjà signé ; il peut être envoyé directement"
 
+msgid   "The source package build failed"
+msgstr  "Échec de la construction du paquet source"
+
 msgid   "The target series is not concrete enough"
 msgstr  "La série cible n'est pas assez concrète"
 
 msgid   "Unexpected changes file: {}"
 msgstr  "Fichier changes inattendu : {}"
 
+msgid   "Unexpected error while copying the source package"
+msgstr  "Erreur inattendue lors de la copie du paquet source"
+
 msgid   "Updated the Version field of debian/control: {} -> {}"
-msgstr  ""
+msgstr  "Champ Version de debian/control mis à jour : {} -> {}"
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
 msgstr  "Envoie les artefacts d'un paquet source existant vers un PPA : choisissez son fichier .changes, signez-le si nécessaire et envoyez-le avec dput."
@@ -2148,3 +2220,7 @@ msgid   "The distribution names cache has been updated but Debreate needs to res
 msgstr  "Le cache des noms de distribution a été mis à jour mais Debreate doit redémarrer pour refléter les changements sur la page changelog"
 
 msgid   "The fingerprint was copied to the clipboard.\nLaunchpad requires you to confirm the key on your account before\na PPA accepts packages signed with it.\n\nOpen the Launchpad page now?"
+msgstr  ""
+"L'empreinte a été copiée dans le presse-papiers.\nLaunchpad exige que vous "
+"confirmiez la clé sur votre compte avant\nqu'un PPA accepte les paquets "
+"signés avec elle.\n\nOuvrir la page Launchpad maintenant ?"
