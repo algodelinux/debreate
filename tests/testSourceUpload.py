@@ -270,24 +270,31 @@ class PrefillableDistribution(unittest.TestCase):
     self.assertIsNone(_prefillableDistribution(""))
 
 class VersionForDistribution(unittest.TestCase):
-  """The dialog proposes the version with the target series appended.
+  """The dialog seals the version for the selected target series.
 
-  The suffix is only added when the version does not carry a '~codename'
-  one yet; versions already suffixed (with or without revision) are left
-  untouched. Only concrete Ubuntu series add it.
+  A '~codename' suffix pointing at another series (with or without
+  revision) is replaced by the new one; a suffix that is not a known
+  codename is preserved. Only concrete Ubuntu series add a suffix.
   """
 
   def test_appends_missing_suffix(self):
     self.assertEqual(_versionForDistribution("2.0.1", "noble"), "2.0.1~noble")
     self.assertEqual(_versionForDistribution("1:2.0", "jammy"), "1:2.0~jammy")
 
-  def test_suffixed_version_untouched(self):
-    self.assertEqual(_versionForDistribution("2.0.1~noble", "jammy"), "2.0.1~noble")
-    self.assertEqual(_versionForDistribution("2.0.1~noble1", "jammy"), "2.0.1~noble1")
+  def test_other_series_suffix_replaced(self):
+    self.assertEqual(_versionForDistribution("2.0.1~noble", "jammy"), "2.0.1~jammy")
+    self.assertEqual(_versionForDistribution("2.0.1~noble1", "jammy"), "2.0.1~jammy")
+
+  def test_switching_back_forth_does_not_pile_up(self):
+    version = _versionForDistribution("2.0.1", "noble")
+    version = _versionForDistribution(version, "jammy")
+    version = _versionForDistribution(version, "noble")
+    self.assertEqual(version, "2.0.1~noble")
 
   def test_only_concrete_ubuntu_series_add_suffix(self):
     self.assertEqual(_versionForDistribution("2.0.1", "unstable"), "2.0.1")
     self.assertEqual(_versionForDistribution("2.0.1", "ubuntu"), "2.0.1")
+    self.assertEqual(_versionForDistribution("2.0.1~noble1", "unstable"), "2.0.1")
 
   def test_non_codename_suffix_still_gets_series(self):
     self.assertEqual(_versionForDistribution("2.0.1~beta1", "noble"), "2.0.1~beta1~noble")
