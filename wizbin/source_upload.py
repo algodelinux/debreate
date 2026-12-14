@@ -152,6 +152,25 @@ def _parseChangelogHead(path):
   return (fields.group(1).strip(), fields.group(2).strip(), "\n".join(body))
 
 
+## Distribution to preselect in the 'Generate Changes File' dialog.
+#
+#  Only a concrete Ubuntu series can be uploaded to a PPA: a changelog
+#  targeting a generic series ('ubuntu', 'devel'), a Debian release or a
+#  custom name keeps the dialog's default series instead of producing a
+#  .changes that dput would reject.
+#
+#  @param distribution
+#    Distribution of the changelog's top entry.
+#  @return
+#    \b \e str : concrete Ubuntu series to preselect, or `None` to keep
+#    the dialog's default.
+def _prefillableDistribution(distribution):
+  if distribution in UBUNTU_SERIES and distribution not in PPA_GENERIC_SERIES:
+    return distribution
+
+  return None
+
+
 ## File picker that shows a translatable placeholder while no file is chosen.
 class _ChangesPicker(wx.Panel):
   ## Constructor
@@ -245,7 +264,9 @@ class GenerateChangesDialog(BaseDialog):
       if version:
         self.txt_version.SetValue(version)
 
-      if distribution and distribution in DISTRIBUTIONS:
+      distribution = _prefillableDistribution(distribution)
+
+      if distribution:
         self.chc_distribution.SetStringSelection(_distLabel(distribution))
 
       if message:

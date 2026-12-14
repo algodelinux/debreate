@@ -66,7 +66,8 @@ if _WX_STUB:
 from dbr.config import DEFAULT_PPA_TARGET
 from dbr.sourcebuild import DISTRIBUTION_CODENAMES
 from wizbin.source_ppa import DEBIAN_RELEASES, PPA_GENERIC_SERIES, UBUNTU_SERIES
-from wizbin.source_upload import _parseChangelogHead, _parseControlFields
+from wizbin.source_upload import (_parseChangelogHead, _parseControlFields,
+    _prefillableDistribution)
 
 CHANGES = """Format: 1.8
 Source: toypkg
@@ -242,6 +243,31 @@ class ParseChangelogHead(unittest.TestCase):
 
   def test_missing_file_returns_none(self):
     self.assertIsNone(_parseChangelogHead(os.path.join(self._tmp, "missing")))
+
+class PrefillableDistribution(unittest.TestCase):
+  """Only a concrete Ubuntu series is prefilled in the changes dialog.
+
+  A generic series ('ubuntu', 'devel') or a Debian release would seal a
+  .changes that the PPA upload rejects ('The target series is not
+  concrete enough' / 'dput only accepts Ubuntu series').
+  """
+
+  def test_concrete_ubuntu_series_prefilled(self):
+    for series in ("noble", "jammy", "focal"):
+      self.assertEqual(_prefillableDistribution(series), series)
+
+  def test_generic_series_not_prefilled(self):
+    for series in PPA_GENERIC_SERIES:
+      self.assertIsNone(_prefillableDistribution(series))
+
+  def test_debian_releases_not_prefilled(self):
+    for release in DEBIAN_RELEASES:
+      self.assertIsNone(_prefillableDistribution(release))
+
+  def test_unknown_and_empty_not_prefilled(self):
+    self.assertIsNone(_prefillableDistribution("UNRELEASED"))
+    self.assertIsNone(_prefillableDistribution("custom"))
+    self.assertIsNone(_prefillableDistribution(""))
 
 def init():
   """Entry point for build.py's own test harness (libdbr.unittest.runTest).
