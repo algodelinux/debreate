@@ -189,18 +189,34 @@ def retargetSourcePackage(dsc_path, distribution, out_dir=None, progress=None):
 
     ## *** Rebuild the source package *** #
 
-    UpdateProgress(50, GT("Building source package"))
+    UpdateProgress(50, GT("Building source and binary packages"))
 
     dpkg_bp = shutil.which("dpkg-buildpackage")
 
     if not dpkg_bp:
       raise RuntimeError(GT("'dpkg-buildpackage' is required to retarget the source package"))
 
+    ## Full build: source AND binary package, written to the parent of the
+    ## tree. If the binary build fails (e.g. missing build dependencies),
+    ## fall back to a source-only build so the copy still succeeds.
+    warnings = []
+
     returncode, output = runWithProgress(progress,
-        [dpkg_bp, "-S", "-us", "-uc"], cwd=src_root)
+        [dpkg_bp, "-us", "-uc"], cwd=src_root)
 
     if returncode:
-      raise RuntimeError(output.strip() or GT("The source package build failed"))
+      warnings.append(GT("The binary build failed; building the source package only"))
+
+      returncode, output_src = runWithProgress(progress,
+          [dpkg_bp, "-S", "-us", "-uc"], cwd=src_root)
+
+      output = "{}\n{}".format(output, output_src)
+
+      if returncode:
+        raise RuntimeError(output.strip() or GT("The source package build failed"))
+
+    for WARNING in warnings:
+      output = "{}\n{}".format(WARNING, output)
 
     ## *** Collect the artifacts (written to the parent of the tree) *** #
 
