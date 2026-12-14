@@ -14,6 +14,7 @@
 #  @module wizbin.source_upload
 
 import os
+import re
 import subprocess
 import time
 import threading
@@ -107,6 +108,50 @@ def _parseControlFields(path):
   return fields
 
 
+## Reads the latest (top) entry of a Debian changelog.
+#
+#  Used to prefill the 'Generate Changes File' dialog from the source
+#  tree's own debian/changelog.
+#
+#  @param path
+#    Absolute path to a Debian changelog file.
+#  @return
+#    \b \e tuple : (version, distribution, message), or `None` if the
+#    file cannot be read or has no valid entry heading.
+def _parseChangelogHead(path):
+  try:
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
+      lines = f.read().splitlines()
+
+  except OSError:
+    return None
+
+  heading = None
+  body = []
+
+  for line in lines:
+    if heading:
+      # Message body: indented lines until the ' -- ' maintainer signature
+      if line.startswith(" -- "):
+        break
+
+      if line.strip():
+        body.append(line.strip())
+
+    elif re.match(r"^\S+\s*\([^)]+\)\s*\S+\s*;\s*urgency=\S+", line):
+      heading = line
+
+  if not heading:
+    return None
+
+  fields = re.match(r"^\S+\s*\(([^)]+)\)\s*([^;\s]+)", heading)
+
+  if not fields:
+    return None
+
+  return (fields.group(1).strip(), fields.group(2).strip(), "\n".join(body))
+
+
 ## File picker that shows a translatable placeholder while no file is chosen.
 class _ChangesPicker(wx.Panel):
   ## Constructor
@@ -179,7 +224,11 @@ class _ChangesPicker(wx.Panel):
 ## Dialog asking for the version & distribution of the generated .changes.
 class GenerateChangesDialog(BaseDialog):
   ## Constructor
-  def __init__(self, parent):
+  #
+  #  @param changelog
+  #    Optional \b \e tuple from the source tree's debian/changelog
+  #    (version, distribution, message) used to prefill the fields.
+  def __init__(self, parent, changelog=None):
     BaseDialog.__init__(self, parent, wx.ID_ANY, GT("Generate Changes File"))
 
     self.txt_version = wx.TextCtrl(self)
@@ -189,6 +238,18 @@ class GenerateChangesDialog(BaseDialog):
     self.chc_distribution.SetStringSelection(_distLabel("noble"))
 
     self.txt_message = wx.TextCtrl(self)
+
+    if changelog:
+      version, distribution, message = changelog
+
+      if version:
+        self.txt_version.SetValue(version)
+
+      if distribution and distribution in DISTRIBUTIONS:
+        self.chc_distribution.SetStringSelection(_distLabel(distribution))
+
+      if message:
+        self.txt_message.SetValue(message)
 
     lyt_fields = wx.FlexGridSizer(3, 2, 6, 8)
 
@@ -569,7 +630,8 @@ class Page(ui.page.Page):
       ShowErrorDialog(GT("Select a valid source directory (it must contain debian/control and debian/changelog)"))
       return
 
-    dialog = GenerateChangesDialog(ui.app.getMainWindow())
+    dialog = GenerateChangesDialog(ui.app.getMainWindow(),
+        changelog=_parseChangelogHead(changelog_path))
     confirmed = dialog.ShowModal() == wx.ID_OK
     version, distribution, message = dialog.GetValues()
     dialog.Destroy()

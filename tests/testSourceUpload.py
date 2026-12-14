@@ -66,7 +66,7 @@ if _WX_STUB:
 from dbr.config import DEFAULT_PPA_TARGET
 from dbr.sourcebuild import DISTRIBUTION_CODENAMES
 from wizbin.source_ppa import DEBIAN_RELEASES, PPA_GENERIC_SERIES, UBUNTU_SERIES
-from wizbin.source_upload import _parseControlFields
+from wizbin.source_upload import _parseChangelogHead, _parseControlFields
 
 CHANGES = """Format: 1.8
 Source: toypkg
@@ -187,6 +187,61 @@ class SeriesInvariants(unittest.TestCase):
     for series in ("noble", "jammy"):
       self.assertNotIn(series, PPA_GENERIC_SERIES)
 
+
+CHANGELOG = """debreate (2.0.1) noble; urgency=medium
+
+  * New release.
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Sat, 12 Dec 2026 10:00:00 +0100
+
+debreate (2.0) noble; urgency=medium
+
+  * Old entry.
+"""
+
+
+class ParseChangelogHead(unittest.TestCase):
+  """The 'Generate Changes File' dialog prefills from debian/changelog."""
+
+  def setUp(self):
+    self._tmp = tempfile.mkdtemp(prefix="sourceupload_cl_test_")
+
+  def _write(self, text):
+    path = os.path.join(self._tmp, "changelog")
+    with open(path, "w") as f:
+      f.write(text)
+    return path
+
+  def test_top_entry_parsed(self):
+    version, distribution, message = _parseChangelogHead(self._write(CHANGELOG))
+    self.assertEqual(version, "2.0.1")
+    self.assertEqual(distribution, "noble")
+    self.assertEqual(message, "* New release.")
+
+  def test_epoch_and_suffix_versions(self):
+    head = "pkg (1:2.0~noble1) jammy; urgency=low\n\n  * Fix.\n\n -- X <x@y>  Mon, 1 Jan 2026 00:00:00 +0100\n"
+    version, distribution, message = _parseChangelogHead(self._write(head))
+    self.assertEqual(version, "1:2.0~noble1")
+    self.assertEqual(distribution, "jammy")
+    self.assertEqual(message, "* Fix.")
+
+  def test_multi_line_message(self):
+    head = "pkg (0.8) unstable; urgency=high\n\n  * First.\n  * Second.\n\n -- X <x@y>  Mon, 1 Jan 2026 00:00:00 +0100\n"
+    version, _, message = _parseChangelogHead(self._write(head))
+    self.assertEqual(version, "0.8")
+    self.assertEqual(message, "* First.\n* Second.")
+
+  def test_comments_before_entry(self):
+    head = "# comment\n\npkg (1.0) trixie; urgency=medium\n\n  * Msg.\n\n -- X <x@y>  Mon, 1 Jan 2026 00:00:00 +0100\n"
+    version, distribution, _ = _parseChangelogHead(self._write(head))
+    self.assertEqual(version, "1.0")
+    self.assertEqual(distribution, "trixie")
+
+  def test_no_entry_returns_none(self):
+    self.assertIsNone(_parseChangelogHead(self._write("random text\nno changelog here\n")))
+
+  def test_missing_file_returns_none(self):
+    self.assertIsNone(_parseChangelogHead(os.path.join(self._tmp, "missing")))
 
 def init():
   """Entry point for build.py's own test harness (libdbr.unittest.runTest).
