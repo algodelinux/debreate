@@ -51,9 +51,10 @@
 <li><a href="#10-publicar-en-un-ppa-paso-a-paso">Publicar en un PPA paso a paso</a></li>
 <li><a href="#11-reconstruir-un-fuente-desde-un-binario">Reconstruir un fuente desde un binario</a></li>
 <li><a href="#12-importar-un-paquete-fuente">Importar un paquete fuente</a></li>
-<li><a href="#13-configuración-del-usuario">Configuración del usuario</a></li>
-<li><a href="#14-solución-de-problemas">Solución de problemas</a></li>
-<li><a href="#15-modo-tour-para-cursos-y-capturas">Modo tour (para cursos y capturas)</a></li>
+<li><a href="#13-copiar-un-paquete-fuente-a-otra-distribución">Copiar un paquete fuente a otra distribución</a></li>
+<li><a href="#14-configuración-del-usuario">Configuración del usuario</a></li>
+<li><a href="#15-solución-de-problemas">Solución de problemas</a></li>
+<li><a href="#16-modo-tour-para-cursos-y-capturas">Modo tour (para cursos y capturas)</a></li>
 </ol>
 
 <hr>
@@ -127,7 +128,7 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <ul>
 <li><strong>PROJECT</strong>: Welcome (bienvenida).</li>
 <li><strong>PACKAGE</strong>: Control, Depends, Files, Scripts, Changelog, Copyright, Menu y Summary (los datos del paquete).</li>
-<li><strong>PUBLISH</strong>: Build, Import source y Upload to PPA (la publicación).</li>
+<li><strong>PUBLISH</strong>: Build, Copy source, Import source y Upload to PPA (la publicación).</li>
 </ul>
 
 <hr>
@@ -281,6 +282,21 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <blockquote>Nota: si el binario añade o cambia el copyright con el diálogo, el registro lo indica con «Copyright: added to the source packages».</blockquote>
 
+<h3>Copy source</h3>
+
+<p>Copia un paquete fuente Debian existente (<code>.dsc</code>) para otra distribución, sin abrirlo como proyecto. Es la vía rápida cuando solo quieres «mover» un fuente a otra serie manteniendo intacta la versión base.</p>
+
+<figure><img src="manual-images/copy-source.png" alt="Página Copy source de Debreate"><figcaption>Página <strong>Copy source</strong>: selector del <code>.dsc</code>, distribución de destino y registro de resultado.</figcaption></figure>
+
+<ul>
+<li>Selecciona el <code>.dsc</code>; el panel <strong>Package information</strong> muestra la fuente, su versión y la distribución detectada.</li>
+<li>Elige la <strong>distribución de destino</strong> (por defecto, la detectada en tu sistema) y pulsa <strong>Copy source</strong>.</li>
+<li>La app extrae el tarball del fuente, reescribe la cabecera de <code>debian/changelog</code> con la distribución destino y reconstruye con <code>dpkg-buildpackage</code>: fuente y binario si es posible, solo fuente si el build binario falla (con aviso en el registro).</li>
+<li>Los artefactos (<code>.dsc</code>, tarball, <code>.changes</code>, <code>.buildinfo</code> y el <code>.deb</code> si se construyó) se escriben en un directorio <code>&lt;paquete&gt;_&lt;versión&gt;_source</code> dentro del directorio de proyectos de Debreate; el registro los lista con su ruta completa.</li>
+</ul>
+
+<blockquote>La versión base se conserva: solo cambia el sufijo <code>~distribución</code> y <strong>no se añade ninguna revisión</strong> (a diferencia de la página Build, que autoincrementa). <code>unstable</code> y <code>ubuntu</code> mantienen la versión sin sufijo. El <code>.changes</code> resultante se firma y sube desde la página <strong>Upload to PPA</strong>.</blockquote>
+
 <h3>Import source</h3>
 
 <p>Convierte un paquete fuente Debian existente (<code>.dsc</code>) en un proyecto de Debreate para modificarlo y reconstruirlo. Al elegir el <code>.dsc</code>:</p>
@@ -349,7 +365,7 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <h2>6. Menú Page</h2>
 
-<p>Lista todas las páginas del asistente, cada una con su icono. Selecciona una para navegar directamente; la selección se sincroniza con la barra lateral. Las páginas <strong>Build</strong>, <strong>Import source</strong> y <strong>Upload to PPA</strong> forman su propia sección, también agrupada en el menú lateral.</p>
+<p>Lista todas las páginas del asistente, cada una con su icono. Selecciona una para navegar directamente; la selección se sincroniza con la barra lateral. Las páginas <strong>Build</strong>, <strong>Copy source</strong>, <strong>Import source</strong> y <strong>Upload to PPA</strong> forman su propia sección, también agrupada en el menú lateral.</p>
 
 <hr>
 
@@ -459,6 +475,8 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <li>Sube desde el panel <strong>Publish to PPA</strong>, habilitado tras firmar.</li>
 </ol>
 
+<p>Si ya tienes un fuente construido para una serie y quieres una compilación real para otra, usa la página <strong>Copy source</strong> (sección 13): regenera el fuente con el sufijo de la serie destino, sin revisión, listo para firmar y subir.</p>
+
 <blockquote>Launchpad no acepta la misma versión de un fuente en más de una serie del mismo PPA: por eso cada serie lleva su sufijo y revisión. Si una subida fue rechazada y reintentas, borra los marcadores <code>*.upload</code> del directorio (o usa <code>dput -f</code>).</blockquote>
 
 <hr>
@@ -493,7 +511,23 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <hr>
 
-<h2>13. Configuración del usuario</h2>
+<h2>13. Copiar un paquete fuente a otra distribución</h2>
+
+<p>La página <strong>Copy source</strong> (grupo PUBLISH, entre Build e Import source) recrea un paquete fuente existente para otra distribución o serie. A diferencia de <em>Copy packages</em> de la web del PPA (que copia binarios ya construidos), aquí se reconstruye el fuente de verdad: los checksums del <code>.dsc</code>, el tarball y el <code>.changes</code> se regeneran con <code>dpkg-buildpackage</code>.</p>
+
+<ol>
+<li>Selecciona el <code>.dsc</code> del fuente de partida (por ejemplo <code>pkgsync_3.24~jammy.dsc</code>).</li>
+<li>Comprueba la información del paquete y elige la <strong>distribución de destino</strong> (p. ej. <em>trixie</em> o <em>noble</em>).</li>
+<li>Pulsa <strong>Copy source</strong>. Se extrae el tarball, se reescribe la primera entrada de <code>debian/changelog</code> con la nueva distribución y se reconstruye el paquete: fuente y binario si los build-deps lo permiten; solo fuente en caso contrario, con el aviso «The binary build failed; building the source package only» en el registro.</li>
+<li>Recoge el resultado en <code>&lt;directorio de proyectos&gt;/&lt;paquete&gt;_&lt;versión&gt;_source</code> (p. ej. <code>pkgsync_3.24~trixie_source</code>): <code>.dsc</code>, tarball, <code>.changes</code>, <code>.buildinfo</code> y el <code>.deb</code> si se construyó, todos listados en el registro con su ruta completa.</li>
+<li>Firma y sube el <code>.changes</code> desde la página <strong>Upload to PPA</strong> (modo <em>Changes file</em>), o con <code>debsign</code> y <code>dput</code> en un terminal.</li>
+</ol>
+
+<p>La versión de destino conserva la base original y añade solo el sufijo de la distribución: <code>3.24~jammy</code> → <code>3.24~trixie</code>, <code>3.24</code> → <code>3.24~noble</code>. No se añade revisión alguna, así que el changelog queda sellado exactamente con esa versión. <code>unstable</code> y <code>ubuntu</code> no añaden sufijo. Si el fuente de partida no tiene <code>debian/rules</code> o <code>debian/source/format</code>, se generan (<em>3.0 native</em>).</p>
+
+<hr>
+
+<h2>14. Configuración del usuario</h2>
 
 <p>La configuración se guarda en <code>~/.config/debreate.conf</code> (en modo portable, junto a la aplicación). Se crea completa en el primer arranque y contiene, entre otras:</p>
 
@@ -511,7 +545,7 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <hr>
 
-<h2>14. Solución de problemas</h2>
+<h2>15. Solución de problemas</h2>
 
 <p><strong>La interfaz no aparece en español</strong></p>
 <p>Comprueba el menú <code>Options → Language</code>. Si está en <em>Predeterminado del sistema</em>, tu variable <code>LANG</code> debe ser <code>es_ES.UTF-8</code> o similar (<code>locale</code> en un terminal para verlo). También puedes forzar <strong>Español</strong> directamente.</p>
@@ -536,7 +570,7 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <hr>
 
-<h2>15. Modo tour (para cursos y capturas)</h2>
+<h2>16. Modo tour (para cursos y capturas)</h2>
 
 <p>Debreate incluye un modo guiado pensado para generar capturas de pantalla de forma automática (útil para material de curso):</p>
 

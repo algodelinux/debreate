@@ -49,6 +49,11 @@
       "dialogo": "add-copyright"
     },
     {
+      "id": "copy-source",
+      "titulo": "Pagina Copy source: copiar un fuente existente para otra distribucion",
+      "pagina": "SOURCE_RETARGET"
+    },
+    {
       "id": "import-source",
       "titulo": "Pagina Import source con el selector de .dsc y el flujo de dos pasos",
       "pagina": "SOURCE_IMPORT"
