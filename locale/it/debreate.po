@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-14 16:00+0100\n"
+        "PO-Revision-Date: 2026-12-14 18:00+0100\n"
         "Last-Translator: Jordan Irwin <antumdeluge@gmail.com>\n"
         "Language-Team: Italian <antumdeluge@gmail.com>\n"
         "Language: it\n"
@@ -109,6 +109,11 @@ msgstr  "Impossibile trovare il file .changes generato"
 msgid   "Could not read some sections:"
 msgstr  "Impossibile leggere alcune sezioni:"
 
+msgid   ""
+"Debreate builds Debian binary packages (.deb) and source packages using a "
+"simple wizard."
+msgstr  ""
+
 msgid   "Enter the target version"
 msgstr  "Inserisci la versione di destinazione"
 
@@ -120,6 +125,9 @@ msgstr  "Opzioni extra (binario)"
 
 msgid   "File does not exist: {}"
 msgstr  "Il file non esiste: {}"
+
+msgid   "Fill in the pages listed in the side menu to describe your package."
+msgstr  ""
 
 msgid   "Generate"
 msgstr  "Genera"
@@ -154,8 +162,14 @@ msgstr  "Nessuna directory 'debian' trovata nell'albero sorgente"
 msgid   "No 'debian/changelog' found in the source tree"
 msgstr  "'debian/changelog' non trovato nell'albero sorgente"
 
+msgid   "No files staged"
+msgstr  ""
+
 msgid   "None of the built distributions can be uploaded to a PPA"
 msgstr  "Nessuna delle distribuzioni compilate può essere inviata a un PPA"
+
+msgid   "Not set"
+msgstr  ""
 
 msgid   ""
 "Only the '~<distribution>' version suffix changes; the version base is "
@@ -163,6 +177,9 @@ msgid   ""
 msgstr  ""
 "Cambia solo il suffisso di versione '~<distribuzione>'; la versione base "
 "resta invariata e non viene aggiunta alcuna revisione"
+
+msgid   "Package summary"
+msgstr  ""
 
 msgid   "Page {} does not override inherited method Get"
 msgstr  "La pagina {} non sovrascrive il metodo ereditato Get"
@@ -182,8 +199,19 @@ msgstr  "Pagine"
 msgid   "Pick the .changes of the source package to upload (the .dsc and tarballs are read from the same directory)"
 msgstr  "Scegli il .changes del pacchetto sorgente da inviare (il .dsc e gli archivi vengono letti dalla stessa directory)"
 
+msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
+msgstr  ""
+
 msgid   "Project file"
 msgstr  "File di progetto"
+
+msgid   ""
+"Save your work as a Debreate project (.dbp) with File → Save Project "
+"(Ctrl+S) and reopen it later."
+msgstr  ""
+
+msgid   "Publish"
+msgstr  ""
 
 msgid   "Select a changes file (.changes)"
 msgstr  "Seleziona un file changes (.changes)"
@@ -214,6 +242,9 @@ msgstr  "Seleziona il file changes (.changes)"
 msgid   "Select the source directory"
 msgstr  "Seleziona la directory sorgente"
 
+msgid   "Set"
+msgstr  ""
+
 msgid   "Signed {} (also signs the referenced .dsc & .buildinfo)"
 msgstr  "{} firmato (firma anche il .dsc e il .buildinfo referenziati)"
 
@@ -231,6 +262,12 @@ msgstr  "Pacchetto sorgente creato correttamente:\n{}"
 
 msgid   "Source package generated: {}"
 msgstr  "Pacchetto sorgente generato: {}"
+
+msgid   "Summary"
+msgstr  ""
+
+msgid   "Summary of the package data and build of the binary .deb."
+msgstr  ""
 
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
 msgstr  "Riepilogo dei dati del pacchetto e compilazione finale. Scegli una destinazione, un .deb binario o un pacchetto sorgente; vengono mostrate solo le opzioni della destinazione scelta."
@@ -250,6 +287,9 @@ msgstr  "Il file .changes non è ancora firmato"
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
 msgstr  "Il file .changes è firmato con la chiave selezionata (debsign firma anche il .dsc e il .buildinfo referenziati)"
 
+msgid   "The Summary page shows which data are complete before building."
+msgstr  ""
+
 msgid   "The binary build failed; building the source package only"
 msgstr  ""
 "La compilazione binaria non è riuscita; si costruisce solo il pacchetto "
@@ -260,6 +300,29 @@ msgstr  "Il pacchetto binario non include un file di copyright."
 
 msgid   "The changelog entry is already sealed with the target version"
 msgstr  "La voce del changelog è già sigillata con la versione di destinazione"
+
+msgid   ""
+"The first line will be prepended with an asterix (*) automatically. To "
+"denote any other sections, put one of the following as the first character "
+"on the line:"
+msgstr  ""
+
+msgid   "The following files conflict:"
+msgstr  ""
+
+msgid   "The following files/folders are missing from the filesystem."
+msgstr  ""
+
+msgid   "The following scripts will be overwritten if you continue: {}"
+msgstr  ""
+
+msgid   "The language has been changed. Debreate will restart to apply it."
+msgstr  ""
+
+msgid   ""
+"The package changelog. Free text is accepted; a valid Debian changelog is "
+"generated when building a source package."
+msgstr  ""
 
 msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
 msgstr  ""
@@ -272,29 +335,252 @@ msgstr  "Il pacchetto viene inviato con dput; un PPA accetta solo invii firmati 
 msgid   "The picked .changes file is already signed; it can be uploaded directly"
 msgstr  "Il file .changes scelto è già firmato; può essere inviato direttamente"
 
+msgid   "The project file '{}' already exists.\n\nOverwrite it?"
+msgstr  ""
+
+msgid   "The project file is missing - select a valid source package (.dsc)"
+msgstr  ""
+
 msgid   "The source package build failed"
 msgstr  "Compilazione del pacchetto sorgente non riuscita"
+
+msgid   ""
+"The source package does not include a copyright file.\n\nWould you like to "
+"select one to include in the project?"
+msgstr  ""
 
 msgid   "The target series is not concrete enough"
 msgstr  "La serie di destinazione non è abbastanza concreta"
 
+msgid   "The theme has been changed. Debreate will restart to apply it."
+msgstr  ""
+
+msgid   "Theme"
+msgstr  ""
+
+msgid   "Theme Changed"
+msgstr  ""
+
+msgid   "There was an error reading file: {}"
+msgstr  ""
+
+msgid   "They will be highlighted on the Files page."
+msgstr  ""
+
+msgid   "This could take a VERY long time"
+msgstr  ""
+
+msgid   ""
+"This message only displays on the first run, or if\nthe configuration file "
+"becomes corrupted."
+msgstr  ""
+
+msgid   ""
+"This options means \"This application exists, but don't display it in the "
+"menus\""
+msgstr  ""
+
+msgid   "This package may be useful to enhanced package"
+msgstr  ""
+
+msgid   "This will delete all text"
+msgstr  ""
+
+msgid   "This will destroy all license text."
+msgstr  ""
+
+msgid   "Timer is running"
+msgstr  ""
+
+msgid   "Timer is stopped"
+msgstr  ""
+
+msgid   "Timer stopped. Stopping gauge ..."
+msgstr  ""
+
+msgid   "Title"
+msgstr  ""
+
+msgid   "To delete this file, type the following command in a\nterminal:"
+msgstr  ""
+
+msgid   "Total tasks: {}"
+msgstr  ""
+
+msgid   "Translation"
+msgstr  ""
+
+msgid   "Trash"
+msgstr  ""
+
+msgid   "Type"
+msgstr  ""
+
+msgid   "Type of launcher"
+msgstr  ""
+
+msgid   "URL request result: {}"
+msgstr  ""
+
+msgid   "URL: {}"
+msgstr  ""
+
 msgid   "Unexpected changes file: {}"
 msgstr  "File changes inatteso: {}"
+
+msgid   "Unexpected error while building source package"
+msgstr  ""
+
+msgid   "Unexpected error while building the deb package"
+msgstr  ""
 
 msgid   "Unexpected error while copying the source package"
 msgstr  "Errore imprevisto durante la copia del pacchetto sorgente"
 
+msgid   "Unexpected error while importing the source package"
+msgstr  ""
+
+msgid   "Unfortunately Debreate does not support unicode yet."
+msgstr  ""
+
+msgid   "Unicode Error"
+msgstr  ""
+
+msgid   ""
+"Unless checked, the value of \"Filename\" will be used for the launcher's "
+"output filename"
+msgstr  ""
+
+msgid   "Unpacking binary package"
+msgstr  ""
+
+msgid   "Unrecognized field type: {} (ID: {})"
+msgstr  ""
+
+msgid   "Unstable"
+msgstr  ""
+
+msgid   "Update"
+msgstr  ""
+
+msgid   "Update Dist Names Cache"
+msgstr  ""
+
+msgid   "Update cache"
+msgstr  ""
+
+msgid   "Update checking is disabled in development versions"
+msgstr  ""
+
+msgid   "Update dist names cache"
+msgstr  ""
+
+msgid   "Update files' executable status & availability"
+msgstr  ""
+
 msgid   "Updated the Version field of debian/control: {} -> {}"
 msgstr  "Aggiornato il campo Version di debian/control: {} -> {}"
+
+msgid   "Updating cache ..."
+msgstr  ""
+
+msgid   "Upload accepted for {}"
+msgstr  ""
+
+msgid   "Upload failed"
+msgstr  ""
+
+msgid   "Upload failed for {}"
+msgstr  ""
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
 msgstr  "Invia gli artefatti di un pacchetto sorgente esistente a un PPA: scegli il suo file .changes, firmalo se necessario e invialo con dput."
 
+msgid   "Upload to PPA"
+msgstr  ""
+
+msgid   "Uploading public key to {}..."
+msgstr  ""
+
+msgid   "Uploading to PPA"
+msgstr  ""
+
+msgid   "Uploading to {}..."
+msgstr  ""
+
+msgid   "Uploading {} ({}) to {}..."
+msgstr  ""
+
 msgid   "Uploading {} to {}..."
 msgstr  "Invio di {} a {}..."
 
+msgid   "Upstream source directory"
+msgstr  ""
+
+msgid   "Upstream source homepage URL"
+msgstr  ""
+
+msgid   "Urgency"
+msgstr  ""
+
+msgid   "Urgency of this package update"
+msgstr  ""
+
+msgid   "Use \"Name\" as output filename (<Name>.desktop)"
+msgstr  ""
+
+msgid   "Version"
+msgstr  ""
+
+msgid   "Version corresponding to package name and operator"
+msgstr  ""
+
+msgid   "Version {} is available!"
+msgstr  ""
+
+msgid   "Version: {}"
+msgstr  ""
+
+msgid   "Waiting for the GPG passphrase prompt..."
+msgstr  ""
+
+msgid   "Warning"
+msgstr  ""
+
+msgid   "Warning:"
+msgstr  ""
+
+msgid   "Warning: could not detect the new key fingerprint"
+msgstr  ""
+
+msgid   "Warning: could not upload the key to {}"
+msgstr  ""
+
+msgid   "View Manual"
+msgstr  ""
+
+msgid   ""
+"Use File → Quick Build (F9) to build the binary package, or the Build page "
+"to build a source package."
+msgstr  ""
+
 msgid   "Warning: missing files next to the .changes: {}"
 msgstr  "Attenzione: file mancanti accanto al .changes: {}"
+
+msgid   "Website Designer & Author"
+msgstr  ""
+
+msgid   "Welcome page with information about using Debreate."
+msgstr  ""
+
+msgid   "Welcome to Debreate!"
+msgstr  ""
+
+msgid   "Whether this package is essential for system's stability"
+msgstr  ""
+
+msgid   "Welcome"
+msgstr  ""
 
 msgid   "Working"
 msgstr  "Elaborazione"
@@ -2225,3 +2511,147 @@ msgstr  ""
 "L'impronta è stata copiata negli appunti.\nLaunchpad richiede di "
 "confermare la chiave sul tuo account prima\nche un PPA accetti pacchetti "
 "firmati con essa.\n\nAprire la pagina Launchpad adesso?"
+
+msgid   "Would you like to go to Debreate's website?"
+msgstr  ""
+
+msgid   "Writing Debreate project file"
+msgstr  ""
+
+msgid   "Writing changelog & copyright"
+msgstr  ""
+
+msgid   "Writing debian directory"
+msgstr  ""
+
+msgid   "Writing debian/control"
+msgstr  ""
+
+msgid   "Writing debian/copyright"
+msgstr  ""
+
+msgid   "Writing debian/rules"
+msgstr  ""
+
+msgid   "Writing debian/{}"
+msgstr  ""
+
+msgid   "Writing maintainer scripts"
+msgstr  ""
+
+msgid   "Writing manual pages"
+msgstr  ""
+
+msgid   "You can sign the package by clicking the 'Sign' button"
+msgstr  ""
+
+msgid   "You will lose any unsaved information"
+msgstr  ""
+
+msgid   "You will lose any unsaved information."
+msgstr  ""
+
+msgid   "Zoom Text"
+msgstr  ""
+
+msgid   "all = platform independent"
+msgstr  ""
+
+msgid   "binary"
+msgstr  ""
+
+msgid   "dch failed"
+msgstr  ""
+
+msgid   "debugging"
+msgstr  ""
+
+msgid   "dpkg-buildpackage failed"
+msgstr  ""
+
+msgid   "dpkg-buildpackage failed:\n\n{}"
+msgstr  ""
+
+msgid   "dpkg-buildpackage not found"
+msgstr  ""
+
+msgid   "dpkg-deb failed:\n\n{}"
+msgstr  ""
+
+msgid   "dput only accepts Ubuntu series, but the changes file targets: {}"
+msgstr  ""
+
+msgid   "errors"
+msgstr  ""
+
+msgid   "finished"
+msgstr  ""
+
+msgid   "gdebi-gtk, gdebi-kde"
+msgstr  ""
+
+msgid   "in progress"
+msgstr  ""
+
+msgid   "libdbr version: {}"
+msgstr  ""
+
+msgid   "lintian not available; skipped"
+msgstr  ""
+
+msgid   "native"
+msgstr  ""
+
+msgid   "none"
+msgstr  ""
+
+msgid   "project"
+msgstr  ""
+
+msgid   "quilt"
+msgstr  ""
+
+msgid   "script will be created from text below"
+msgstr  ""
+
+msgid   "tags"
+msgstr  ""
+
+msgid   "wxPython version: {}"
+msgstr  ""
+
+msgid   "⚠ Built with failures"
+msgstr  ""
+
+msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
+msgstr  ""
+
+msgid   "✓ Artifacts signed"
+msgstr  ""
+
+msgid   "✓ Build skipped"
+msgstr  ""
+
+msgid   "✓ GPG key created"
+msgstr  ""
+
+msgid   "✓ PPA created"
+msgstr  ""
+
+msgid   "✓ Project created"
+msgstr  ""
+
+msgid   "✓ Project loaded"
+msgstr  ""
+
+msgid   "✓ Uploaded to PPA"
+msgstr  ""
+
+msgid   "✓ {} deb package(s) built"
+msgstr  ""
+
+msgid   "✓ {} source package(s) built"
+msgstr  ""
+
+msgid   "{} file(s)"
+msgstr  ""
