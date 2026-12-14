@@ -278,10 +278,13 @@ class Page(ui.page.Page):
       ShowErrorDialog(str(e))
       return
 
-    lines = [GT("Source package created for {}").format(distribution)]
+    lines = [
+        GT("Source package created for {}").format(distribution),
+        GT("Target directory: {}").format(out_dir),
+        ]
 
     for PATH in artifacts:
-      lines.append(GT("Artifact: {}").format(os.path.basename(PATH)))
+      lines.append(GT("Artifact: {}").format(PATH))
 
     lines.extend(["", output.strip()])
 
