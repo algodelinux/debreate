@@ -291,15 +291,18 @@ class Page(ui.page.Page):
 
     progress.Destroy()
 
-    lines = [
+    # The build output goes first; the list of created files closes
+    # the log, where it is easier to spot
+    lines = [output.strip()]
+
+    lines.extend([
+        "",
         GT("Source package created for {}").format(distribution),
         GT("Target directory: {}").format(out_dir),
-        ]
+        ])
 
     for PATH in artifacts:
       lines.append(GT("Artifact: {}").format(PATH))
-
-    lines.extend(["", output.strip()])
 
     self.txt_log.SetValue("\n".join(lines))
     self.txt_result.SetLabel("\u2713 {}".format(GT("Source package created for {}").format(distribution)))
