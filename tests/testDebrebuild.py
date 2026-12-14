@@ -294,9 +294,12 @@ class PrepareSourceFromDeb(unittest.TestCase):
     tree_dir, package, version, ctrl_fields, _ = prepareSourceFromDeb(
         deb, self._tmp, distribution="jammy", version_suffix="~jammy")
 
-    self.assertEqual(version, "1.0~jammy")
+    # A rebuild always gets a revision digit after the distribution
+    # suffix so that Launchpad never rejects a re-upload of an already
+    # published version ('1.0' -> '1.0~jammy1')
+    self.assertEqual(version, "1.0~jammy1")
     changelog = self._read(tree_dir, "debian", "changelog")
-    self.assertTrue(changelog.startswith("toypkg (1.0~jammy) jammy; urgency=medium"))
+    self.assertTrue(changelog.startswith("toypkg (1.0~jammy1) jammy; urgency=medium"))
     # The control fields of the ORIGINAL binary are not suffixed
     self.assertEqual(ctrl_fields["Version"], "1.0")
 
@@ -307,9 +310,21 @@ class PrepareSourceFromDeb(unittest.TestCase):
     tree_dir, package, version, _, project_file = prepareSourceFromDeb(
         deb, self._tmp, distribution="jammy", version_suffix="~jammy")
 
-    self.assertEqual(version, "1.4~jammy")
+    self.assertEqual(version, "1.4~jammy1")
     changelog = self._read(tree_dir, "debian", "changelog")
-    self.assertTrue(changelog.startswith("toypkg (1.4~jammy) jammy; urgency="))
+    self.assertTrue(changelog.startswith("toypkg (1.4~jammy1) jammy; urgency="))
+    self.assertIn("Version: 1.4", self._read(project_file))
+
+  def test_rebuild_revision_incremented(self):
+    # A binary already rebuilt once carries a revision that is bumped for
+    # the new target series: '1.4~noble1' -> '1.4~jammy2'
+    deb = make_deb(os.path.join(self._tmp, "toypkg_1.4~noble1_all.deb"), version="1.4~noble1")
+    tree_dir, package, version, _, project_file = prepareSourceFromDeb(
+        deb, self._tmp, distribution="jammy", version_suffix="~jammy")
+
+    self.assertEqual(version, "1.4~jammy2")
+    changelog = self._read(tree_dir, "debian", "changelog")
+    self.assertTrue(changelog.startswith("toypkg (1.4~jammy2) jammy; urgency="))
     self.assertIn("Version: 1.4", self._read(project_file))
 
   def test_invalid_inputs_raise(self):
