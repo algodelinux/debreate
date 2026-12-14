@@ -21,6 +21,10 @@
                color: #475569; background: #f8fafc; }
   hr { border: none; border-top: 1px solid #cbd5e1; margin: 2em 0; }
   a { color: #1d4ed8; }
+  figure { margin: 14px 0; }
+  figure img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px;
+               display: block; }
+  figcaption { font-size: 0.9em; color: #475569; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -138,6 +142,8 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <p>Información general del paquete:</p>
 
+<figure><img src="manual-images/control.png" alt="Página Control de Debreate"><figcaption>Página <strong>Control</strong>: campos requeridos, recomendados y opcionales del paquete.</figcaption></figure>
+
 <table>
 <thead><tr><th>Campo</th><th>Descripción</th></tr></thead>
 <tbody>
@@ -154,6 +160,8 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <p>Dependencias y relaciones entre paquetes:</p>
 
+<figure><img src="manual-images/depends.png" alt="Página Depends de Debreate"><figcaption>Página <strong>Depends</strong>: categorías de relación y lista de paquetes.</figcaption></figure>
+
 <ul>
 <li><strong>Depends</strong>: paquetes imprescindibles para que funcione.</li>
 <li><strong>Recommends / Suggests</strong>: paquetes recomendados o sugeridos.</li>
@@ -165,6 +173,8 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <h3>Files</h3>
 
 <p>Elije los archivos que se instalarán y sus directorios de destino.</p>
+
+<figure><img src="manual-images/files.png" alt="Página Files de Debreate"><figcaption>Página <strong>Files</strong>: árbol de origen, destino y lista de ficheros preparados.</figcaption></figure>
 
 <ul>
 <li><strong>Árbol de origen</strong>: navega por tu sistema y selecciona archivos o directorios completos.</li>
@@ -183,9 +193,13 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <p>El campo <strong>Distribution</strong> es editable: si escribes un nombre de distribución que no está en la lista, se recuerda en la configuración y queda disponible en todas las fichas.</p>
 
+<figure><img src="manual-images/changelog.png" alt="Página Changelog de Debreate"><figcaption>Página <strong>Changelog</strong>: datos de la entrada, importación desde Control y texto del changelog.</figcaption></figure>
+
 <h3>Copyright</h3>
 
 <p>Texto de copyright y licencia del paquete. Incluye plantillas habituales (BSD, MIT, ISC, Boost, CC0, Creative Commons, Eclipse, SIL Open Font...) y botones para refrescar o abrir el directorio de licencias. Estas mismas plantillas se reutilizan al reconstruir fuentes desde un binario (ver sección 11).</p>
+
+<figure><img src="manual-images/copyright.png" alt="Página Copyright de Debreate"><figcaption>Página <strong>Copyright</strong>: selección de plantilla de licencia.</figcaption></figure>
 
 <h3>Menu</h3>
 
@@ -202,6 +216,8 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <p>Ficha de cierre con dos funciones:</p>
 
+<figure><img src="manual-images/summary.png" alt="Página Summary de Debreate"><figcaption>Página <strong>Summary</strong>: resumen con marcas ✓/⚠ y elección del objetivo de construcción.</figcaption></figure>
+
 <ul>
 <li><strong>Resumen del paquete</strong>: lista los datos de las demás páginas con marcas ✓ (completo) o ⚠ (pendiente) antes de construir.</li>
 <li><strong>Construcción final</strong>: elige UN objetivo, exclusivo entre <strong>Binary package (.deb)</strong> y <strong>Source package</strong>. Solo se muestran las opciones del objetivo elegido:
@@ -214,6 +230,8 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <h3>Build</h3>
 
 <p>Reconstruye paquetes fuente Debian <strong>a partir de un paquete binario</strong> (<code>.deb</code>), para una o varias distribuciones, con firma GPG y subida opcional al PPA. Su flujo tiene dos pasos: <strong>Build Source Package</strong> y <strong>Sign</strong>, más un panel opcional <strong>Publish to PPA</strong>.</p>
+
+<figure><img src="manual-images/build.png" alt="Página Build de Debreate"><figcaption>Página <strong>Build</strong>: origen binario, distribuciones destino y panel de publicación.</figcaption></figure>
 
 <h4>Origen y salida</h4>
 
@@ -262,6 +280,8 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <h3>Import source</h3>
 
 <p>Convierte un paquete fuente Debian existente (<code>.dsc</code>) en un proyecto de Debreate para modificarlo y reconstruirlo. Al elegir el <code>.dsc</code>:</p>
+
+<figure><img src="manual-images/import-source.png" alt="Página Import source de Debreate"><figcaption>Página <strong>Import source</strong>: selector del <code>.dsc</code>, flujo de pasos y panel de publicación.</figcaption></figure>
 
 <ul>
 <li>Si ya existe un proyecto para ese fuente en el directorio de proyectos, se <strong>carga</strong> directamente; si no, se <strong>crea</strong> automáticamente (preguntando antes de sobrescribir uno existente).</li>
