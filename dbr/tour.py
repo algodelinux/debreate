@@ -227,6 +227,23 @@ def _escena_ppa(main_window):
   from wizbin.source_ppa import NewPPADialog
   return NewPPADialog(main_window)
 
+@escena("add-copyright")
+def _escena_copyright(main_window):
+  # Dialogo 'Add Copyright' de la pagina Build: muestra la primera
+  # plantilla de licencia (GetCustomLicenses) con vista previa; el
+  # usuario puede cambiar la eleccion antes de la captura no es
+  # necesaria: la vista previa por defecto ya es didactica.
+  from wizbin.source_ppa import CopyrightDialog
+  return CopyrightDialog(main_window)
+
+@escena("generate-changes")
+def _escena_generate(main_window):
+  # Dialogo 'Generate Changes File' de la pagina Upload to PPA.
+  # Sin changelog: campos vacios y noble preseleccionada, que es el
+  # aspecto tipico al abrirlo desde un arbol fuente nuevo.
+  from wizbin.source_upload import GenerateChangesDialog
+  return GenerateChangesDialog(main_window)
+
 ## Para escenas futuras (p. ej. Quick Build), el patrón es el mismo:
 #  construir el diálogo real de wizbin.build y devolverlo sin efectos.
 #  Si el diálogo no admite uso no modal, hay que separar la construcción
