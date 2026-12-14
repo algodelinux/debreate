@@ -44,8 +44,8 @@ msgstr  "=== lintian (source) ===\n"
 msgid   "Adding the changelog entry (dch)..."
 msgstr  "إضافة مدخل سجل التغييرات (dch)..."
 
-msgid   "Adds the changelog entry (dch), builds the source package and signs it, ready to upload"
-msgstr  "يضيف مدخل سجل التغييرات (dch)، ويبني الحزمة المصدرية ويوقّعها، جاهزة للإرسال"
+msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
+msgstr  ""
 
 msgid   "Binary package (.deb)"
 msgstr  "حزمة ثنائية (.deb)"
@@ -183,6 +183,9 @@ msgid   "The .changes file is signed with the selected key (debsign also signs t
 msgstr  "ملف .changes موقَّع بالمفتاح المحدد (debsign يوقّع أيضًا ملفي .dsc و .buildinfo المُشار إليهما)"
 
 msgid   "The changelog entry is already sealed with the target version"
+msgstr  ""
+
+msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
 msgstr  ""
 
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
@@ -2387,6 +2390,9 @@ msgstr  "كتابة سكربتات المشرف"
 
 msgid   "Writing manual pages"
 msgstr  "كتابة صفحات الدليل"
+
+msgid   "You can sign the package by clicking the 'Sign' button"
+msgstr  ""
 
 msgid   "You will lose any unsaved information"
 msgstr  "سوف تفقد كل المعلومات الغير محفوظة"

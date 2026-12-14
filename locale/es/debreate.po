@@ -21,8 +21,8 @@ msgstr  "=== lintian (fuente) ===\n"
 msgid   "Adding the changelog entry (dch)..."
 msgstr  "Añadiendo la entrada del changelog (dch)..."
 
-msgid   "Adds the changelog entry (dch), builds the source package and signs it, ready to upload"
-msgstr  "Añade la entrada del changelog (dch), construye el paquete fuente y lo firma, listo para subir"
+msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
+msgstr  "Añade la entrada del changelog (dch), construye el paquete fuente y lo deja listo para firmar y subir"
 
 msgid   "Binary package (.deb)"
 msgstr  "Paquete binario (.deb)"
@@ -161,6 +161,9 @@ msgstr  "El fichero .changes se firma con la clave seleccionada (debsign tambié
 
 msgid   "The changelog entry is already sealed with the target version"
 msgstr  "La entrada del changelog ya está sellada con la versión de destino"
+
+msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
+msgstr  "El paquete está firmado: puedes subirlo al PPA con el botón 'Subir al PPA'"
 
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
 msgstr  "El paquete se sube con dput; un PPA solo acepta subidas firmadas con una clave GPG confirmada en la cuenta de Launchpad"
@@ -2364,6 +2367,9 @@ msgstr  "Escribiendo los scripts de mantenedor"
 
 msgid   "Writing manual pages"
 msgstr  "Escribiendo páginas de manual"
+
+msgid   "You can sign the package by clicking the 'Sign' button"
+msgstr  "Puedes firmar el paquete haciendo clic en el botón 'Firmar'"
 
 msgid   "You will lose any unsaved information"
 msgstr  "Se perderá la información no guardada"

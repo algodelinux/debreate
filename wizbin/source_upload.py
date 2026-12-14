@@ -452,7 +452,7 @@ class Page(ui.page.Page):
     self.btn_generate.Bind(wx.EVT_BUTTON, self.OnGenerateChanges)
 
     txt_generate_note = wx.StaticText(self.pnl_changes,
-        label=GT("Adds the changelog entry (dch), builds the source package and signs it, ready to upload"))
+        label=GT("Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"))
     txt_generate_note.Wrap(620)
 
     # *** Read-only package information *** #
@@ -717,11 +717,11 @@ class Page(ui.page.Page):
 
     return proc.returncode, output
 
-  ## Generates a signed .changes from an existing source tree
+  ## Generates a .changes from an existing source tree
   #
   #  Asks for the target version & distribution, adds the changelog entry
-  #  with 'dch', builds the source package with 'dpkg-buildpackage -S -sa',
-  #  signs the artifacts and offers the upload.
+  #  with 'dch' and builds the source package with 'dpkg-buildpackage
+  #  -S -sa'. The signing & upload are left to the page's own buttons.
   def OnGenerateChanges(self, event=None): #@UnusedVariable
     source_dir = self.dir_source.GetPath()
 
@@ -828,14 +828,8 @@ class Page(ui.page.Page):
     self.__UpdatePickersEnabled()
 
     log.append(GT("Source package generated: {}").format(os.path.basename(changes_file)))
+    log.append(GT("You can sign the package by clicking the 'Sign' button"))
     self.txt_log.AppendText("\n\n" + "\n".join(log))
-
-    # 3) Sign with the selected key
-    self.OnSignArtifacts()
-
-    # 4) Upload, if signing succeeded
-    if self.__signed:
-      self.OnUploadToPPA()
 
   ## Signs the picked .changes file with the selected GPG key
   def OnSignArtifacts(self, event=None): #@UnusedVariable
@@ -885,6 +879,7 @@ class Page(ui.page.Page):
     else:
       self.__signed = True
       self.__setPublishEnabled(True)
+      log.append(GT("The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"))
 
     self.__UpdateInfo()
     self.txt_log.AppendText("\n\n" + "\n".join(log))

@@ -40,7 +40,7 @@ msgstr  ""
 msgid   "Adding the changelog entry (dch)..."
 msgstr  ""
 
-msgid   "Adds the changelog entry (dch), builds the source package and signs it, ready to upload"
+msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
 msgstr  ""
 
 msgid   "Binary package (.deb)"
@@ -179,6 +179,9 @@ msgid   "The .changes file is signed with the selected key (debsign also signs t
 msgstr  ""
 
 msgid   "The changelog entry is already sealed with the target version"
+msgstr  ""
+
+msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
 msgstr  ""
 
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
@@ -2382,6 +2385,9 @@ msgid   "Writing maintainer scripts"
 msgstr  ""
 
 msgid   "Writing manual pages"
+msgstr  ""
+
+msgid   "You can sign the package by clicking the 'Sign' button"
 msgstr  ""
 
 msgid   "You will lose any unsaved information"
