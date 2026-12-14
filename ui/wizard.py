@@ -63,6 +63,7 @@ PAGE_ICONS = {
   pgid.MENU: "application-x-desktop",
   pgid.SUMMARY: "emblem-default",
   pgid.SOURCE_PPA: "package-x-generic",
+  pgid.SOURCE_RETARGET: "edit-copy",
   pgid.SOURCE_IMPORT: "document-import",
   pgid.SOURCE_UPLOAD: "web-browser",
   }
