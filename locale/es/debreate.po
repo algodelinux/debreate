@@ -90,6 +90,8 @@ msgid   ""
 "Debreate builds Debian binary packages (.deb) and source packages using a "
 "simple wizard."
 msgstr  ""
+"Debreate construye paquetes binarios Debian (.deb) y paquetes fuente "
+"mediante un asistente sencillo."
 
 msgid   "Enter the target version"
 msgstr  "Introduce la versión de destino"
@@ -104,7 +106,7 @@ msgid   "File does not exist: {}"
 msgstr  "El archivo no existe: {}"
 
 msgid   "Fill in the pages listed in the side menu to describe your package."
-msgstr  ""
+msgstr  "Rellena las páginas del menú lateral para describir tu paquete."
 
 msgid   "Generate"
 msgstr  "Generar"
@@ -140,13 +142,13 @@ msgid   "No 'debian/changelog' found in the source tree"
 msgstr  "No se encontró 'debian/changelog' en el árbol fuente"
 
 msgid   "No files staged"
-msgstr  ""
+msgstr  "Ningún fichero preparado"
 
 msgid   "None of the built distributions can be uploaded to a PPA"
 msgstr  "Ninguna de las distribuciones construidas se puede subir a un PPA"
 
 msgid   "Not set"
-msgstr  ""
+msgstr  "Sin establecer"
 
 msgid   ""
 "Only the '~<distribution>' version suffix changes; the version base is "
@@ -156,7 +158,7 @@ msgstr  ""
 "base y no se añade ninguna revisión"
 
 msgid   "Package summary"
-msgstr  ""
+msgstr  "Resumen del paquete"
 
 msgid   "Page {} does not override inherited method Get"
 msgstr  "La página {} no sobrescribe el método heredado Get"
@@ -178,6 +180,8 @@ msgstr  "Elige el .changes del paquete fuente que quieres subir (el .dsc y los c
 
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
 msgstr  ""
+"Pulsa F1 o elige Help → Manual en cualquier momento para abrir el manual "
+"de usuario."
 
 msgid   "Project file"
 msgstr  "Fichero de proyecto"
@@ -186,9 +190,11 @@ msgid   ""
 "Save your work as a Debreate project (.dbp) with File → Save Project "
 "(Ctrl+S) and reopen it later."
 msgstr  ""
+"Guarda tu trabajo como proyecto de Debreate (.dbp) con File → Save Project "
+"(Ctrl+S) y vuelve a abrirlo más tarde."
 
 msgid   "Publish"
-msgstr  ""
+msgstr  "Publicar"
 
 msgid   "Select a changes file (.changes)"
 msgstr  "Selecciona un fichero de cambios (.changes)"
@@ -218,7 +224,7 @@ msgid   "Select the source directory"
 msgstr  "Selecciona el directorio fuente"
 
 msgid   "Set"
-msgstr  ""
+msgstr  "Establecer"
 
 msgid   "Signed {} (also signs the referenced .dsc & .buildinfo)"
 msgstr  "Firmado {} (también firma el .dsc y el .buildinfo referenciados)"
@@ -239,10 +245,10 @@ msgid   "Source package generated: {}"
 msgstr  "Paquete fuente generado: {}"
 
 msgid   "Summary"
-msgstr  ""
+msgstr  "Resumen"
 
 msgid   "Summary of the package data and build of the binary .deb."
-msgstr  ""
+msgstr  "Resumen de los datos del paquete y de la construcción del binario .deb."
 
 msgid   "Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."
 msgstr  "Resumen de los datos del paquete y construcción final. Elige un destino, un paquete binario .deb o un paquete fuente; solo se muestran las opciones del destino seleccionado."
@@ -263,7 +269,7 @@ msgid   "The .changes file is signed with the selected key (debsign also signs t
 msgstr  "El fichero .changes se firma con la clave seleccionada (debsign también firma el .dsc y el .buildinfo referenciados)"
 
 msgid   "The Summary page shows which data are complete before building."
-msgstr  ""
+msgstr  "La página Summary muestra qué datos están completos antes de construir."
 
 msgid   "The binary build failed; building the source package only"
 msgstr  "La construcción binaria falló; se construye solo el paquete fuente"
@@ -279,23 +285,28 @@ msgid   ""
 "denote any other sections, put one of the following as the first character "
 "on the line:"
 msgstr  ""
+"La primera línea se antepone automáticamente con un asterisco (*). Para "
+"indicar otras secciones, pon uno de los siguientes caracteres como primer "
+"carácter de la línea:"
 
 msgid   "The following files conflict:"
-msgstr  ""
+msgstr  "Los siguientes ficheros entran en conflicto:"
 
 msgid   "The following files/folders are missing from the filesystem."
-msgstr  ""
+msgstr  "Los siguientes ficheros/directorios no existen en el sistema de ficheros."
 
 msgid   "The following scripts will be overwritten if you continue: {}"
-msgstr  ""
+msgstr  "Los siguientes scripts se sobrescribirán si continúas: {}"
 
 msgid   "The language has been changed. Debreate will restart to apply it."
-msgstr  ""
+msgstr  "El idioma ha cambiado. Debreate se reiniciará para aplicarlo."
 
 msgid   ""
 "The package changelog. Free text is accepted; a valid Debian changelog is "
 "generated when building a source package."
 msgstr  ""
+"El changelog del paquete. Se acepta texto libre; al construir un paquete "
+"fuente se genera un changelog Debian válido."
 
 msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
 msgstr  "El paquete está firmado: puedes subirlo al PPA con el botón 'Subir al PPA'"
@@ -307,10 +318,10 @@ msgid   "The picked .changes file is already signed; it can be uploaded directly
 msgstr  "El fichero .changes elegido ya está firmado; se puede subir directamente"
 
 msgid   "The project file '{}' already exists.\n\nOverwrite it?"
-msgstr  ""
+msgstr  "El archivo de proyecto '{}' ya existe.\n\n¿Sobrescribirlo?"
 
 msgid   "The project file is missing - select a valid source package (.dsc)"
-msgstr  ""
+msgstr  "Falta el archivo de proyecto: selecciona un paquete fuente válido (.dsc)"
 
 msgid   "The source package build failed"
 msgstr  "Falló la construcción del paquete fuente"
@@ -319,239 +330,251 @@ msgid   ""
 "The source package does not include a copyright file.\n\nWould you like to "
 "select one to include in the project?"
 msgstr  ""
+"El paquete fuente no incluye un fichero de copyright.\n\n¿Quieres "
+"seleccionar uno para incluirlo en el proyecto?"
 
 msgid   "The target series is not concrete enough"
 msgstr  "La serie de destino no es lo bastante concreta"
 
 msgid   "The theme has been changed. Debreate will restart to apply it."
-msgstr  ""
+msgstr  "El tema ha cambiado. Debreate se reiniciará para aplicarlo."
 
 msgid   "Theme"
-msgstr  ""
+msgstr  "Tema"
 
 msgid   "Theme Changed"
-msgstr  ""
+msgstr  "Tema cambiado"
 
 msgid   "There was an error reading file: {}"
-msgstr  ""
+msgstr  "Hubo un error al leer el fichero: {}"
 
 msgid   "They will be highlighted on the Files page."
-msgstr  ""
+msgstr  "Se resaltarán en la página Files."
 
 msgid   "This could take a VERY long time"
-msgstr  ""
+msgstr  "Esto puede tardar MUCHO tiempo"
 
 msgid   ""
 "This message only displays on the first run, or if\nthe configuration file "
 "becomes corrupted."
 msgstr  ""
+"Este mensaje solo se muestra en la primera ejecución, o si\nel archivo de "
+"configuración se corrompe."
 
 msgid   ""
 "This options means \"This application exists, but don't display it in the "
 "menus\""
 msgstr  ""
+"Esta opción significa \"Esta aplicación existe, pero no se muestra en los "
+"menús\""
 
 msgid   "This package may be useful to enhanced package"
-msgstr  ""
+msgstr  "Este paquete puede ser útil para mejorar el paquete"
 
 msgid   "This will delete all text"
-msgstr  ""
+msgstr  "Esto borrará todo el texto"
 
 msgid   "This will destroy all license text."
-msgstr  ""
+msgstr  "Esto destruirá todo el texto de la licencia."
 
 msgid   "Timer is running"
-msgstr  ""
+msgstr  "El temporizador está en marcha"
 
 msgid   "Timer is stopped"
-msgstr  ""
+msgstr  "El temporizador está detenido"
 
 msgid   "Timer stopped. Stopping gauge ..."
-msgstr  ""
+msgstr  "Temporizador detenido. Deteniendo el indicador ..."
 
 msgid   "Title"
-msgstr  ""
+msgstr  "Título"
 
 msgid   "To delete this file, type the following command in a\nterminal:"
-msgstr  ""
+msgstr  "Para borrar este fichero, escribe el siguiente comando en una\nterminal:"
 
 msgid   "Total tasks: {}"
-msgstr  ""
+msgstr  "Tareas totales: {}"
 
 msgid   "Translation"
-msgstr  ""
+msgstr  "Traducción"
 
 msgid   "Trash"
-msgstr  ""
+msgstr  "Papelera"
 
 msgid   "Type"
-msgstr  ""
+msgstr  "Tipo"
 
 msgid   "Type of launcher"
-msgstr  ""
+msgstr  "Tipo de lanzador"
 
 msgid   "URL request result: {}"
-msgstr  ""
+msgstr  "Resultado de la petición URL: {}"
 
 msgid   "URL: {}"
-msgstr  ""
+msgstr  "URL: {}"
 
 msgid   "Unexpected changes file: {}"
 msgstr  "Fichero de cambios inesperado: {}"
 
 msgid   "Unexpected error while building source package"
-msgstr  ""
+msgstr  "Error inesperado al construir el paquete fuente"
 
 msgid   "Unexpected error while building the deb package"
-msgstr  ""
+msgstr  "Error inesperado al construir el paquete deb"
 
 msgid   "Unexpected error while copying the source package"
 msgstr  "Error inesperado al copiar el paquete fuente"
 
 msgid   "Unexpected error while importing the source package"
-msgstr  ""
+msgstr  "Error inesperado al importar el paquete fuente"
 
 msgid   "Unfortunately Debreate does not support unicode yet."
-msgstr  ""
+msgstr  "Por desgracia, Debreate aún no admite unicode."
 
 msgid   "Unicode Error"
-msgstr  ""
+msgstr  "Error de Unicode"
 
 msgid   ""
 "Unless checked, the value of \"Filename\" will be used for the launcher's "
 "output filename"
 msgstr  ""
+"Si no está marcada, se usará el valor de \"Filename\" como nombre del "
+"fichero de salida del lanzador"
 
 msgid   "Unpacking binary package"
-msgstr  ""
+msgstr  "Desempaquetando el paquete binario"
 
 msgid   "Unrecognized field type: {} (ID: {})"
-msgstr  ""
+msgstr  "Tipo de campo no reconocido: {} (ID: {})"
 
 msgid   "Unstable"
-msgstr  ""
+msgstr  "Inestable"
 
 msgid   "Update"
-msgstr  ""
+msgstr  "Actualizar"
 
 msgid   "Update Dist Names Cache"
-msgstr  ""
+msgstr  "Actualizar la caché de nombres de distribución"
 
 msgid   "Update cache"
-msgstr  ""
+msgstr  "Actualizar la caché"
 
 msgid   "Update checking is disabled in development versions"
 msgstr  ""
+"La comprobación de actualizaciones está desactivada en versiones de "
+"desarrollo"
 
 msgid   "Update dist names cache"
-msgstr  ""
+msgstr  "Actualizar la caché de nombres de distribución"
 
 msgid   "Update files' executable status & availability"
-msgstr  ""
+msgstr  "Actualizar el estado de ejecutable y la disponibilidad de los ficheros"
 
 msgid   "Updated the Version field of debian/control: {} -> {}"
 msgstr  "Actualizado el campo Version de debian/control: {} -> {}"
 
 msgid   "Updating cache ..."
-msgstr  ""
+msgstr  "Actualizando la caché ..."
 
 msgid   "Upload accepted for {}"
-msgstr  ""
+msgstr  "Subida aceptada para {}"
 
 msgid   "Upload failed"
-msgstr  ""
+msgstr  "Falló la subida"
 
 msgid   "Upload failed for {}"
-msgstr  ""
+msgstr  "Falló la subida de {}"
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
 msgstr  "Sube los artefactos de un paquete fuente existente a un PPA: elige su fichero .changes, fírmalo si hace falta y súbelo con dput."
 
 msgid   "Upload to PPA"
-msgstr  ""
+msgstr  "Subir al PPA"
 
 msgid   "Uploading public key to {}..."
-msgstr  ""
+msgstr  "Subiendo la clave pública a {}..."
 
 msgid   "Uploading to PPA"
-msgstr  ""
+msgstr  "Subiendo al PPA"
 
 msgid   "Uploading to {}..."
-msgstr  ""
+msgstr  "Subiendo a {}..."
 
 msgid   "Uploading {} ({}) to {}..."
-msgstr  ""
+msgstr  "Subiendo {} ({}) a {}..."
 
 msgid   "Uploading {} to {}..."
 msgstr  "Subiendo {} a {}..."
 
 msgid   "Upstream source directory"
-msgstr  ""
+msgstr  "Directorio del fuente original (upstream)"
 
 msgid   "Upstream source homepage URL"
-msgstr  ""
+msgstr  "URL de la página web del fuente original (upstream)"
 
 msgid   "Urgency"
-msgstr  ""
+msgstr  "Urgencia"
 
 msgid   "Urgency of this package update"
-msgstr  ""
+msgstr  "Urgencia de esta actualización del paquete"
 
 msgid   "Use \"Name\" as output filename (<Name>.desktop)"
-msgstr  ""
+msgstr  "Usar \"Name\" como nombre del fichero de salida (<Name>.desktop)"
 
 msgid   "Version"
-msgstr  ""
+msgstr  "Versión"
 
 msgid   "Version corresponding to package name and operator"
-msgstr  ""
+msgstr  "Versión correspondiente al nombre del paquete y al operador"
 
 msgid   "Version {} is available!"
-msgstr  ""
+msgstr  "¡La versión {} está disponible!"
 
 msgid   "Version: {}"
-msgstr  ""
+msgstr  "Versión: {}"
 
 msgid   "Waiting for the GPG passphrase prompt..."
-msgstr  ""
+msgstr  "Esperando el aviso de la contraseña de GPG..."
 
 msgid   "Warning"
-msgstr  ""
+msgstr  "Aviso"
 
 msgid   "Warning:"
-msgstr  ""
+msgstr  "Aviso:"
 
 msgid   "Warning: could not detect the new key fingerprint"
-msgstr  ""
+msgstr  "Aviso: no se pudo detectar la huella de la nueva clave"
 
 msgid   "Warning: could not upload the key to {}"
-msgstr  ""
+msgstr  "Aviso: no se pudo subir la clave a {}"
 
 msgid   "View Manual"
-msgstr  ""
+msgstr  "Ver el manual"
 
 msgid   ""
 "Use File → Quick Build (F9) to build the binary package, or the Build page "
 "to build a source package."
 msgstr  ""
+"Usa File → Quick Build (F9) para construir el paquete binario, o la página "
+"Build para construir un paquete fuente."
 
 msgid   "Warning: missing files next to the .changes: {}"
 msgstr  "Aviso: faltan ficheros junto al .changes: {}"
 
 msgid   "Website Designer & Author"
-msgstr  ""
+msgstr  "Diseñador y autor del sitio web"
 
 msgid   "Welcome page with information about using Debreate."
-msgstr  ""
+msgstr  "Página de bienvenida con información sobre el uso de Debreate."
 
 msgid   "Welcome to Debreate!"
-msgstr  ""
+msgstr  "¡Bienvenido a Debreate!"
 
 msgid   "Whether this package is essential for system's stability"
-msgstr  ""
+msgstr  "Si este paquete es esencial para la estabilidad del sistema"
 
 msgid   "Welcome"
-msgstr  ""
+msgstr  "Bienvenido"
 
 msgid   "Working"
 msgstr  "Trabajando"
@@ -2483,145 +2506,147 @@ msgstr  "La huella se ha copiado al portapapeles.\nLaunchpad requiere que confir
 
 
 msgid   "Would you like to go to Debreate's website?"
-msgstr  ""
+msgstr  "¿Quieres ir al sitio web de Debreate?"
 
 msgid   "Writing Debreate project file"
-msgstr  ""
+msgstr  "Escribiendo el archivo de proyecto de Debreate"
 
 msgid   "Writing changelog & copyright"
-msgstr  ""
+msgstr  "Escribiendo changelog y copyright"
 
 msgid   "Writing debian directory"
-msgstr  ""
+msgstr  "Escribiendo el directorio debian"
 
 msgid   "Writing debian/control"
-msgstr  ""
+msgstr  "Escribiendo debian/control"
 
 msgid   "Writing debian/copyright"
-msgstr  ""
+msgstr  "Escribiendo debian/copyright"
 
 msgid   "Writing debian/rules"
-msgstr  ""
+msgstr  "Escribiendo debian/rules"
 
 msgid   "Writing debian/{}"
-msgstr  ""
+msgstr  "Escribiendo debian/{}"
 
 msgid   "Writing maintainer scripts"
-msgstr  ""
+msgstr  "Escribiendo los scripts del mantenedor"
 
 msgid   "Writing manual pages"
-msgstr  ""
+msgstr  "Escribiendo las páginas de manual"
 
 msgid   "You can sign the package by clicking the 'Sign' button"
-msgstr  ""
+msgstr  "Puedes firmar el paquete pulsando el botón 'Sign'"
 
 msgid   "You will lose any unsaved information"
-msgstr  ""
+msgstr  "Perderás la información no guardada"
 
 msgid   "You will lose any unsaved information."
-msgstr  ""
+msgstr  "Perderás la información no guardada."
 
 msgid   "Zoom Text"
-msgstr  ""
+msgstr  "Ampliar el texto"
 
 msgid   "all = platform independent"
-msgstr  ""
+msgstr  "all = independiente de la plataforma"
 
 msgid   "binary"
-msgstr  ""
+msgstr  "binario"
 
 msgid   "dch failed"
-msgstr  ""
+msgstr  "dch falló"
 
 msgid   "debugging"
-msgstr  ""
+msgstr  "depuración"
 
 msgid   "dpkg-buildpackage failed"
-msgstr  ""
+msgstr  "dpkg-buildpackage falló"
 
 msgid   "dpkg-buildpackage failed:\n\n{}"
-msgstr  ""
+msgstr  "dpkg-buildpackage falló:\n\n{}"
 
 msgid   "dpkg-buildpackage not found"
-msgstr  ""
+msgstr  "dpkg-buildpackage no encontrado"
 
 msgid   "dpkg-deb failed:\n\n{}"
-msgstr  ""
+msgstr  "dpkg-deb falló:\n\n{}"
 
 msgid   "dput only accepts Ubuntu series, but the changes file targets: {}"
-msgstr  ""
+msgstr  "dput solo acepta series de Ubuntu, pero el fichero changes apunta a: {}"
 
 msgid   "errors"
-msgstr  ""
+msgstr  "errores"
 
 msgid   "finished"
-msgstr  ""
+msgstr  "terminado"
 
 msgid   "gdebi-gtk, gdebi-kde"
-msgstr  ""
+msgstr  "gdebi-gtk, gdebi-kde"
 
 msgid   "in progress"
-msgstr  ""
+msgstr  "en curso"
 
 msgid   "libdbr version: {}"
-msgstr  ""
+msgstr  "versión de libdbr: {}"
 
 msgid   "lintian not available; skipped"
-msgstr  ""
+msgstr  "lintian no disponible; omitido"
 
 msgid   "native"
-msgstr  ""
+msgstr  "nativo"
 
 msgid   "none"
-msgstr  ""
+msgstr  "ninguno"
 
 msgid   "project"
-msgstr  ""
+msgstr  "proyecto"
 
 msgid   "quilt"
-msgstr  ""
+msgstr  "quilt"
 
 msgid   "script will be created from text below"
-msgstr  ""
+msgstr  "el script se creará a partir del texto siguiente"
 
 msgid   "tags"
-msgstr  ""
+msgstr  "etiquetas"
 
 msgid   "wxPython version: {}"
-msgstr  ""
+msgstr  "versión de wxPython: {}"
 
 msgid   "⚠ Built with failures"
-msgstr  ""
+msgstr  "⚠ Construido con fallos"
 
 msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
 msgstr  ""
+"⚠ No se encontró un fichero .changes junto al .dsc; para firmar y subir se "
+"necesita uno"
 
 msgid   "✓ Artifacts signed"
-msgstr  ""
+msgstr  "✓ Artefactos firmados"
 
 msgid   "✓ Build skipped"
-msgstr  ""
+msgstr  "✓ Construcción omitida"
 
 msgid   "✓ GPG key created"
-msgstr  ""
+msgstr  "✓ Clave GPG creada"
 
 msgid   "✓ PPA created"
-msgstr  ""
+msgstr  "✓ PPA creado"
 
 msgid   "✓ Project created"
-msgstr  ""
+msgstr  "✓ Proyecto creado"
 
 msgid   "✓ Project loaded"
-msgstr  ""
+msgstr  "✓ Proyecto cargado"
 
 msgid   "✓ Uploaded to PPA"
-msgstr  ""
+msgstr  "✓ Subido al PPA"
 
 msgid   "✓ {} deb package(s) built"
-msgstr  ""
+msgstr  "✓ {} paquete(s) deb construido(s)"
 
 msgid   "✓ {} source package(s) built"
-msgstr  ""
+msgstr  "✓ {} paquete(s) fuente construido(s)"
 
 msgid   "{} file(s)"
-msgstr  ""
+msgstr  "{} fichero(s)"
