@@ -20,6 +20,7 @@ import os
 
 import wx
 
+import ui.app
 import ui.page
 
 import dbr.theme
@@ -36,6 +37,7 @@ from ui.dialog              import ShowErrorDialog
 from ui.layout              import BoxSizer
 from ui.output              import TerminalLog
 from ui.panel               import BorderedPanel
+from ui.progress            import ProgressDialog
 from wizbin.source_import   import _DscPicker
 from wizbin.source_ppa      import DISTRIBUTIONS
 from wizbin.source_ppa      import _detectDistribution
@@ -269,14 +271,25 @@ class Page(ui.page.Page):
     self.txt_result.SetLabel(wx.EmptyString)
     self.txt_log.SetValue(GT("Copying to {}...").format(distribution))
 
+    progress = ProgressDialog(ui.app.getMainWindow(),
+        GT("Copying source package"), GT("Preparing"), maximum=100)
+
     try:
       artifacts, output = retargetSourcePackage(self.__dsc_path, distribution,
-          out_dir=out_dir)
+          out_dir=out_dir, progress=progress)
 
     except RuntimeError as e:
+      progress.Destroy()
       self.txt_log.SetValue(str(e))
       ShowErrorDialog(str(e))
       return
+
+    except Exception as e:
+      progress.Destroy()
+      ShowErrorDialog(GT("Unexpected error while copying the source package"), str(e))
+      return
+
+    progress.Destroy()
 
     lines = [
         GT("Source package created for {}").format(distribution),
