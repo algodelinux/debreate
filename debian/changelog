@@ -1,3 +1,28 @@
+debreate (2.5) unstable; urgency=medium
+
+  * The 'Generate Changes File' dialog is prefilled from the source
+    tree's debian/changelog (version, distribution and message).
+  * The version proposed by the dialog follows the selected
+    distribution: it adds the '~series' suffix when missing and
+    replaces the suffix of already-sealed versions pointing at another
+    series.
+  * The Version field of debian/control is updated to the new version
+    when it differs.
+  * The fields of the 'Generate Changes File' dialog are ordered
+    Distribution, Version, Changelog message.
+  * On the publish pages 'Upload to PPA' comes before 'New PPA...'.
+  * All action buttons follow the theme accent color instead of a
+    fixed success green.
+  * Generating a .changes file no longer signs or uploads
+    automatically: the 'Sign' and 'Upload to PPA' buttons stay in
+    control of each step.
+  * dch is invoked with '-b' and skipped when the changelog entry is
+    already sealed with the target version.
+  * Fixed: tests expect the rebuild revision digit on the debrebuild
+    version suffix and lock the increment chain.
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Mon, 14 Dec 2026 12:00:00 +0100
+
 debreate (2.0.1) noble; urgency=medium
 
   * Summary page can also build a source package; binary and source
