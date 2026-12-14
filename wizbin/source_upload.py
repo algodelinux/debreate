@@ -773,8 +773,11 @@ class Page(ui.page.Page):
 
     else:
       log.append(GT("=== dch ==="))
+      # '-b' (--force-bad-version): a '~series' suffix sorts below the
+      # plain upstream version ('3.24~noble' < '3.24'), which is exactly
+      # the convention used here, so dch must not refuse it as a downgrade
       returncode, output = self.__runGenerateCommand(
-          ("dch", "-v", version, "--distribution", distribution, message or GT("New release")),
+          ("dch", "-b", "-v", version, "--distribution", distribution, message or GT("New release")),
           source_dir, env, GT("Adding the changelog entry (dch)..."))
 
       if output:
