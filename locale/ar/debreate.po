@@ -182,6 +182,9 @@ msgstr  "ملف .changes غير موقَّع بعد"
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
 msgstr  "ملف .changes موقَّع بالمفتاح المحدد (debsign يوقّع أيضًا ملفي .dsc و .buildinfo المُشار إليهما)"
 
+msgid   "The changelog entry is already sealed with the target version"
+msgstr  ""
+
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
 msgstr  "تُرسل الحزمة باستخدام dput؛ لا يقبل PPA إلا الإرسالات الموقعة بمفتاح GPG مؤكد في حساب Launchpad"
 
@@ -193,6 +196,9 @@ msgstr  "السلسلة الهدف غير محددة بما يكفي"
 
 msgid   "Unexpected changes file: {}"
 msgstr  "ملف changes غير متوقع: {}"
+
+msgid   "Updated the Version field of debian/control: {} -> {}"
+msgstr  ""
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
 msgstr  "يرسل ملفات حزمة مصدرية موجودة إلى PPA: اختر ملف .changes الخاص بها، ووقّعه إذا لزم الأمر وأرسله باستخدام dput."
@@ -2538,4 +2544,3 @@ msgstr  "اضغط F1 أو اختر مساعدة ← الدليل في أي وق�
 
 msgid   "Publish"
 msgstr  "النشر"
-

@@ -67,7 +67,7 @@ from dbr.config import DEFAULT_PPA_TARGET
 from dbr.sourcebuild import DISTRIBUTION_CODENAMES
 from wizbin.source_ppa import DEBIAN_RELEASES, PPA_GENERIC_SERIES, UBUNTU_SERIES
 from wizbin.source_upload import (_parseChangelogHead, _parseControlFields,
-    _prefillableDistribution, _versionForDistribution)
+    _prefillableDistribution, _updateControlVersion, _versionForDistribution)
 
 CHANGES = """Format: 1.8
 Source: toypkg
@@ -301,6 +301,39 @@ class VersionForDistribution(unittest.TestCase):
 
   def test_empty_version(self):
     self.assertEqual(_versionForDistribution("", "noble"), "")
+
+class UpdateControlVersion(unittest.TestCase):
+  """The dialog version is applied to the control-style files that carry one."""
+
+  def setUp(self):
+    self._tmp = tempfile.mkdtemp(prefix="sourceupload_ctrl_test_")
+
+  def _write(self, text):
+    path = os.path.join(self._tmp, "control")
+    with open(path, "w") as f:
+      f.write(text)
+    return path
+
+  def test_updates_stale_version(self):
+    path = self._write("Source: toypkg\nSection: utils\nVersion: 1.0\n")
+    self.assertEqual(_updateControlVersion(path, "2.0~noble"), "1.0")
+    with open(path) as f:
+      self.assertIn("Version: 2.0~noble", f.read().splitlines())
+
+  def test_same_version_untouched(self):
+    path = self._write("Source: toypkg\nVersion: 1.0\n")
+    self.assertIsNone(_updateControlVersion(path, "1.0"))
+    with open(path) as f:
+      self.assertIn("Version: 1.0", f.read().splitlines())
+
+  def test_no_version_field_untouched(self):
+    path = self._write("Source: toypkg\nSection: utils\n")
+    self.assertIsNone(_updateControlVersion(path, "2.0"))
+    with open(path) as f:
+      self.assertNotIn("Version:", f.read())
+
+  def test_missing_file(self):
+    self.assertIsNone(_updateControlVersion(os.path.join(self._tmp, "missing"), "1.0"))
 
 def init():
   """Entry point for build.py's own test harness (libdbr.unittest.runTest).

@@ -200,6 +200,48 @@ def _versionForDistribution(version, distribution):
   return base
 
 
+## Ensures a control-style file of the source tree carries the target version.
+#
+#  'debian/control' usually has no Version field (dpkg takes the version
+#  from the changelog), but some hand-maintained packages carry one: it is
+#  updated when it differs from the version entered in the dialog. The
+#  generated .dsc/.changes are always rebuilt by dpkg-buildpackage.
+#
+#  @param path
+#    Absolute path to a Debian control-style file.
+#  @param version
+#    Target version of the 'Generate Changes File' dialog.
+#  @return
+#    \b \e str : previous version, or `None` if there was nothing to update.
+def _updateControlVersion(path, version):
+  try:
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
+      lines = f.read().splitlines()
+
+  except OSError:
+    return None
+
+  for index, line in enumerate(lines):
+    if line.startswith("Version:"):
+      current = line.split(":", 1)[1].strip()
+
+      if current == version:
+        return None
+
+      lines[index] = "Version: {}".format(version)
+
+      try:
+        with open(path, "w", encoding="utf-8") as f:
+          f.write("\n".join(lines) + "\n")
+
+      except OSError:
+        return None
+
+      return current
+
+  return None
+
+
 ## File picker that shows a translatable placeholder while no file is chosen.
 class _ChangesPicker(wx.Panel):
   ## Constructor
@@ -713,20 +755,36 @@ class Page(ui.page.Page):
     env["DEBFULLNAME"] = name.strip() or "Unknown"
     env["DEBEMAIL"] = email_part.rstrip(">").strip() or "unknown@example.com"
 
+    # Control-style files of the source tree must carry the target version
+    # as well: debian/control is updated when it has a Version field
+    old_version = _updateControlVersion(control_path, version)
+
+    if old_version:
+      log.append(GT("Updated the Version field of debian/control: {} -> {}").format(old_version, version))
+
     # 1) Add the changelog entry for the target version & distribution
-    log.append(GT("=== dch ==="))
-    returncode, output = self.__runGenerateCommand(
-        ("dch", "-v", version, "--distribution", distribution, message or GT("New release")),
-        source_dir, env, GT("Adding the changelog entry (dch)..."))
+    changelog_head = _parseChangelogHead(changelog_path)
 
-    if output:
-      log.append(output)
+    if changelog_head and changelog_head[0] == version and changelog_head[1] == distribution:
+      # The top entry is already sealed with the target version &
+      # distribution (e.g. by a previous run): dch would fail, keep it
+      log.append(GT("=== dch ==="))
+      log.append(GT("The changelog entry is already sealed with the target version"))
 
-    if returncode:
-      log.append(GT("dch failed"))
-      self.txt_log.AppendText("\n\n" + "\n".join(log))
-      ShowErrorDialog(GT("dch failed"), details=output)
-      return
+    else:
+      log.append(GT("=== dch ==="))
+      returncode, output = self.__runGenerateCommand(
+          ("dch", "-v", version, "--distribution", distribution, message or GT("New release")),
+          source_dir, env, GT("Adding the changelog entry (dch)..."))
+
+      if output:
+        log.append(output)
+
+      if returncode:
+        log.append(GT("dch failed"))
+        self.txt_log.AppendText("\n\n" + "\n".join(log))
+        ShowErrorDialog(GT("dch failed"), details=output)
+        return
 
     # 2) Build the source package ('-sa' includes the orig tarball)
     log.append(GT("=== dpkg-buildpackage ==="))

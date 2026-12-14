@@ -181,6 +181,9 @@ msgstr  "Le fichier .changes n'est pas encore signé"
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
 msgstr  "Le fichier .changes est signé avec la clé sélectionnée (debsign signe aussi le .dsc et le .buildinfo référencés)"
 
+msgid   "The changelog entry is already sealed with the target version"
+msgstr  ""
+
 msgid   "The package is uploaded with dput; a PPA only accepts uploads signed with a GPG key confirmed on the Launchpad account"
 msgstr  "Le paquet est envoyé avec dput ; un PPA n'accepte que les envois signés avec une clé GPG confirmée sur le compte Launchpad"
 
@@ -192,6 +195,9 @@ msgstr  "La série cible n'est pas assez concrète"
 
 msgid   "Unexpected changes file: {}"
 msgstr  "Fichier changes inattendu : {}"
+
+msgid   "Updated the Version field of debian/control: {} -> {}"
+msgstr  ""
 
 msgid   "Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."
 msgstr  "Envoie les artefacts d'un paquet source existant vers un PPA : choisissez son fichier .changes, signez-le si nécessaire et envoyez-le avec dput."
@@ -2537,4 +2543,3 @@ msgstr  "Appuyez sur F1 ou choisissez Aide → Manuel à tout moment pour ouvrir
 
 msgid   "Publish"
 msgstr  "Publier"
-
