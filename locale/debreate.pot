@@ -37,6 +37,9 @@ msgstr  ""
 msgid   "=== lintian (source) ===\n"
 msgstr  ""
 
+msgid   "Add Copyright"
+msgstr  ""
+
 msgid   "Adding the changelog entry (dch)..."
 msgstr  ""
 
@@ -65,6 +68,12 @@ msgid   "Changes file (.changes)"
 msgstr  ""
 
 msgid   "Choose a concrete Ubuntu series (e.g. noble or jammy) in the changes file"
+msgstr  ""
+
+msgid   "Copyright..."
+msgstr  ""
+
+msgid   "Copyright: added to the source packages"
 msgstr  ""
 
 msgid   "Could not find the generated .changes file"
@@ -176,6 +185,9 @@ msgid   "The .changes file is not signed yet"
 msgstr  ""
 
 msgid   "The .changes file is signed with the selected key (debsign also signs the referenced .dsc & .buildinfo)"
+msgstr  ""
+
+msgid   "The binary package does not include a copyright file."
 msgstr  ""
 
 msgid   "The changelog entry is already sealed with the target version"
