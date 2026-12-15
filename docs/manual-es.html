@@ -267,9 +267,9 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <li>Elige una licencia de las plantillas disponibles (de la app, del sistema en <code>/usr/share/common-licenses</code> o locales del usuario) y el formato: <strong>Full Template</strong> (texto completo de la licencia) o <strong>Short Template</strong> (cabecera de copyright del año en curso más la ruta de la plantilla).</li>
 <li>El texto de vista previa es editable antes de añadirlo.</li>
 <li>El copyright debe añadirse <strong>antes</strong> de construir: el tarball queda sellado por <code>dpkg-buildpackage</code> y no puede modificarse después.</li>
-<figure><img src="manual-images/add-copyright.png" alt="Diálogo Add Copyright de Debreate"><figcaption>Diálogo <strong>Add Copyright</strong>: selección de plantilla de licencia, vista previa editable y formato Full/Short Template.</figcaption></figure>
-
 </ul>
+
+<figure><img src="manual-images/add-copyright.png" alt="Diálogo Add Copyright de Debreate"><figcaption>Diálogo <strong>Add Copyright</strong>: selección de plantilla de licencia, vista previa editable y formato Full/Short Template.</figcaption></figure>
 
 <h4>Los pasos del flujo</h4>
 
@@ -334,9 +334,9 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <li><strong>Distribution</strong>, <strong>Version</strong> y <strong>Changelog message</strong>, precargados desde el <code>debian/changelog</code> del árbol fuente (la distribución solo se precarga si es una serie Ubuntu concreta).</li>
 <li>La versión propuesta incorpora la serie elegida como sufijo (<code>2.0.1</code> → <code>2.0.1~noble</code>); al cambiar de serie, un sufijo anterior se sustituye en lugar de apilarse. Sufijos que no son de serie (p. ej. <code>~beta1</code>) se conservan.</li>
 <li>La versión del diálogo se aplica también a los ficheros de control (<code>debian/control</code>) y, si el changelog ya está sellado con esa versión y distribución, no se repite la llamada a <code>dch</code>.</li>
-<figure><img src="manual-images/generate-changes.png" alt="Diálogo Generate Changes File de Debreate"><figcaption>Diálogo <strong>Generate Changes File</strong>: distribución, versión con sufijo de serie y mensaje del changelog, precargados del árbol fuente.</figcaption></figure>
-
 </ul>
+
+<figure><img src="manual-images/generate-changes.png" alt="Diálogo Generate Changes File de Debreate"><figcaption>Diálogo <strong>Generate Changes File</strong>: distribución, versión con sufijo de serie y mensaje del changelog, precargados del árbol fuente.</figcaption></figure>
 
 <p>En ambos modos hay un panel de clave GPG (con <strong>Create GPG Key...</strong> y botón <strong>Sign</strong>) y un panel de PPA (con <strong>New PPA...</strong> y <strong>Upload to PPA</strong>). Solo se aceptan series concretas de Ubuntu: un <code>.changes</code> con una distribución genérica o de Debian no se sube.</p>
 
