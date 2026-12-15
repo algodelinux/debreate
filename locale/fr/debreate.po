@@ -13,8 +13,8 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-14 19:00+0100\n"
+        "POT-Creation-Date: 2026-12-15 09:00+0100\n"
+        "PO-Revision-Date: 2026-12-15 09:00+0100\n"
         "Last-Translator: Philippe Dalet <philippe.dalet@ac-toulouse.fr>\n"
         "Language-Team: French <philippe.dalet@ac-toulouse.fr>\n"
         "Language: fr\n"
@@ -76,6 +76,9 @@ msgstr  "Construction du paquet source"
 
 msgid   "Building the source package..."
 msgstr  "Construction du paquet source..."
+
+msgid   "Cannot export the manual as PDF. Install 'wkhtmltopdf' or 'weasyprint', or use 'Print' and choose 'Print to a file' to generate a PDF."
+msgstr  "Impossible d'exporter le manuel en PDF. Installez « wkhtmltopdf » ou « weasyprint », ou utilisez « Imprimer » et choisissez « Imprimer dans un fichier » pour générer un PDF."
 
 msgid   "Changelog message"
 msgstr  "Message du changelog"
@@ -156,6 +159,9 @@ msgstr  "En-tête de changelog invalide dans le paquet source"
 msgid   "Invalid path in the source tarball: {}"
 msgstr  "Chemin invalide dans l'archive source : {}"
 
+msgid   "Manual exported to: {}"
+msgstr  "Manuel exporté vers : {}"
+
 msgid   "New release"
 msgstr  "Nouvelle version"
 
@@ -207,6 +213,9 @@ msgstr  ""
 "Appuyez sur F1 ou choisissez Help → Manual à tout moment pour ouvrir le "
 "manuel utilisateur."
 
+msgid   "Print"
+msgstr  "Imprimer"
+
 msgid   "Project file"
 msgstr  "Fichier projet"
 
@@ -219,6 +228,9 @@ msgstr  ""
 
 msgid   "Publish"
 msgstr  "Publier"
+
+msgid   "Save as PDF"
+msgstr  "Enregistrer en PDF"
 
 msgid   "Select a changes file (.changes)"
 msgstr  "Sélectionnez un fichier changes (.changes)"

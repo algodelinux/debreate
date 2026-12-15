@@ -1,5 +1,5 @@
 msgid   ""
-msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-11 00:30+0100\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-15 09:00+0100\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 msgid   "=== Generating .changes: {} / {} ==="
 msgstr  "=== Generando .changes: {} / {} ==="
 
@@ -52,6 +52,9 @@ msgstr  "Construyendo paquete fuente"
 
 msgid   "Building the source package..."
 msgstr  "Construyendo el paquete fuente..."
+
+msgid   "Cannot export the manual as PDF. Install 'wkhtmltopdf' or 'weasyprint', or use 'Print' and choose 'Print to a file' to generate a PDF."
+msgstr  "No se puede exportar el manual como PDF. Instale «wkhtmltopdf» o «weasyprint», o use «Imprimir» y elija «Imprimir a un archivo» para generar un PDF."
 
 msgid   "Changelog message"
 msgstr  "Mensaje del changelog"
@@ -132,6 +135,9 @@ msgstr  "Cabecera de changelog inválida en el paquete fuente"
 msgid   "Invalid path in the source tarball: {}"
 msgstr  "Ruta inválida en el archivo tar fuente: {}"
 
+msgid   "Manual exported to: {}"
+msgstr  "Manual exportado a: {}"
+
 msgid   "New release"
 msgstr  "Nueva versión"
 
@@ -183,6 +189,9 @@ msgstr  ""
 "Pulsa F1 o elige Help → Manual en cualquier momento para abrir el manual "
 "de usuario."
 
+msgid   "Print"
+msgstr  "Imprimir"
+
 msgid   "Project file"
 msgstr  "Fichero de proyecto"
 
@@ -195,6 +204,9 @@ msgstr  ""
 
 msgid   "Publish"
 msgstr  "Publicar"
+
+msgid   "Save as PDF"
+msgstr  "Guardar como PDF"
 
 msgid   "Select a changes file (.changes)"
 msgstr  "Selecciona un fichero de cambios (.changes)"

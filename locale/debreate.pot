@@ -12,7 +12,7 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 2.7\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2026-12-14 16:00+0100\n"
+        "POT-Creation-Date: 2026-12-15 09:00+0100\n"
         "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
         "Language-Team: LANGUAGE <LL@li.org>\n"
         "Language: \n"
@@ -68,6 +68,9 @@ msgid   "Building source package"
 msgstr  ""
 
 msgid   "Building the source package..."
+msgstr  ""
+
+msgid   "Cannot export the manual as PDF. Install 'wkhtmltopdf' or 'weasyprint', or use 'Print' and choose 'Print to a file' to generate a PDF."
 msgstr  ""
 
 msgid   "Changelog message"
@@ -139,6 +142,9 @@ msgstr  ""
 msgid   "Invalid path in the source tarball: {}"
 msgstr  ""
 
+msgid   "Manual exported to: {}"
+msgstr  ""
+
 msgid   "New release"
 msgstr  ""
 
@@ -174,7 +180,13 @@ msgstr  ""
 msgid   "Pick the .changes of the source package to upload (the .dsc and tarballs are read from the same directory)"
 msgstr  ""
 
+msgid   "Print"
+msgstr  ""
+
 msgid   "Project file"
+msgstr  ""
+
+msgid   "Save as PDF"
 msgstr  ""
 
 msgid   "Select a changes file (.changes)"

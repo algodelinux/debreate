@@ -13,8 +13,8 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-14 19:00+0100\n"
+        "POT-Creation-Date: 2026-12-15 09:00+0100\n"
+        "PO-Revision-Date: 2026-12-15 09:00+0100\n"
         "Last-Translator: Jordan Irwin <antumdeluge@gmail.com>\n"
         "Language-Team: Italian <antumdeluge@gmail.com>\n"
         "Language: it\n"
@@ -75,6 +75,9 @@ msgstr  "Compilazione del pacchetto sorgente"
 
 msgid   "Building the source package..."
 msgstr  "Compilazione del pacchetto sorgente..."
+
+msgid   "Cannot export the manual as PDF. Install 'wkhtmltopdf' or 'weasyprint', or use 'Print' and choose 'Print to a file' to generate a PDF."
+msgstr  "Impossibile esportare il manuale in PDF. Installare 'wkhtmltopdf' o 'weasyprint', oppure usare 'Stampa' e scegliere 'Stampa su file' per generare un PDF."
 
 msgid   "Changelog message"
 msgstr  "Messaggio del changelog"
@@ -155,6 +158,9 @@ msgstr  "Intestazione del changelog non valida nel pacchetto sorgente"
 msgid   "Invalid path in the source tarball: {}"
 msgstr  "Percorso non valido nell'archivio sorgente: {}"
 
+msgid   "Manual exported to: {}"
+msgstr  "Manuale esportato in: {}"
+
 msgid   "New release"
 msgstr  "Nuova versione"
 
@@ -206,6 +212,9 @@ msgstr  ""
 "Premi F1 o scegli Help → Manual in qualsiasi momento per aprire il manuale "
 "utente."
 
+msgid   "Print"
+msgstr  "Stampa"
+
 msgid   "Project file"
 msgstr  "File di progetto"
 
@@ -218,6 +227,9 @@ msgstr  ""
 
 msgid   "Publish"
 msgstr  "Pubblica"
+
+msgid   "Save as PDF"
+msgstr  "Salva come PDF"
 
 msgid   "Select a changes file (.changes)"
 msgstr  "Seleziona un file changes (.changes)"

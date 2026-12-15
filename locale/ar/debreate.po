@@ -13,8 +13,8 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-14 19:00+0100\n"
+        "POT-Creation-Date: 2026-12-15 09:00+0100\n"
+        "PO-Revision-Date: 2026-12-15 09:00+0100\n"
         "Last-Translator: Karim Oulad Chalha <herr.linux88@gmail.com>\n"
         "Language-Team: Arabic <herr.linux88@gmail.com>\n"
         "Language: ar\n"
@@ -75,6 +75,9 @@ msgstr  "بناء الحزمة المصدرية"
 
 msgid   "Building the source package..."
 msgstr  "جارٍ بناء الحزمة المصدرية..."
+
+msgid   "Cannot export the manual as PDF. Install 'wkhtmltopdf' or 'weasyprint', or use 'Print' and choose 'Print to a file' to generate a PDF."
+msgstr  "لا يمكن تصدير الدليل بصيغة PDF. ثبّت «wkhtmltopdf» أو «weasyprint»، أو استخدم «الطباعة» واختر «الطباعة إلى ملف» لإنشاء ملف PDF."
 
 msgid   "Changelog message"
 msgstr  "رسالة سجل التغييرات"
@@ -153,6 +156,9 @@ msgstr  "ترويسة سجل التغييرات غير صالحة في الحز�
 msgid   "Invalid path in the source tarball: {}"
 msgstr  "مسار غير صالح في أرشيف المصدر: {}"
 
+msgid   "Manual exported to: {}"
+msgstr  "تم تصدير الدليل إلى: {}"
+
 msgid   "New release"
 msgstr  "إصدار جديد"
 
@@ -202,6 +208,9 @@ msgstr  "اختر ملف .changes للحزمة المصدرية لإرساله (
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
 msgstr  "اضغط F1 أو اختر Help → Manual في أي وقت لفتح دليل المستخدم."
 
+msgid   "Print"
+msgstr  "طباعة"
+
 msgid   "Project file"
 msgstr  "ملف المشروع"
 
@@ -214,6 +223,9 @@ msgstr  ""
 
 msgid   "Publish"
 msgstr  "نشر"
+
+msgid   "Save as PDF"
+msgstr  "حفظ بصيغة PDF"
 
 msgid   "Select a changes file (.changes)"
 msgstr  "اختر ملف changes ‏(.changes)"

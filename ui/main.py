@@ -80,6 +80,7 @@ from ui.distcache         import DistNamesCacheDialog
 from ui.help              import HelpDialog
 from ui.helper            import GetPage
 from ui.layout            import BoxSizer
+from ui.manual            import ShowManualDialog
 from ui.menu              import createMenuBar
 from ui.progress          import ProgressDialog
 from ui.quickbuild        import QuickBuild
@@ -474,24 +475,8 @@ class MainWindow(wx.Frame):
 
     if manual_paths:
       try:
-        manual_dialog = wx.Dialog(self, title=GT("Debreate Manual"),
-            size=wx.Size(900, 640), style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER)
-
-        # NOTE: the webview must be created with its parent and loaded URL
-        # in a single step, and added to a sizer so it is visible
-        webview = wx.html2.WebView.New(manual_dialog, wx.ID_ANY,
-            "file://{}".format(manual_paths[0]))
-
-        lyt_manual = wx.BoxSizer(wx.VERTICAL)
-        lyt_manual.Add(webview, 1, wx.EXPAND|wx.ALL, 8)
-
-        # Standard OK button so the dialog can be closed with mouse/keyboard
-        lyt_btns = manual_dialog.CreateStdDialogButtonSizer(wx.OK)
-        lyt_manual.Add(lyt_btns, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.BOTTOM, 8)
-
-        manual_dialog.SetSizer(lyt_manual)
-        manual_dialog.ShowModal()
-        manual_dialog.Destroy()
+        # Dialog (webview + 'Print'/'Save as PDF' buttons) in ui.manual
+        ShowManualDialog(self, manual_paths[0])
         return
 
       except Exception as e:
@@ -527,12 +512,7 @@ class MainWindow(wx.Frame):
           ShowErrorDialog(msg, self.error["details"])
           self.__resetError()
       if os.path.isfile(manual_index):
-        manual_dialog = wx.Dialog(self, title=GT("Debreate Manual"), size=wx.Size(800, 500),
-            style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER)
-        manual = wx.html2.WebView.New()
-        manual.Create(manual_dialog, url="file://" + manual_index)
-        manual_dialog.ShowModal()
-        manual_dialog.Destroy()
+        ShowManualDialog(self, manual_index, size=wx.Size(800, 500))
       else:
         # fallback to local PDF document
         cmd_xdg_open = paths.getExecutable("xdg-open")

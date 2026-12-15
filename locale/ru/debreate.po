@@ -13,8 +13,8 @@
 msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
-        "POT-Creation-Date: 2023-04-15 06:25-0700\n"
-        "PO-Revision-Date: 2026-12-14 19:00+0100\n"
+        "POT-Creation-Date: 2026-12-15 09:00+0100\n"
+        "PO-Revision-Date: 2026-12-15 09:00+0100\n"
         "Last-Translator: Zhmurkov Sergey <LL@li.org>\n"
         "Language-Team: Russian <LL@li.org>\n"
         "Language: ru\n"
@@ -75,6 +75,9 @@ msgstr  "Сборка исходного пакета"
 
 msgid   "Building the source package..."
 msgstr  "Сборка исходного пакета..."
+
+msgid   "Cannot export the manual as PDF. Install 'wkhtmltopdf' or 'weasyprint', or use 'Print' and choose 'Print to a file' to generate a PDF."
+msgstr  "Не удалось экспортировать руководство в PDF. Установите «wkhtmltopdf» или «weasyprint», либо используйте «Печать» и выберите «Печать в файл», чтобы создать PDF."
 
 msgid   "Changelog message"
 msgstr  "Сообщение changelog"
@@ -155,6 +158,9 @@ msgstr  "Неверный заголовок changelog в исходном па�
 msgid   "Invalid path in the source tarball: {}"
 msgstr  "Недопустимый путь в архиве исходных текстов: {}"
 
+msgid   "Manual exported to: {}"
+msgstr  "Руководство экспортировано в: {}"
+
 msgid   "New release"
 msgstr  "Новый выпуск"
 
@@ -205,6 +211,9 @@ msgid   "Press F1 or choose Help → Manual at any time to open the user manual.
 msgstr  ""
 "Нажмите F1 или выберите Help → Manual в любой момент, чтобы открыть "
 "руководство пользователя."
+
+msgid   "Print"
+msgstr  "Печать"
 
 msgid   "Project file"
 msgstr  "Файл проекта"
@@ -339,6 +348,9 @@ msgstr  "Сохранить ярлык"
 
 msgid   "Save as"
 msgstr  "Сохранить как"
+
+msgid   "Save as PDF"
+msgstr  "Сохранить как PDF"
 
 msgid   "Save control information to text"
 msgstr  "Сохранить данные Control в текст"
