@@ -124,6 +124,15 @@ def stageDoc(prefix):
   for _file in files_doc:
     fileio.copyFile(paths.join(dir_app, _file), dir_target, os.path.basename(_file), verbose=options.verbose)
 
+  # Documentation directories are copied preserving their basename so
+  # relative links of the manual (e.g. 'manual-images/*.png') keep
+  # working when the app is installed
+  for _dir in cfg.getValue("dirs_doc").split(";"):
+    if not _dir:
+      continue
+    checkError((fileio.copyDir(paths.join(dir_app, _dir),
+        paths.join(dir_target, os.path.basename(_dir)), verbose=options.verbose)))
+
   files_man = cfg.getValue("files_man").split(";")
   for _file in files_man:
     basename = os.path.basename(_file)
