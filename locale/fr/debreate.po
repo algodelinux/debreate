@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2026-12-15 09:00+0100\n"
-        "PO-Revision-Date: 2026-12-15 09:00+0100\n"
+        "PO-Revision-Date: 2026-12-15 09:30+0100\n"
         "Last-Translator: Philippe Dalet <philippe.dalet@ac-toulouse.fr>\n"
         "Language-Team: French <philippe.dalet@ac-toulouse.fr>\n"
         "Language: fr\n"
@@ -26,7 +26,7 @@ msgid   "=== Generating .changes: {} / {} ==="
 msgstr  "=== Génération du .changes : {} / {} ==="
 
 msgid   "'dpkg-buildpackage' is required to retarget the source package"
-msgstr  ""
+msgstr  "'dpkg-buildpackage' est requis pour rediriger le paquet source"
 "'dpkg-buildpackage' est requis pour copier le paquet source vers une autre "
 "distribution"
 
@@ -52,7 +52,7 @@ msgid   "Adding the changelog entry (dch)..."
 msgstr  "Ajout de l'entrée du changelog (dch)..."
 
 msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
-msgstr  ""
+msgstr  "Ajoute l'entrée du changelog (dch), construit le paquet source et le laisse prêt à signer et téléverser"
 "Ajoute l'entrée du changelog (dch), construit le paquet source et le "
 "laisse prêt à signer et téléverser"
 
@@ -209,7 +209,7 @@ msgid   "Pick the .changes of the source package to upload (the .dsc and tarball
 msgstr  "Choisissez le .changes du paquet source à envoyer (le .dsc et les archives sont lus dans le même répertoire)"
 
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
-msgstr  ""
+msgstr  "Appuyez sur F1 ou choisissez Aide → Manuel à tout moment pour ouvrir le manuel utilisateur."
 "Appuyez sur F1 ou choisissez Help → Manual à tout moment pour ouvrir le "
 "manuel utilisateur."
 
@@ -305,12 +305,12 @@ msgid   "The .changes file is signed with the selected key (debsign also signs t
 msgstr  "Le fichier .changes est signé avec la clé sélectionnée (debsign signe aussi le .dsc et le .buildinfo référencés)"
 
 msgid   "The Summary page shows which data are complete before building."
-msgstr  ""
+msgstr  "La page Résumé indique quelles données sont complètes avant la construction."
 "La page Summary montre quelles données sont complètes avant la "
 "construction."
 
 msgid   "The binary build failed; building the source package only"
-msgstr  ""
+msgstr  "Échec de la construction du binaire ; construction du paquet source uniquement"
 "La construction binaire a échoué ; construction du paquet source "
 "uniquement"
 
@@ -349,7 +349,7 @@ msgstr  ""
 "valide est généré lors de la construction d'un paquet source."
 
 msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
-msgstr  ""
+msgstr  "Le paquet est signé : vous pouvez le téléverser vers le PPA avec le bouton « Upload to PPA »"
 "Le paquet est signé : vous pouvez le téléverser sur le PPA avec le bouton "
 "'Upload to PPA'"
 
@@ -363,7 +363,7 @@ msgid   "The project file '{}' already exists.\n\nOverwrite it?"
 msgstr  "Le fichier projet '{}' existe déjà.\n\nL'écraser ?"
 
 msgid   "The project file is missing - select a valid source package (.dsc)"
-msgstr  ""
+msgstr  "Le fichier projet est manquant - sélectionnez un paquet source valide (.dsc)"
 "Le fichier projet est manquant : sélectionnez un paquet source valide "
 "(.dsc)"
 
@@ -504,7 +504,7 @@ msgid   "Update cache"
 msgstr  "Mettre à jour le cache"
 
 msgid   "Update checking is disabled in development versions"
-msgstr  ""
+msgstr  "La vérification des mises à jour est désactivée dans les versions de développement"
 "La vérification des mises à jour est désactivée dans les versions de "
 "développement"
 
@@ -2545,7 +2545,7 @@ msgid   "The distribution names cache has been updated but Debreate needs to res
 msgstr  "Le cache des noms de distribution a été mis à jour mais Debreate doit redémarrer pour refléter les changements sur la page changelog"
 
 msgid   "The fingerprint was copied to the clipboard.\nLaunchpad requires you to confirm the key on your account before\na PPA accepts packages signed with it.\n\nOpen the Launchpad page now?"
-msgstr  ""
+msgstr  "L'empreinte a été copiée dans le presse-papiers.\nLaunchpad exige que vous confirmiez la clé sur votre compte avant\nqu'un PPA accepte les paquets signés avec elle.\n\nOuvrir la page Launchpad maintenant ?"
 "L'empreinte a été copiée dans le presse-papiers.\nLaunchpad exige que vous "
 "confirmiez la clé sur votre compte avant\nqu'un PPA accepte les paquets "
 "signés avec elle.\n\nOuvrir la page Launchpad maintenant ?"
@@ -2662,7 +2662,7 @@ msgid   "⚠ Built with failures"
 msgstr  "⚠ Construit avec des échecs"
 
 msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
-msgstr  ""
+msgstr  "⚠ Aucun fichier .changes trouvé à côté du .dsc ; la signature et le téléversement en exigent un"
 "⚠ Aucun fichier .changes trouvé à côté du .dsc ; la signature et l'envoi "
 "en exigent un"
 

@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2026-12-15 09:00+0100\n"
-        "PO-Revision-Date: 2026-12-15 09:00+0100\n"
+        "PO-Revision-Date: 2026-12-15 09:30+0100\n"
         "Last-Translator: Jordan Irwin <antumdeluge@gmail.com>\n"
         "Language-Team: Italian <antumdeluge@gmail.com>\n"
         "Language: it\n"
@@ -25,7 +25,7 @@ msgid   "=== Generating .changes: {} / {} ==="
 msgstr  "=== Generazione del .changes: {} / {} ==="
 
 msgid   "'dpkg-buildpackage' is required to retarget the source package"
-msgstr  ""
+msgstr  "È necessario 'dpkg-buildpackage' per ridestinare il pacchetto sorgente"
 "'dpkg-buildpackage' è necessario per copiare il pacchetto sorgente in "
 "un'altra distribuzione"
 
@@ -51,7 +51,7 @@ msgid   "Adding the changelog entry (dch)..."
 msgstr  "Aggiunta della voce del changelog (dch)..."
 
 msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
-msgstr  ""
+msgstr  "Aggiunge la voce del changelog (dch), costruisce il pacchetto sorgente e lo lascia pronto per firmare e caricare"
 "Aggiunge la voce del changelog (dch), costruisce il pacchetto sorgente e "
 "lo lascia pronto per firmare e caricare"
 
@@ -208,7 +208,7 @@ msgid   "Pick the .changes of the source package to upload (the .dsc and tarball
 msgstr  "Scegli il .changes del pacchetto sorgente da inviare (il .dsc e gli archivi vengono letti dalla stessa directory)"
 
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
-msgstr  ""
+msgstr  "Premere F1 o scegliere Aiuto → Manuale in qualsiasi momento per aprire il manuale utente."
 "Premi F1 o scegli Help → Manual in qualsiasi momento per aprire il manuale "
 "utente."
 
@@ -244,7 +244,7 @@ msgid   "Select a valid source directory (it must contain debian/control and deb
 msgstr  "Seleziona una directory sorgente valida (deve contenere debian/control e debian/changelog)"
 
 msgid   "Select a valid source package (.dsc) and a target distribution"
-msgstr  ""
+msgstr  "Selezionare un pacchetto sorgente valido (.dsc) e una distribuzione di destinazione"
 "Selezionare un pacchetto sorgente valido (.dsc) e una distribuzione di "
 "destinazione"
 
@@ -309,7 +309,7 @@ msgid   "The Summary page shows which data are complete before building."
 msgstr  "La pagina Summary mostra quali dati sono completi prima di costruire."
 
 msgid   "The binary build failed; building the source package only"
-msgstr  ""
+msgstr  "La costruzione del binario non è riuscita; si costruisce solo il pacchetto sorgente"
 "La compilazione binaria non è riuscita; si costruisce solo il pacchetto "
 "sorgente"
 
@@ -348,7 +348,7 @@ msgstr  ""
 "un pacchetto sorgente viene generato un changelog Debian valido."
 
 msgid   "The package is signed: you can upload it to the PPA with the 'Upload to PPA' button"
-msgstr  ""
+msgstr  "Il pacchetto è firmato: è possibile caricarlo sul PPA con il pulsante 'Upload to PPA'"
 "Il pacchetto è firmato: puoi caricarlo sul PPA con il pulsante 'Upload to "
 "PPA'"
 
@@ -2540,7 +2540,7 @@ msgid   "The distribution names cache has been updated but Debreate needs to res
 msgstr  "La cache dei nomi di distribuzione è stata aggiornata ma Debreate deve essere riavviato per riflettere le modifiche nella pagina changelog"
 
 msgid   "The fingerprint was copied to the clipboard.\nLaunchpad requires you to confirm the key on your account before\na PPA accepts packages signed with it.\n\nOpen the Launchpad page now?"
-msgstr  ""
+msgstr  "L'impronta è stata copiata negli appunti.\nLaunchpad richiede di confermare la chiave sul proprio account prima\nche un PPA accetti i pacchetti firmati con essa.\n\nAprire ora la pagina Launchpad?"
 "L'impronta è stata copiata negli appunti.\nLaunchpad richiede di "
 "confermare la chiave sul tuo account prima\nche un PPA accetti pacchetti "
 "firmati con essa.\n\nAprire la pagina Launchpad adesso?"
@@ -2657,7 +2657,7 @@ msgid   "⚠ Built with failures"
 msgstr  "⚠ Costruito con errori"
 
 msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
-msgstr  ""
+msgstr  "⚠ Nessun file .changes trovato accanto al .dsc; per firmare e caricare ne serve uno"
 "⚠ Nessun file .changes trovato accanto al .dsc; per firmare e caricare ne "
 "serve uno"
 

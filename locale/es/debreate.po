@@ -1,10 +1,10 @@
 msgid   ""
-msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-15 09:00+0100\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr  "Project-Id-Version: Debreate 1.0\nReport-Msgid-Bugs-To: antumdeluge@gmail.com\nPO-Revision-Date: 2026-12-15 09:30+0100\nLanguage-Team: Spanish <es@algodelinux.com>\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 msgid   "=== Generating .changes: {} / {} ==="
 msgstr  "=== Generando .changes: {} / {} ==="
 
 msgid   "'dpkg-buildpackage' is required to retarget the source package"
-msgstr  ""
+msgstr  "Se requiere 'dpkg-buildpackage' para redirigir el paquete fuente"
 "Se necesita 'dpkg-buildpackage' para copiar el paquete fuente a otra "
 "distribución"
 
@@ -185,7 +185,7 @@ msgid   "Pick the .changes of the source package to upload (the .dsc and tarball
 msgstr  "Elige el .changes del paquete fuente que quieres subir (el .dsc y los comprimidos se leen del mismo directorio)"
 
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
-msgstr  ""
+msgstr  "Pulse F1 o elija Ayuda → Manual en cualquier momento para abrir el manual de usuario."
 "Pulsa F1 o elige Help → Manual en cualquier momento para abrir el manual "
 "de usuario."
 
@@ -472,7 +472,7 @@ msgid   "Update cache"
 msgstr  "Actualizar la caché"
 
 msgid   "Update checking is disabled in development versions"
-msgstr  ""
+msgstr  "La comprobación de actualizaciones está desactivada en las versiones de desarrollo"
 "La comprobación de actualizaciones está desactivada en versiones de "
 "desarrollo"
 
@@ -2629,7 +2629,7 @@ msgid   "⚠ Built with failures"
 msgstr  "⚠ Construido con fallos"
 
 msgid   "⚠ No .changes file found next to the .dsc; signing & uploading need one"
-msgstr  ""
+msgstr  "⚠ No se encontró ningún fichero .changes junto al .dsc; para firmar y subir hace falta uno"
 "⚠ No se encontró un fichero .changes junto al .dsc; para firmar y subir se "
 "necesita uno"
 

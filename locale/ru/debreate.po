@@ -14,7 +14,7 @@ msgid   ""
 msgstr  "Project-Id-Version: Debreate 0.7.12\n"
         "Report-Msgid-Bugs-To: antumdeluge@gmail.com\n"
         "POT-Creation-Date: 2026-12-15 09:00+0100\n"
-        "PO-Revision-Date: 2026-12-15 09:00+0100\n"
+        "PO-Revision-Date: 2026-12-15 09:30+0100\n"
         "Last-Translator: Zhmurkov Sergey <LL@li.org>\n"
         "Language-Team: Russian <LL@li.org>\n"
         "Language: ru\n"
@@ -25,7 +25,7 @@ msgid   "=== Generating .changes: {} / {} ==="
 msgstr  "=== Генерация .changes: {} / {} ==="
 
 msgid   "'dpkg-buildpackage' is required to retarget the source package"
-msgstr  ""
+msgstr  "Для перенаправления исходного пакета требуется 'dpkg-buildpackage'"
 "Для копирования исходного пакета в другой дистрибутив требуется "
 "'dpkg-buildpackage'"
 
@@ -51,7 +51,7 @@ msgid   "Adding the changelog entry (dch)..."
 msgstr  "Добавление записи в changelog (dch)..."
 
 msgid   "Adds the changelog entry (dch), builds the source package and leaves it ready to sign and upload"
-msgstr  ""
+msgstr  "Добавляет запись в changelog (dch), собирает исходный пакет и оставляет его готовым к подписи и отправке"
 "Добавляет запись в changelog (dch), собирает исходный пакет и оставляет "
 "его готовым к подписи и загрузке"
 
@@ -208,7 +208,7 @@ msgid   "Pick the .changes of the source package to upload (the .dsc and tarball
 msgstr  "Выберите .changes исходного пакета для отправки (.dsc и архивы читаются из того же каталога)"
 
 msgid   "Press F1 or choose Help → Manual at any time to open the user manual."
-msgstr  ""
+msgstr  "Нажмите F1 или выберите Справка → Руководство в любой момент, чтобы открыть руководство пользователя."
 "Нажмите F1 или выберите Help → Manual в любой момент, чтобы открыть "
 "руководство пользователя."
 
