@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the projects directory, with a progress dialog.
 - Spanish manual: 'Copy source' page walkthrough; the manual now has
   16 sections.
+- Help -> Manual dialog: new 'Print' and 'Save as PDF' buttons. Printing
+  uses the system print dialog (with a 'Print to a file' PDF option);
+  the direct PDF export uses wkhtmltopdf or WeasyPrint when installed.
 
 ### Changed
 

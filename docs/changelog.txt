@@ -5,6 +5,9 @@
   written to '<package>_<version>_source' inside the projects directory
 - New: 'Copy source' sections in the Spanish user manual (16 sections)
   and a new tour stop for its screenshot
+- New: 'Print' and 'Save as PDF' buttons in the Help -> Manual dialog
+  (system print dialog with 'Print to a file' PDF option; direct export
+  via wkhtmltopdf or WeasyPrint when installed)
 - All five languages (es, fr, it, ru, ar) are 100% translated and fully
   synced with the template (863 entries)
 - Fix: a relative --tour path is resolved against the launch directory,
