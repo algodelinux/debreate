@@ -63,8 +63,40 @@ if _WX_STUB:
       ListCtrlAutoWidthMixin=_Dummy)
 
 from dbr.sourcebuild import (CHANGELOG_HEADING, CHANGELOG_HEADING_LOOSE,
-    DISTRIBUTION_CODENAMES, formatChangelog, formatSourceControl, parseControl,
-    stripVersionCodename)
+    DISTRIBUTION_CODENAMES, extractVersionCodename, formatChangelog,
+    formatSourceControl, parseControl, stripVersionCodename)
+
+
+class ExtractVersionCodename(unittest.TestCase):
+  def test_extracts_known_codename(self):
+    self.assertEqual(extractVersionCodename("1.4~noble"), "noble")
+    self.assertEqual(extractVersionCodename("1.42.4~jammy"), "jammy")
+    self.assertEqual(extractVersionCodename("3.21~bookworm"), "bookworm")
+
+  def test_extracts_codename_with_revision(self):
+    self.assertEqual(extractVersionCodename("3.22~noble1"), "noble")
+    self.assertEqual(extractVersionCodename("1.0~trixie3"), "trixie")
+
+  def test_case_insensitive_lowercased(self):
+    self.assertEqual(extractVersionCodename("1.4~Noble"), "noble")
+    self.assertEqual(extractVersionCodename("1.4~NOBLE"), "noble")
+
+  def test_unknown_suffix_returns_none(self):
+    self.assertIsNone(extractVersionCodename("1.4~beta1"))
+    self.assertIsNone(extractVersionCodename("2.0~rc2"))
+
+  def test_no_suffix_returns_none(self):
+    self.assertIsNone(extractVersionCodename("1.4"))
+    self.assertIsNone(extractVersionCodename("1:2.3-1"))
+
+  def test_only_last_suffix_considered(self):
+    self.assertEqual(extractVersionCodename("1.4~beta~noble"), "noble")
+    self.assertIsNone(extractVersionCodename("1.4~noble~beta"))
+
+  def test_every_ubuntu_series_is_extractable(self):
+    from wizbin.source_ppa import UBUNTU_SERIES
+    for series in UBUNTU_SERIES:
+      self.assertEqual(extractVersionCodename("1.0~" + series), series, series)
 
 
 class StripVersionCodename(unittest.TestCase):

@@ -95,6 +95,28 @@ def getVersionRevision(version):
   return 0
 
 
+## Extracts the distribution codename from a version '~codename' suffix.
+#
+#  '1.4~noble' -> 'noble', '3.22~noble1' -> 'noble'. A '~xxx' suffix that
+#  is not a known codename (e.g. '1.4~beta1') yields None, as does a
+#  version without any '~' suffix.
+#
+#  @param version
+#    \b \e str : Package version (e.g. '1.4~noble').
+#  @return
+#    \b \e str or None : Codename (lowercased) or None.
+def extractVersionCodename(version):
+  base, sep, suffix = version.rpartition("~")
+
+  if sep:
+    match = re.search(r"^([a-z]+?)(\d*)$", suffix, flags=re.IGNORECASE)
+
+    if match and match.group(1).lower() in DISTRIBUTION_CODENAMES:
+      return match.group(1).lower()
+
+  return None
+
+
 ## Strips a '~codename<revision>' suffix from a package version.
 #
 #  Both '3.22~noble' and '3.22~noble1' reduce to the base '3.22'. A '~xxx'

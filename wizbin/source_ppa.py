@@ -38,6 +38,7 @@ from dbr.debrebuild     import rebuildSourceFromDeb
 from dbr.launchpad      import CreatePPA
 from dbr.launchpad      import GetGPGKeysURL
 from dbr.launchpad      import KEYSERVER
+from dbr.sourcebuild    import extractVersionCodename
 from dbr.sourceimport    import buildDebFromProject
 from dbr.templates      import GetCustomLicenses
 from dbr.templates      import GetLocalLicenses
@@ -624,10 +625,11 @@ class Page(ui.page.Page):
     # Compact: 4 rows are enough (it scrolls)
     self.lst_distributions.SetMinSize(wx.Size(-1, 96))
 
-    # Check the running series by default (fallback: unstable)
-    default_check = detected if detected in dist_choices else "unstable"
-    self.lst_distributions.Check(
-        self.lst_distributions.FindString(_distLabel(default_check)))
+    # Default: the distribution carried by the selected .deb's version
+    # (e.g. '1.4~noble' -> 'noble'). If the package carries none, or no
+    # .deb is selected yet, nothing is checked; OnBuildSource warns in
+    # that case.
+    self.__applyDefaultDistribution()
 
     # Hint: PPAs only build Ubuntu series
     txt_dist_note = wx.StaticText(self.pnl_format,
@@ -856,6 +858,8 @@ class Page(ui.page.Page):
     self.txt_step_result.SetLabel(wx.EmptyString)
     self.__setPublishEnabled(False)
     self.__setStep(1)
+    for i in range(self.lst_distributions.GetCount()):
+      self.lst_distributions.Check(i, False)
 
   ## Sets the active step of the publish flow (1: build, 2: sign;
   #  any step > 2 marks every badge as done)
@@ -932,9 +936,36 @@ class Page(ui.page.Page):
 
     self.txt_log.SetValue("\n".join(lines))
 
-  ## Called when a new .deb is picked
+  ## Called when a new .deb is picked: resets the page so the newly
+  ##  selected package can be built from scratch, then shows its info
+  ##  and pre-checks the distribution carried by its version.
   def OnDebPicked(self, event=None): #@UnusedVariable
+    self.reset()
     self.__UpdateDebInfo()
+    self.__applyDefaultDistribution()
+
+  ## Checks the distribution carried by the selected .deb's version as the
+  ##  only default. If the package carries no known distribution codename,
+  ##  or no .deb is selected, every distribution is left unchecked.
+  def __applyDefaultDistribution(self):
+    deb_path = self.file_deb.GetPath()
+
+    codename = None
+    if deb_path and os.path.isfile(deb_path):
+      try:
+        fields = readDebInfo(deb_path)
+        codename = extractVersionCodename(fields.get("Version", ""))
+      except RuntimeError:
+        codename = None
+
+    # Uncheck everything first
+    for i in range(self.lst_distributions.GetCount()):
+      self.lst_distributions.Check(i, False)
+
+    if codename:
+      idx = self.lst_distributions.FindString(_distLabel(codename))
+      if idx != wx.NOT_FOUND:
+        self.lst_distributions.Check(idx, True)
 
   ## Builds the source package
   ## Repopulates the distribution list, preserving checked items.
@@ -979,7 +1010,7 @@ class Page(ui.page.Page):
     distributions = [_distFromLabel(N) for N in self.lst_distributions.GetCheckedStrings()]
 
     if not distributions:
-      ShowErrorDialog(GT("Check at least one distribution"))
+      ShowErrorDialog(GT("No distribution selected. Check at least one distribution in the list."))
       return
 
     deb_path = self.file_deb.GetPath()
