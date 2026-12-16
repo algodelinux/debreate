@@ -1,4 +1,4 @@
-unreleased
+2.8
 - Fix: invalid escape sequence in scripts/update-locale.py (raw string),
   removing a SyntaxWarning
 - Fix: bare 'except:' replaced with 'except Exception:' in 10 files so
