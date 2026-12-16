@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Manual de uso de Debreate 2.7</title>
+<title>Manual de uso de Debreate 2.8</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 24px auto; max-width: 860px;
          color: #1a1a2e; line-height: 1.55; padding: 0 16px; }
@@ -30,7 +30,7 @@
 <body>
 
 
-<h1>Manual de uso de Debreate 2.7</h1>
+<h1>Manual de uso de Debreate 2.8</h1>
 
 <p><em>Un creador de paquetes para sistemas basados en Debian</em></p>
 
@@ -70,7 +70,7 @@
 <li><strong>Importación de fuentes</strong>: convierte un paquete fuente (<code>.dsc</code>) existente en un proyecto de Debreate editable.</li>
 </ul>
 
-<p>La versión 2.6 incorpora una interfaz rediseñada con barra lateral de navegación agrupada (Project, Package, Publish), página de resumen con comprobaciones, paneles de registro con estilo de terminal, soporte completo de idiomas y un flujo de publicación en PPA integrado. La versión 2.7 añade la página Copy source para copiar un paquete fuente a otra distribución y deja los cinco idiomas de la interfaz traducidos al completo.</p>
+<p>La versión 2.6 incorpora una interfaz rediseñada con barra lateral de navegación agrupada (Project, Package, Publish), página de resumen con comprobaciones, paneles de registro con estilo de terminal, soporte completo de idiomas y un flujo de publicación en PPA integrado. La versión 2.7 añade la página Copy source para copiar un paquete fuente a otra distribución y deja los cinco idiomas de la interfaz traducidos al completo. La versión 2.8 precarga en la página Build la distribución que lleva el paquete en su versión (p. ej. <code>1.4~noble</code> marca <code>noble</code>; si no lleva ninguna, no se marca nada y «Build Source Package» avisa), reinicia la ficha al elegir otro <code>.deb</code>, rediseña la página de bienvenida con botones de acceso rápido y corrige diversos avisos de código.</p>
 
 <hr>
 
@@ -247,6 +247,7 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <ul>
 <li>Marca cada distribución que quieras construir: releases de Debian (unstable, trixie, bookworm, bullseye) y series de Ubuntu (devel, ubuntu, resolute, questing, plucky, oracular, noble, jammy, focal, bionic), además de las personalizadas que hayas definido en la ficha Changelog.</li>
+<li>Al elegir el <code>.deb</code> de partida, la ficha se reinicia y se marca por defecto la distribución que lleve su versión (p. ej. <code>1.4~noble</code> marca <code>noble</code>). Si el paquete no lleva ninguna distribución reconocida, no queda marcada ninguna y <strong>«Build Source Package» muestra un aviso</strong> pidiendo que marques al menos una.</li>
 <li>Las series de Ubuntu aptas para PPA se muestran con el sufijo <strong>«(PPA)»</strong>. Solo las series concretas de Ubuntu se pueden subir a un PPA; las genéricas (<em>devel</em>, <em>ubuntu</em>) y las de Debian quedan en el directorio de salida.</li>
 <li>La casilla <strong>«Build the binary package for each distribution»</strong> genera además un <code>.deb</code> con la versión sellada de cada distribución en su directorio <code>_source</code>.</li>
 </ul>
@@ -582,6 +583,6 @@ python3 debreate --tour tour.json [proyecto.dbp]
 
 <hr>
 
-<p><em>Manual de Debreate 2.7. Aplicación original de Jordan Irwin (AntumDeluge); versión 2.0 a 2.7 con el rediseño de la interfaz, temas, internacionalización, flujo de publicación y modo tour de Esteban M. Navas Martín.</em></p>
+<p><em>Manual de Debreate 2.8. Aplicación original de Jordan Irwin (AntumDeluge); versión 2.0 a 2.8 con el rediseño de la interfaz, temas, internacionalización, flujo de publicación y modo tour de Esteban M. Navas Martín.</em></p>
 </body>
 </html>

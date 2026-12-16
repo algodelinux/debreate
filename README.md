@@ -28,14 +28,15 @@
 <h2><a href="#toc">Description</a></h2>
 </a>
 
-Debreate is a utility to aid in creating [Debian (.deb)][page.deb] packages. Currently it only
-supports binary packaging (_note that the term "binary package" is used loosely, as such packages
-can contain scripts & non-code items such as media images, audio, & more_) for personal
-distribution. Plans for using backends such as [dh_make][home.dh-make] & [debuild][pkg.devscripts]
-for creating source packages are in the works. But source packaging can be quite different & is a
-must if you want to get your packages into a distribution's official repositories or a
-[Launchpad][home.launchpad] [Personal Package Archive (PPA)][page.ppa]. The latter from which
-[Debreate is available][ppa.debreate].
+Debreate is a utility to aid in creating [Debian (.deb)][page.deb] packages. It supports
+**binary packaging** (packages can contain scripts & non-code items such as media images, audio,
+& more) for personal distribution, as well as **Debian source packages**: build, sign with GPG and
+upload them to a [Launchpad][home.launchpad] [Personal Package Archive (PPA)][page.ppa] — the
+latter from which [Debreate is available][ppa.debreate]. It can also rebuild a source package from
+an existing binary `.deb`, import an existing source package (`.dsc`) as an editable project, and
+copy a source package to another distribution. Version 2.8 pre-checks the distribution carried by
+the package version on the Build Source page, resets that page when another `.deb` is selected,
+and redesigns the welcome page with quick action buttons.
 
 
 <a name="licensing">
