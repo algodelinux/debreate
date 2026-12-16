@@ -1,3 +1,14 @@
+debreate (2.9) unstable; urgency=medium
+
+  * Copy source and Import source now autoincrement the rebuild revision
+    when targeting another distribution: the target version is
+    'base~<dist><rev>' where <rev> is the source revision plus one (1 when
+    the source carries no number), e.g. '3.24~jammy' -> '3.24~trixie1' and
+    '3.22~noble1' -> '3.22~trixie2'. 'unstable'/'ubuntu' keep the plain
+    base version.
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Wed, 16 Dec 2026 21:59:51 +0000
+
 debreate (2.8) unstable; urgency=medium
 
   * Code review fixes: invalid escape sequence in scripts/update-locale.py

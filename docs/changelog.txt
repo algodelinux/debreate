@@ -1,3 +1,8 @@
+2.9
+- Changed: Copy source and Import source autoincrement the rebuild revision
+  for another distribution (base~<dist><rev>, rev = source rev + 1, or 1
+  when none), e.g. '3.24~jammy' -> '3.24~trixie1'
+
 2.8
 - Fix: invalid escape sequence in scripts/update-locale.py (raw string),
   removing a SyntaxWarning

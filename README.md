@@ -36,7 +36,9 @@ latter from which [Debreate is available][ppa.debreate]. It can also rebuild a s
 an existing binary `.deb`, import an existing source package (`.dsc`) as an editable project, and
 copy a source package to another distribution. Version 2.8 pre-checks the distribution carried by
 the package version on the Build Source page, resets that page when another `.deb` is selected,
-and redesigns the welcome page with quick action buttons.
+and redesigns the welcome page with quick action buttons. Version 2.9 autoincrements the rebuild
+revision when copying or importing a source package to another distribution (`3.24~jammy` ->
+`3.24~trixie1`; an existing number is incremented).
 
 
 <a name="licensing">
