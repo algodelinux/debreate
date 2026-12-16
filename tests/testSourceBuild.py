@@ -64,7 +64,51 @@ if _WX_STUB:
 
 from dbr.sourcebuild import (CHANGELOG_HEADING, CHANGELOG_HEADING_LOOSE,
     DISTRIBUTION_CODENAMES, extractVersionCodename, formatChangelog,
-    formatSourceControl, parseControl, stripVersionCodename)
+    formatSourceControl, parseControl, stripVersionCodename,
+    targetVersionWithRevision)
+
+
+class TargetVersionWithRevision(unittest.TestCase):
+  """base~dist<rev>: rev = source revision + 1 (1 when the source has none)."""
+
+  def test_no_number_adds_one(self):
+    self.assertEqual(targetVersionWithRevision("3.24~jammy", "trixie"), "3.24~trixie1")
+    self.assertEqual(targetVersionWithRevision("3.24", "noble"), "3.24~noble1")
+
+  def test_existing_number_incremented(self):
+    self.assertEqual(targetVersionWithRevision("3.22~noble1", "trixie"), "3.22~trixie2")
+    self.assertEqual(targetVersionWithRevision("3.22~trixie3", "trixie"), "3.22~trixie4")
+
+  def test_old_suffix_replaced_not_piled_up(self):
+    self.assertEqual(targetVersionWithRevision("1.0~noble", "jammy"), "1.0~jammy1")
+    self.assertNotIn("noble", targetVersionWithRevision("1.0~noble", "jammy"))
+
+  def test_unsuffixed_distributions_keep_plain_base(self):
+    self.assertEqual(targetVersionWithRevision("3.24~jammy", "unstable"), "3.24")
+    self.assertEqual(targetVersionWithRevision("3.22~noble2", "ubuntu"), "3.22")
+
+  def test_unknown_suffix_stripped_only_if_known_codename(self):
+    # '~beta1' is not a known codename: the base keeps it, revision is 0 -> +1
+    self.assertEqual(targetVersionWithRevision("1.4~beta1", "noble"), "1.4~beta1~noble1")
+
+  def test_empty_distribution_returns_base(self):
+    self.assertEqual(targetVersionWithRevision("3.24~jammy", ""), "3.24")
+
+
+class ComputeTargetVersion(unittest.TestCase):
+  """Copy source (dbr.sourceretarget) uses the same revision technique."""
+
+  def test_adds_revision_one(self):
+    from dbr.sourceretarget import computeTargetVersion
+    self.assertEqual(computeTargetVersion("3.24~jammy", "trixie"), "3.24~trixie1")
+
+  def test_increments_revision(self):
+    from dbr.sourceretarget import computeTargetVersion
+    self.assertEqual(computeTargetVersion("3.22~noble1", "noble"), "3.22~noble2")
+
+  def test_unstable_keeps_plain(self):
+    from dbr.sourceretarget import computeTargetVersion
+    self.assertEqual(computeTargetVersion("3.24~jammy", "unstable"), "3.24")
 
 
 class ExtractVersionCodename(unittest.TestCase):

@@ -334,16 +334,28 @@ class TestCopyDscForDistribution(BaseCase):
     dsc = os.path.join(d, "mypkg_1.0~noble.dsc")
     new_dsc = copyDscForDistribution(dsc, "jammy")
 
-    self.assertEqual(os.path.basename(new_dsc), "mypkg_1.0~noble~jammy.dsc")
+    # The old suffix is replaced by the new one plus revision 1
+    # (the source version carries no revision number)
+    self.assertEqual(os.path.basename(new_dsc), "mypkg_1.0~jammy1.dsc")
     self.assertTrue(os.path.isfile(new_dsc))
-    self.assertTrue(os.path.isfile(os.path.join(d, "mypkg_1.0~noble~jammy.tar.xz")))
+    self.assertTrue(os.path.isfile(os.path.join(d, "mypkg_1.0~jammy1.tar.xz")))
 
     fields = readSourceInfo(new_dsc)
-    self.assertEqual(fields["Version"], "1.0~noble~jammy")
-    self.assertIn("mypkg_1.0~noble~jammy.tar.xz", fields["Files"])
+    self.assertEqual(fields["Version"], "1.0~jammy1")
+    self.assertIn("mypkg_1.0~jammy1.tar.xz", fields["Files"])
 
     # The original is untouched
     self.assertEqual(readSourceInfo(dsc)["Version"], "1.0~noble")
+
+  def test_existing_revision_is_incremented(self):
+    d = os.path.join(self.workdir, "pkg")
+    make_source_dir(d, version="1.0~noble2")
+    dsc = os.path.join(d, "mypkg_1.0~noble2.dsc")
+    new_dsc = copyDscForDistribution(dsc, "jammy")
+
+    self.assertEqual(os.path.basename(new_dsc), "mypkg_1.0~jammy3.dsc")
+    fields = readSourceInfo(new_dsc)
+    self.assertEqual(fields["Version"], "1.0~jammy3")
 
   def test_missing_version_raises(self):
     d = os.path.join(self.workdir, "pkg")

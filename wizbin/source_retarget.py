@@ -8,8 +8,9 @@
 ## Copy an existing Debian source package for another distribution.
 #
 #  The source tarball is extracted, the changelog heading is rewritten
-#  with the target distribution and a '~<distribution>' version suffix
-#  (NO rebuild revision is added), and the source is rebuilt with
+#  with the target distribution and a '~<distribution><rev>' version suffix
+#  (the revision is the source's plus one, or 1 when it carries none), and
+#  the source is rebuilt with
 #  'dpkg-buildpackage -S' so the checksums of the generated artifacts
 #  are correct. The artifacts are written to a '<package>_<version>_source'
 #  directory inside the Debreate projects directory.
@@ -94,7 +95,7 @@ class Page(ui.page.Page):
     self.chc_distribution.SetSelection(self.chc_distribution.FindString(default_dist))
 
     txt_suffix_note = wx.StaticText(self.pnl_target,
-        label=GT("Only the '~<distribution>' version suffix changes; the version base is kept and no revision is added"))
+        label=GT("Only the '~<distribution>' version suffix changes; the version base is kept and the rebuild revision is incremented (1 when the source carries none)"))
 
     self.btn_retarget = AccentButton(self.pnl_target, wx.ID_ANY, GT("Copy source"))
 

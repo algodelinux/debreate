@@ -70,7 +70,7 @@
 <li><strong>Importación de fuentes</strong>: convierte un paquete fuente (<code>.dsc</code>) existente en un proyecto de Debreate editable.</li>
 </ul>
 
-<p>La versión 2.6 incorpora una interfaz rediseñada con barra lateral de navegación agrupada (Project, Package, Publish), página de resumen con comprobaciones, paneles de registro con estilo de terminal, soporte completo de idiomas y un flujo de publicación en PPA integrado. La versión 2.7 añade la página Copy source para copiar un paquete fuente a otra distribución y deja los cinco idiomas de la interfaz traducidos al completo. La versión 2.8 precarga en la página Build la distribución que lleva el paquete en su versión (p. ej. <code>1.4~noble</code> marca <code>noble</code>; si no lleva ninguna, no se marca nada y «Build Source Package» avisa), reinicia la ficha al elegir otro <code>.deb</code>, rediseña la página de bienvenida con botones de acceso rápido y corrige diversos avisos de código.</p>
+<p>La versión 2.6 incorpora una interfaz rediseñada con barra lateral de navegación agrupada (Project, Package, Publish), página de resumen con comprobaciones, paneles de registro con estilo de terminal, soporte completo de idiomas y un flujo de publicación en PPA integrado. La versión 2.7 añade la página Copy source para copiar un paquete fuente a otra distribución y deja los cinco idiomas de la interfaz traducidos al completo. La versión 2.8 precarga en la página Build la distribución que lleva el paquete en su versión (p. ej. <code>1.4~noble</code> marca <code>noble</code>; si no lleva ninguna, no se marca nada y «Build Source Package» avisa), reinicia la ficha al elegir otro <code>.deb</code>, rediseña la página de bienvenida con botones de acceso rápido, aplica revisión autoincrementada al copiar o importar fuentes a otra distribución (<code>3.24~jammy</code> → <code>3.24~trixie1</code>) y corrige diversos avisos de código.</p>
 
 <hr>
 
@@ -296,7 +296,7 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <li>Los artefactos (<code>.dsc</code>, tarball, <code>.changes</code>, <code>.buildinfo</code> y el <code>.deb</code> si se construyó) se escriben en un directorio <code>&lt;paquete&gt;_&lt;versión&gt;_source</code> dentro del directorio de proyectos de Debreate; el registro los lista con su ruta completa.</li>
 </ul>
 
-<blockquote>La versión base se conserva: solo cambia el sufijo <code>~distribución</code> y <strong>no se añade ninguna revisión</strong> (a diferencia de la página Build, que autoincrementa). <code>unstable</code> y <code>ubuntu</code> mantienen la versión sin sufijo. El <code>.changes</code> resultante se firma y sube desde la página <strong>Upload to PPA</strong>.</blockquote>
+<blockquote>La versión base se conserva: solo cambia el sufijo <code>~distribución</code> y se le añade una revisión — <strong>1 si la versión de partida no llevaba número, o el número existente incrementado en 1</strong> (p. ej. <code>3.24~jammy</code> → <code>3.24~trixie1</code>, <code>3.22~noble1</code> → <code>3.22~trixie2</code>). <code>unstable</code> y <code>ubuntu</code> mantienen la versión sin sufijo. El <code>.changes</code> resultante se firma y sube desde la página <strong>Upload to PPA</strong>.</blockquote>
 
 <h3>Import source</h3>
 
@@ -524,7 +524,7 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <li>Firma y sube el <code>.changes</code> desde la página <strong>Upload to PPA</strong> (modo <em>Changes file</em>), o con <code>debsign</code> y <code>dput</code> en un terminal.</li>
 </ol>
 
-<p>La versión de destino conserva la base original y añade solo el sufijo de la distribución: <code>3.24~jammy</code> → <code>3.24~trixie</code>, <code>3.24</code> → <code>3.24~noble</code>. No se añade revisión alguna, así que el changelog queda sellado exactamente con esa versión. <code>unstable</code> y <code>ubuntu</code> no añaden sufijo. Si el fuente de partida no tiene <code>debian/rules</code> o <code>debian/source/format</code>, se generan (<em>3.0 native</em>).</p>
+<p>La versión de destino conserva la base original y añade el sufijo de la distribución con revisión: <code>3.24~jammy</code> → <code>3.24~trixie1</code>, <code>3.24</code> → <code>3.24~noble1</code>; si la versión de partida ya llevaba número, se incrementa (<code>3.22~noble2</code> → <code>3.22~trixie3</code>). El changelog queda sellado exactamente con esa versión. <code>unstable</code> y <code>ubuntu</code> no añaden sufijo. Si el fuente de partida no tiene <code>debian/rules</code> o <code>debian/source/format</code>, se generan (<em>3.0 native</em>). La misma técnica de revisión se aplica al importar un fuente y preparar copias por serie (<strong>Import source</strong>).</p>
 
 <hr>
 

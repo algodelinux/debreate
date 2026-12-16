@@ -24,6 +24,7 @@ from libdbr.logger     import Logger
 from dbr.language       import GT
 from dbr.debrebuild     import writeProjectFile
 from dbr.sourcebuild    import runWithProgress
+from dbr.sourcebuild    import targetVersionWithRevision
 from dbr.config         import GetProjectDir
 
 
@@ -247,7 +248,7 @@ def copyDscForDistribution(dsc_path, distribution):
   if not version:
     raise RuntimeError(GT("Missing 'Version' field in {}").format(os.path.basename(dsc_path)))
 
-  new_version = "{}~{}".format(version, distribution)
+  new_version = targetVersionWithRevision(version, distribution)
 
   out = []
 
@@ -345,7 +346,7 @@ def copyChangesForDistribution(changes_path, distribution):
     if not version:
       raise RuntimeError(GT("Missing 'Version' field in the .changes file"))
 
-    new_version = "{}~{}".format(version, distribution)
+    new_version = targetVersionWithRevision(version, distribution)
 
     # Locate the .dsc entry to create the per-series .dsc + tarball copies
     dsc_name = None
@@ -502,7 +503,7 @@ def exportProjectForDistribution(dbp_path, distribution, original_distribution=N
   if original_distribution == distribution:
     return dbp_path
 
-  new_version = "{}~{}".format(version, distribution)
+  new_version = targetVersionWithRevision(version, distribution)
 
   # Rewrite only the 'Version' field line; other lines are kept verbatim
   new_lines = []
@@ -519,7 +520,7 @@ def exportProjectForDistribution(dbp_path, distribution, original_distribution=N
   package = os.path.basename(dbp_path)[:-len(".dbp")]
 
   out_path = os.path.join(os.path.dirname(dbp_path),
-      "{}~{}.dbp".format(package, distribution))
+      "{}.dbp".format(package.replace(version, new_version)))
 
   with open(out_path, "w", encoding="utf-8") as f:
     f.write("{}<<CTRL>>{}<</CTRL>>{}".format(head, "\n".join(new_lines), rest))

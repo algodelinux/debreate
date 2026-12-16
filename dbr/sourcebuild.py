@@ -117,6 +117,33 @@ def extractVersionCodename(version):
   return None
 
 
+## Computes the target version for a distribution, with a rebuild revision.
+#
+#  The version base is stripped of any '~codename<revision>' suffix; the
+#  target distribution is appended as '~<distribution><rev>' where <rev>
+#  is the source version's revision plus one (1 when the source carries
+#  no revision number). Distributions in \c unsuffixed (default: the PPA
+#  rule 'unstable'/'ubuntu') keep the plain base version, like before.
+#
+#  @param version
+#    \b \e str : Source package version (e.g. '3.24~jammy', '3.22~noble1').
+#  @param distribution
+#    \b \e str : Target distribution/series (e.g. 'trixie', 'noble').
+#  @param unsuffixed
+#    \b \e tuple : Distributions that keep the plain base version.
+#  @return
+#    \b \e str : Target version (e.g. '3.24~trixie1', '3.22~trixie2').
+def targetVersionWithRevision(version, distribution, unsuffixed=("unstable", "ubuntu")):
+  base = stripVersionCodename(stripVersionRevision(version))
+
+  if not distribution or distribution in unsuffixed:
+    return base
+
+  revision = getVersionRevision(version) + 1
+
+  return "{}~{}{}".format(base, distribution, revision)
+
+
 ## Strips a '~codename<revision>' suffix from a package version.
 #
 #  Both '3.22~noble' and '3.22~noble1' reduce to the base '3.22'. A '~xxx'

@@ -9,8 +9,9 @@
 #
 #  The source tarball referenced by a .dsc file is extracted, the heading
 #  of 'debian/changelog' is rewritten with the target distribution and a
-#  '~<distribution>' version suffix (the version base is kept intact and
-#  NO rebuild revision is added), and the source is rebuilt with
+#  '~<distribution><rev>' version suffix (the version base is kept intact
+#  and the revision is the source's revision plus one, or 1 when the source
+#  carries none), and the source is rebuilt with
 #  'dpkg-buildpackage -S' so the .dsc/.changes/.buildinfo and the tarball
 #  are regenerated with correct checksums.
 #
@@ -27,6 +28,7 @@ from dbr.sourcebuild      import RULES_TEMPLATE
 from dbr.sourcebuild      import runWithProgress
 from dbr.sourcebuild      import stripVersionCodename
 from dbr.sourcebuild      import stripVersionRevision
+from dbr.sourcebuild      import targetVersionWithRevision
 from dbr.sourceimport     import findSourceTarball
 from dbr.sourceimport     import readSourceInfo
 
@@ -39,16 +41,13 @@ CHANGELOG_HEADING = re.compile(r"^(\S+)\s+\(([^)]+)\)\s+(\S+)\s*;\s*(.*)$")
 ## Computes the target version for a distribution.
 #
 #  The version base is stripped of any '~codename' suffix and rebuild
-#  revision; the target distribution is then appended as '~<distribution>'
-#  ('unstable'/'ubuntu' keep the plain version). No revision digit is
-#  added, per the design decision for this module.
+#  revision; the target distribution is then appended as
+#  '~<distribution><rev>', where <rev> is the source revision plus one
+#  (1 when the source carries no number) — so a retargeted package never
+#  collides with the original version on Launchpad. 'unstable'/'ubuntu'
+#  keep the plain version, per the PPA rule.
 def computeTargetVersion(version, distribution):
-  base = stripVersionCodename(stripVersionRevision(version))
-
-  if not distribution or distribution in UNSUFFIXED_DISTRIBUTIONS:
-    return base
-
-  return "{}~{}".format(base, distribution)
+  return targetVersionWithRevision(version, distribution, UNSUFFIXED_DISTRIBUTIONS)
 
 
 ## Rewrites the heading of a Debian changelog with a new version and
