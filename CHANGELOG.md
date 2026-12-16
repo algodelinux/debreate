@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Invalid escape sequence `\(` in `scripts/update-locale.py` (now uses a
+  raw string), removing a `SyntaxWarning` at compile time.
+- Bare `except:` clauses replaced with `except Exception:` in 10 files so
+  `KeyboardInterrupt` and `SystemExit` are no longer swallowed.
+- Resource leaks in tests fixed: `testSourceImport.py` and
+  `testUsrLocalEntries.py` now use `with open(...)` context managers.
+
+### Changed
+
+- Welcome page redesigned: logo, bold title, and quick action buttons
+  (New Project, Open Project, Help).
+- Status bar improved: page field shows a `Page:` prefix, the version
+  shows a `v` prefix, and the project field shows only the file name.
+
 ## [2.7] - 2026-12-14
 
 ### Added

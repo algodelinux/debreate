@@ -1,3 +1,15 @@
+unreleased
+- Fix: invalid escape sequence in scripts/update-locale.py (raw string),
+  removing a SyntaxWarning
+- Fix: bare 'except:' replaced with 'except Exception:' in 10 files so
+  KeyboardInterrupt/SystemExit are no longer swallowed
+- Fix: resource leaks in tests (testSourceImport.py, testUsrLocalEntries.py)
+  now use 'with open(...)' context managers
+- Changed: welcome page redesigned with logo, bold title and quick action
+  buttons (New Project, Open Project, Help)
+- Changed: status bar shows 'Page:' prefix, 'v' prefix on version, and
+  only the project file name
+
 2.7
 - New: 'Copy source' page, copies an existing source package (.dsc) to
   another distribution keeping the version base (only the
