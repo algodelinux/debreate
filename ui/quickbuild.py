@@ -143,7 +143,7 @@ class QuickBuild(wx.Dialog):
           output[1],
         )
 
-    except:
+    except Exception:
       self.build_error = (
         GT("An unhandled error occurred"),
         traceback.format_exc(),

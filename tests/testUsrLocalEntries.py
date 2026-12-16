@@ -17,14 +17,17 @@ def init():
     # Case 1: a tree without /usr/local files
     os.makedirs(os.path.join(tmp, "DEBIAN"))
     os.makedirs(os.path.join(tmp, "usr", "bin"))
-    open(os.path.join(tmp, "usr", "bin", "tool"), "w").write("x")
-    open(os.path.join(tmp, "DEBIAN", "control"), "w").write("Package: t\n")
+    with open(os.path.join(tmp, "usr", "bin", "tool"), "w") as fh:
+      fh.write("x")
+    with open(os.path.join(tmp, "DEBIAN", "control"), "w") as fh:
+      fh.write("Package: t\n")
 
     assert debrebuild._findUsrLocalEntries(tmp) == [], "Case 1 failed"
 
     # Case 2: a pkgsync-like tree with a file in /usr/local/bin
     os.makedirs(os.path.join(tmp, "usr", "local", "bin"))
-    open(os.path.join(tmp, "usr", "local", "bin", "appindicator.py"), "w").write("x")
+    with open(os.path.join(tmp, "usr", "local", "bin", "appindicator.py"), "w") as fh:
+      fh.write("x")
     os.makedirs(os.path.join(tmp, "usr", "local", "share", "app"))
 
     found = debrebuild._findUsrLocalEntries(tmp)
@@ -37,7 +40,8 @@ def init():
     # Case 4: a directory named 'local' outside 'usr' must not match
     shutil.rmtree(os.path.join(tmp, "usr", "local"))
     os.makedirs(os.path.join(tmp, "opt", "local"))
-    open(os.path.join(tmp, "opt", "local", "file"), "w").write("x")
+    with open(os.path.join(tmp, "opt", "local", "file"), "w") as fh:
+      fh.write("x")
 
     assert debrebuild._findUsrLocalEntries(tmp) == [], "Case 4 failed"
   finally:

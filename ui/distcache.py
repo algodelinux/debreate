@@ -197,7 +197,7 @@ class DistNamesCacheDialog(BaseDialog):
             parent=self, linewrap=410)
       self.btn_preview.Enable(cache_updated)
       return cache_updated
-    except:
+    except Exception:
       # Make sure dialog is re-enabled
       self.Enable()
 

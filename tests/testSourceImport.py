@@ -137,7 +137,8 @@ def make_source_dir(dirpath, name="mypkg", version="1.0~noble", dist="noble",
     f.write("Maintainer: Test User <test@example.com>\n")
 
     if with_tarball:
-      data = open(os.path.join(dirpath, tarname), "rb").read()
+      with open(os.path.join(dirpath, tarname), "rb") as fh:
+        data = fh.read()
       md5 = hashlib.md5(data).hexdigest()
       sha256 = hashlib.sha256(data).hexdigest()
       size = len(data)
@@ -145,7 +146,8 @@ def make_source_dir(dirpath, name="mypkg", version="1.0~noble", dist="noble",
       f.write("Checksums-Sha256:\n {} {} {}\n".format(sha256, size, tarname))
 
   if with_changes:
-    data = open(os.path.join(dirpath, dscname), "rb").read()
+    with open(os.path.join(dirpath, dscname), "rb") as fh:
+      data = fh.read()
     md5 = hashlib.md5(data).hexdigest()
     size = len(data)
 

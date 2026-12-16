@@ -100,7 +100,7 @@ def parseStrings():
   content_new = "\n".join(t_strings)
   content_new = re.sub("SOME DESCRIPTIVE TITLE.", "Debreate - Debian Package Builder", content_new,
       count=1)
-  content_new = re.sub("\(C\) YEAR", "© 2014-{}".format(time.strftime('%Y')), content_new, count=1)
+  content_new = re.sub(r"\(C\) YEAR", "© 2014-{}".format(time.strftime('%Y')), content_new, count=1)
   if content_new != content_old:
     fileio.writeFile(file_pot, content_new)
     print("updated translatable strings '{}'".format(file_pot))

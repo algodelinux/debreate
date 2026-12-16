@@ -259,7 +259,7 @@ if __name__ == "__main__":
     if "wx" not in sys.modules:
       try:
         import wx
-      except:
+      except Exception:
         pass
     if "wx" in sys.modules:
       wx = sys.modules["wx"]

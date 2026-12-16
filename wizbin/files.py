@@ -577,7 +577,7 @@ class Page(ui.page.Page):
               if F not in dir_list[parent_dir]:
                 dir_list[parent_dir].append(F)
 
-    except:
+    except Exception:
       prep.Destroy()
 
       ShowErrorDialog(GT("Could not retrieve file list"), traceback.format_exc())

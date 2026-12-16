@@ -45,7 +45,7 @@ def checkWx():
       dialog.ShowModal()
       dialog.Destroy()
       app.MainLoop()
-    except:
+    except Exception:
       pass
     sys.exit(1)
   if wx_ver < wx_rec:

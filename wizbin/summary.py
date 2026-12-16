@@ -828,7 +828,7 @@ class Page(ui.page.Page):
       # Build failed
       return (build_status[0], build_status[1])
 
-    except:
+    except Exception:
       if build_progress:
         build_progress.Destroy()
 
@@ -968,7 +968,7 @@ class Page(ui.page.Page):
 
       return (dbrerrno.SUCCESS, (task_list, build_path, filename))
 
-    except:
+    except Exception:
       if save_dia:
         save_dia.Destroy()
       if prebuild_progress:

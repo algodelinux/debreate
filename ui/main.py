@@ -132,8 +132,8 @@ class MainWindow(wx.Frame):
     self.SetStatusBar(self.statusbar)
     # 3 fields: current project (left), current page (center), version (right)
     self.statusbar.SetFieldsCount(3)
-    self.statusbar.SetStatusWidths((-1, 220, 170))
-    self.SetStatusField(2, "Debreate {}".format(appinfo.getVersionString()))
+    self.statusbar.SetStatusWidths((-1, 260, 180))
+    self.SetStatusField(2, "Debreate v{}".format(appinfo.getVersionString()))
 
     # *** Menus *** #
     createMenuBar(self)
@@ -425,7 +425,7 @@ class MainWindow(wx.Frame):
       else:
         # TODO: fallback to urllib
         pass
-    except:
+    except Exception:
       self.error["message"] = "the following error occurred when trying to cache remote manual pages"
       self.error["details"] = traceback.format_exc()
 
@@ -788,7 +788,7 @@ class MainWindow(wx.Frame):
     # Update the current page field of the status bar
     page = self.Wizard.GetCurrentPage()
     if page:
-      self.SetStatusField(1, page.GetLabel())
+      self.SetStatusField(1, "{}: {}".format(GT("Page"), page.GetLabel()))
 
   ## Deletes cache directory located at ~/.local/share/debreate/cache
   def OnClearCache(self, event=None):
@@ -919,7 +919,7 @@ class MainWindow(wx.Frame):
   ## Updates the current project field of the status bar.
   def UpdateProjectStatus(self):
     if self.LoadedProject:
-      project_status = "{}: {}".format(GT("Project"), self.LoadedProject)
+      project_status = "{}: {}".format(GT("Project"), os.path.basename(self.LoadedProject))
     else:
       project_status = GT("New project")
 

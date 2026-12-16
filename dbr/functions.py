@@ -352,7 +352,7 @@ def BuildDebPackage(stage_dir, target_file):
   try:
     output = subprocess.check_output([fakeroot, packager, "-b", stage_dir, target_file], stderr=subprocess.STDOUT)
 
-  except:
+  except Exception:
     return (dbrerrno.EAGAIN, traceback.format_exc())
 
   return (dbrerrno.SUCCESS, output)
