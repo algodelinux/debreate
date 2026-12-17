@@ -94,6 +94,16 @@ class TargetVersionWithRevision(unittest.TestCase):
   def test_empty_distribution_returns_base(self):
     self.assertEqual(targetVersionWithRevision("3.24~jammy", ""), "3.24")
 
+  def test_cubic_style_versions(self):
+    # Regression: Copy source on 'cubic_2026.12.16~<dist>' must append 1,
+    # and increment an existing number, for any distribution
+    self.assertEqual(targetVersionWithRevision("2026.12.16~jammy", "jammy"), "2026.12.16~jammy1")
+    self.assertEqual(targetVersionWithRevision("2026.12.16~jammy1", "jammy"), "2026.12.16~jammy2")
+    self.assertEqual(targetVersionWithRevision("2026.12.16~jammy2", "jammy"), "2026.12.16~jammy3")
+    self.assertEqual(targetVersionWithRevision("2026.12.16~noble", "noble"), "2026.12.16~noble1")
+    self.assertEqual(targetVersionWithRevision("2026.12.16~noble1", "noble"), "2026.12.16~noble2")
+    self.assertEqual(targetVersionWithRevision("2026.12.16~trixie4", "trixie"), "2026.12.16~trixie5")
+
 
 class ComputeTargetVersion(unittest.TestCase):
   """Copy source (dbr.sourceretarget) uses the same revision technique."""
