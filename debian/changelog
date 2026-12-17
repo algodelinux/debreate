@@ -1,3 +1,14 @@
+debreate (2.10) unstable; urgency=medium
+
+  * Copy source page gains a Sign & Upload panel: after copying, the
+    generated .changes can be signed with the user's GPG key
+    (pre-selected) and uploaded to a PPA with dput, without leaving
+    the page.
+  * Copy source strips binary entries from the generated .changes
+    (PPAs reject mixed source/binary uploads).
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Thu, 17 Dec 2026 05:09:29 +0000
+
 debreate (2.9) unstable; urgency=medium
 
   * Copy source and Import source now autoincrement the rebuild revision

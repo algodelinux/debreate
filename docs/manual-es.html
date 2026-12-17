@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Manual de uso de Debreate 2.9</title>
+<title>Manual de uso de Debreate 2.10</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 24px auto; max-width: 860px;
          color: #1a1a2e; line-height: 1.55; padding: 0 16px; }
@@ -30,7 +30,7 @@
 <body>
 
 
-<h1>Manual de uso de Debreate 2.9</h1>
+<h1>Manual de uso de Debreate 2.10</h1>
 
 <p><em>Un creador de paquetes para sistemas basados en Debian</em></p>
 
@@ -70,7 +70,7 @@
 <li><strong>Importación de fuentes</strong>: convierte un paquete fuente (<code>.dsc</code>) existente en un proyecto de Debreate editable.</li>
 </ul>
 
-<p>La versión 2.6 incorpora una interfaz rediseñada con barra lateral de navegación agrupada (Project, Package, Publish), página de resumen con comprobaciones, paneles de registro con estilo de terminal, soporte completo de idiomas y un flujo de publicación en PPA integrado. La versión 2.7 añade la página Copy source y deja los cinco idiomas traducidos al completo. La versión 2.8 precarga en la página Build la distribución que lleva el paquete en su versión, reinicia la ficha al elegir otro <code>.deb</code>, rediseña la página de bienvenida con botones de acceso rápido y corrige diversos avisos de código. La versión 2.9 aplica revisión autoincrementada al copiar o importar fuentes a otra distribución (<code>3.24~jammy</code> → <code>3.24~trixie1</code>; si ya llevaba número, se incrementa).</p>
+<p>La versión 2.6 incorpora una interfaz rediseñada con barra lateral de navegación agrupada (Project, Package, Publish), página de resumen con comprobaciones, paneles de registro con estilo de terminal, soporte completo de idiomas y un flujo de publicación en PPA integrado. La versión 2.7 añade la página Copy source y deja los cinco idiomas traducidos al completo. La versión 2.8 precarga en la página Build la distribución que lleva el paquete en su versión, reinicia la ficha al elegir otro <code>.deb</code>, rediseña la página de bienvenida con botones de acceso rápido y corrige diversos avisos de código. La versión 2.9 aplica revisión autoincrementada al copiar o importar fuentes a otra distribución (<code>3.24~jammy</code> → <code>3.24~trixie1</code>; si ya llevaba número, se incrementa). La versión 2.10 añade a la página Copy source las opciones de <strong>firmar y subir a PPA</strong> sin salir de la ficha, preselecciona la distribución del propio <code>.dsc</code>, crea un proyecto <code>.dbp</code> con el nombre nuevo y genera un <code>.changes</code> solo-fuente (el PPA rechaza subidas mixtas).</p>
 
 <hr>
 
@@ -518,10 +518,10 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <ol>
 <li>Selecciona el <code>.dsc</code> del fuente de partida (por ejemplo <code>pkgsync_3.24~jammy.dsc</code>).</li>
-<li>Comprueba la información del paquete y elige la <strong>distribución de destino</strong> (p. ej. <em>trixie</em> o <em>noble</em>).</li>
+<li>Comprueba la información del paquete y la <strong>distribución de destino</strong>: por defecto aparece seleccionada la misma distribución que ya lleva el fuente (la del campo <code>Distribution</code> de su <code>.changes</code> o el sufijo <code>~serie</code> de su versión); cámbiala si quieres otra (p. ej. <em>trixie</em> o <em>noble</em>).</li>
 <li>Pulsa <strong>Copy source</strong>. Se extrae el tarball, se reescribe la primera entrada de <code>debian/changelog</code> con la nueva distribución y se reconstruye el paquete: fuente y binario si los build-deps lo permiten; solo fuente en caso contrario, con el aviso «The binary build failed; building the source package only» en el registro.</li>
-<li>Recoge el resultado en <code>&lt;directorio de proyectos&gt;/&lt;paquete&gt;_&lt;versión&gt;_source</code> (p. ej. <code>pkgsync_3.24~trixie1_source</code>): <code>.dsc</code>, tarball, <code>.changes</code>, <code>.buildinfo</code> y el <code>.deb</code> si se construyó, todos listados en el registro con su ruta completa. Además se crea un <strong>proyecto nuevo con el nombre de la nueva versión</strong> (p. ej. <code>cubic_2026.12.16~trixie1.dbp</code> en el directorio de proyectos), reabrible con File → Open.</li>
-<li>Firma y sube el <code>.changes</code> desde la página <strong>Upload to PPA</strong> (modo <em>Changes file</em>), o con <code>debsign</code> y <code>dput</code> en un terminal.</li>
+<li>Recoge el resultado en <code>&lt;directorio de proyectos&gt;/&lt;paquete&gt;_&lt;versión&gt;_source</code> (p. ej. <code>pkgsync_3.24~trixie1_source</code>): <code>.dsc</code>, tarball, <code>.changes</code>, <code>.buildinfo</code> y el <code>.deb</code> si se construyó, todos listados en el registro con su ruta completa. Además se crea un <strong>proyecto nuevo con el nombre de la nueva versión</strong> (p. ej. <code>cubic_2026.12.16~trixie1.dbp</code> en el directorio de proyectos), reabrible con File → Open. El <code>.changes</code> queda <strong>solo-fuente</strong> (sin entradas <code>.deb</code>/<code>.buildinfo</code>), listo para el PPA.</li>
+<li>Opcionalmente, desde el panel inferior de la misma página: elige tu <strong>clave GPG</strong> (ya preseleccionada si tienes una), pulsa <strong>Sign</strong> para firmar el <code>.changes</code>, indica el <strong>PPA destino</strong> y pulsa <strong>Upload to PPA</strong> para subirlo con <code>dput</code>. También puedes firmar y subir después desde la página <strong>Upload to PPA</strong> (modo <em>Changes file</em>) o con <code>debsign</code> y <code>dput</code> en un terminal.</li>
 </ol>
 
 <p>La versión de destino conserva la base original y añade el sufijo de la distribución con revisión: <code>3.24~jammy</code> → <code>3.24~trixie1</code>, <code>3.24</code> → <code>3.24~noble1</code>; si la versión de partida ya llevaba número, se incrementa (<code>3.22~noble2</code> → <code>3.22~trixie3</code>). El changelog queda sellado exactamente con esa versión. <code>unstable</code> y <code>ubuntu</code> no añaden sufijo. Si el fuente de partida no tiene <code>debian/rules</code> o <code>debian/source/format</code>, se generan (<em>3.0 native</em>). La misma técnica de revisión se aplica al importar un fuente y preparar copias por serie (<strong>Import source</strong>).</p>
@@ -586,6 +586,6 @@ python3 debreate --tour tour.json [proyecto.dbp]
 
 <hr>
 
-<p><em>Manual de Debreate 2.9. Aplicación original de Jordan Irwin (AntumDeluge); versión 2.0 a 2.9 con el rediseño de la interfaz, temas, internacionalización, flujo de publicación y modo tour de Esteban M. Navas Martín.</em></p>
+<p><em>Manual de Debreate 2.10. Aplicación original de Jordan Irwin (AntumDeluge); versión 2.0 a 2.10 con el rediseño de la interfaz, temas, internacionalización, flujo de publicación y modo tour de Esteban M. Navas Martín.</em></p>
 </body>
 </html>

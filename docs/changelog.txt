@@ -1,3 +1,9 @@
+2.10
+- New: Copy source page has a Sign & Upload panel (sign the .changes with
+  the pre-selected GPG key and dput it to the PPA from the same page)
+- Fix: Copy source strips binary entries from the generated .changes
+  (PPAs reject mixed source/binary uploads)
+
 2.9
 - Changed: Copy source and Import source autoincrement the rebuild revision
   for another distribution (base~<dist><rev>, rev = source rev + 1, or 1

@@ -27,11 +27,16 @@ import ui.page
 import dbr.theme
 
 from dbr.config             import GetDistributionList
+from dbr.config             import GetPPATarget
 from dbr.config             import GetProjectDir
+from dbr.config             import SetPPATarget
 from dbr.language           import GT
 from dbr.sourceretarget     import computeTargetVersion
 from dbr.sourceretarget     import retargetSourcePackage
+from dbr.sourcebuild        import extractVersionCodename
+from dbr.sourceimport       import findChangesFile
 from dbr.sourceimport       import prepareProjectFromSource
+from dbr.sourceimport       import readChangesDistribution
 from dbr.sourceimport       import readSourceInfo
 from libdebreate.ident      import pgid
 from ui.button              import AccentButton
@@ -43,6 +48,8 @@ from ui.progress            import ProgressDialog
 from wizbin.source_import   import _DscPicker
 from wizbin.source_ppa      import DISTRIBUTIONS
 from wizbin.source_ppa      import _detectDistribution
+from wizbin.source_ppa      import _listSecretKeys
+from wizbin.source_ppa      import _runWithProgress
 
 
 ## Page: copy an existing source package for another distribution.
@@ -100,6 +107,25 @@ class Page(ui.page.Page):
 
     self.btn_retarget = AccentButton(self.pnl_target, wx.ID_ANY, GT("Copy source"))
 
+    # *** Sign & upload (enabled after a successful copy) *** #
+
+    self.pnl_publish = BorderedPanel(self)
+
+    self.__changes_file = None
+    self.__signed = False
+
+    txt_gpgkey = wx.StaticText(self.pnl_publish, label=GT("GPG key"))
+    self.chc_gpgkey = wx.Choice(self.pnl_publish)
+    self.__refreshGPGKeys()
+
+    self.btn_sign = wx.Button(self.pnl_publish, wx.ID_ANY, GT("Sign"))
+
+    txt_ppa = wx.StaticText(self.pnl_publish, label=GT("PPA target"))
+    self.txt_ppa = wx.TextCtrl(self.pnl_publish, value=GetPPATarget())
+    self.btn_upload = AccentButton(self.pnl_publish, wx.ID_ANY, GT("Upload to PPA"))
+
+    self.__setPublishEnabled(False)
+
     # *** Result *** #
 
     self.pnl_result = BorderedPanel(self)
@@ -116,6 +142,8 @@ class Page(ui.page.Page):
     self.file_dsc.Bind(wx.EVT_FILEPICKER_CHANGED, self.OnDscPicked)
     self.chc_distribution.Bind(wx.EVT_CHOICE, self.OnChangeDistribution)
     self.btn_retarget.Bind(wx.EVT_BUTTON, self.OnCopySource)
+    self.btn_sign.Bind(wx.EVT_BUTTON, self.OnSign)
+    self.btn_upload.Bind(wx.EVT_BUTTON, self.OnUpload)
 
     # *** Layout *** #
 
@@ -143,6 +171,21 @@ class Page(ui.page.Page):
     self.pnl_target.SetSizer(lyt_target)
     self.pnl_target.SetAutoLayout(True)
 
+    lyt_publish = BoxSizer(wx.VERTICAL)
+    lyt_sign_row = BoxSizer(wx.HORIZONTAL)
+    lyt_sign_row.Add(txt_gpgkey, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
+    lyt_sign_row.Add(self.chc_gpgkey, 1, wx.EXPAND|wx.LEFT, 6)
+    lyt_sign_row.Add(self.btn_sign, 0, wx.LEFT, 6)
+    lyt_publish.Add(lyt_sign_row, 0, wx.EXPAND|wx.TOP, 4)
+    lyt_ppa_row = BoxSizer(wx.HORIZONTAL)
+    lyt_ppa_row.Add(txt_ppa, 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 6)
+    lyt_ppa_row.Add(self.txt_ppa, 1, wx.EXPAND|wx.LEFT, 6)
+    lyt_ppa_row.Add(self.btn_upload, 0, wx.LEFT, 6)
+    lyt_publish.Add(lyt_ppa_row, 0, wx.EXPAND|wx.TOP, 4)
+
+    self.pnl_publish.SetSizer(lyt_publish)
+    self.pnl_publish.SetAutoLayout(True)
+
     lyt_result = BoxSizer(wx.VERTICAL)
     lyt_result.Add(self.txt_result, 0, wx.TOP, 4)
     lyt_result.Add(self.txt_log, 1, wx.EXPAND|wx.TOP, 6)
@@ -153,6 +196,7 @@ class Page(ui.page.Page):
     lyt_main = BoxSizer(wx.VERTICAL)
     lyt_main.Add(self.pnl_source, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
     lyt_main.Add(self.pnl_target, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
+    lyt_main.Add(self.pnl_publish, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
     lyt_main.Add(self.pnl_info, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP, 20)
     lyt_main.Add(self.pnl_result, 1, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.TOP|wx.BOTTOM, 20)
 
@@ -176,9 +220,12 @@ class Page(ui.page.Page):
   def reset(self):
     self.__dsc_path = None
     self.__fields = None
+    self.__changes_file = None
+    self.__signed = False
     self.txt_result.SetLabel(wx.EmptyString)
     self.txt_log.SetValue(wx.EmptyString)
     self.txt_info.SetValue(GT("Select a source package (.dsc)"))
+    self.__setPublishEnabled(False)
     self.__UpdateInfo()
 
   ## Current distribution selection, or None when there is none.
@@ -229,9 +276,12 @@ class Page(ui.page.Page):
 
     self.__dsc_path = dsc_path if dsc_path and os.path.isfile(dsc_path) else None
     self.__fields = None
+    self.__changes_file = None
+    self.__signed = False
 
     self.txt_result.SetLabel(wx.EmptyString)
     self.txt_log.SetValue(wx.EmptyString)
+    self.__setPublishEnabled(False)
 
     if self.__dsc_path:
       try:
@@ -241,11 +291,134 @@ class Page(ui.page.Page):
         ShowErrorDialog(str(e))
         self.__dsc_path = None
 
+    # Default the target distribution to the one the source package
+    # already targets: the 'Distribution' field of its .changes, or the
+    # '~codename' suffix of its version as a fallback
+    if self.__fields:
+      dist = None
+
+      try:
+        changes = findChangesFile(self.__fields, self.__dsc_path)
+        if changes:
+          dist = readChangesDistribution(changes)
+
+      except RuntimeError:
+        dist = None
+
+      if not dist:
+        dist = extractVersionCodename(self.__fields.get("Version", ""))
+
+      if dist:
+        idx = self.chc_distribution.FindString(dist)
+        if idx != wx.NOT_FOUND:
+          self.chc_distribution.SetSelection(idx)
+
     self.__UpdateInfo()
 
   ## Event handler: the target distribution changes.
   def OnChangeDistribution(self, event=None): #@UnusedVariable
     self.__UpdateInfo()
+
+  ## Repopulates the GPG key choice from the user's keyring, pre-selecting
+  #  the first secret key when one exists.
+  def __refreshGPGKeys(self):
+    self.chc_gpgkey.Clear()
+
+    for label, fpr in _listSecretKeys():
+      self.chc_gpgkey.Append(label, fpr)
+
+    if self.chc_gpgkey.GetCount():
+      self.chc_gpgkey.SetSelection(0)
+
+  ## Enables/disables the Sign & Upload controls.
+  def __setPublishEnabled(self, enabled):
+    self.btn_sign.Enable(enabled)
+    self.btn_upload.Enable(enabled and self.__signed)
+    self.chc_gpgkey.Enable(enabled)
+    self.txt_ppa.Enable(enabled)
+
+  ## Event handler: sign the copied .changes with the selected GPG key.
+  def OnSign(self, event=None): #@UnusedVariable
+    if not self.__changes_file or not os.path.isfile(self.__changes_file):
+      ShowErrorDialog(GT("Copy a source package first"))
+      return
+
+    selection = self.chc_gpgkey.GetSelection()
+
+    if selection == wx.NOT_FOUND or not self.chc_gpgkey.GetClientData(selection):
+      ShowErrorDialog(GT("No GPG secret key found - create one first"))
+      return
+
+    fpr = self.chc_gpgkey.GetClientData(selection)
+
+    progress = ProgressDialog(ui.app.getMainWindow(), GT("Signing"),
+        GT("Waiting for the GPG passphrase prompt..."))
+
+    try:
+      # NOTE: pass a basename + cwd: devscripts tools break on paths
+      # containing spaces
+      returncode, output = _runWithProgress(progress,
+          ("debsign", "-k", fpr, os.path.basename(self.__changes_file)),
+          cwd=os.path.dirname(self.__changes_file))
+
+    finally:
+      progress.Destroy()
+
+    if output:
+      self.txt_log.AppendText("\n\n=== debsign ===\n" + output)
+
+    if returncode:
+      ShowErrorDialog(GT("Failed to sign {}").format(os.path.basename(self.__changes_file)))
+      return
+
+    self.__signed = True
+    self.__setPublishEnabled(True)
+    self.txt_log.AppendText("\n" + GT("Signed {}").format(os.path.basename(self.__changes_file)))
+
+  ## Event handler: upload the signed .changes to the PPA.
+  def OnUpload(self, event=None): #@UnusedVariable
+    if not self.__changes_file or not os.path.isfile(self.__changes_file):
+      ShowErrorDialog(GT("Copy a source package first"))
+      return
+
+    if not self.__signed:
+      ShowErrorDialog(GT("Sign the .changes before uploading"))
+      return
+
+    ppa = self.txt_ppa.GetValue().strip()
+
+    if not ppa:
+      ShowErrorDialog(GT("Enter the PPA target (e.g. ppa:user/ppa)"))
+      return
+
+    # Remember the target for the other pages and the next sessions
+    SetPPATarget(ppa)
+
+    progress = ProgressDialog(ui.app.getMainWindow(), GT("Uploading to PPA"),
+        GT("Uploading to {}...").format(ppa))
+
+    try:
+      returncode, output = _runWithProgress(progress,
+          ("dput", ppa, os.path.basename(self.__changes_file)),
+          input_text="y\n", cwd=os.path.dirname(self.__changes_file))
+
+    finally:
+      progress.Destroy()
+
+    log = ["=== dput ==="]
+
+    if output:
+      log.append(output)
+
+    if returncode:
+      log.append(GT("Upload failed"))
+      ShowErrorDialog(GT("Upload failed"), output or GT("dput returned an error"))
+
+    else:
+      log.append(GT("Upload accepted") + " ({})".format(ppa))
+      log.append(GT("(Launchpad queues the build; check your PPA page or the notification email)"))
+
+    self.txt_log.AppendText("\n\n" + "\n".join(log))
 
   ## Event handler: copy the source package for the target distribution.
   #
@@ -324,3 +497,8 @@ class Page(ui.page.Page):
 
     self.txt_log.SetValue("\n".join(lines))
     self.txt_result.SetLabel("\u2713 {}".format(GT("Source package created for {}").format(distribution)))
+
+    # Enable Sign & Upload for the generated .changes
+    self.__changes_file = next((P for P in artifacts if P.endswith(".changes")), None)
+    self.__signed = False
+    self.__setPublishEnabled(self.__changes_file is not None)
