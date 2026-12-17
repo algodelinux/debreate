@@ -557,6 +557,9 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <p><strong>Launchpad rechaza la subida por la versión</strong></p>
 <p>Un PPA no acepta la misma versión de un fuente en dos series. Usa el flujo canónico (una serie y «Copy packages» en la web para las demás) o el flujo multiserie, que genera versiones <code>~serie</code> distintas por serie.</p>
 
+<p><strong>Launchpad rechaza con «Source/binary (i.e. mixed) uploads are not allowed»</strong></p>
+<p>El <code>.changes</code> listaba el <code>.deb</code>. Tanto <strong>Copy source</strong> como <strong>Import source</strong> eliminan automáticamente las entradas binarias (<code>.deb</code>, <code>.buildinfo</code>) del <code>.changes</code> generado y ponen <code>Architecture: source</code>, así que la subida ya es solo de fuente. Si usas un <code>.changes</code> antiguo o externo, quita a mano las líneas de binarios y la sección de checksums correspondiente antes de subir.</p>
+
 <p><strong>El build de Launchpad falla con ficheros en /usr/local</strong></p>
 <p>La política Debian prohíbe instalar en <code>/usr/local</code>. Si el binario de origen contiene ficheros ahí, Debreate lo avisa en el registro, pero el build fallará mientras el paquete original no se corrija.</p>
 

@@ -32,6 +32,70 @@ __logger = Logger(__name__)
 
 TARBALL_SUFFIXES = (".tar.xz", ".tar.gz", ".tar.bz2", ".tar.lzma")
 
+## File extensions stripped from a .changes when converting it to a
+##  source-only upload (PPAs reject mixed source/binary uploads).
+BINARY_CHANGES_SUFFIXES = (".deb", ".udeb", ".ddeb", ".buildinfo")
+
+
+## Removes binary entries from a .changes file, in place, so it becomes a
+##  source-only upload (Launchpad rejects mixed uploads with
+##  "Source/binary (i.e. mixed) uploads are not allowed"). When entries are
+##  removed, 'Architecture' is set to 'source' (Launchpad otherwise rejects
+##  with "Mismatch in binaryfulness").
+##
+##  @param changes_path
+##    Path to the .changes file.
+##  @return
+##    \b \e bool : True if any binary entry was removed.
+def stripBinaryEntriesFromChanges(changes_path):
+  hash_algo = {
+      "Files": "md5",
+      "Checksums-Sha1": "sha1",
+      "Checksums-Sha256": "sha256",
+      "Checksums-Md5": "md5",
+      }
+
+  with open(changes_path, "r", encoding="utf-8") as f:
+    lines = f.readlines()
+
+  section = None
+  stripped = False
+  out = []
+
+  for LINE in lines:
+    if LINE.strip() and not LINE[0].isspace():
+      field = LINE.split(":", 1)[0]
+      section = field if field in hash_algo else None
+      out.append(LINE)
+      continue
+
+    if section and LINE.strip():
+      name = LINE.split()[-1]
+
+      if name.endswith(BINARY_CHANGES_SUFFIXES):
+        stripped = True
+        continue
+
+    out.append(LINE)
+
+  if not stripped:
+    return False
+
+  # 'Architecture' precedes the checksum sections in a .changes; rewrite it
+  # now that we know binaries were removed
+  final = []
+
+  for LINE in out:
+    if LINE.startswith("Architecture:"):
+      LINE = "Architecture: source\n"
+
+    final.append(LINE)
+
+  with open(changes_path, "w", encoding="utf-8") as f:
+    f.writelines(final)
+
+  return True
+
 
 ## Parses a paragraph of RFC-822 style fields (like 'dpkg-parsechangelog').
 #

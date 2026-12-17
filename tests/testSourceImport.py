@@ -71,7 +71,8 @@ if _WX_STUB:
 from dbr.sourceimport import (parseFields, parseParagraphs, readSourceInfo,
     findSourceTarball, findChangesFile, sourceHasCopyright,
     readChangesDistribution, getProjectPathForSource,
-    copyDscForDistribution, findBinaryPackage, prepareProjectFromSource)
+    copyDscForDistribution, findBinaryPackage, prepareProjectFromSource,
+    stripBinaryEntriesFromChanges)
 
 
 def make_tarball(path, topdir, with_debian=True, with_copyright=True):
@@ -305,6 +306,42 @@ class TestReadChangesDistribution(BaseCase):
 
   def test_nonexistent_returns_none(self):
     self.assertIsNone(readChangesDistribution(os.path.join(self.workdir, "no.changes")))
+
+
+class TestStripBinaryEntriesFromChanges(BaseCase):
+  def _write_changes(self, with_binaries):
+    path = os.path.join(self.workdir, "pkg_1.0_source.changes")
+    files = [
+        " {} 10 devel optional pkg_1.0.dsc",
+        " {} 100 devel optional pkg_1.0.tar.xz",
+        ]
+    if with_binaries:
+      files.append(" {} 200 devel optional pkg_1.0_all.deb")
+      files.append(" {} 300 devel optional pkg_1.0.buildinfo")
+    body = ["Format: 1.8", "Source: pkg", "Architecture: all", "Version: 1.0",
+            "Distribution: jammy", "Maintainer: T <t@e.com>", "", "Files:"]
+    body += [f.format("0" * 32) for f in files]
+    body += ["", "Checksums-Sha256:"]
+    body += [f.format("0" * 64) for f in files]
+    with open(path, "w") as fh:
+      fh.write("\n".join(body) + "\n")
+    return path
+
+  def test_mixed_changes_becomes_source_only(self):
+    path = self._write_changes(with_binaries=True)
+    self.assertTrue(stripBinaryEntriesFromChanges(path))
+    text = open(path).read()
+    self.assertNotIn(".deb", text)
+    self.assertNotIn(".buildinfo", text)
+    self.assertIn("Architecture: source", text)
+    self.assertIn("pkg_1.0.dsc", text)
+    self.assertIn("pkg_1.0.tar.xz", text)
+
+  def test_source_only_changes_untouched(self):
+    path = self._write_changes(with_binaries=False)
+    before = open(path).read()
+    self.assertFalse(stripBinaryEntriesFromChanges(path))
+    self.assertEqual(open(path).read(), before)
 
 
 class TestGetProjectPathForSource(BaseCase):

@@ -31,6 +31,7 @@ from dbr.sourcebuild      import stripVersionRevision
 from dbr.sourcebuild      import targetVersionWithRevision
 from dbr.sourceimport     import findSourceTarball
 from dbr.sourceimport     import readSourceInfo
+from dbr.sourceimport     import stripBinaryEntriesFromChanges
 
 ## Distributions that keep the plain version, like the PPA rule.
 UNSUFFIXED_DISTRIBUTIONS = ("unstable", "ubuntu")
@@ -239,6 +240,13 @@ def retargetSourcePackage(dsc_path, distribution, out_dir=None, progress=None):
 
     if not artifacts:
       raise RuntimeError(GT("No artifacts were generated for {}").format(new_version))
+
+    # PPAs reject mixed source/binary uploads: strip the binary entries
+    # (.deb/.buildinfo) from the .changes so it is source-only
+    for ARTIFACT in artifacts:
+      if ARTIFACT.endswith(".changes"):
+        if stripBinaryEntriesFromChanges(ARTIFACT):
+          output = "{}\n{}".format(GT("Removed binary entries from the .changes (a PPA only accepts source uploads)"), output)
 
     UpdateProgress(100, GT("Done"))
 
