@@ -330,12 +330,15 @@ class Page(ui.page.Page):
     if self.chc_gpgkey.GetCount():
       self.chc_gpgkey.SetSelection(0)
 
-  ## Enables/disables the Sign & Upload controls.
+  ## Enables/disables the Sign & Upload controls following the flow:
+  #  - Sign is enabled only after a successful 'Copy source'
+  #  - Upload to PPA is enabled only after a successful 'Sign'
   def __setPublishEnabled(self, enabled):
-    self.btn_sign.Enable(enabled)
-    self.btn_upload.Enable(enabled and self.__signed)
-    self.chc_gpgkey.Enable(enabled)
-    self.txt_ppa.Enable(enabled)
+    copied = enabled and self.__changes_file is not None
+    self.btn_sign.Enable(copied)
+    self.btn_upload.Enable(copied and self.__signed)
+    self.chc_gpgkey.Enable(copied)
+    self.txt_ppa.Enable(copied)
 
   ## Event handler: sign the copied .changes with the selected GPG key.
   def OnSign(self, event=None): #@UnusedVariable
