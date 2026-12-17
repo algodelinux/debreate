@@ -705,6 +705,10 @@ class Page(ui.page.Page):
     for label, fpr in _listSecretKeys():
       self.chc_gpgkey.Append(label, fpr)
 
+    # Pre-select the user's first secret key, if any
+    if self.chc_gpgkey.GetCount():
+      self.chc_gpgkey.SetSelection(0)
+
   ## Signs the .dsc & .changes of the imported source package
   def OnSignArtifacts(self, event=None): #@UnusedVariable
     if not self.__dsc_path or not os.path.isfile(self.__dsc_path):
