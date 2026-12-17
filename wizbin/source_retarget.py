@@ -31,6 +31,7 @@ from dbr.config             import GetProjectDir
 from dbr.language           import GT
 from dbr.sourceretarget     import computeTargetVersion
 from dbr.sourceretarget     import retargetSourcePackage
+from dbr.sourceimport       import prepareProjectFromSource
 from dbr.sourceimport       import readSourceInfo
 from libdebreate.ident      import pgid
 from ui.button              import AccentButton
@@ -304,6 +305,22 @@ class Page(ui.page.Page):
 
     for PATH in artifacts:
       lines.append(GT("Artifact: {}").format(PATH))
+
+    # Also create a Debreate project (.dbp) named after the NEW version
+    # (e.g. 'cubic_2026.12.16~jammy1.dbp'), so the copy can be reopened
+    # and rebuilt from the app
+    new_dsc = next((P for P in artifacts if P.endswith(".dsc")), None)
+
+    if new_dsc:
+      try:
+        project_file, proj_warnings = prepareProjectFromSource(new_dsc)
+        lines.append(GT("Project: {}").format(project_file))
+
+        for W in proj_warnings:
+          lines.append(GT("Warning: {}").format(W))
+
+      except Exception as e:
+        lines.append(GT("Warning: could not create the project file: {}").format(e))
 
     self.txt_log.SetValue("\n".join(lines))
     self.txt_result.SetLabel("\u2713 {}".format(GT("Source package created for {}").format(distribution)))

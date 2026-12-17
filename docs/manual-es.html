@@ -520,7 +520,7 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <li>Selecciona el <code>.dsc</code> del fuente de partida (por ejemplo <code>pkgsync_3.24~jammy.dsc</code>).</li>
 <li>Comprueba la información del paquete y elige la <strong>distribución de destino</strong> (p. ej. <em>trixie</em> o <em>noble</em>).</li>
 <li>Pulsa <strong>Copy source</strong>. Se extrae el tarball, se reescribe la primera entrada de <code>debian/changelog</code> con la nueva distribución y se reconstruye el paquete: fuente y binario si los build-deps lo permiten; solo fuente en caso contrario, con el aviso «The binary build failed; building the source package only» en el registro.</li>
-<li>Recoge el resultado en <code>&lt;directorio de proyectos&gt;/&lt;paquete&gt;_&lt;versión&gt;_source</code> (p. ej. <code>pkgsync_3.24~trixie_source</code>): <code>.dsc</code>, tarball, <code>.changes</code>, <code>.buildinfo</code> y el <code>.deb</code> si se construyó, todos listados en el registro con su ruta completa.</li>
+<li>Recoge el resultado en <code>&lt;directorio de proyectos&gt;/&lt;paquete&gt;_&lt;versión&gt;_source</code> (p. ej. <code>pkgsync_3.24~trixie1_source</code>): <code>.dsc</code>, tarball, <code>.changes</code>, <code>.buildinfo</code> y el <code>.deb</code> si se construyó, todos listados en el registro con su ruta completa. Además se crea un <strong>proyecto nuevo con el nombre de la nueva versión</strong> (p. ej. <code>cubic_2026.12.16~trixie1.dbp</code> en el directorio de proyectos), reabrible con File → Open.</li>
 <li>Firma y sube el <code>.changes</code> desde la página <strong>Upload to PPA</strong> (modo <em>Changes file</em>), o con <code>debsign</code> y <code>dput</code> en un terminal.</li>
 </ol>
 
