@@ -1,3 +1,12 @@
+debreate (2.11) unstable; urgency=medium
+
+  * Summary page: 'Binary package (.deb)' is the main build target and a
+    new 'Also build source package' checkbox adds the source build for
+    the chosen distribution; both targets can be built in one go (they
+    are no longer mutually exclusive).
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Mon, 21 Dec 2026 07:23:12 +0000
+
 debreate (2.10) unstable; urgency=medium
 
   * Copy source page gains a Sign & Upload panel: after copying, the

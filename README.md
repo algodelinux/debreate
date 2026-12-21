@@ -39,7 +39,7 @@ the package version on the Build Source page, resets that page when another `.de
 and redesigns the welcome page with quick action buttons. Version 2.9 autoincrements the rebuild
 revision when copying or importing a source package to another distribution (`3.24~jammy` ->
 `3.24~trixie1`; an existing number is incremented). Version 2.10 adds Sign & Upload to the Copy source page,
-pre-selects the source's own distribution as target, and generates a source-only `.changes`.
+pre-selects the source's own distribution as target, and generates a source-only `.changes`. Version 2.11 lets the Summary page build the binary `.deb` and the source package in one go.
 
 
 <a name="licensing">

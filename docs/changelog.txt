@@ -1,3 +1,8 @@
+2.11
+- Changed: Summary page builds the binary .deb as the main target plus,
+  optionally, the source package ('Also build source package'); the two
+  targets are no longer mutually exclusive
+
 2.10
 - New: Copy source page has a Sign & Upload panel (sign the .changes with
   the pre-selected GPG key and dput it to the PPA from the same page)
