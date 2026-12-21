@@ -81,11 +81,11 @@ class Page(ui.page.Page):
   def __init__(self, parent):
     super().__init__(parent, pgid.SUMMARY)
 
-    # ----- Build target (exclusive: binary OR source package)
+    # ----- Build targets (binary and, optionally, source package)
 
     self.chk_build_deb = CheckBox(self, chkid.BUILD_DEB, GT("Binary package (.deb)"), name="BUILD_DEB")
     self.chk_build_deb.SetValue(True)
-    self.chk_build_src = CheckBox(self, chkid.BUILD_SRC, GT("Source package"), name="BUILD_SRC")
+    self.chk_build_src = CheckBox(self, chkid.BUILD_SRC, GT("Also build source package"), name="BUILD_SRC")
 
     # Distribution target for the source build
     self.pnl_source = BorderedPanel(self)
@@ -335,11 +335,11 @@ class Page(ui.page.Page):
     if shown:
       self.UpdateSummary()
 
-  ## Shows the options of the selected build target
+  ## Shows the options of the selected build targets
   #
-  #  The two targets are mutually exclusive: checking one unchecks the
-  #  other, and one of them is always selected. Only the options of the
-  #  selected target are visible.
+  #  The binary target is the main one; the source target is optional
+  #  ("also build source package") and can be combined with it. Each
+  #  target's options are shown only when its checkbox is checked.
   def __UpdateBuildSections(self):
     enabled_deb = self.chk_build_deb.GetValue()
     enabled_src = self.chk_build_src.GetValue()
@@ -353,26 +353,12 @@ class Page(ui.page.Page):
 
     self.Layout()
 
-  ## Toggles the binary target; unchecks the source target
+  ## Toggles the binary target
   def OnToggleBuildDeb(self, event=None):
-    if not self.chk_build_deb.GetValue():
-      # Unchecking the selected target switches to the other one
-      self.chk_build_src.SetValue(True)
-
-    else:
-      self.chk_build_src.SetValue(False)
-
     self.__UpdateBuildSections()
 
-  ## Toggles the source target; unchecks the binary target
+  ## Toggles the optional source target
   def OnToggleBuildSrc(self, event=None):
-    if not self.chk_build_src.GetValue():
-      # Unchecking the selected target switches to the other one
-      self.chk_build_deb.SetValue(True)
-
-    else:
-      self.chk_build_deb.SetValue(False)
-
     self.__UpdateBuildSections()
 
   ## Method that builds the actual Debian package
@@ -1184,8 +1170,8 @@ class Page(ui.page.Page):
 
   ## @todo Doxygen
   #
-  #  Builds the selected target: binary (.deb) or source package.
-  #  The two targets are mutually exclusive; one is always selected.
+  #  Builds the selected targets: the binary (.deb) package and, when
+  #  checked, also the source package for the chosen distribution.
   def OnBuild(self, event=None):
     build_deb = self.chk_build_deb.GetValue()
     build_src = self.chk_build_src.GetValue()
