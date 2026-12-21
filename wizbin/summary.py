@@ -72,7 +72,8 @@ DIST_CHOICES = DISTRIBUTIONS
 ##
 #  The wizard's closing page: it shows a summary of the package data
 #  collected on the other pages (with completion marks) and builds the
-#  selected targets, a binary (.deb) package and/or a source package.
+#  binary (.deb) package, plus the source package when the optional
+#  source target is checked.
 class Page(ui.page.Page):
   ## Constructor
   #
@@ -81,10 +82,8 @@ class Page(ui.page.Page):
   def __init__(self, parent):
     super().__init__(parent, pgid.SUMMARY)
 
-    # ----- Build targets (binary and, optionally, source package)
+    # ----- Build targets (binary is always built; source is optional)
 
-    self.chk_build_deb = CheckBox(self, chkid.BUILD_DEB, GT("Binary package (.deb)"), name="BUILD_DEB")
-    self.chk_build_deb.SetValue(True)
     self.chk_build_src = CheckBox(self, chkid.BUILD_SRC, GT("Also build source package"), name="BUILD_SRC")
 
     # Distribution target for the source build
@@ -171,7 +170,6 @@ class Page(ui.page.Page):
 
     self.Bind(wx.EVT_SHOW, self.OnShow)
 
-    self.chk_build_deb.Bind(wx.EVT_CHECKBOX, self.OnToggleBuildDeb)
     self.chk_build_src.Bind(wx.EVT_CHECKBOX, self.OnToggleBuildSrc)
 
     # *** Layout *** #
@@ -213,7 +211,7 @@ class Page(ui.page.Page):
         lyt.ALGN_L|wx.LEFT, 5)
 
     lyt_build = BoxSizer(wx.HORIZONTAL)
-    lyt_build.Add(self.chk_build_deb, 0, wx.LEFT, 5)
+    lyt_build.Add(wx.StaticText(self, label=GT("Binary package (.deb)")), 0, wx.ALIGN_CENTER_VERTICAL|wx.LEFT, 5)
     lyt_build.AddSpacer(15)
     lyt_build.Add(self.chk_build_src, 0, wx.LEFT, 5)
     lyt_main.Add(lyt_build, 0, wx.LEFT, 5)
@@ -237,9 +235,8 @@ class Page(ui.page.Page):
     self.SetSizer(lyt_main)
     self.Layout()
 
-    # Apply the initial enable state of the build target options
-    self.OnToggleBuildDeb()
-    self.OnToggleBuildSrc()
+    # Apply the initial enable state of the source build option
+    self.__UpdateBuildSections()
 
   ## @override ui.page.Page.init
   def init(self):
@@ -337,25 +334,21 @@ class Page(ui.page.Page):
 
   ## Shows the options of the selected build targets
   #
-  #  The binary target is the main one; the source target is optional
-  #  ("also build source package") and can be combined with it. Each
-  #  target's options are shown only when its checkbox is checked.
+  #  The binary package (.deb) is always built, so its options are always
+  #  visible; the source target is optional ("also build source package")
+  #  and its distribution selector is shown only when the checkbox is
+  #  checked.
   def __UpdateBuildSections(self):
-    enabled_deb = self.chk_build_deb.GetValue()
     enabled_src = self.chk_build_src.GetValue()
 
-    self.pnl_options.Enable(enabled_deb)
-    self.lbl_options.Show(enabled_deb)
-    self.pnl_options.Show(enabled_deb)
+    self.pnl_options.Enable(True)
+    self.lbl_options.Show(True)
+    self.pnl_options.Show(True)
 
     self.pnl_source.Enable(enabled_src)
     self.pnl_source.Show(enabled_src)
 
     self.Layout()
-
-  ## Toggles the binary target
-  def OnToggleBuildDeb(self, event=None):
-    self.__UpdateBuildSections()
 
   ## Toggles the optional source target
   def OnToggleBuildSrc(self, event=None):
@@ -1170,19 +1163,12 @@ class Page(ui.page.Page):
 
   ## @todo Doxygen
   #
-  #  Builds the selected targets: the binary (.deb) package and, when
-  #  checked, also the source package for the chosen distribution.
+  #  Builds the binary (.deb) package and, when checked, also the source
+  #  package for the chosen distribution.
   def OnBuild(self, event=None):
-    build_deb = self.chk_build_deb.GetValue()
     build_src = self.chk_build_src.GetValue()
 
-    if not build_deb and not build_src:
-      ShowErrorDialog(GT("Select at least one package type to build"),
-          title=GT("Cannot Continue"))
-      return
-
-    if build_deb:
-      self.OnBuildDeb()
+    self.OnBuildDeb()
 
     if build_src:
       self.OnBuildSource()

@@ -223,9 +223,8 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <ul>
 <li><strong>Resumen del paquete</strong>: lista los datos de las demás páginas con marcas ✓ (completo) o ⚠ (pendiente) antes de construir.</li>
-<li><strong>Construcción final</strong>: marca <strong>Binary package (.deb)</strong> (por defecto) y, si también quieres el fuente, marca <strong>Also build source package</strong>; al pulsar <strong>Build</strong> se construyen ambos. Las opciones de cada objetivo solo se muestran cuando su casilla está marcada:
+<li><strong>Construcción final</strong>: se construye siempre el paquete <strong>binario (.deb)</strong>; si además quieres el fuente, marca <strong>Also build source package</strong> y se construyen ambos al pulsar <strong>Build</strong>. Las opciones del binario (md5sums, strip, permisos, lintian...) están siempre visibles; las del fuente solo cuando la casilla está marcada:
 <ul>
-<li>Binario: las mismas opciones extra de Quick Build (md5sums, strip, permisos, comprimir, script post-install, lintian...).</li>
 <li>Fuente: distribución de destino (la misma lista unificada de todas las fichas; por defecto <code>unstable</code>, sin sufijo; una serie concreta añade el sufijo <code>~serie</code> a la versión) y directorio de salida. Además se escribe un proyecto <code>&lt;paquete&gt;_&lt;versión&gt;.dbp</code> por distribución, reabrible con File → Open.</li>
 </ul></li>
 </ul>
