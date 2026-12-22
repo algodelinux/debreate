@@ -388,8 +388,10 @@ class MainWindow(wx.Frame):
 
     error_remote = GT("An error occurred attempting to contact remote website")
     if isinstance(current, (URLError, HTTPError)):
-      current = strings.toString(current)
-      ShowErrorDialog(error_remote, current)
+      # Log the raw network error (may contain internal IPs) but show the
+      # user a generic, actionable message instead
+      logger.warning("update check failed: {}".format(current))
+      ShowErrorDialog(error_remote, GT("Could not reach the update server - check your internet connection and try again"))
     elif isinstance(current, tuple) and current > appinfo.getVersion():
       current = "{}.{}.{}".format(current[0], current[1], current[2])
       l1 = GT("Version {} is available!").format(current)
