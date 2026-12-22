@@ -41,7 +41,12 @@ import wx
 os.environ.setdefault("WEBKIT_DISABLE_COMPOSITING_MODE", "1")
 os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
 
-import wx.html2
+try:
+  import wx.html2
+except ImportError:
+  # wxPython < 4.1 has no wx.html2 module; the manual viewer then falls
+  # back to wx.html.HtmlWindow (see ui/manual.py)
+  wx.html2 = None
 
 import globals.paths
 import ui.app

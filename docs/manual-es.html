@@ -547,6 +547,9 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 
 <h2>15. Solución de problemas</h2>
 
+<p><strong>Al arrancar dice «No module named 'wx.html2'»</strong></p>
+<p>La versión de wxPython instalada es anterior a la 4.1 (p. ej. <code>python3-wxgtk4.0</code> 4.0.7 en Ubuntu 22.04), que no incluye el módulo <code>wx.html2</code>. A partir de la 2.11 la aplicación arranca igualmente y el manual se muestra con el visor HTML básico (<code>wx.html</code>); para usar el visor completo instala wxPython ≥ 4.1 (p. ej. <code>python3-wxgtk4.2</code> o vía pip).</p>
+
 <p><strong>La interfaz no aparece en español</strong></p>
 <p>Comprueba el menú <code>Options → Language</code>. Si está en <em>Predeterminado del sistema</em>, tu variable <code>LANG</code> debe ser <code>es_ES.UTF-8</code> o similar (<code>locale</code> en un terminal para verlo). También puedes forzar <strong>Español</strong> directamente.</p>
 

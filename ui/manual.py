@@ -28,7 +28,12 @@ os.environ.setdefault("WEBKIT_DISABLE_COMPOSITING_MODE", "1")
 os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
 
 import wx.html
-import wx.html2
+try:
+  import wx.html2
+except ImportError:
+  # wxPython < 4.1 has no wx.html2 module; ShowManualDialog falls back
+  # to wx.html.HtmlWindow
+  wx.html2 = None
 
 _logger = Logger(__name__)
 
@@ -159,8 +164,14 @@ def ShowManualDialog(parent, html_file, size=wx.Size(900, 640)):
 
   # NOTE: the webview must be created with its parent and loaded URL
   # in a single step, and added to a sizer so it is visible
-  webview = wx.html2.WebView.New(manual_dialog, wx.ID_ANY,
-      "file://{}".format(html_file))
+  if wx.html2 is not None:
+    webview = wx.html2.WebView.New(manual_dialog, wx.ID_ANY,
+        "file://{}".format(html_file))
+
+  else:
+    # Fallback for wxPython < 4.1 (no wx.html2): plain HTML window
+    webview = wx.html.HtmlWindow(manual_dialog, wx.ID_ANY)
+    webview.SetPage("file://{}".format(html_file))
 
   btn_print = wx.Button(manual_dialog, wx.ID_ANY, GT("Print"))
   btn_pdf = wx.Button(manual_dialog, wx.ID_ANY, GT("Save as PDF"))
