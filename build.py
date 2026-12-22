@@ -340,7 +340,9 @@ def taskUninstall():
 
 def taskUpdateVersion():
   ver_string = package_version
-  ver = ver_string.split(".")
+  # Strip a Debian revision suffix ('2.11-1' -> '2.11'): the app version
+  # tuple must stay numeric ('11-1' would otherwise evaluate to 10)
+  ver = re.match(r"\d+(?:\.\d+)*", ver_string).group(0).split(".")
   ver_dev = int(cfg.getValue("version_dev", 0))
   ver_string_full = ver_string
   if ver_dev > 0:
