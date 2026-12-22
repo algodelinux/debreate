@@ -503,9 +503,16 @@ class MainWindow(wx.Frame):
       # ~ cached = False
       manual_cache = paths.join(globals.paths.getCacheDir(), "manual")
       manual_index = paths.join(manual_cache, "usage.html")
+      version_file = paths.join(manual_cache, "VERSION")
       if not os.path.isdir(manual_cache):
         os.makedirs(manual_cache)
-      if not os.path.isfile(manual_index):
+      # Re-cache when the cached manual was downloaded by a different app
+      # version, so an upgrade does not keep showing the previous manual
+      cached_version = ""
+      if os.path.isfile(version_file):
+        with open(version_file, "r", encoding="utf-8") as f:
+          cached_version = f.read().strip()
+      if not os.path.isfile(manual_index) or cached_version != appinfo.getVersionString():
         self.progress = ProgressDialog(self, message=GT("Caching manual files"),
             style=wx.PD_APP_MODAL|wx.PD_AUTO_HIDE)
         self.Disable()
@@ -513,6 +520,8 @@ class MainWindow(wx.Frame):
         threads.create(self.__cacheManualFiles, manual_cache)
         self.progress.ShowModal()
         self.Enable()
+        with open(version_file, "w", encoding="utf-8") as f:
+          f.write(appinfo.getVersionString())
         if self.error:
           msg = self.error["message"]
           msg = GT(re.sub(r"^(.)", msg[0].title(), msg))
