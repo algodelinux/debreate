@@ -225,7 +225,7 @@ python3 debreate --tour tour.json  # modo tour guiado (capturas y cursos)
 <li><strong>Resumen del paquete</strong>: lista los datos de las demás páginas con marcas ✓ (completo) o ⚠ (pendiente) antes de construir.</li>
 <li><strong>Construcción final</strong>: se construye siempre el paquete <strong>binario (.deb)</strong>; si además quieres el fuente, marca <strong>Also build source package</strong> y se construyen ambos al pulsar <strong>Build</strong>. Las opciones del binario (md5sums, strip, permisos, lintian...) están siempre visibles; las del fuente solo cuando la casilla está marcada:
 <ul>
-<li>Fuente: distribución de destino (la misma lista unificada de todas las fichas; por defecto <code>unstable</code>, sin sufijo; una serie concreta añade el sufijo <code>~serie</code> a la versión) y directorio de salida. Además se escribe un proyecto <code>&lt;paquete&gt;_&lt;versión&gt;.dbp</code> por distribución, reabrible con File → Open.</li>
+<li>Fuente: distribución de destino (la misma lista unificada de todas las fichas; por defecto <code>unstable</code>, sin sufijo; una serie concreta añade el sufijo <code>~serie</code> al nombre de la versión) y directorio de salida. Además se crea un proyecto <code>&lt;paquete&gt;_&lt;versión&gt;.dbp</code> con el nombre de la distribución (p. ej. <code>cubic_2026.12.16~noble.dbp</code>), reabrible con File → Open; si ese proyecto ya existe no se sobrescribe.</li>
 </ul></li>
 </ul>
 

@@ -984,14 +984,15 @@ class Page(ui.page.Page):
   #
   #  The project is saved next to the source package, with the version
   #  sealed for the target distribution ('~<distribution>'), so building
-  #  for different distributions produces different project files.
+  #  for different distributions produces different project files. An
+  #  already existing project for that distribution is kept as is.
   #
   #  @param output_dir
   #    \b \e string : Directory of the source build output.
   #  @param distribution
   #    \b \e string : Selected distribution target.
   #  @return
-  #    \b \e string/None : Path of the written project file, or None.
+  #    \b \e tuple : (project path or None, created flag).
   def __WriteProjectForDistribution(self, output_dir, distribution):
     from dbr.sourcebuild import stripVersionCodename
     from libdebreate import appinfo
@@ -1039,13 +1040,20 @@ class Page(ui.page.Page):
 
     if not package or not version:
       logger.warning("could not write the project file: missing package/version in the CTRL section")
-      return None
+      return (None, False)
 
     project_file = paths.join(output_dir, "{}_{}.dbp".format(package, version))
+
+    # Create the project only when it does not exist yet: an existing
+    # project for this distribution is the user's own and is kept as is
+    if os.path.isfile(project_file):
+      logger.info("project already exists, not overwritten: {}".format(project_file))
+      return (project_file, False)
+
     fileio.writeFile(project_file, "[DEBREATE-{}]\n{}".format(
         appinfo.getVersionString(), "\n".join(data)))
 
-    return project_file
+    return (project_file, True)
 
   ## Runs the local source package build flow (no signing, no upload)
   #
@@ -1091,15 +1099,19 @@ class Page(ui.page.Page):
         self.dsp_log.write("{}\n".format(W))
 
       project_file = None
+      project_created = False
       try:
-        project_file = self.__WriteProjectForDistribution(output_dir, distribution)
+        project_file, project_created = self.__WriteProjectForDistribution(output_dir, distribution)
       except Exception as e:
         logger.warning("could not write the project file: {}".format(e))
 
       success_text = GT("Source package created successfully:\n{}").format(changes_file)
 
       if project_file:
-        self.dsp_log.write(GT("=== Project file created: {} ===\n").format(project_file))
+        if project_created:
+          self.dsp_log.write(GT("=== Project file created: {} ===\n").format(project_file))
+        else:
+          self.dsp_log.write(GT("=== Project file already existed, kept: {} ===\n").format(project_file))
         success_text = "{}\n\n{}: {}".format(success_text, GT("Project file"), project_file)
 
       DetailedMessageDialog(ui.app.getMainWindow(), GT("Success"), ICON_INFORMATION,
