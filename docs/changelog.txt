@@ -1,3 +1,8 @@
+2.11-1
+- Fix: app starts with wxPython < 4.1 (no wx.html2); manual falls back
+  to wx.html.HtmlWindow
+- Fix: update check shows a generic message instead of the raw URLError
+
 2.11
 - Changed: Summary page builds the binary .deb as the main target plus,
   optionally, the source package ('Also build source package'); the two

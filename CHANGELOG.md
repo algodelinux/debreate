@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11-1] - 2026-12-21
+
+### Fixed
+
+- Tolerate wxPython < 4.1 (no `wx.html2` module) so the app starts with
+  `python3-wxgtk4.0` 4.0.x; the manual viewer falls back to
+  `wx.html.HtmlWindow`.
+- The update check no longer shows the raw `URLError` (which can expose
+  internal IPs); a generic message is shown and the detail is logged.
+
 ## [2.11] - 2026-12-21
 
 ### Changed
