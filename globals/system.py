@@ -166,11 +166,8 @@ def _get_ubuntu_distnames(unstable=True, obsolete=False):
   dist_names = []
   current = []
 
-  if unstable:
-    future = []
-
-  if obsolete:
-    eol = []
+  future = []
+  eol = []
 
   if page_html:
     page_html = page_html.split("\n")

@@ -646,5 +646,5 @@ def __getExecutable(cmd):
 
 ## Small local wrapper so this module does not depend on fileio at import time.
 def fileio_writeFile(filepath, content):
-  from lib.libdbr import fileio
+  from libdbr import fileio
   fileio.writeFile(filepath, content)

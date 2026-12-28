@@ -15,6 +15,8 @@ import os
 import sys
 import types
 
+from typing import Optional
+
 from .         import dateinfo
 from .         import fileio
 from .dateinfo import dtfmt
@@ -151,9 +153,9 @@ class LogLevel:
 class Logger:
   initialized = False
   loglevel = LogLevel.getDefault()
-  logfile = None
-  logsdir = None
-  callback: types.FunctionType = None
+  logfile: Optional[str] = None
+  logsdir: Optional[str] = None
+  callback: Optional[types.FunctionType] = None
 
   def __init__(self, _id=None):
     self.id = _id
@@ -165,23 +167,26 @@ class Logger:
   #  @param callback
   #    Action to notify the main app to shutdown.
   @staticmethod
-  def startLogging(logsdir=None, callback: types.FunctionType=None):
+  def startLogging(logsdir: Optional[str]=None,
+      callback: Optional[types.FunctionType]=None):
     if Logger.initialized:
-      Logger.warn(Logger, "tried to re-inizialize logging")
+      Logger().warn("tried to re-inizialize logging")
       return
+    if logsdir is None:
+      raise ValueError("logsdir is required")
     Logger.initialized = True
-    Logger.logsdir = os.path.normpath(logsdir) if logsdir != None else logsdir
+    Logger.logsdir = os.path.normpath(logsdir)
     Logger.callback = callback
 
-    if not os.path.isdir(Logger.logsdir):
-      if os.path.exists(Logger.logsdir):
-        Logger.error(Logger,
-            "cannot create logs directory, file exists: {}".format(Logger.logsdir))
+    if not os.path.isdir(logsdir):
+      if os.path.exists(logsdir):
+        Logger().error(
+            "cannot create logs directory, file exists: {}".format(logsdir))
         sys.exit(errno.EEXIST)
-      os.makedirs(Logger.logsdir)
+      os.makedirs(logsdir)
     date_start = dateinfo.getDate(dtfmt.LOG)
     time_start = dateinfo.getTime(dtfmt.LOG)
-    Logger.logfile = os.path.join(Logger.logsdir, date_start + ".txt")
+    Logger.logfile = os.path.join(logsdir, date_start + ".txt")
 
     date_time = "{} {}".format(date_start, time_start)
     header = "--------------- Log Start: {} ---------------\n".format(date_time)

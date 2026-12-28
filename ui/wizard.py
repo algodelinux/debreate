@@ -98,9 +98,10 @@ def GetPageIcon(page_id, colour=None):
 
   if os.path.isfile(svg_path):
     try:
-      from wx.svg import SVGFile
+      import wx.svg
 
-      svg = SVGFile.CreateFromFile(svg_path)
+      svg_file = getattr(wx.svg, "SVGFile")
+      svg = svg_file.CreateFromFile(svg_path)
       svg_bmp = svg.ConvertToBitmap(16, 16)
 
       if svg_bmp.IsOk():
@@ -218,7 +219,7 @@ class Wizard(wx.Panel):
       dbr.theme.applyPalette(dbr.theme.getPaletteFromConfig())
 
     except Exception as e:
-      logger.warn("could not apply startup palette: {}".format(e))
+      _logger.warn("could not apply startup palette: {}".format(e))
 
     dark = dbr.theme.isDarkTheme()
     self.theme_dark = dark

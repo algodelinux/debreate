@@ -61,7 +61,7 @@ def Login():
         "Install it with: sudo apt install python3-launchpadlib"))
 
   return Launchpad.login_with(APP_NAME, SERVICE_ROOT,
-      credential_save_path=GetCredentialsDir())
+      launchpadlib_dir=GetCredentialsDir())
 
 
 ## Lists the PPAs of the logged-in user.

@@ -36,14 +36,14 @@ if _WX_STUB:
     _wx.MAJOR_VERSION = 4
     _wx.MINOR_VERSION = 0
     _wx.RELEASE_VERSION = 7
-    _wx.__getattr__ = lambda name: (_Dummy if not name.startswith("__") else None)
+    setattr(_wx, "__getattr__", lambda name: (_Dummy if not name.startswith("__") else None))
     sys.modules["wx"] = _wx
 
   def _submodule(name, **attrs):
     if name in sys.modules:
       return sys.modules[name]
     mod = types.ModuleType(name)
-    mod.__getattr__ = lambda attr: (_Dummy if not attr.startswith("__") else None)
+    setattr(mod, "__getattr__", lambda attr: (_Dummy if not attr.startswith("__") else None))
     for key, value in attrs.items():
       setattr(mod, key, value)
     sys.modules[name] = mod

@@ -1142,6 +1142,8 @@ class _DirectoryTree(wx.TreeCtrl):
   def ReCreateTree(self):
     selected = self.GetSelection()
     mount_path = None
+    selected_path = None
+    expanded = False
 
     if selected:
       # Get the current mount item's path for re-expanding

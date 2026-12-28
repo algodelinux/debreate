@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   compilation, and defaults to a separate `debreate-binary` output directory.
 - CI uses a shared `wx` stub for headless unit tests, skips tests that require unavailable
   `dpkg-deb` tools, and uses supported Windows and UCRT64 runners.
+- Static analysis fixes correct invalid logger and Launchpad calls, a missing page ID,
+  uninitialized values, and archive error handling; optional imports and wxPython stub
+  limitations are handled in the pylint/mypy configuration.
+- The wxPython 4.1.1 quality job uses setuptools 80.10.2 without build isolation to avoid
+  the `copy_file` incompatibility introduced in setuptools 81.
 
 ## [2.11-1] - 2026-12-21
 
