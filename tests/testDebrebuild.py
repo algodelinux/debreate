@@ -9,6 +9,7 @@ regression case of a shipped changelog that begins with blank lines.
 
 import gzip
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -157,6 +158,7 @@ class ReadShippedChangelog(unittest.TestCase):
     self.assertIsNone(_readShippedChangelog(tmp, "p"))
 
 
+@unittest.skipUnless(shutil.which("dpkg-deb"), "requires dpkg-deb")
 class ReadDebInfo(unittest.TestCase):
   def test_reads_fields(self):
     tmp = tempfile.mkdtemp(prefix="debrebuild_info_")
@@ -240,6 +242,7 @@ class WriteProjectFile(unittest.TestCase):
     self.assertIn("fallback changelog", text)
 
 
+@unittest.skipUnless(shutil.which("dpkg-deb"), "requires dpkg-deb")
 class PrepareSourceFromDeb(unittest.TestCase):
   def setUp(self):
     self._tmp = tempfile.mkdtemp(prefix="debrebuild_prep_")

@@ -9,6 +9,7 @@ import os
 import shutil
 import tempfile
 
+import wx_stub as _wx_stub
 import dbr.debrebuild as debrebuild
 
 

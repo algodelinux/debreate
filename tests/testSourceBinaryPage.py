@@ -12,7 +12,7 @@ sys.path.insert(0, _DIR_TESTS)
 sys.path.insert(0, _DIR_APP)
 sys.path.insert(0, os.path.join(_DIR_APP, "lib"))
 
-import testSourceImport as _wx_stub
+import wx_stub as _wx_stub
 from wizbin import source_binary
 
 
