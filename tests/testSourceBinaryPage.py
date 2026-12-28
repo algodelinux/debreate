@@ -44,6 +44,19 @@ class FakeControl:
     self.enabled.append(value)
 
 
+class FakePage:
+  OnBuildBinary = source_binary.Page.OnBuildBinary
+  _Page__showFailure = source_binary.Page._Page__showFailure
+
+  def __init__(self):
+    self.file_dsc = None
+    self.txt_output = None
+    self.txt_result = None
+    self.txt_log = None
+    self.btn_build = None
+    self._Page__fields = None
+
+
 class TestSourceBinaryPage(unittest.TestCase):
   def setUp(self):
     self.temp_dir = tempfile.TemporaryDirectory(prefix="sourcebinary_page_test_")
@@ -56,7 +69,7 @@ class TestSourceBinaryPage(unittest.TestCase):
     self.temp_dir.cleanup()
 
   def _page(self, events):
-    page = source_binary.Page.__new__(source_binary.Page)
+    page = FakePage()
     setattr(page, "file_dsc", FakeControl(self.dsc_path))
     setattr(page, "txt_output", FakeControl(self.out_dir))
     setattr(page, "txt_result", FakeControl(events=events, label="result"))
