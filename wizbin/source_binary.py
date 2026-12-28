@@ -157,7 +157,9 @@ class Page(ui.page.Page):
     if dsc_path and os.path.isfile(dsc_path):
       try:
         self.__fields = readSourceInfo(dsc_path)
-        self.txt_output.SetValue(os.path.dirname(os.path.abspath(dsc_path)))
+        default_output = os.path.join(os.path.dirname(os.path.abspath(dsc_path)),
+            "debreate-binary")
+        self.txt_output.SetValue(default_output)
       except (RuntimeError, OSError) as error:
         ShowErrorDialog(str(error))
 
@@ -186,25 +188,34 @@ class Page(ui.page.Page):
       ShowErrorDialog(GT("Select an output directory"))
       return
 
-    progress = ProgressDialog(ui.app.getMainWindow(),
-        GT("Building binary package"), GT("Extracting source package"), maximum=100)
+    failure = None
+    progress = None
+    self.btn_build.Enable(False)
 
     try:
+      progress = ProgressDialog(ui.app.getMainWindow(),
+          GT("Building binary package"), GT("Extracting source package"),
+          maximum=100, style=wx.PD_APP_MODAL)
       packages, output = buildBinaryFromSource(dsc_path, out_dir, progress=progress)
     except RuntimeError as error:
-      self.__showFailure(GT("Binary package build failed"), error)
+      failure = (GT("Binary package build failed"), error)
     except Exception as error:
-      message = GT("Unexpected error while building the deb package")
-      self.__showFailure(message, error)
-    else:
-      self.txt_result.SetForegroundColour(
-          wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745")))
-      self.txt_result.SetLabel(GT("✓ {} binary package(s) built").format(len(packages)))
-      lines = [output] if output else []
-      lines.extend(GT("Binary package: {}").format(path) for path in packages)
-      self.txt_log.SetValue("\n\n".join(lines))
+      failure = (GT("Unexpected error while building the deb package"), error)
     finally:
-      progress.Destroy()
+      if progress is not None:
+        progress.Destroy()
+      self.btn_build.Enable(True)
+
+    if failure is not None:
+      self.__showFailure(*failure)
+      return
+
+    self.txt_result.SetForegroundColour(
+        wx.Colour(getattr(dbr.theme, "SUCCESS_COLOR", "#28a745")))
+    self.txt_result.SetLabel(GT("✓ {} binary package(s) built").format(len(packages)))
+    lines = [output] if output else []
+    lines.extend(GT("Binary package: {}").format(path) for path in packages)
+    self.txt_log.SetValue("\n\n".join(lines))
 
   def __showFailure(self, message, error):
     self.txt_result.SetForegroundColour(wx.Colour("#c0392b"))

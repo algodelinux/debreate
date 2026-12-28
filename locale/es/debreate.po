@@ -2722,3 +2722,6 @@ msgstr  "dpkg-source falló"
 
 msgid   "✓ {} binary package(s) built"
 msgstr  "✓ {} paquete(s) binario(s) construido(s)"
+
+msgid   "dpkg-architecture failed"
+msgstr  "dpkg-architecture falló"

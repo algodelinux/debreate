@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The shared process runner now drains command output concurrently, preventing builds with
   large logs from deadlocking when the output pipe fills.
+- **Build binary** closes the progress dialog before showing errors, keeps it visible during
+  long builds, and disables the build button while work is running.
+- **Build binary** detects expected destination collisions after extraction instead of after
+  compilation, and defaults to a separate `debreate-binary` output directory.
 
 ## [2.11-1] - 2026-12-21
 

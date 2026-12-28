@@ -1,6 +1,7 @@
 """Tests for building binary packages from Debian source packages."""
 
 import os
+import subprocess
 import sys
 import tempfile
 import threading
@@ -12,6 +13,7 @@ _DIR_APP = os.path.dirname(_DIR_TESTS)
 sys.path.insert(0, _DIR_APP)
 sys.path.insert(0, os.path.join(_DIR_APP, "lib"))
 
+import dbr.sourcebinary as sourcebinary
 from dbr.sourcebinary import buildBinaryFromSource, findBinaryPackages
 from dbr.sourcebuild import runWithProgress
 
@@ -46,7 +48,13 @@ class TestSourceBinary(unittest.TestCase):
       calls.append((tuple(args), cwd))
       if args[1] == "--extract":
         if create_tree and extract_result[0] == 0:
-          os.makedirs(args[-1])
+          debian_dir = os.path.join(args[-1], "debian")
+          os.makedirs(debian_dir)
+          with open(os.path.join(debian_dir, "control"), "w", encoding="utf-8") as control:
+            control.write("Source: mypkg\n\nPackage: mypkg\nArchitecture: all\n")
+          changelog_path = os.path.join(debian_dir, "changelog")
+          with open(changelog_path, "w", encoding="utf-8") as changelog:
+            changelog.write("mypkg (1.0) unstable; urgency=medium\n")
         return extract_result
 
       if build_result[0] == 0:
@@ -92,15 +100,76 @@ class TestSourceBinary(unittest.TestCase):
     existing = os.path.join(self.out_dir, "mypkg_1.0_all.deb")
     with open(existing, "wb") as package:
       package.write(b"original")
-    _, fakeRun = self._fakeRun(
+    calls, fakeRun = self._fakeRun(
         packages=("another_1.0_all.deb", "mypkg_1.0_all.deb"))
 
     with self.assertRaisesRegex(RuntimeError, "already exists"):
       self._build(fakeRun)
 
+    self.assertEqual(len(calls), 1)
     with open(existing, "rb") as package:
       self.assertEqual(package.read(), b"original")
     self.assertFalse(os.path.exists(os.path.join(self.out_dir, "another_1.0_all.deb")))
+
+  def test_unexpected_post_build_collision_is_still_blocked(self):
+    os.makedirs(self.out_dir)
+    existing = os.path.join(self.out_dir, "unexpected_1.0_all.deb")
+    with open(existing, "wb") as package:
+      package.write(b"original")
+    calls, fakeRun = self._fakeRun(packages=("unexpected_1.0_all.deb",))
+
+    with self.assertRaisesRegex(RuntimeError, "already exists"):
+      self._build(fakeRun)
+
+    self.assertEqual(len(calls), 2)
+    with open(existing, "rb") as package:
+      self.assertEqual(package.read(), b"original")
+
+  def test_expected_names_resolve_version_and_architectures(self):
+    source_dir = os.path.join(self.root, "metadata")
+    debian_dir = os.path.join(source_dir, "debian")
+    os.makedirs(debian_dir)
+    with open(os.path.join(debian_dir, "control"), "w", encoding="utf-8") as control:
+      control.write(
+          "Source: mypkg\n\n"
+          "Package: mypkg\n"
+          "Architecture: all any any-i386 linux-any\n\n"
+          "Package: other\n"
+          "Architecture: amd64\n\n"
+          "Package: skipped\n"
+          "Architecture: i386\n\n"
+          "Package: profiled\n"
+          "Architecture: all\n"
+          "Build-Profiles: <!pkg.flat>\n\n"
+          "Package: installer\n"
+          "Architecture: any\n"
+          "Package-Type: udeb\n")
+    with open(os.path.join(debian_dir, "changelog"), "w", encoding="utf-8") as changelog:
+      changelog.write("mypkg (1:2.0-1) unstable; urgency=medium\n")
+
+    architectures = {
+        "-qDEB_HOST_ARCH": "amd64\n",
+        "-iany": "amd64\n",
+        "-iany-i386": "i386\n",
+        "-ilinux-any": "amd64\n",
+        "-iamd64": "amd64\n",
+        "-ii386": "i386\n",
+        }
+
+    def fakeCommand(args, **kwargs):
+      return subprocess.CompletedProcess(args, 0,
+          stdout=architectures[args[1]], stderr=None)
+
+    with mock.patch("dbr.sourcebinary.shutil.which",
+        return_value="/usr/bin/dpkg-architecture"), \
+        mock.patch("dbr.sourcebinary.subprocess.run", side_effect=fakeCommand):
+      names = sourcebinary._expectedBinaryPackageNames(source_dir)
+
+    self.assertEqual(names, [
+        "mypkg_2.0-1_all.deb",
+        "mypkg_2.0-1_amd64.deb",
+        "other_2.0-1_amd64.deb",
+        ])
 
   def test_extraction_failure_stops_before_build(self):
     calls, fakeRun = self._fakeRun(extract_result=(1, "checksum mismatch"))

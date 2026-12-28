@@ -2767,3 +2767,6 @@ msgstr  ""
 
 msgid   "✓ {} binary package(s) built"
 msgstr  ""
+
+msgid   "dpkg-architecture failed"
+msgstr  ""

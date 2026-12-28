@@ -1,7 +1,10 @@
 """Build binary Debian packages from an existing source package."""
 
+import email.parser
 import os
+import re
 import shutil
+import subprocess
 import tempfile
 
 from dbr.language import GT
@@ -27,6 +30,83 @@ def _requireTool(name):
 def _failure(message, output):
   details = "\n".join(part for part in output if part)
   return "{}\n\n{}".format(message, details) if details else message
+
+
+def _commandOutput(args, error_message):
+  result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+      text=True)
+  output = result.stdout.strip()
+  if result.returncode or not output:
+    raise RuntimeError(_failure(error_message, [output]))
+  return output
+
+
+def _readVersion(source_dir):
+  changelog_path = os.path.join(source_dir, "debian", "changelog")
+  with open(changelog_path, "r", encoding="utf-8", errors="replace") as changelog:
+    heading = changelog.readline()
+  match = re.match(r"^\S+\s+\(([^)]+)\)", heading)
+  if not match:
+    raise RuntimeError(GT("Invalid changelog heading in the source package"))
+  return match.group(1).split(":", 1)[-1]
+
+
+def _expectedBinaryPackageNames(source_dir):
+  version = _readVersion(source_dir)
+  control_path = os.path.join(source_dir, "debian", "control")
+  with open(control_path, "r", encoding="utf-8", errors="replace") as control:
+    paragraphs = re.split(r"\r?\n[ \t]*\r?\n", control.read())
+
+  found_binary = False
+  stanzas = []
+  for paragraph in paragraphs:
+    fields = email.parser.Parser().parsestr(paragraph)
+    package = fields.get("Package")
+    architecture = fields.get("Architecture")
+    package_type = fields.get("Package-Type")
+    if package and architecture:
+      found_binary = True
+      if package_type in ("udeb", "ddeb") or fields.get("Build-Profiles"):
+        continue
+      stanzas.append((package, architecture))
+
+  if not found_binary:
+    raise RuntimeError(GT("No binary package stanza found in the control file"))
+
+  dpkg_architecture = None
+  host_architecture = None
+  resolved_architectures = {}
+  names = set()
+
+  for package, architecture in stanzas:
+    for item in architecture.split():
+      if item == "all":
+        names.add("{}_{}_all.deb".format(package, version))
+        continue
+
+      if dpkg_architecture is None:
+        dpkg_architecture = _requireTool("dpkg-architecture")
+        host_architecture = _commandOutput(
+            (dpkg_architecture, "-qDEB_HOST_ARCH"), GT("dpkg-architecture failed"))
+
+      if item not in resolved_architectures:
+        resolved_architectures[item] = _commandOutput(
+            (dpkg_architecture, "-i" + item, "-qDEB_HOST_ARCH"),
+            GT("dpkg-architecture failed"))
+
+      resolved = resolved_architectures[item]
+      if resolved == host_architecture:
+        names.add("{}_{}_{}.deb".format(package, version, resolved))
+
+  return sorted(names)
+
+
+def _checkExistingPackages(out_dir, package_names):
+  for name in sorted(package_names):
+    destination = os.path.join(out_dir, name)
+    if os.path.lexists(destination):
+      message = GT("Binary package already exists: {}")
+      raise RuntimeError(message.format(destination))
 
 
 def findBinaryPackages(directory):
@@ -71,6 +151,9 @@ def buildBinaryFromSource(dsc_path, out_dir, progress=None):
     if not os.path.isdir(source_dir):
       raise RuntimeError(GT("dpkg-source did not create the source tree"))
 
+    _updateProgress(progress, 20, GT("Preparing to build"))
+    _checkExistingPackages(out_dir, _expectedBinaryPackageNames(source_dir))
+
     _updateProgress(progress, 30, GT("Running dpkg-buildpackage"))
     returncode, build_output = runWithProgress(progress,
         (dpkg_buildpackage, "-b", "-us", "-uc"), cwd=source_dir)
@@ -87,10 +170,7 @@ def buildBinaryFromSource(dsc_path, out_dir, progress=None):
 
     destinations = [
         os.path.join(out_dir, os.path.basename(path)) for path in built_packages]
-    for destination in destinations:
-      if os.path.lexists(destination):
-        message = GT("Binary package already exists: {}")
-        raise RuntimeError(message.format(destination))
+    _checkExistingPackages(out_dir, [os.path.basename(path) for path in built_packages])
 
     _updateProgress(progress, 90, GT("Copying binary packages"))
     for source, destination in zip(built_packages, destinations):
