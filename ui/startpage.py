@@ -53,15 +53,18 @@ class Page(ui.page.Page):
     # Quick action buttons
     btn_new = AccentButton(self, menuid.NEW, GT("New Project"))
     btn_open = wx.Button(self, menuid.OPEN, GT("Open Project"))
+    btn_build_binary = wx.Button(self, menuid.SRCBINARY, GT("Build binary"))
     btn_help = wx.Button(self, menuid.HELP, GT("Help"))
 
     btn_new.Bind(wx.EVT_BUTTON, self.__onNew)
     btn_open.Bind(wx.EVT_BUTTON, self.__onOpen)
+    btn_build_binary.Bind(wx.EVT_BUTTON, self.__onBuildBinary)
     btn_help.Bind(wx.EVT_BUTTON, self.__onHelp)
 
     lyt_actions = BoxSizer(wx.HORIZONTAL)
     lyt_actions.Add(btn_new, 0, wx.ALL, 5)
     lyt_actions.Add(btn_open, 0, wx.ALL, 5)
+    lyt_actions.Add(btn_build_binary, 0, wx.ALL, 5)
     lyt_actions.Add(btn_help, 0, wx.ALL, 5)
 
     # Info text
@@ -93,6 +96,11 @@ class Page(ui.page.Page):
     main_win = ui.app.getMainWindow()
     if main_win:
       main_win.OnProjectOpen(event)
+
+  def __onBuildBinary(self, event):
+    main_win = ui.app.getMainWindow()
+    if main_win:
+      main_win.OnSourceBinary(event)
 
   def __onHelp(self, event):
     main_win = ui.app.getMainWindow()

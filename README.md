@@ -33,8 +33,9 @@ Debreate is a utility to aid in creating [Debian (.deb)][page.deb] packages. It 
 & more) for personal distribution, as well as **Debian source packages**: build, sign with GPG and
 upload them to a [Launchpad][home.launchpad] [Personal Package Archive (PPA)][page.ppa] — the
 latter from which [Debreate is available][ppa.debreate]. It can also rebuild a source package from
-an existing binary `.deb`, import an existing source package (`.dsc`) as an editable project, and
-copy a source package to another distribution. Version 2.8 pre-checks the distribution carried by
+an existing binary `.deb`, import an existing source package (`.dsc`) as an editable project,
+build binary `.deb` packages directly from an existing source package, and copy a source package
+to another distribution. Version 2.8 pre-checks the distribution carried by
 the package version on the Build Source page, resets that page when another `.deb` is selected,
 and redesigns the welcome page with quick action buttons. Version 2.9 autoincrements the rebuild
 revision when copying or importing a source package to another distribution (`3.24~jammy` ->

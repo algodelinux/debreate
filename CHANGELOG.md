@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Build binary** page and quick action: build binary `.deb` packages directly from an
+  existing Debian source package (`.dsc`) with `dpkg-source` and `dpkg-buildpackage`, with a
+  selectable output directory and overwrite protection.
+
+### Fixed
+
+- The shared process runner now drains command output concurrently, preventing builds with
+  large logs from deadlocking when the output pipe fills.
+
 ## [2.11-1] - 2026-12-21
 
 ### Fixed

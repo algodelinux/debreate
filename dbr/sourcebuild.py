@@ -18,6 +18,7 @@ import os
 import re
 import shutil
 import subprocess
+import threading
 import time
 
 from libdbr.logger import Logger
@@ -179,6 +180,17 @@ def runWithProgress(progress, args, cwd=None):
   proc = subprocess.Popen(args,
       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=cwd)
 
+  output_reader = []
+
+  def readOutput():
+    try:
+      output_reader.append(proc.stdout.read() or b"")
+    except OSError:
+      output_reader.append(b"")
+
+  reader_thread = threading.Thread(target=readOutput, daemon=True)
+  reader_thread.start()
+
   app = None
 
   if progress:
@@ -201,17 +213,13 @@ def runWithProgress(progress, args, cwd=None):
           app.Yield(True)
 
       except Exception:
-        break
+        progress = None
 
     time.sleep(0.08)
 
-  output = b""
-
-  try:
-    output = proc.stdout.read() or b""
-
-  except OSError:
-    pass
+  reader_thread.join()
+  proc.stdout.close()
+  output = output_reader[0] if output_reader else b""
 
   return proc.returncode, output.decode("utf-8", "replace")
 

@@ -63,6 +63,7 @@ PAGE_ICONS = {
   pgid.MENU: "application-x-desktop",
   pgid.SUMMARY: "emblem-default",
   pgid.SOURCE_PPA: "package-x-generic",
+  pgid.SOURCE_BINARY: "application-x-executable",
   pgid.SOURCE_RETARGET: "edit-copy",
   pgid.SOURCE_IMPORT: "document-import",
   pgid.SOURCE_UPLOAD: "web-browser",
@@ -169,6 +170,7 @@ def getPageDescription(page_id):
     pgid.MENU: GT("Desktop menu entries and application launchers."),
     pgid.SUMMARY: GT("Summary of the package data and final build. Choose one target, a binary .deb or a source package; only the options of the selected target are shown."),
     pgid.SOURCE_PPA: GT("Build a Debian source package, from an existing binary .deb, and optionally sign and upload it to a PPA. Validated with lintian."),
+    pgid.SOURCE_BINARY: GT("Select a Debian source package (.dsc), choose an output directory and build its binary .deb packages with dpkg-buildpackage."),
     pgid.SOURCE_IMPORT: GT("Import an existing Debian source package (.dsc) as a Debreate project, and optionally sign its artifacts and upload them to a PPA."),
     pgid.SOURCE_UPLOAD: GT("Upload the artifacts of an existing source package to a PPA: pick its .changes file, sign it if needed and upload with dput."),
     pgid.SOURCE_RETARGET: GT("Copy an existing source package for another distribution: the changelog heading and version suffix are rewritten (with an autoincremented rebuild revision) and the source is rebuilt into a '<package>_<version>_source' directory inside the projects directory."),
@@ -428,7 +430,7 @@ class Wizard(wx.Panel):
 
     page_menu.Append(itm_page)
 
-    if page.Id in (pgid.SOURCE_PPA, pgid.SOURCE_IMPORT):
+    if page.Id in (pgid.SOURCE_BINARY, pgid.SOURCE_IMPORT):
       page_menu.AppendSeparator()
 
     # Bind menu event to ID
@@ -530,7 +532,7 @@ class Wizard(wx.Panel):
     elif page.GetId() == pgid.CONTROL:
       self.__addNavHeader(lyt_nav, GT("Package"))
     elif page.GetId() == pgid.SOURCE_PPA:
-      self.__addNavHeader(lyt_nav, GT("Publish"))
+      self.__addNavHeader(lyt_nav, GT("Source packages"))
 
     # Not expanded: the button hugs its label & icon and stays left
     # aligned instead of centering the content over the sidebar width.
@@ -815,6 +817,7 @@ class Wizard(wx.Panel):
       "launchers",
       "summary",
       "source_ppa",
+      "source_binary",
       "source_retarget",
       "source_import",
       "source_upload",

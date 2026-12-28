@@ -2690,3 +2690,63 @@ msgstr  "✓ {} pacchetto/i sorgente costruito/i"
 
 msgid   "{} file(s)"
 msgstr  "{} file"
+
+msgid   "Binary package already exists: {}"
+msgstr  ""
+
+msgid   "Binary package build failed"
+msgstr  ""
+
+msgid   "Binary package: {}"
+msgstr  ""
+
+msgid   "Build a binary .deb package from a Debian source package"
+msgstr  ""
+
+msgid   "Build binary"
+msgstr  ""
+
+msgid   "Build completed but no binary .deb package was found"
+msgstr  ""
+
+msgid   "Build uses the package's debian/rules and may execute arbitrary code. Only build source packages you trust."
+msgstr  ""
+
+msgid   "Building binary package"
+msgstr  ""
+
+msgid   "Copying binary packages"
+msgstr  ""
+
+msgid   "Could not create output directory: {}"
+msgstr  ""
+
+msgid   "Extracting source package"
+msgstr  ""
+
+msgid   "Missing required tool: {} (install the 'dpkg-dev' package)"
+msgstr  ""
+
+msgid   "Requires dpkg-dev and the build dependencies declared by the source package."
+msgstr  ""
+
+msgid   "Select a Debian source package (.dsc), choose an output directory and build its binary .deb packages with dpkg-buildpackage."
+msgstr  ""
+
+msgid   "Select an output directory"
+msgstr  ""
+
+msgid   "Source packages"
+msgstr  ""
+
+msgid   "The .deb files are copied here after a successful build. Existing files are not overwritten."
+msgstr  ""
+
+msgid   "dpkg-source did not create the source tree"
+msgstr  ""
+
+msgid   "dpkg-source failed"
+msgstr  ""
+
+msgid   "✓ {} binary package(s) built"
+msgstr  ""

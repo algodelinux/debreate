@@ -160,6 +160,7 @@ class MainWindow(wx.Frame):
     self.Bind(wx.EVT_MENU, self.OnProjectSave, id=menuid.SAVEAS)
     self.Bind(wx.EVT_MENU, self.OnQuickBuild, id=menuid.QBUILD)
     self.Bind(wx.EVT_MENU, self.OnBuildFromDeb, id=menuid.DEBBUILD)
+    self.Bind(wx.EVT_MENU, self.OnSourceBinary, id=menuid.SRCBINARY)
     self.Bind(wx.EVT_MENU, self.OnSourceImport, id=menuid.SRCIMPORT)
     self.Bind(wx.EVT_MENU, self.OnQuit, id=menuid.EXIT)
 
@@ -653,6 +654,10 @@ class MainWindow(wx.Frame):
   ## Changes wizard page to 'Source & PPA' (build a source package from an existing binary package)
   def OnBuildFromDeb(self, event=None): #@UnusedVariable
     self.Wizard.ShowPage(pgid.SOURCE_PPA)
+
+  def OnSourceBinary(self, _event=None):
+    """Show the Build binary page."""
+    self.Wizard.ShowPage(pgid.SOURCE_BINARY)
 
   ## Changes wizard page to 'Import Source Package'
   def OnSourceImport(self, event=None): #@UnusedVariable
