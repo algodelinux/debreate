@@ -68,7 +68,7 @@ jobs:
         run: python3 build.py -t check-code -V
 
   #~ windows-wx-pip:
-    #~ runs-on: windows-2019
+    #~ runs-on: windows-2022
     #~ defaults:
       #~ run:
         #~ shell: cmd
@@ -89,7 +89,7 @@ jobs:
         #~ run: python build.py -t check-code -V
 
   msys-wx-pacman:
-    runs-on: windows-2019
+    runs-on: windows-2022
     defaults:
       run:
         shell: msys2 {0}

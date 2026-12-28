@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   long builds, and disables the build button while work is running.
 - **Build binary** detects expected destination collisions after extraction instead of after
   compilation, and defaults to a separate `debreate-binary` output directory.
+- CI installs `wxPython` for unit tests and uses supported `windows-2022` runners instead of
+  the retired `windows-2019` image.
 
 ## [2.11-1] - 2026-12-21
 
