@@ -614,6 +614,7 @@ def taskRunTests():
 
   # add tests directory to module search path
   sys.path.insert(0, dir_tests)
+  import wx_stub as _wx_stub
   introspect_tests = {}
   standard_tests = {}
 

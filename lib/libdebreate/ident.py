@@ -106,9 +106,11 @@ class PageId(FieldId):
     self.MENU = self.NewId(GT("Menu"))
     self.SUMMARY = self.NewId(GT("Summary"))
     self.SOURCE_PPA = self.NewId(GT("Build source"))
+    self.SOURCE_BINARY = self.NewId(GT("Build binary"))
     self.SOURCE_IMPORT = self.NewId(GT("Import source"))
     self.SOURCE_UPLOAD = self.NewId(GT("Upload to PPA"))
     self.SOURCE_RETARGET = self.NewId(GT("Copy source"))
+    self.BUILD = self.NewId(GT("Build"))
 
   ## Adds a predetermined ID to ID list & text label to label list.
   #
@@ -308,6 +310,7 @@ class MenuId(FieldId):
     self.RENAME = btnid.RENAME
     self.SAVE = btnid.SAVE
     self.SAVEAS = self.AddStaticId(wx.ID_SAVEAS)
+    self.SRCBINARY = self.NewId()
     self.SRCIMPORT = self.NewId()
     self.THEME = self.NewId()
     self.THEME_SYSTEM = self.NewId()

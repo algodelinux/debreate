@@ -2662,3 +2662,66 @@ msgstr  "✓ {} paquete(s) fuente construido(s)"
 
 msgid   "{} file(s)"
 msgstr  "{} fichero(s)"
+
+msgid   "Binary package already exists: {}"
+msgstr  "El paquete binario ya existe: {}"
+
+msgid   "Binary package build failed"
+msgstr  "Falló la construcción del paquete binario"
+
+msgid   "Binary package: {}"
+msgstr  "Paquete binario: {}"
+
+msgid   "Build a binary .deb package from a Debian source package"
+msgstr  "Construye un paquete binario .deb a partir de un paquete fuente Debian"
+
+msgid   "Build binary"
+msgstr  "Construir binario"
+
+msgid   "Build completed but no binary .deb package was found"
+msgstr  "La construcción terminó, pero no se encontró ningún paquete binario .deb"
+
+msgid   "Build uses the package's debian/rules and may execute arbitrary code. Only build source packages you trust."
+msgstr  "La construcción utiliza el archivo debian/rules del paquete y puede ejecutar código arbitrario. Compila solo paquetes fuente en los que confíes."
+
+msgid   "Building binary package"
+msgstr  "Construyendo paquete binario"
+
+msgid   "Copying binary packages"
+msgstr  "Copiando paquetes binarios"
+
+msgid   "Could not create output directory: {}"
+msgstr  "No se pudo crear el directorio de salida: {}"
+
+msgid   "Extracting source package"
+msgstr  "Extrayendo paquete fuente"
+
+msgid   "Missing required tool: {} (install the 'dpkg-dev' package)"
+msgstr  "Falta una herramienta necesaria: {} (instala el paquete 'dpkg-dev')"
+
+msgid   "Requires dpkg-dev and the build dependencies declared by the source package."
+msgstr  "Requiere dpkg-dev y las dependencias de construcción declaradas por el paquete fuente."
+
+msgid   "Select a Debian source package (.dsc), choose an output directory and build its binary .deb packages with dpkg-buildpackage."
+msgstr  "Selecciona un paquete fuente Debian (.dsc), elige un directorio de salida y construye sus paquetes binarios .deb con dpkg-buildpackage."
+
+msgid   "Select an output directory"
+msgstr  "Selecciona un directorio de salida"
+
+msgid   "Source packages"
+msgstr  "Paquetes fuente"
+
+msgid   "The .deb files are copied here after a successful build. Existing files are not overwritten."
+msgstr  "Los archivos .deb se copian aquí después de una construcción correcta. Los archivos existentes no se sobrescriben."
+
+msgid   "dpkg-source did not create the source tree"
+msgstr  "dpkg-source no creó el árbol fuente"
+
+msgid   "dpkg-source failed"
+msgstr  "dpkg-source falló"
+
+msgid   "✓ {} binary package(s) built"
+msgstr  "✓ {} paquete(s) binario(s) construido(s)"
+
+msgid   "dpkg-architecture failed"
+msgstr  "dpkg-architecture falló"

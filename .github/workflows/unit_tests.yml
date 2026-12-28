@@ -25,7 +25,7 @@ jobs:
         run: python3 build.py -t test
 
   unit-tests-windows:
-    runs-on: windows-2019
+    runs-on: windows-2022
     defaults:
       run:
         shell: cmd
@@ -41,7 +41,7 @@ jobs:
         run: python build.py -t test
 
   unit-tests-msys:
-    runs-on: windows-2019
+    runs-on: windows-2022
     defaults:
       run:
         shell: msys2 {0}

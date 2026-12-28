@@ -33,7 +33,7 @@ try:
 except ImportError:
   # wxPython < 4.1 has no wx.html2 module; ShowManualDialog falls back
   # to wx.html.HtmlWindow
-  wx.html2 = None
+  setattr(wx, "html2", None)
 
 _logger = Logger(__name__)
 

@@ -262,6 +262,7 @@ def SetPageToolTips(parent, page_id=None):
   if page_id in TT_pages:
     for FIELD in control_list:
       tooltip = None
+      required = False
 
       # use ID first
       field_id = FIELD.GetId()
@@ -281,7 +282,6 @@ def SetPageToolTips(parent, page_id=None):
 
             continue
 
-        required = False
         if name:
           if "*" in name[-2:]:
             required = True

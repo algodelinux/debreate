@@ -9,6 +9,7 @@ regression case of a shipped changelog that begins with blank lines.
 
 import gzip
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -40,14 +41,14 @@ if _WX_STUB:
     _wx.MAJOR_VERSION = 4
     _wx.MINOR_VERSION = 0
     _wx.RELEASE_VERSION = 7
-    _wx.__getattr__ = lambda name: (_Dummy if not name.startswith("__") else None)
+    setattr(_wx, "__getattr__", lambda name: (_Dummy if not name.startswith("__") else None))
     sys.modules["wx"] = _wx
 
   def _submodule(name, **attrs):
     if name in sys.modules:
       return sys.modules[name]
     mod = types.ModuleType(name)
-    mod.__getattr__ = lambda attr: (_Dummy if not attr.startswith("__") else None)
+    setattr(mod, "__getattr__", lambda attr: (_Dummy if not attr.startswith("__") else None))
     for key, value in attrs.items():
       setattr(mod, key, value)
     sys.modules[name] = mod
@@ -157,6 +158,7 @@ class ReadShippedChangelog(unittest.TestCase):
     self.assertIsNone(_readShippedChangelog(tmp, "p"))
 
 
+@unittest.skipUnless(shutil.which("dpkg-deb"), "requires dpkg-deb")
 class ReadDebInfo(unittest.TestCase):
   def test_reads_fields(self):
     tmp = tempfile.mkdtemp(prefix="debrebuild_info_")
@@ -240,6 +242,7 @@ class WriteProjectFile(unittest.TestCase):
     self.assertIn("fallback changelog", text)
 
 
+@unittest.skipUnless(shutil.which("dpkg-deb"), "requires dpkg-deb")
 class PrepareSourceFromDeb(unittest.TestCase):
   def setUp(self):
     self._tmp = tempfile.mkdtemp(prefix="debrebuild_prep_")

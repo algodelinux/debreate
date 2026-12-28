@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Build binary** page and quick action: build binary `.deb` packages directly from an
+  existing Debian source package (`.dsc`) with `dpkg-source` and `dpkg-buildpackage`, with a
+  selectable output directory and overwrite protection.
+
+### Fixed
+
+- The shared process runner now drains command output concurrently, preventing builds with
+  large logs from deadlocking when the output pipe fills.
+- **Build binary** closes the progress dialog before showing errors, keeps it visible during
+  long builds, and disables the build button while work is running.
+- **Build binary** detects expected destination collisions after extraction instead of after
+  compilation, and defaults to a separate `debreate-binary` output directory.
+- CI uses a shared `wx` stub for headless unit tests, skips tests that require unavailable
+  `dpkg-deb` tools, and uses supported Windows and UCRT64 runners.
+- Static analysis fixes correct invalid logger and Launchpad calls, a missing page ID,
+  uninitialized values, and archive error handling; optional imports and wxPython stub
+  limitations are handled in the pylint/mypy configuration.
+- The wxPython 4.1.1 quality job uses setuptools 80.10.2 without build isolation to avoid
+  the `copy_file` incompatibility introduced in setuptools 81.
+
 ## [2.11-1] - 2026-12-21
 
 ### Fixed

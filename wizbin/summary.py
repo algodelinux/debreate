@@ -259,7 +259,7 @@ class Page(ui.page.Page):
         lines.extend(func())
       except Exception as e:
         errors.append("{}: {}".format(label, e))
-        logger.warning("summary section '{}' failed: {}".format(label, e))
+        logger.warn("summary section '{}' failed: {}".format(label, e))
 
     def section_control():
       out = []
@@ -1039,7 +1039,7 @@ class Page(ui.page.Page):
       break
 
     if not package or not version:
-      logger.warning("could not write the project file: missing package/version in the CTRL section")
+      logger.warn("could not write the project file: missing package/version in the CTRL section")
       return (None, False)
 
     project_file = paths.join(output_dir, "{}_{}.dbp".format(package, version))
@@ -1103,7 +1103,7 @@ class Page(ui.page.Page):
       try:
         project_file, project_created = self.__WriteProjectForDistribution(output_dir, distribution)
       except Exception as e:
-        logger.warning("could not write the project file: {}".format(e))
+        logger.warn("could not write the project file: {}".format(e))
 
       success_text = GT("Source package created successfully:\n{}").format(changes_file)
 

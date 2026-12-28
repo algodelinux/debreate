@@ -8,6 +8,7 @@
 
 import os
 
+import wx_stub as _wx_stub
 from dbr.sourcebuild import DISTRIBUTION_CODENAMES
 from libdebreate.ident import chkid
 from wizbin.source_ppa import DEBIAN_RELEASES, DISTRIBUTIONS, UBUNTU_SERIES

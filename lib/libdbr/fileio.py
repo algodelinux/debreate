@@ -788,17 +788,21 @@ def unpackArchive(filepath, dir_target=None, verbose=False):
     shutil.rmtree(dir_target)
   os.makedirs(dir_target)
 
-  os.chdir(dir_target)
   if verbose:
     print("extracting contents of {} ...".format(filepath))
   if zipfile.is_zipfile(filepath):
     zopen = ZipFile(filepath, "r")
   elif tarfile.is_tarfile(filepath):
     zopen = tarfile.open(filepath, "r:*")
-  zopen.extractall()
-  zopen.close()
-  # return to original directory
-  os.chdir(dir_start)
+  else:
+    return errno.EINVAL, "cannot extract archive, unsupported format: {}".format(filepath)
+
+  os.chdir(dir_target)
+  try:
+    zopen.extractall()
+  finally:
+    zopen.close()
+    os.chdir(dir_start)
   return 0, None
 
 ## Replace a pattern in a text file.
