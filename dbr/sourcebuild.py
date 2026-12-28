@@ -21,6 +21,7 @@ import subprocess
 import threading
 import time
 
+from dbr import wsl
 from libdbr.logger import Logger
 
 
@@ -176,9 +177,9 @@ def stripVersionRevision(version):
 #    \b \e string : Working directory for the command.
 #  @return
 #    \b \e tuple : (returncode, combined stdout+stderr text)
-def runWithProgress(progress, args, cwd=None):
-  proc = subprocess.Popen(args,
-      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=cwd)
+def runWithProgress(progress, args, cwd=None, use_wsl=False):
+  popen = wsl.popen if use_wsl else subprocess.Popen
+  proc = popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=cwd)
 
   output_reader = []
 

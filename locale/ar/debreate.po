@@ -2744,3 +2744,9 @@ msgstr  ""
 
 msgid   "dpkg-architecture failed"
 msgstr  ""
+
+msgid   "WSL is not available. Install it with: wsl --install -d {}"
+msgstr  ""
+
+msgid   "Missing required tool '{}' in WSL distribution '{}'. Install the Debian build tools with: wsl -u root -d {} --exec bash -lc \"apt-get update && apt-get install -y build-essential dpkg-dev fakeroot lintian\""
+msgstr  ""
