@@ -161,7 +161,9 @@ class MainWindow(wx.Frame):
     self.Bind(wx.EVT_MENU, self.OnQuickBuild, id=menuid.QBUILD)
     self.Bind(wx.EVT_MENU, self.OnBuildFromDeb, id=menuid.DEBBUILD)
     self.Bind(wx.EVT_MENU, self.OnSourceBinary, id=menuid.SRCBINARY)
+    self.Bind(wx.EVT_MENU, self.OnSourceRetarget, id=menuid.SRCRETARGET)
     self.Bind(wx.EVT_MENU, self.OnSourceImport, id=menuid.SRCIMPORT)
+    self.Bind(wx.EVT_MENU, self.OnSourceUpload, id=menuid.SRCUPLOAD)
     self.Bind(wx.EVT_MENU, self.OnQuit, id=menuid.EXIT)
 
     self.Bind(wx.EVT_MENU, self.OnToggleToolTips, id=menuid.TOOLTIPS)
@@ -656,9 +658,15 @@ class MainWindow(wx.Frame):
     """Show the Build binary page."""
     self.Wizard.ShowPage(pgid.SOURCE_BINARY)
 
+  def OnSourceRetarget(self, _event=None):
+    self.Wizard.ShowPage(pgid.SOURCE_RETARGET)
+
   ## Changes wizard page to 'Import Source Package'
   def OnSourceImport(self, event=None): #@UnusedVariable
     self.Wizard.ShowPage(pgid.SOURCE_IMPORT)
+
+  def OnSourceUpload(self, _event=None):
+    self.Wizard.ShowPage(pgid.SOURCE_UPLOAD)
 
   ## Shows a dialog to confirm quit and write window settings to config file
   def OnQuit(self, event=None): #@UnusedVariable

@@ -41,6 +41,7 @@ logger = Logger(__name__)
 PAPYRUS_ICONS = {
   "add": "list-add",
   "clear": "edit-clear",
+  "copy": "edit-copy",
   "exit": "window-close",
   "folder-home": "go-home",
   "folder-open": "folder-open",
@@ -53,6 +54,7 @@ PAPYRUS_ICONS = {
   "help-browser": "help-browser",
   "theme": "preferences-desktop-color",
   "language": "preferences-desktop-locale",
+  "upload": "web-browser",
   }
 
 ## Retrieves a bitmap from the app's bitmaps dir, scaled to menu icon
@@ -213,8 +215,12 @@ def createMenuBar(parent):
     (menuid.SRCBINARY, "{}\tCtrl+Shift+B".format(GT("Build binary")),
         GT("Build a binary .deb package from a Debian source package"), GetMenuIcon("save", "button"),),
     None,
+    (menuid.SRCRETARGET, GT("Copy source"),
+        GT("Copying source package"), GetMenuIcon("copy"),),
     (menuid.SRCIMPORT, "{}\tCtrl+I".format(GT("Import source")),
         GT("Import a Debian source package as a Debreate project"), GetMenuIcon("folder-open"),),
+    (menuid.SRCUPLOAD, GT("Upload to PPA"),
+        GT("Uploading to PPA"), GetMenuIcon("upload"),),
     None,
     (menuid.EXIT, "{}\tCtrl+Q".format(GT("Quit")), GT("Exit Debreate"), GetMenuIcon("exit", "button"),),
     ]
