@@ -27,7 +27,7 @@ class TestWindowsPackaging(unittest.TestCase):
 
   def test_version_comes_from_build_configuration(self):
     version = windows_build.readVersion()
-    self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+    self.assertRegex(version, r"^\d+\.\d+(?:\.\d+)?$")
     self.assertNotIn("-", version)
 
   def test_project_modules_include_dynamic_pages_and_wsl(self):

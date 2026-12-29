@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.12] - 2026-12-29
+
 ### Added
 
 - **Build binary** page and quick action: build binary `.deb` packages directly from an
@@ -15,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Native Windows x64 installer with a WSL Debian backend limited to **Build binary**, including
   path conversion, a WSL configuration script, user documentation, and an installer smoke-test
   workflow. Other Debian functions are not yet migrated to WSL.
+- Generic Debian build and PPA upload helpers with isolated `git archive` workspaces and a
+  no-publish dry-run mode.
 
 ### Fixed
 
