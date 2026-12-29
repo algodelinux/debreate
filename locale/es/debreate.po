@@ -2725,3 +2725,9 @@ msgstr  "✓ {} paquete(s) binario(s) construido(s)"
 
 msgid   "dpkg-architecture failed"
 msgstr  "dpkg-architecture falló"
+
+msgid   "WSL is not available. Install it with: wsl --install -d {}"
+msgstr  "WSL no está disponible. Instálelo con: wsl --install -d {}"
+
+msgid   "Missing required tool '{}' in WSL distribution '{}'. Install the Debian build tools with: wsl -u root -d {} --exec bash -lc \"apt-get update && apt-get install -y build-essential dpkg-dev fakeroot lintian\""
+msgstr  "Falta la herramienta '{}' en la distribución WSL '{}'. Instale las herramientas de compilación Debian con: wsl -u root -d {} --exec bash -lc \"apt-get update && apt-get install -y build-essential dpkg-dev fakeroot lintian\""

@@ -1,0 +1,81 @@
+name: Windows Installer
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build-installer:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: cmd
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install wxPython==4.2.3 pyinstaller==6.16.0 pillow==11.3.0
+
+      - name: run tests
+        run: python build.py -t test
+
+      - name: install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: build application and installer
+        run: python packaging\windows\build_installer.py
+
+      - name: check PyInstaller module warnings
+        shell: powershell
+        run: |
+          $warningPath = "build\windows\pyinstaller\Debreate\warn-Debreate.txt"
+          $warnings = Get-Content $warningPath -Raw
+          if ($warnings -match "missing module named '(dbr|wizbin|ui|globals|libdbr|libdebreate)") {
+            throw "PyInstaller omitted application modules: $warnings"
+          }
+
+      - name: install and smoke test
+        shell: powershell
+        run: |
+          $installer = Get-ChildItem "build\windows\Debreate-*-Setup.exe" |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if ($null -eq $installer) { throw "Installer was not generated" }
+          $process = Start-Process $installer.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-" -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Silent installer exited with $($process.ExitCode)" }
+
+          $appDir = Join-Path $env:LOCALAPPDATA "Debreate"
+          $required = @(
+            "Debreate.exe",
+            "bitmaps\icon\64\logo.png",
+            "docs\manual-es.html",
+            "locale\es\LC_MESSAGES\debreate.mo",
+            "configure-wsl.cmd",
+            "README-WSL.md"
+          )
+          foreach ($item in $required) {
+            if (-not (Test-Path (Join-Path $appDir $item))) { throw "Missing installed file: $item" }
+          }
+
+          $exe = Join-Path $appDir "Debreate.exe"
+          $process = Start-Process $exe -ArgumentList "--version" -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Packaged version check exited with $($process.ExitCode)" }
+
+      - name: upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: debreate-windows-installer
+          path: build/windows/Debreate-*-Setup.exe
+          if-no-files-found: error
+          retention-days: 7

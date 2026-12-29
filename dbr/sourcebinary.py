@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 
+from dbr import wsl
 from dbr.language import GT
 from dbr.sourcebuild import runWithProgress
 
@@ -20,6 +21,8 @@ def _updateProgress(progress, percent, message):
 
 
 def _requireTool(name):
+  if wsl.enabled():
+    return wsl.requireTool(name)
   executable = shutil.which(name)
   if not executable:
     message = GT("Missing required tool: {} (install the 'dpkg-dev' package)")
@@ -33,8 +36,11 @@ def _failure(message, output):
 
 
 def _commandOutput(args, error_message):
-  result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-      text=True)
+  if wsl.enabled():
+    result = wsl.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+  else:
+    result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True)
   output = result.stdout.strip()
   if result.returncode or not output:
     raise RuntimeError(_failure(error_message, [output]))
@@ -116,6 +122,12 @@ def findBinaryPackages(directory):
       if name.endswith(".deb") and os.path.isfile(os.path.join(directory, name)))
 
 
+def _runBuildCommand(progress, args, cwd):
+  if wsl.enabled():
+    return runWithProgress(progress, args, cwd=cwd, use_wsl=True)
+  return runWithProgress(progress, args, cwd=cwd)
+
+
 def buildBinaryFromSource(dsc_path, out_dir, progress=None):
   """Extract a .dsc, build its binary packages and copy them to out_dir."""
   dsc_path = os.path.abspath(dsc_path)
@@ -140,8 +152,8 @@ def buildBinaryFromSource(dsc_path, out_dir, progress=None):
     source_dir = os.path.join(work_dir, "source")
 
     _updateProgress(progress, 10, GT("Extracting source package"))
-    returncode, extract_output = runWithProgress(progress,
-        (dpkg_source, "--extract", dsc_path, source_dir), cwd=work_dir)
+    returncode, extract_output = _runBuildCommand(progress,
+        (dpkg_source, "--extract", dsc_path, source_dir), work_dir)
     if extract_output:
       output.append(extract_output.strip())
 
@@ -155,8 +167,8 @@ def buildBinaryFromSource(dsc_path, out_dir, progress=None):
     _checkExistingPackages(out_dir, _expectedBinaryPackageNames(source_dir))
 
     _updateProgress(progress, 30, GT("Running dpkg-buildpackage"))
-    returncode, build_output = runWithProgress(progress,
-        (dpkg_buildpackage, "-b", "-us", "-uc"), cwd=source_dir)
+    returncode, build_output = _runBuildCommand(progress,
+        (dpkg_buildpackage, "-b", "-us", "-uc"), source_dir)
     if build_output:
       output.append(build_output.strip())
 

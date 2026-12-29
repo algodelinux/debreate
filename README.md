@@ -12,6 +12,7 @@
 - [Licensing](#licensing)
 - [Explanation](#explanation)
 - [Requirements](#requirements)
+- [Windows WSL MVP](#windows-wsl-mvp)
 - [Building](#build)
     - [Build Script](#build-script)
     - [Makefile](#build-make)
@@ -100,6 +101,17 @@ Debreate requires the following software:
 These packages are recommended to enable some features:
 
 - [lintian][home.lintian] ([Ubuntu package][pkg.lintian])
+
+
+<a name="windows-wsl-mvp">
+<h2><a href="#toc">Windows WSL MVP</a></h2>
+</a>
+
+The native Windows installer uses a Debian WSL distribution as the backend for **Build binary**.
+This is an intentionally limited MVP: the other Debian functions have not been migrated to WSL yet,
+and the installer does not provide full Windows compatibility for every Debreate operation. See the
+[Windows WSL guide](docs/windows-wsl.md) for installation, configuration, usage, limitations, and
+packaging instructions.
 
 
 <a name="build">

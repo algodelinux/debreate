@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Build binary** page and quick action: build binary `.deb` packages directly from an
   existing Debian source package (`.dsc`) with `dpkg-source` and `dpkg-buildpackage`, with a
   selectable output directory and overwrite protection.
+- Native Windows x64 installer with a WSL Debian backend limited to **Build binary**, including
+  path conversion, a WSL configuration script, user documentation, and an installer smoke-test
+  workflow. Other Debian functions are not yet migrated to WSL.
 
 ### Fixed
 
