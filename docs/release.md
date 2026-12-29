@@ -4,6 +4,30 @@ Los helpers genéricos `scripts/release-build.sh` y `scripts/release-upload.sh` 
 
 Los scripts trabajan sobre un `git archive` limpio. Por tanto, no incluyen cambios sin confirmar: utiliza `origin/master` después de fusionar la release o indica `HEAD` después de crear el commit correspondiente.
 
+## Crear las copias locales de la 2.12
+
+Las copias específicas no se incluyen en el PR. Para crearlas en la raíz del repositorio:
+
+```bash
+cat > construye-deb-2.12.sh <<'EOF'
+#!/bin/bash
+set -euo pipefail
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+export DEBREATE_VERSION=2.12
+exec "$ROOT/scripts/release-build.sh" "$@"
+EOF
+
+cat > sube-ppa-2.12.sh <<'EOF'
+#!/bin/bash
+set -euo pipefail
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+export DEBREATE_VERSION=2.12
+exec "$ROOT/scripts/release-upload.sh" "$@"
+EOF
+
+chmod 755 construye-deb-2.12.sh sube-ppa-2.12.sh
+```
+
 ## Requisitos
 
 En Debian/Ubuntu se necesitan Python 3, Git, `devscripts`, `debhelper`, las herramientas de construcción Debian y, para una subida real, GnuPG y `dput`:
