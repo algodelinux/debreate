@@ -50,6 +50,11 @@ class TestReleaseVersion(unittest.TestCase):
     template = readFile("locale", "debreate.pot")
     self.assertIn("Project-Id-Version: Debreate {}\\n".format(self.version), template)
 
+  def test_debian_packaging_preserves_both_changelogs(self):
+    rules = readFile("debian", "rules")
+    self.assertIn("override_dh_installchangelogs:", rules)
+    self.assertIn("debreate-changelog.txt", rules)
+
   def test_build_helper_uses_an_isolated_unsigned_build(self):
     script = readFile("scripts", "release-build.sh")
     self.assertIn('git -C "$ROOT" archive "$COMMIT"', script)
