@@ -262,10 +262,7 @@ class MainWindow(wx.Frame):
 
     proj_pages = appinfo.getProjectPages()
     about.SetWebsites((
-      (GT("Homepage"), appinfo.getHomePage()),
       (GT("GitHub Project"), proj_pages[0]),
-      (GT("GitLab Project"), proj_pages[1]),
-      (GT("SourceForge Project"), proj_pages[2]),
     ))
 
     about.AddJobs(
