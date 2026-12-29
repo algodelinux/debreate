@@ -41,7 +41,7 @@ the package version on the Build Source page, resets that page when another `.de
 and redesigns the welcome page with quick action buttons. Version 2.9 autoincrements the rebuild
 revision when copying or importing a source package to another distribution (`3.24~jammy` ->
 `3.24~trixie1`; an existing number is incremented). Version 2.10 adds Sign & Upload to the Copy source page,
-pre-selects the source's own distribution as target, and generates a source-only `.changes`. Version 2.11 lets the Summary page build the binary `.deb` and the source package in one go.
+pre-selects the source's own distribution as target, and generates a source-only `.changes`. Version 2.11 lets the Summary page build the binary `.deb` and the source package in one go. Version 2.12 adds **Build binary** for existing `.dsc` packages and a native Windows x64 installer whose WSL backend is limited to **Build binary**.
 
 
 <a name="licensing">
@@ -125,7 +125,8 @@ packaging instructions.
 The software comes bundled with a _build.py_ script to facilitate the build process & other tasks.
 Note that Debreate is written in a [scripting language][page.scripting], so building does not
 include any compiling of source code. The build script is used for staging the necessary files into
-a directory structure for packaging & installation.
+a directory structure for packaging & installation. For the Debian/PPA release process and the 2.12
+helpers, see the [release guide](docs/release.md).
 
 <a name="build-script-usage">
 <h4>Script Usage</h4>

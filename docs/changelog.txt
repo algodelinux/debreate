@@ -1,3 +1,15 @@
+2.12
+- New: Build binary page and quick action build .deb packages from an
+  existing .dsc with output selection and overwrite protection
+- New: native Windows x64 installer with a WSL backend limited to Build
+  binary; other Debian functions are not yet migrated
+- New: generic Debian build and PPA upload helpers with isolated
+  workspaces and a no-publish dry-run mode
+- Fix: prevent large build logs from deadlocking and improve Build
+  binary progress and collision handling
+- Fix: static analysis and CI compatibility with current wxPython,
+  Windows and MSYS2
+
 2.11-1
 - Fix: app starts with wxPython < 4.1 (no wx.html2); manual falls back
   to wx.html.HtmlWindow
