@@ -312,6 +312,8 @@ class MenuId(FieldId):
     self.SAVEAS = self.AddStaticId(wx.ID_SAVEAS)
     self.SRCBINARY = self.NewId()
     self.SRCIMPORT = self.NewId()
+    self.SRCRETARGET = self.NewId()
+    self.SRCUPLOAD = self.NewId()
     self.THEME = self.NewId()
     self.THEME_SYSTEM = self.NewId()
     self.THEME_LIGHT = self.NewId()
