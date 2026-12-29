@@ -1,3 +1,9 @@
+2.12.1
+- Fix: File menu includes Copy source and Upload to PPA with icons and
+  working navigation to their existing pages
+- Changed: About keeps only the GitHub Project link; Homepage, GitLab
+  Project, and SourceForge Project were removed
+
 2.12
 - New: Build binary page and quick action build .deb packages from an
   existing .dsc with output selection and overwrite protection
