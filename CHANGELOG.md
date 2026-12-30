@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The **File** menu now includes **Copy source** and **Upload to PPA**, with icons and working
   navigation to their existing pages.
+- Generated Debian changelog trailers remain on a single line, including the complete timestamp.
 
 ## [2.12] - 2026-12-29
 

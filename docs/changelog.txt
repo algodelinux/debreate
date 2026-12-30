@@ -3,6 +3,7 @@
   working navigation to their existing pages
 - Changed: About keeps only the GitHub Project link; Homepage, GitLab
   Project, and SourceForge Project were removed
+- Fix: keep the complete Debian changelog trailer on one line
 
 2.12
 - New: Build binary page and quick action build .deb packages from an

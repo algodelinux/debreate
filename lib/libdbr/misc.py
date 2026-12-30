@@ -98,7 +98,7 @@ def formatDebianChanges(changes, info, indent=0, tabs=False):
     dchanges.append(" -- {} <{}>  {}"
         .format(info["author"], info["email"], dateinfo.getDebianizedDate()))
 
-    for idx in reversed(range(len(dchanges))):
+    for idx in reversed(range(len(dchanges) - 1)):
       li = dchanges[idx]
       ll = len(li)
       # lintian throws a warning for lines longer than 80 characters
