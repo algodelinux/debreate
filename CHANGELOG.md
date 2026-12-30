@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.12.1] - 2026-12-29
+
+### Changed
+
+- The About dialog keeps only the **GitHub Project** link; **Homepage**, **GitLab Project**, and
+  **SourceForge Project** have been removed.
+
+### Fixed
+
+- The **File** menu now includes **Copy source** and **Upload to PPA**, with icons and working
+  navigation to their existing pages.
+- Generated Debian changelog trailers remain on a single line, including the complete timestamp.
+
 ## [2.12] - 2026-12-29
 
 ### Added
