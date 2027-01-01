@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.12.2] - 2027-01-01
+
+### Added
+
+- Release automation now builds source and binary packages for **noble** and **jammy**.
+
+### Changed
+
+- Release artifacts include `~noble` and `~jammy` suffixes instead of a single generic
+  Debian binary.
+
+### Fixed
+
+- Generated release notes remove outer Markdown code fences while preserving internal
+  code blocks.
+
 ## [2.12.1] - 2026-12-29
 
 ### Changed

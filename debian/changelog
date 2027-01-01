@@ -1,3 +1,12 @@
+debreate (2.12.2) unstable; urgency=medium
+
+  * New: build source and binary packages for noble and jammy in release
+    automation.
+  * Changed: use distribution suffixes in release artifact names.
+  * Fix: strip outer Markdown code fences from generated release notes.
+
+ -- Esteban Manuel Navas Martin <algodelinux@gmail.com>  Fri, 01 Jan 2027 20:42:10 +0000
+
 debreate (2.12.1) unstable; urgency=medium
 
   * Fix: add Copy source and Upload to PPA to the File menu with icons

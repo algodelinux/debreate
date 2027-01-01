@@ -4,6 +4,9 @@ on:
   push:
     tags:
       - 'v[0-9]*'
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
 
 permissions:
@@ -15,11 +18,21 @@ concurrency:
 
 jobs:
   dist-packages:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - series: noble
+            runner: ubuntu-24.04
+            profile: ubuntu
+          - series: jammy
+            runner: ubuntu-22.04
+            profile: ubuntu
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
 
     permissions:
-      contents: write
+      contents: read
 
     defaults:
       run:
@@ -66,31 +79,170 @@ jobs:
             debhelper \
             devscripts \
             fakeroot \
-            curl \
-            jq
+            lintian
 
       - name: Run tests
         run: |
           set -euo pipefail
           python3 build.py -t test
 
-      - name: Build source package
+      - name: Build source and binary packages
+        env:
+          DEBREATE_VERSION: ${{ env.ver }}
         run: |
           set -euo pipefail
-          python3 build.py -t dist-source -V
+          scripts/release-matrix.sh "${{ matrix.series }}" HEAD
+
+      - name: Validate distribution packages
+        env:
+          DEBREATE_VERSION: ${{ env.ver }}
+          SERIES: ${{ matrix.series }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          prefix="build/dist/debreate_${DEBREATE_VERSION}~${SERIES}"
+          arch=$(dpkg-architecture -qDEB_BUILD_ARCH)
+
+          test "$(dpkg-deb -f "${prefix}_all.deb" Version)" = "${DEBREATE_VERSION}~${SERIES}"
+          lintian --profile "${PROFILE}" \
+            "${prefix}.dsc" \
+            "${prefix}_source.changes" \
+            "${prefix}_all.deb" \
+            "${prefix}_${arch}.changes"
+
+      - name: Upload distribution artifacts
+        uses: actions/upload-artifact@v5
+        with:
+          name: debreate-${{ matrix.series }}
+          path: build/dist/*
+          if-no-files-found: error
+
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    permissions:
+      contents: read
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout with full history
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Configure package version
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          package=$(grep "^package = " build.conf | head -n 1 | sed -e 's/^package = //')
+          version=$(python3 build.py -v -l 0)
+
+          if [[ "${REF_NAME}" =~ ^v[0-9] ]]; then
+            tag_version="${REF_NAME#v}"
+
+            if [[ "${version}" != "${tag_version}" ]]; then
+              printf 'Tag version %s does not match build.conf version %s\n' \
+                "${tag_version}" "${version}" >&2
+              exit 1
+            fi
+
+            version="${tag_version}"
+          fi
+
+          {
+            echo "package=${package}"
+            echo "ver=${version}"
+          } >> "${GITHUB_ENV}"
+
+      - name: Install build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            debhelper \
+            devscripts \
+            fakeroot
 
       - name: Build portable package
         run: |
           set -euo pipefail
           python3 build.py -t dist-bin -V
 
-      - name: Build Debian package
+      - name: Upload portable artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: debreate-portable
+          path: build/dist/*
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs:
+      - dist-packages
+      - portable
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: write
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout with full history
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Configure package version
+        env:
+          REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          python3 build.py -t dist-deb -V
+
+          package=$(grep "^package = " build.conf | head -n 1 | sed -e 's/^package = //')
+          version=$(python3 build.py -v -l 0)
+
+          if [[ "${REF_NAME}" =~ ^v[0-9] ]]; then
+            tag_version="${REF_NAME#v}"
+
+            if [[ "${version}" != "${tag_version}" ]]; then
+              printf 'Tag version %s does not match build.conf version %s\n' \
+                "${tag_version}" "${version}" >&2
+              exit 1
+            fi
+
+            version="${tag_version}"
+          fi
+
+          {
+            echo "package=${package}"
+            echo "ver=${version}"
+          } >> "${GITHUB_ENV}"
+
+      - name: Install publication dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y curl jq dpkg-dev
+
+      - name: Download distribution artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: debreate-*
+          path: build/dist
+          merge-multiple: true
 
       - name: Generate release notes with Mistral AI
-        if: startsWith(github.ref, 'refs/tags/')
         env:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           CURRENT_TAG: ${{ github.ref_name }}
@@ -167,8 +319,39 @@ jobs:
             python3 build.py -t changes -l 0 >> release_notes.tmp
           fi
 
+      - name: Verify release artifacts
+        run: |
+          set -euo pipefail
+          arch=$(dpkg-architecture -qDEB_BUILD_ARCH)
+
+          for series in noble jammy; do
+            prefix="build/dist/debreate_${ver}~${series}"
+            expected=(
+              "${prefix}.dsc"
+              "${prefix}.tar.xz"
+              "${prefix}_source.buildinfo"
+              "${prefix}_source.changes"
+              "${prefix}_all.deb"
+              "${prefix}_${arch}.buildinfo"
+              "${prefix}_${arch}.changes"
+            )
+
+            for artifact in "${expected[@]}"; do
+              if [[ ! -s "${artifact}" ]]; then
+                printf 'Missing release artifact: %s\n' "${artifact}" >&2
+                exit 1
+              fi
+            done
+
+            if [[ "$(dpkg-deb -f "${prefix}_all.deb" Version)" != "${ver}~${series}" ]]; then
+              printf 'Incorrect binary version for %s\n' "${series}" >&2
+              exit 1
+            fi
+          done
+
+          test -s "build/dist/debreate_${ver}_portable.zip"
+
       - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -188,11 +371,3 @@ jobs:
             --verify-tag \
             --prerelease \
             "${assets[@]}"
-
-      - name: Upload artifacts from manual runs
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-        uses: actions/upload-artifact@v5
-        with:
-          name: ${{ env.package }}-${{ env.ver }}
-          path: build/dist/*
-          if-no-files-found: error
