@@ -154,6 +154,7 @@ jobs:
           fi
 
           printf '%s\n' "${NOTES}" > release_notes.md
+          python3 scripts/sanitize_release_notes.py release_notes.md
 
       - name: Prepare release information
         run: |
