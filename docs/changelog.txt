@@ -1,3 +1,9 @@
+2.12.2
+- New: release automation builds source and binary packages for noble and jammy
+- Changed: release assets use distribution suffixes instead of a single generic
+  Debian binary
+- Fix: strip outer Markdown code fences from generated release notes
+
 2.12.1
 - Fix: File menu includes Copy source and Upload to PPA with icons and
   working navigation to their existing pages
